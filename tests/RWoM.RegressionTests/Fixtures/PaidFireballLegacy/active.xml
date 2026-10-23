@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data>
+		<TM_ReforgeCareer>
+			<schema>2</schema>
+			<innerFireAuraHistory>
+				<schema>1</schema>
+				<invalid>0</invalid>
+				<attempted>False</attempted>
+				<next>0</next>
+				<members />
+			</innerFireAuraHistory>
+			<fireballPreparationCommitted>True</fireballPreparationCommitted>
+			<fireballPreparation>
+				<schema>1</schema>
+				<generation>1</generation>
+				<paidSequence>1</paidSequence>
+				<jobId>0</jobId>
+				<startTick>100</startTick>
+				<startDowned>0</startDowned>
+				<status>1</status>
+				<targetKind>1</targetKind>
+				<pawnId>Thing_EmberPawn1</pawnId>
+				<lineageId>tree-lineage</lineageId>
+				<registrationId>fire</registrationId>
+				<familyId>InnerFire</familyId>
+				<providerId>fire.reforge</providerId>
+				<providerVersion>v1</providerVersion>
+				<caster>Thing_EmberPawn1</caster>
+				<target>Thing_EmberPawn2</target>
+				<map>Map_11</map>
+				<targetCell>(-1000, -1000, -1000)</targetCell>
+				<source>(5, 0, 5)</source>
+				<candidate>null</candidate>
+			</fireballPreparation>
+			<bindingCommitted>True</bindingCommitted>
+			<originalPawnId>Thing_EmberPawn1</originalPawnId>
+			<lineageId>tree-lineage</lineageId>
+			<ledger>
+				<schema>1</schema>
+				<curve>1</curve>
+				<lineageId>tree-lineage</lineageId>
+				<activeFamily>InnerFire</activeFamily>
+				<day>43</day>
+				<lastTick>2580001</lastTick>
+				<daily>1200000</daily>
+				<books>0</books>
+				<training>0</training>
+				<fallback>0</fallback>
+				<families>
+					<li>
+						<id>InnerFire</id>
+						<build>
+							<schema>1</schema>
+							<profileId>InnerFire.tree.v1</profileId>
+							<ranks>
+								<li>
+									<id>Core2</id>
+									<units>3</units>
+								</li>
+							</ranks>
+							<trials />
+						</build>
+						<lifetime>52800000</lifetime>
+						<marks>88</marks>
+						<qualifiedDays>44</qualifiedDays>
+						<day>43</day>
+						<contribution>1200000</contribution>
+						<participation>2500</participation>
+						<dayMarks>2</dayMarks>
+						<projects>
+							<li>
+								<id>project-0</id>
+								<units>600000</units>
+							</li>
+							<li>
+								<id>project-1</id>
+								<units>600000</units>
+							</li>
+						</projects>
+						<encounters />
+					</li>
+				</families>
+				<receipts>
+					<li>event-43-0</li>
+					<li>event-43-1</li>
+				</receipts>
+				<encounters />
+			</ledger>
+			<binding>
+				<schema>1</schema>
+				<lineageId>tree-lineage</lineageId>
+				<registrationId>fire</registrationId>
+				<familyId>InnerFire</familyId>
+				<providerId>fire.reforge</providerId>
+				<providerVersion>v1</providerVersion>
+			</binding>
+		</TM_ReforgeCareer>
+		<def>TM_Mana</def>
+		<job>
+			<commTarget>null</commTarget>
+			<verbToUse>null</verbToUse>
+			<bill>null</bill>
+			<lord>null</lord>
+			<quest>null</quest>
+			<def>TM_ReforgeFireball</def>
+			<targetA>Thing_EmberPawn2</targetA>
+			<targetQueueA IsNull="True" />
+			<targetQueueB IsNull="True" />
+			<countQueue IsNull="True" />
+			<startTick>100</startTick>
+			<placedThings IsNull="True" />
+			<psyfocusTargetLast>-1</psyfocusTargetLast>
+			<ability>null</ability>
+			<source>null</source>
+			<interactableIndex>-1</interactableIndex>
+		</job>
+		<driver Class="TorannMagic.Reforge.JobDriver_CastFireball">
+			<curToilIndex>0</curToilIndex>
+			<ticksLeftThisToil>65</ticksLeftThisToil>
+			<startTick>100</startTick>
+			<locomotionUrgencySameAs>null</locomotionUrgencySameAs>
+			<reforgeFireballGeneration>1</reforgeFireballGeneration>
+			<reforgeFireballDispatched>False</reforgeFireballDispatched>
+		</driver>
+		<bolts />
+	</data>
+</root>

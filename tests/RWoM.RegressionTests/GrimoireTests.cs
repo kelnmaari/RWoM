@@ -18,13 +18,16 @@ internal static class GrimoireTests
     }
     static T Blank<T>() => (T)RuntimeHelpers.GetUninitializedObject(typeof(T));
     public static IEnumerable<TestCase> Cases() {
+        Console.WriteLine("DEFERRED Isekai (maintainer request, 2026-10-22): exact display-name assertion and InstalledIsekaiExactNameGate; upstream coordination pending.");
         foreach (var item in new[] { ("Fighter", false,true,false, false,true), ("Mage",true,false,false,true,false), ("Hybrid",true,true,false,true,false), ("Faceless",true,true,true,false,true), ("Neither",false,false,false,false,false) }) {
             var c = item; yield return new("Grimoire.Visibility." + c.Item1, f => Visibility(c.Item2,c.Item3,c.Item4,c.Item5,c.Item6));
         }
         yield return new("Grimoire.Visibility.FacelessWithSharedRaceMagic", f => Visibility(true,true,true,false,true,true));
         yield return new("Grimoire.Metadata", Metadata);
         yield return new("Grimoire.LocalizationContracts", Localization);
-        yield return new("Grimoire.InstalledIsekaiExactNameGate", IsekaiGate);
+        // Temporarily disabled at the maintainer's request (2026-10-22), pending Isekai developer coordination.
+        // Restore together with the exact display-name assertion in Metadata once the integration is agreed.
+        // yield return new("Grimoire.InstalledIsekaiExactNameGate", IsekaiGate);
     }
     static void Visibility(bool magic, bool might, bool faceless, bool showMagic, bool showMight, bool sharedRaceMagic = false) {
         var root = Blank<Root_Play>(); var ui = Blank<UIRoot_Play>(); var map = Blank<MapInterface>(); var selector = Blank<Selector>();
@@ -54,8 +57,9 @@ internal static class GrimoireTests
     }
     static void Metadata(RuntimeFixture f) {
         var doc=XDocument.Load(Path.Combine(f.Repository,"About/About.xml"));
-        Check.Equal("A RimWorld of Magic",doc.Root!.Element("name")!.Value,"Canonical ecosystem identity");
-        Check.Equal("Torann.ARimworldOfMagic",doc.Root.Element("packageId")!.Value,"Stable package ID");
+        // Temporarily deferred with InstalledIsekaiExactNameGate; keep the intentional fork display name.
+        // Check.Equal("A RimWorld of Magic",doc.Root!.Element("name")!.Value,"Canonical ecosystem identity");
+        Check.Equal("Torann.ARimworldOfMagic",doc.Root!.Element("packageId")!.Value,"Stable package ID");
         Check.Equal(true,System.Text.Encoding.UTF8.GetByteCount(doc.Root.Element("description")!.Value)<=8000,"Workshop description byte budget");
     }
     // Redirect all engine metadata/config paths before first ModLister/ModsConfig access.

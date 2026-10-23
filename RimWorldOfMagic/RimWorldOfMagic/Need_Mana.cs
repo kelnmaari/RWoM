@@ -59,6 +59,10 @@ namespace TorannMagic
             get => curLevelInt;
             set
             {
+#if RW17
+                value = Reforge.CrownCast.BeforeNativeReduction(pawn, this, curLevelInt, value);
+                value = Reforge.PriestVigilNative.BeforeNativeReduction(pawn, this, curLevelInt, value);
+#endif
                 // the comp is added to pawns at runtime — early need construction
                 // can outrun it, and a null here would throw from the clamp
                 CompAbilityUserMagic comp = this.pawn?.GetCompAbilityUserMagic();
@@ -80,6 +84,20 @@ namespace TorannMagic
                 return maxMP;
             }
         }
+
+#if RW17
+        // Adjacent exact settlement only: bypass Classic gain/weakness side effects and reservation recursion.
+        internal bool TryCrownDebit(CompAbilityUserMagic comp, float before, float amount)
+        {
+            float after = before - amount;
+            if (comp == null || comp.parent != pawn || !pawn.AllComps.Contains(comp) || pawn.GetCompAbilityUserMagic() != comp
+                || pawn.needs?.TryGetNeed<Need_Mana>() != this || curLevelInt != before
+                || !Reforge.CrownCast.Finite(before) || !Reforge.CrownCast.Finite(amount) || amount <= 0f
+                || !Reforge.CrownCast.Finite(after) || after < 0f || after >= before || before > 2f * comp.maxMP) return false;
+            curLevelInt = after;
+            return true;
+        }
+#endif
 
         public override void ExposeData()
         {
@@ -222,6 +240,10 @@ namespace TorannMagic
 
         public void GainNeed(float amount)
         {            
+#if RW17
+            if (!Reforge.CrownCast.AllowNeedTick(pawn)) return;
+            if (!Reforge.PriestVigilNative.AllowNeedTick(pawn)) return;
+#endif
             if (!base.pawn.DestroyedOrNull() && !base.pawn.Dead && base.pawn.story != null && base.pawn.story.traits != null && !base.pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
             {                
                 Pawn pawn = base.pawn;
@@ -232,7 +254,12 @@ namespace TorannMagic
                     {
                         amount *= (0.025f);
                         amount = Mathf.Min(amount, this.MaxLevel - this.CurLevel);
+#if RW17
+                        amount = Reforge.CrownCast.FilterRecovery(pawn, amount);
+                        this.CurLevel += amount;
+#else
                         this.curLevelInt += amount;
+#endif
                     }
                     else
                     {
@@ -487,7 +514,11 @@ namespace TorannMagic
                                         }
                                         current.Destroy();
                                         undeadCount--;
+#if RW17
+                                        this.CurLevel = .12f + (.025f * manaRegen.level);
+#else
                                         this.curLevelInt = .12f + (.025f * manaRegen.level);
+#endif
                                     }                                    
                                 }
                             }
@@ -545,9 +576,16 @@ namespace TorannMagic
                             this.drainManaSickness = 0;
                         }
 
+#if RW17
+                        amount = Reforge.CrownCast.FilterRecovery(pawn, amount);
+#endif
                         this.lastGainPct = amount;
 
-                        if (comp.Mana.CurLevel < MaxLevel)
+                        if (comp.Mana.CurLevel < MaxLevel
+#if RW17
+                            || amount < 0f && Reforge.CrownCast.IsSuppressingRegen(pawn)
+#endif
+                            )
                         {
                             comp.Mana.CurLevel = Mathf.Max(comp.Mana.CurLevel + amount, 0f);
                         }
@@ -572,7 +610,11 @@ namespace TorannMagic
                 }
                 else
                 {
+#if RW17
+                    this.CurLevel = 0;
+#else
                     this.curLevelInt = 0;
+#endif
                 }
                 AdjustThresh();
             }
@@ -597,7 +639,12 @@ namespace TorannMagic
 
         public void UseMagicPower(float amount)
         {
+#if RW17
+            float requested = Reforge.CrownCast.BeforeNativeDebit(pawn,this,curLevelInt,amount);
+            this.CurLevel = Reforge.PriestVigilNative.BeforeNativeReduction(pawn,this,curLevelInt,requested);
+#else
             this.curLevelInt = Mathf.Clamp(this.curLevelInt - amount, 0f, 2f*this.pawn.GetCompAbilityUserMagic().maxMP);
+#endif
             if ((amount) > .25f && (amount) < .45f)
             {
                 //0.0 to 0.2 max

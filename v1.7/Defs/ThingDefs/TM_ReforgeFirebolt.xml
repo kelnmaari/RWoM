@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Inert owned effect; no ability/grant/provider registration. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_ReforgeFireboltProjectile</defName>
+    <label>precision firebolt</label>
+    <thingClass>TorannMagic.Reforge.Projectile_Firebolt</thingClass>
+    <graphicData>
+      <texPath>Spells/firebolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>TM_ReforgeFireboltDamage</damageDef>
+      <damageAmountBase>20</damageAmountBase>
+      <speed>80</speed>
+      <flyOverhead>false</flyOverhead>
+    </projectile>
+  </ThingDef>
+</Defs>

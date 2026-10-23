@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data>
+		<TM_ReforgeCareer>
+			<schema>2</schema>
+			<innerFireAuraHistory>
+				<schema>1</schema>
+				<invalid>0</invalid>
+				<attempted>False</attempted>
+				<next>0</next>
+				<members />
+			</innerFireAuraHistory>
+			<fireballCommitted>True</fireballCommitted>
+			<fireballCast>
+				<schema>1</schema>
+				<sequence>1</sequence>
+				<lastTick>190</lastTick>
+				<cooldownUntil>1390</cooldownUntil>
+				<status>2</status>
+				<lineageId>tree-lineage</lineageId>
+				<registrationId>fire</registrationId>
+				<familyId>InnerFire</familyId>
+				<providerId>fire.reforge</providerId>
+				<providerVersion>v1</providerVersion>
+				<abilityId>InnerFire.Fireball</abilityId>
+			</fireballCast>
+			<fireballPreparationCommitted>True</fireballPreparationCommitted>
+			<fireballPreparation>
+				<schema>1</schema>
+				<generation>1</generation>
+				<paidSequence>1</paidSequence>
+				<jobId>0</jobId>
+				<startTick>100</startTick>
+				<startDowned>0</startDowned>
+				<status>3</status>
+				<targetKind>1</targetKind>
+				<pawnId>Thing_EmberPawn1</pawnId>
+				<lineageId>tree-lineage</lineageId>
+				<registrationId>fire</registrationId>
+				<familyId>InnerFire</familyId>
+				<providerId>fire.reforge</providerId>
+				<providerVersion>v1</providerVersion>
+				<caster>Thing_EmberPawn1</caster>
+				<target>Thing_EmberPawn2</target>
+				<map>Map_11</map>
+				<targetCell>(-1000, -1000, -1000)</targetCell>
+				<source>(5, 0, 5)</source>
+				<candidate>Thing_TM_ReforgeFireballProjectile1000</candidate>
+			</fireballPreparation>
+			<bindingCommitted>True</bindingCommitted>
+			<originalPawnId>Thing_EmberPawn1</originalPawnId>
+			<lineageId>tree-lineage</lineageId>
+			<ledger>
+				<schema>1</schema>
+				<curve>1</curve>
+				<lineageId>tree-lineage</lineageId>
+				<activeFamily>InnerFire</activeFamily>
+				<day>43</day>
+				<lastTick>2580001</lastTick>
+				<daily>1200000</daily>
+				<books>0</books>
+				<training>0</training>
+				<fallback>0</fallback>
+				<families>
+					<li>
+						<id>InnerFire</id>
+						<build>
+							<schema>1</schema>
+							<profileId>InnerFire.tree.v1</profileId>
+							<ranks>
+								<li>
+									<id>Core2</id>
+									<units>3</units>
+								</li>
+							</ranks>
+							<trials />
+						</build>
+						<lifetime>52800000</lifetime>
+						<marks>88</marks>
+						<qualifiedDays>44</qualifiedDays>
+						<day>43</day>
+						<contribution>1200000</contribution>
+						<participation>2500</participation>
+						<dayMarks>2</dayMarks>
+						<projects>
+							<li>
+								<id>project-0</id>
+								<units>600000</units>
+							</li>
+							<li>
+								<id>project-1</id>
+								<units>600000</units>
+							</li>
+						</projects>
+						<encounters />
+					</li>
+				</families>
+				<receipts>
+					<li>event-43-0</li>
+					<li>event-43-1</li>
+				</receipts>
+				<encounters />
+			</ledger>
+			<binding>
+				<schema>1</schema>
+				<lineageId>tree-lineage</lineageId>
+				<registrationId>fire</registrationId>
+				<familyId>InnerFire</familyId>
+				<providerId>fire.reforge</providerId>
+				<providerVersion>v1</providerVersion>
+			</binding>
+		</TM_ReforgeCareer>
+		<def>TM_Mana</def>
+		<curLevelInt>0.5</curLevelInt>
+		<job IsNull="True" />
+		<driver IsNull="True" />
+		<bolts>
+			<li Class="TorannMagic.Reforge.Projectile_Fireball">
+				<def>TM_ReforgeFireballProjectile</def>
+				<id>TM_ReforgeFireballProjectile1000</id>
+				<map>0</map>
+				<pos>(5, 0, 5)</pos>
+				<questTags IsNull="True" />
+				<despawnedTick>-1</despawnedTick>
+				<origin>(5.5, 0, 5.5)</origin>
+				<destination>(6.44966698, 0, 5.74468708)</destination>
+				<ticksToImpact>5</ticksToImpact>
+				<usedTarget>Thing_EmberPawn2</usedTarget>
+				<intendedTarget>Thing_EmberPawn2</intendedTarget>
+				<launcher>Thing_EmberPawn1</launcher>
+				<equipment>null</equipment>
+				<desiredHitFlags>IntendedTarget, NonTargetPawns, NonTargetWorld</desiredHitFlags>
+				<lifetime>5</lifetime>
+				<TM_ReforgeFireball>
+					<schema>2</schema>
+					<invalid>0</invalid>
+					<paidSequence>1</paidSequence>
+					<preparationGeneration>1</preparationGeneration>
+					<kind>0</kind>
+					<consumed>0</consumed>
+					<started>0</started>
+					<interrupted>0</interrupted>
+					<launchTick>190</launchTick>
+					<emissionTick>-1</emissionTick>
+					<core>3</core>
+					<passive>0</passive>
+					<effectId>Thing_TM_ReforgeFireballProjectile1000</effectId>
+					<projectileId>Thing_TM_ReforgeFireballProjectile1000</projectileId>
+					<casterId>Thing_EmberPawn1</casterId>
+					<lineageId>tree-lineage</lineageId>
+					<registrationId>fire</registrationId>
+					<familyId>InnerFire</familyId>
+					<providerId>fire.reforge</providerId>
+					<providerVersion>v1</providerVersion>
+					<attempts />
+					<caster>Thing_EmberPawn1</caster>
+				</TM_ReforgeFireball>
+				<fireballPaid>1</fireballPaid>
+				<fireballPaidLaunched>1</fireballPaidLaunched>
+			</li>
+		</bolts>
+	</data>
+</root>

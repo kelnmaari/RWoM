@@ -3572,6 +3572,9 @@ namespace TorannMagic
             }
             set
             {
+#if RW17
+                if (Reforge.ProductionCareers.BlocksClassic(magicPawn)) return;
+#endif
                 this.magicUserLevel = value;
             }
         }
@@ -3584,6 +3587,9 @@ namespace TorannMagic
             }
             set
             {
+#if RW17
+                if (Reforge.ProductionCareers.BlocksClassic(magicPawn)) return;
+#endif
                 this.magicUserXP = value;
             }
         }
@@ -3596,6 +3602,9 @@ namespace TorannMagic
             }
             set
             {
+#if RW17
+                if (Reforge.ProductionCareers.BlocksClassic(magicPawn)) return;
+#endif
                 this.magicAbilityPoints = value;
             }
         }

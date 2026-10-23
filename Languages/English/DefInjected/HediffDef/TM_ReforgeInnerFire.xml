@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeInnerFireRecipientV1.label>inner fire</TM_ReforgeInnerFireRecipientV1.label>
+  <TM_ReforgeInnerFireRecipientV1.description>While maintained by its caster, Inner Fire reduces hunger and fatigue, improves natural healing and helps withstand cold and mental strain.</TM_ReforgeInnerFireRecipientV1.description>
+  <TM_ReforgeInnerFireSourceV1.label>kindled inner fire</TM_ReforgeInnerFireSourceV1.label>
+  <TM_ReforgeInnerFireSourceV1.description>Sustaining Inner Fire reduces mana capacity by 0.4 and mana regeneration by 0.3.</TM_ReforgeInnerFireSourceV1.description>
+</LanguageData>

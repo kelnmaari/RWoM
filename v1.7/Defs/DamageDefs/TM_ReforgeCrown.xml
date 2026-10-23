@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native Heat/Burn defenses; AddInjury deliberately has no flame attachment or explosion. -->
+  <DamageDef ParentName="Flame">
+    <defName>TM_ReforgeCrownDamage</defName>
+    <label>crown burn</label>
+    <workerClass>TorannMagic.Reforge.DamageWorker_Crown</workerClass>
+    <isExplosive>false</isExplosive>
+    <defaultArmorPenetration>0</defaultArmorPenetration>
+  </DamageDef>
+</Defs>

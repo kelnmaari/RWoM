@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <IncidentDef>
+    <defName>TM_ReforgeFireMageRaid</defName>
+    <label>experimental tribal fire mage raid</label>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>TorannMagic.Reforge.IncidentWorker_FireMageRaid</workerClass>
+    <baseChance>0.4</baseChance>
+    <category>ThreatBig</category>
+    <pointsScaleable>true</pointsScaleable>
+    <minThreatPoints>60</minThreatPoints>
+    <maxThreatPoints>10000</maxThreatPoints>
+    <tale>Raid</tale>
+    <ignoreRecentSelectionWeighting>true</ignoreRecentSelectionWeighting>
+  </IncidentDef>
+  <RaidStrategyDef ParentName="ImmediateAttack">
+    <defName>TM_ReforgeFireMageImmediateAttack</defName>
+    <workerClass>TorannMagic.Reforge.RaidStrategyWorker_FireMageRaid</workerClass>
+    <selectionWeightPerPointsCurve Inherit="False"><points><li>(0, 0)</li></points></selectionWeightPerPointsCurve>
+    <arriveModes Inherit="False"><li>EdgeWalkIn</li></arriveModes>
+    <selectionWeightCurvesPerFaction Inherit="False" />
+  </RaidStrategyDef>
+</Defs>

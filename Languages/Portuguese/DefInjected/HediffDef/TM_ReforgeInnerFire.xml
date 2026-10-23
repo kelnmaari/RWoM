@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeInnerFireRecipientV1.label>fogo interior</TM_ReforgeInnerFireRecipientV1.label>
+  <TM_ReforgeInnerFireRecipientV1.description>Enquanto for mantido pelo conjurador, o Fogo interior reduz a fome e a fadiga, melhora a cura natural e ajuda a resistir ao frio e à tensão mental.</TM_ReforgeInnerFireRecipientV1.description>
+  <TM_ReforgeInnerFireSourceV1.label>fogo interior aceso</TM_ReforgeInnerFireSourceV1.label>
+  <TM_ReforgeInnerFireSourceV1.description>Manter o Fogo interior reduz a capacidade de mana em 0,4 e a sua regeneração em 0,3.</TM_ReforgeInnerFireSourceV1.description>
+</LanguageData>

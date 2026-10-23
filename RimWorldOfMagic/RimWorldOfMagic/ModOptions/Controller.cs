@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -33,13 +34,23 @@ namespace TorannMagic.ModOptions
         {
             Controller.Instance = this;
             Settings.Instance = base.GetSettings<Settings>();
+#if RW17
+            // Package detection is available before the Multiplayer API initializes.
+            bool multiplayer = ModsConfig.IsActive("zetrith.multiplayer") || ModsConfig.IsActive("rwmt.multiplayer")
+                || System.AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "Multiplayer");
+            Reforge.ProcessStartup.Configuration.Capture(Settings.Instance, multiplayer);
+#endif
         }
 
         public override void DoSettingsWindowContents(Rect canvas)
         {
             int num = 0;
             float rowHeight = 28f;
+#if RW17
+            Rect sRect = new Rect(canvas.x, canvas.y, canvas.width - 36f, canvas.height + 840f);
+#else
             Rect sRect = new Rect(canvas.x, canvas.y, canvas.width - 36f, canvas.height + 560f);
+#endif
             scrollPosition = GUI.BeginScrollView(canvas, scrollPosition, sRect, false, true);
 
             Rect rect1 = new Rect(canvas);
@@ -51,6 +62,27 @@ namespace TorannMagic.ModOptions
             deathExplosionDmgMin = ModOptions.Settings.Instance.deathExplosionMin.ToString();
             deathExplosionDmgMax = ModOptions.Settings.Instance.deathExplosionMax.ToString();
 
+#if RW17
+            Rect profileRow = UIHelper.GetRowRect(rect1, rowHeight, num++);
+            Widgets.Label(profileRow, "TM_ReforgeActive".Translate(("TM_ReforgeMode" + Reforge.ProcessStartup.ActiveMode).Translate()));
+            profileRow = UIHelper.GetRowRect(rect1, rowHeight, num++);
+            string requested = Settings.Instance.requestedReforgeMode == "Reforge" ? "Reforge" : "Classic";
+            if (Widgets.ButtonText(profileRow, "TM_ReforgeRequested".Translate(("TM_ReforgeMode" + requested).Translate())))
+                Settings.Instance.requestedReforgeMode = requested == "Classic" ? "Reforge" : "Classic";
+            profileRow = UIHelper.GetRowRect(rect1, rowHeight, num++);
+            Widgets.Label(profileRow, "TM_ReforgeRestart".Translate());
+            profileRow = UIHelper.GetRowRect(rect1, rowHeight, num++);
+            profileRow.height = rowHeight * 3;
+            Widgets.Label(profileRow, "TM_ReforgeFoundation".Translate());
+            num += 2;
+            if (Reforge.ProcessStartup.Configuration.MultiplayerPresent && requested == "Reforge")
+            {
+                profileRow = UIHelper.GetRowRect(rect1, rowHeight, num++);
+                profileRow.height = rowHeight * 2;
+                Widgets.Label(profileRow, "TM_ReforgeMultiplayerDisabled".Translate());
+                num++;
+            }
+#endif
             // sub-window buttons, one full-width row each
             Rect btn = UIHelper.GetRowRect(rect1, rowHeight, num);
             if (Widgets.ButtonText(btn, "TM_ClassOptions".Translate(), true, false, true))

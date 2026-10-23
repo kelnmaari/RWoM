@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Mirrors Core Burn's non-igniting worker, without mutating any shared def. -->
+  <DamageDef ParentName="Flame">
+    <defName>TM_ReforgeEmberWritBurn</defName>
+    <label>ember writ burn</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+  </DamageDef>
+</Defs>

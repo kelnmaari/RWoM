@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeInnerFireRecipientV1.label>fuego interior</TM_ReforgeInnerFireRecipientV1.label>
+  <TM_ReforgeInnerFireRecipientV1.description>Mientras su lanzador lo mantenga, el Fuego interior reduce el hambre y la fatiga, mejora la curación natural y ayuda a resistir el frío y la tensión mental.</TM_ReforgeInnerFireRecipientV1.description>
+  <TM_ReforgeInnerFireSourceV1.label>fuego interior encendido</TM_ReforgeInnerFireSourceV1.label>
+  <TM_ReforgeInnerFireSourceV1.description>Mantener el Fuego interior reduce la capacidad de maná en 0,4 y su regeneración en 0,3.</TM_ReforgeInnerFireSourceV1.description>
+</LanguageData>

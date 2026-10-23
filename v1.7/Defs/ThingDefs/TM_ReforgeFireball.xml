@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Dormant owned effect only: no grants, command or paid cast. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_ReforgeFireballProjectile</defName>
+    <label>fireball</label>
+    <thingClass>TorannMagic.Reforge.Projectile_Fireball</thingClass>
+    <graphicData>
+      <texPath>Spells/fireball4</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>TM_ReforgeFireballDamage</damageDef>
+      <damageAmountBase>40</damageAmountBase>
+      <speed>20</speed>
+      <flyOverhead>false</flyOverhead>
+    </projectile>
+  </ThingDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>TM_ReforgeFireballExplosion</defName>
+    <label>fireball blast</label>
+    <thingClass>TorannMagic.Reforge.Explosion_Fireball</thingClass>
+    <tickerType>Normal</tickerType>
+  </ThingDef>
+</Defs>

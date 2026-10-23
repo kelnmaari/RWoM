@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>TM_ReforgePriestTriageV1</defName>
+    <label>triage</label>
+    <description>Temporary care from a priest suppresses bleeding while its paid protective effect remains active. It does not heal or seal wounds.</description>
+    <hediffClass>TorannMagic.Reforge.Hediff_PriestTriage</hediffClass>
+    <isBad>false</isBad>
+    <forceRemoveOnResurrection>true</forceRemoveOnResurrection>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+  </HediffDef>
+</Defs>

@@ -91,6 +91,9 @@ namespace TorannMagic
 
         public override void PostAbilityAttempt()  //commented out in CompAbilityUserMagic
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(this.Pawn)) return;
+#endif
             //base.PostAbilityAttempt();
             
             

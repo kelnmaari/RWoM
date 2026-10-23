@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -737,7 +737,11 @@ namespace TorannMagic
                 {
                     DoArcaneForging();
                 }
-                if (this.Mana.CurLevel >= (.99f * this.Mana.MaxLevel))
+                if (this.Mana.CurLevel >= (.99f * this.Mana.MaxLevel)
+#if RW17
+                    && !Reforge.ProductionCareers.BlocksClassic(Pawn)
+#endif
+                    )
                 {
                     if (this.age > (lastXPGain + magicXPRate))
                     {
@@ -1047,6 +1051,9 @@ namespace TorannMagic
             }
             set
             {
+#if RW17
+                if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
                 bool flag = value > this.MagicData.MagicUserLevel;
                 if (flag)
                 {
@@ -1069,6 +1076,9 @@ namespace TorannMagic
             }
             set
             {
+#if RW17
+                if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
                 this.MagicData.MagicUserXP = value;
             }
         }
@@ -1110,6 +1120,9 @@ namespace TorannMagic
 
         public void LevelUp(bool hideNotification = false)
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
             if (!(this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless) || this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer)))
             {
                 if (this.MagicUserLevel < (this.customClass?.maxMageLevel ?? 200))
@@ -1135,6 +1148,9 @@ namespace TorannMagic
 
         public void LevelUpPower(MagicPower power)
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
             foreach (AbilityUser.AbilityDef current in power.TMabilityDefs)
             {
                 base.RemovePawnAbility(current);
@@ -1158,6 +1174,10 @@ namespace TorannMagic
 
         public void ResolveFactionChange()
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn))
+            { this.magicPowersInitializedForColonist = true; this.colonistPowerCheck = true; return; }
+#endif
             if (!this.colonistPowerCheck)
             {
                 RemovePowers();
@@ -1464,6 +1484,9 @@ namespace TorannMagic
                         InitializeSpell();
                     }
                     flag2 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.InnerFire);
+#if RW17
+                    flag2 = flag2 && !Reforge.ProductionCareers.BlocksClassic(abilityUser);
+#endif
                     if (flag2)
                     {
                         //Log.Message("Initializing Inner Fire Abilities");
@@ -2450,6 +2473,9 @@ namespace TorannMagic
 
         public void InitializeSpell()
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
             Pawn abilityUser = base.Pawn;
             if (this.IsMagicUser)
             {
@@ -3901,6 +3927,9 @@ namespace TorannMagic
 
         public void ResolveAutoCast()
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
             if (ModOptions.Settings.Instance.autocastEnabled && this.Pawn.jobs != null && this.Pawn.CurJob != null && this.Pawn.CurJob.def != TorannMagicDefOf.TMCastAbilityVerb && this.Pawn.CurJob.def != TorannMagicDefOf.TMCastAbilitySelf &&
                 this.Pawn.CurJob.def != JobDefOf.Ingest && this.Pawn.CurJob.def != JobDefOf.ManTurret && this.Pawn.GetPosture() == PawnPosture.Standing && !this.Pawn.CurJob.playerForced && !this.Pawn.Map.GameConditionManager.ConditionIsActive(TorannMagicDefOf.ManaDrain) && !this.Pawn.Map.GameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
             {
@@ -3911,6 +3940,9 @@ namespace TorannMagic
         // Outer game/job admission stays in ResolveAutoCast.
         private void ResolvePlayerAutocastPowers()
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
             var legacyPowers = AutoCast.AutocastPolicy.LegacyMagicPowers(this.MagicData).ToList();
             bool shadowBoltAttempted = false;
             bool healAttempted = false;
@@ -4911,6 +4943,9 @@ namespace TorannMagic
 
         public void ResolveAIAutoCast()
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
             
             if (ModOptions.Settings.Instance.AICasting && this.Pawn.jobs != null && this.Pawn.CurJob != null && this.Pawn.CurJob.def != TorannMagicDefOf.TMCastAbilityVerb && this.Pawn.CurJob.def != TorannMagicDefOf.TMCastAbilitySelf && 
                 this.Pawn.CurJob.def != JobDefOf.Ingest && this.Pawn.CurJob.def != JobDefOf.ManTurret && this.Pawn.GetPosture() == PawnPosture.Standing)
@@ -5918,6 +5953,9 @@ namespace TorannMagic
         }
         public void ResolveMagicPowers()
         {
+#if RW17
+            if (Reforge.ProductionCareers.BlocksClassic(Pawn)) return;
+#endif
             bool flag = this.magicPowersInitialized;
             if (!flag)
             {
@@ -6198,6 +6236,18 @@ namespace TorannMagic
 
         public void ResolveEnchantments()
         {
+#if RW17
+            var priestPotencyFrame = Reforge.PriestNativePotency.Enter(this);
+            float priestNativeArcane = float.NaN;
+            bool priestNativeCompleted = false;
+            bool priestExitsCompleted = false;
+            try
+            {
+            var disciplineFrame = Reforge.ResourceDiscipline.Enter(this);
+            var innerFireFrame = Reforge.InnerFireUpkeep.Enter(this);
+            try
+            {
+#endif
             float _maxMP = 0;
             float _maxMPUpkeep = 0;
             float _mpRegenRate = 0;
@@ -6565,6 +6615,10 @@ namespace TorannMagic
             }
 
             //class and global modifiers
+#if RW17
+            if (!Reforge.ProductionCareers.BlocksClassic(Pawn))
+            {
+#endif
             _arcaneDmg += (.01f * this.MagicData.MagicPowerSkill_WandererCraft.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_WandererCraft_pwr").level);
             _arcaneRes += (.02f * this.MagicData.MagicPowerSkill_WandererCraft.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_WandererCraft_pwr").level);
             _mpCost -= (.01f * this.MagicData.MagicPowerSkill_WandererCraft.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_WandererCraft_eff").level);
@@ -6576,6 +6630,9 @@ namespace TorannMagic
             _maxMP += (.04f * this.MagicData.MagicPowerSkill_global_spirit.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_spirit_pwr").level);
             _mpRegenRate += (.05f * this.MagicData.MagicPowerSkill_global_regen.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_regen_pwr").level);
             _mpCost -= (.025f * this.MagicData.MagicPowerSkill_global_eff.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_eff_pwr").level);
+#if RW17
+            }
+#endif
             _arcaneRes += ((1f - this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false)) / 2f);
             _arcaneDmg += ((this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false) - 1f) / 4f);
 
@@ -6592,18 +6649,32 @@ namespace TorannMagic
             _maxMPUpkeep *= val;
             _mpRegenRateUpkeep *= val;
 
+#if RW17
+            Reforge.ResourceDiscipline.Contribute(disciplineFrame, ref _maxMP);
+            Reforge.InnerFireUpkeep.Project(innerFireFrame, _maxMP, _mpRegenRate, ref _maxMPUpkeep, ref _mpRegenRateUpkeep);
+            var innerFireLease = Reforge.InnerFireUpkeep.PreparePair(innerFireFrame, ref _maxMPUpkeep, ref _mpRegenRateUpkeep);
+#endif
             //resolve upkeep costs
             _maxMP -= (_maxMPUpkeep);
             _mpRegenRate -= (_mpRegenRateUpkeep);
 
             //finalize
+#if RW17
+            if (!Reforge.ResourceDiscipline.Commit(disciplineFrame,this,Mathf.Clamp(1f + _maxMP,0f,5f),1f + _mpRegenRate))
+            { Reforge.InnerFireUpkeep.Fail(innerFireFrame); return; }
+            Reforge.InnerFireUpkeep.CommitPair(innerFireFrame, innerFireLease);
+#else
             this.maxMP = Mathf.Clamp(1f + _maxMP, 0f, 5f);
             this.mpRegenRate = 1f + _mpRegenRate;
+#endif
             this.coolDown = Mathf.Clamp(1f + _coolDown, 0.25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
             this.mpCost = Mathf.Clamp(1f + _mpCost, 0.1f, 5f);
             this.arcaneRes = Mathf.Clamp(1 + _arcaneRes, 0.01f, 5f);
             this.arcaneDmg = 1 + _arcaneDmg;
+#if RW17
+            priestNativeArcane = 1f + _arcaneDmg;
+#endif
 
             if (this.IsMagicUser && !TM_Calc.IsCrossClass(this.Pawn, true))
             {
@@ -6656,6 +6727,20 @@ namespace TorannMagic
                     this.Pawn.health.RemoveHediff(this.Pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_HediffEnchantment_phantomShift")));
                 }               
             }
+#if RW17
+            if (!Reforge.ResourceDiscipline.Complete(disciplineFrame)) { Reforge.InnerFireUpkeep.Fail(innerFireFrame); return; }
+            Reforge.InnerFireUpkeep.Complete(innerFireFrame);
+            priestNativeCompleted = true;
+            }
+            catch { Reforge.InnerFireUpkeep.Fail(innerFireFrame); throw; }
+            finally
+            {
+                try { Reforge.InnerFireUpkeep.Exit(innerFireFrame); } finally { Reforge.ResourceDiscipline.Exit(disciplineFrame); }
+                priestExitsCompleted = true;
+            }
+            }
+            finally { Reforge.PriestNativePotency.Exit(priestPotencyFrame, priestNativeArcane, priestNativeCompleted && priestExitsCompleted); }
+#endif
         }
 
         private void CleanupSummonedStructures()
@@ -6839,6 +6924,9 @@ namespace TorannMagic
                 {
                     bool flagCM = abilityUser.story.traits.HasTrait(TorannMagicDefOf.ChaosMage);
                     bool flag40 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.InnerFire) || flagCM;
+#if RW17
+                    flag40 = flag40 && !Reforge.ProductionCareers.BlocksClassic(abilityUser);
+#endif
                     if (flag40)
                     {
                         bool flag14 = !this.MagicData.MagicPowersIF.NullOrEmpty<MagicPower>();

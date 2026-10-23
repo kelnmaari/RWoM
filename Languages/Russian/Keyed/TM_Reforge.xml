@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeActive>Активный профиль запуска: {0}</TM_ReforgeActive>
+  <TM_ReforgeRequested>Запрошен на следующий запуск: {0} (нажмите для смены)</TM_ReforgeRequested>
+  <TM_ReforgeRestart>Для применения профиля полностью закройте и перезапустите игру.</TM_ReforgeRestart>
+  <TM_ReforgeFoundation>Только экспериментальная основа: новая механика классов не включена. Все базовые и дополнительные классы, включая Kure, сохраняют поведение Classic. Конвертация сохранений недоступна.</TM_ReforgeFoundation>
+  <TM_ReforgeMultiplayerDisabled>Запуск Reforge отключён при установленном Multiplayer. Активен Classic; для экспериментальной основы отключите Multiplayer и полностью перезапустите игру.</TM_ReforgeMultiplayerDisabled>
+  <TM_ReforgeLegacyRefused>Этот старый мир использует Classic. Выберите Classic и полностью перезапустите игру. Конвертация недоступна; исходное сохранение не изменено.</TM_ReforgeLegacyRefused>
+  <TM_ReforgeMismatch>Профили не совпадают. Активен: {0}; сохранению нужен: {1}. Выберите нужный профиль и полностью перезапустите игру. Конвертация недоступна; исходное сохранение не изменено.</TM_ReforgeMismatch>
+  <TM_ReforgeUnsupported>Неизвестный или повреждённый профиль, схема или политика кампании. Используйте соответствующую версию мода и профиль запуска. Исходное сохранение не изменено.</TM_ReforgeUnsupported>
+  <TM_ReforgeUnreadable>Не удалось прочитать профиль кампании. Проверьте файл сохранения и права доступа. Загрузка отменена; исходное сохранение не изменено.</TM_ReforgeUnreadable>
+  <TM_ReforgeModeClassic>Classic</TM_ReforgeModeClassic>
+  <TM_ReforgeModeReforge>Reforge (экспериментальная основа)</TM_ReforgeModeReforge>
+</LanguageData>

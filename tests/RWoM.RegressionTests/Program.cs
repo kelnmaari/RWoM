@@ -45,6 +45,11 @@ internal static class Program
     private static int Run(string repo, string work, string filter)
     {
         RuntimeFixture.Initialize();
+        ReforgePriestMedicalPassivesTests.Initialize();
+        ReforgePriestDefensiveIntegrationTests.Initialize();
+        ReforgePatientLifeWitnessTests.Initialize();
+        ReforgeFireboltTests.Initialize();
+        ReforgeInnerFireSourceTests.Initialize();
         GrimoireTests.Initialize(repo);
         AutocastTests.Initialize(repo);
         DamageTests.Initialize();
@@ -53,7 +58,31 @@ internal static class Program
         FleshTargetingTests.Initialize();
         FleshBiteTests.Initialize();
         UndeadReleaseTests.Initialize();
-        var tests = MagicDataTests.Cases().Concat(AutocastTests.Cases()).Concat(CombatLogTests.Cases()).Concat(GrimoireTests.Cases()).Concat(InitializationTests.Cases()).Concat(MagicShieldTests.Cases()).Concat(DamageTests.Cases()).Concat(SelfCastTests.Cases()).Concat(AbilityProjectileTests.Cases()).Concat(CastSafetyTests.Cases()).Concat(FleshProgressTests.Cases()).Concat(FleshUiTests.Cases()).Concat(FleshPresentationTests.Cases()).Concat(FleshTargetingTests.Cases()).Concat(FleshGameplayTests.Cases()).Concat(FleshHealthEffectsTests.Cases()).Concat(FleshCastingTests.Cases()).Concat(FleshStatTests.Cases()).Concat(FleshBiteTests.Cases()).Concat(UndeadReleaseTests.Cases()).Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
+        ReforgeGameplayFixture.Initialize();
+        var tests = ReforgeAshReaderTests.Cases().Concat(ReforgeInnerFireAuraTests.Cases()).Concat(ReforgeInnerFireSourceTests.Cases()).Concat(ReforgePaidFireballTests.Cases()).Concat(ReforgeFireDefenseTests.Cases()).Concat(ReforgeInnerFireRecipientTests.Cases()).Concat(ReforgePaidFireboltTests.Cases()).Concat(ReforgePaidEmberWritTests.Cases()).Concat(ReforgeFireboltTests.Cases()).Concat(ReforgeFireballTests.Cases()).Concat(ReforgePaidFirebreakTests.Cases()).Concat(ReforgeEmberWritTests.Cases()).Concat(ReforgeFirebreakTests.Cases()).Concat(ReforgeSerializationTests.Cases()).Concat(ReforgePawnTests.Cases()).Concat(ReforgeAuthorityTests.Cases()).Concat(ReforgeReservationTests.Cases()).Concat(ReforgeRegistryTests.Cases()).Concat(ReforgeTreeTests.Cases()).Concat(ReforgeProgressionTests.Cases()).Concat(ReforgeStartupTests.Cases()).Concat(MagicDataTests.Cases()).Concat(AutocastTests.Cases()).Concat(CombatLogTests.Cases()).Concat(GrimoireTests.Cases()).Concat(InitializationTests.Cases()).Concat(MagicShieldTests.Cases()).Concat(DamageTests.Cases()).Concat(SelfCastTests.Cases()).Concat(AbilityProjectileTests.Cases()).Concat(CastSafetyTests.Cases()).Concat(FleshProgressTests.Cases()).Concat(FleshUiTests.Cases()).Concat(FleshPresentationTests.Cases()).Concat(FleshTargetingTests.Cases()).Concat(FleshGameplayTests.Cases()).Concat(FleshHealthEffectsTests.Cases()).Concat(FleshCastingTests.Cases()).Concat(FleshStatTests.Cases()).Concat(FleshBiteTests.Cases()).Concat(UndeadReleaseTests.Cases()).Concat(ReforgeFireclawNativeTests.Cases()).Concat(ReforgeFireclawTests.Cases()).Concat(ReforgePaidFireclawTests.Cases()).Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
+        tests.AddRange(ReforgeResourceDisciplineTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeCrownTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeResearchContributionTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeGameplayTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeAppraisalTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeRaidBudgetTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeNpcTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeRaidGenerationTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeFireMageAssessmentTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeCombatContributionTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeReleaseGateTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeSupportCareHistoryTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgeSupportWoundTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestAdvancedHealTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestHealingCircleTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestPurifyTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestOwnerResourceTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestPaidCoreTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestBarrierTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestDefensiveIntegrationTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestMedicalPassivesTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePriestVigilTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+        tests.AddRange(ReforgePatientLifeWitnessTests.Cases().Where(test => test.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)));
         if (tests.Count == 0)
             throw new ArgumentException($"No tests match '{filter}'.");
         int failures = 0;

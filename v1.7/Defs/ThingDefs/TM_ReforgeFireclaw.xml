@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Dormant owned effect only. Payment and the shared Core2 alternative are separate. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_ReforgeFireclawProjectile</defName>
+    <label>fireclaw</label>
+    <thingClass>TorannMagic.Reforge.Projectile_Fireclaw</thingClass>
+    <graphicData>
+      <texPath>Spells/fireball4</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>TM_ReforgeFireclawDamage</damageDef>
+      <damageAmountBase>56</damageAmountBase>
+      <speed>200</speed>
+      <flyOverhead>true</flyOverhead>
+    </projectile>
+  </ThingDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>TM_ReforgeFireclawController</defName>
+    <label>fireclaw sweep</label>
+    <thingClass>TorannMagic.Reforge.FireclawController</thingClass>
+    <tickerType>Normal</tickerType>
+  </ThingDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>TM_ReforgeFireclawExplosion</defName>
+    <label>fireclaw burst</label>
+    <thingClass>TorannMagic.Reforge.Explosion_Fireclaw</thingClass>
+    <tickerType>Normal</tickerType>
+  </ThingDef>
+</Defs>

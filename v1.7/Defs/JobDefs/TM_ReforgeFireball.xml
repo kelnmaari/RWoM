@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Inert owned job; no ability/grant/provider/UI registration. -->
+  <JobDef>
+    <defName>TM_ReforgeFireball</defName>
+    <driverClass>TorannMagic.Reforge.JobDriver_CastFireball</driverClass>
+    <reportString>preparing a fireball at TargetA.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+    <suspendable>false</suspendable>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeActive>当前启动配置：{0}</TM_ReforgeActive>
+  <TM_ReforgeRequested>下次启动请求：{0}（点击切换）</TM_ReforgeRequested>
+  <TM_ReforgeRestart>必须完全关闭并重新启动游戏才能应用请求的配置。</TM_ReforgeRestart>
+  <TM_ReforgeFoundation>仅为实验性基础：尚未启用任何职业重设计玩法。所有基础职业和扩展职业（包括 Kure）仍使用 Classic 行为。暂不支持存档转换。</TM_ReforgeFoundation>
+  <TM_ReforgeMultiplayerDisabled>安装 Multiplayer 时无法启动 Reforge。当前配置保持 Classic；请禁用 Multiplayer 并完全重启游戏后再使用实验性基础。</TM_ReforgeMultiplayerDisabled>
+  <TM_ReforgeLegacyRefused>此旧世界属于 Classic。请选择 Classic 并完全重启游戏后加载。暂不支持转换，原始存档未修改。</TM_ReforgeLegacyRefused>
+  <TM_ReforgeMismatch>配置不匹配。当前：{0}；存档要求：{1}。请选择所需配置并完全重启游戏。暂不支持转换，原始存档未修改。</TM_ReforgeMismatch>
+  <TM_ReforgeUnsupported>战役配置、架构或策略不受支持或已损坏。请使用匹配的模组版本和启动配置。原始存档未修改。</TM_ReforgeUnsupported>
+  <TM_ReforgeUnreadable>无法读取战役配置。请检查存档文件和访问权限。已拒绝加载，原始存档未修改。</TM_ReforgeUnreadable>
+  <TM_ReforgeModeClassic>Classic</TM_ReforgeModeClassic>
+  <TM_ReforgeModeReforge>Reforge（实验性基础）</TM_ReforgeModeReforge>
+</LanguageData>

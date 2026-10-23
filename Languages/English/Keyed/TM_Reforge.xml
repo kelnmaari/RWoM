@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeActive>Active startup profile: {0}</TM_ReforgeActive>
+  <TM_ReforgeRequested>Requested next startup: {0} (click to change)</TM_ReforgeRequested>
+  <TM_ReforgeRestart>A full game restart is required to apply a requested profile.</TM_ReforgeRestart>
+  <TM_ReforgeFoundation>Experimental foundation only: no redesigned class gameplay is enabled. All base and addon careers, including Kure, retain Classic behavior. No save conversion is available.</TM_ReforgeFoundation>
+  <TM_ReforgeMultiplayerDisabled>Reforge startup is disabled while Multiplayer is installed. Active profile stays Classic; remove Multiplayer and fully restart to use the experimental foundation.</TM_ReforgeMultiplayerDisabled>
+  <TM_ReforgeLegacyRefused>This legacy world is Classic. Request Classic and fully restart to load it. Profile conversion is unavailable; the source save was not changed.</TM_ReforgeLegacyRefused>
+  <TM_ReforgeMismatch>Profile mismatch. Active: {0}; save requires: {1}. Request the required profile and fully restart. Conversion is unavailable; the source save was not changed.</TM_ReforgeMismatch>
+  <TM_ReforgeUnsupported>Unsupported or malformed campaign profile/schema/policy. Load with the matching mod version and startup profile. The source save was not changed.</TM_ReforgeUnsupported>
+  <TM_ReforgeUnreadable>The campaign profile could not be read. Check the save file and access permissions. Loading was refused; the source save was not changed.</TM_ReforgeUnreadable>
+  <TM_ReforgeModeClassic>Classic</TM_ReforgeModeClassic>
+  <TM_ReforgeModeReforge>Reforge (experimental foundation)</TM_ReforgeModeReforge>
+  <TM_ReforgePermanentClassValue>Permanent class capabilities</TM_ReforgePermanentClassValue>
+</LanguageData>

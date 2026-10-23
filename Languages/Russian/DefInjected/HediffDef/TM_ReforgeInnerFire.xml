@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeInnerFireRecipientV1.label>внутренний огонь</TM_ReforgeInnerFireRecipientV1.label>
+  <TM_ReforgeInnerFireRecipientV1.description>Пока заклинатель поддерживает внутренний огонь, он уменьшает голод и усталость, ускоряет естественное заживление и помогает переносить холод и душевное напряжение.</TM_ReforgeInnerFireRecipientV1.description>
+  <TM_ReforgeInnerFireSourceV1.label>разожжённый внутренний огонь</TM_ReforgeInnerFireSourceV1.label>
+  <TM_ReforgeInnerFireSourceV1.description>Поддержание внутреннего огня уменьшает вместимость маны на 0,4 и её восстановление на 0,3.</TM_ReforgeInnerFireSourceV1.description>
+</LanguageData>

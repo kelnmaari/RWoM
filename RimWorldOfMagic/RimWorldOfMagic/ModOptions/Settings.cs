@@ -9,6 +9,9 @@ namespace TorannMagic.ModOptions
 {
     public class Settings : Verse.ModSettings
     {
+#if RW17
+        public string requestedReforgeMode = "Classic";
+#endif
         public float xpMultiplier = 1f;
         public float needMultiplier = 1f;        
         public bool AICasting = true;
@@ -134,6 +137,9 @@ namespace TorannMagic.ModOptions
 
         public override void ExposeData()
         {
+#if RW17
+            Scribe_Values.Look(ref requestedReforgeMode, "requestedReforgeMode", "Classic");
+#endif
             Scribe_Values.Look<float>(ref this.xpMultiplier, "xpMultiplier", 1f, false);
             Scribe_Values.Look<float>(ref this.needMultiplier, "needMultiplier", 1f, false);            
             Scribe_Values.Look<bool>(ref this.AICasting, "AICasting", true, false);

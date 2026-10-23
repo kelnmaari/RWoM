@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeActive>Perfil de inicialização ativo: {0}</TM_ReforgeActive>
+  <TM_ReforgeRequested>Solicitado para a próxima inicialização: {0} (clique para mudar)</TM_ReforgeRequested>
+  <TM_ReforgeRestart>É preciso fechar e reiniciar completamente o jogo para aplicar o perfil.</TM_ReforgeRestart>
+  <TM_ReforgeFoundation>Apenas base experimental: a reformulação das classes não está ativa. Todas as classes base e de complementos, incluindo Kure, mantêm o comportamento Classic. Não há conversão de partidas.</TM_ReforgeFoundation>
+  <TM_ReforgeMultiplayerDisabled>A inicialização Reforge está desativada com Multiplayer instalado. O perfil ativo permanece Classic; desative Multiplayer e reinicie completamente para usar a base experimental.</TM_ReforgeMultiplayerDisabled>
+  <TM_ReforgeLegacyRefused>Este mundo antigo é Classic. Selecione Classic e reinicie completamente para carregá-lo. A conversão está indisponível; o arquivo original não foi alterado.</TM_ReforgeLegacyRefused>
+  <TM_ReforgeMismatch>Os perfis não coincidem. Ativo: {0}; a partida exige: {1}. Selecione esse perfil e reinicie completamente. Não há conversão; o arquivo original não foi alterado.</TM_ReforgeMismatch>
+  <TM_ReforgeUnsupported>Perfil, esquema ou política da campanha incompatível ou danificado. Use a versão do mod e o perfil de inicialização correspondentes. O arquivo original não foi alterado.</TM_ReforgeUnsupported>
+  <TM_ReforgeUnreadable>Não foi possível ler o perfil da campanha. Confira o arquivo e as permissões. O carregamento foi recusado; o arquivo original não foi alterado.</TM_ReforgeUnreadable>
+  <TM_ReforgeModeClassic>Classic</TM_ReforgeModeClassic>
+  <TM_ReforgeModeReforge>Reforge (base experimental)</TM_ReforgeModeReforge>
+</LanguageData>

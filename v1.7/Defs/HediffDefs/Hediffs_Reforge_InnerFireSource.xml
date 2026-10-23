@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>TM_ReforgeInnerFireSourceV1</defName>
+    <label>kindled inner fire</label>
+    <description>Sustaining Inner Fire reduces mana capacity by 0.4 and mana regeneration by 0.3.</description>
+    <hediffClass>TorannMagic.Reforge.Hediff_InnerFireSource</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+  </HediffDef>
+</Defs>

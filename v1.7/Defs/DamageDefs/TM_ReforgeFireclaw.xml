@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native Heat/Burn, explosive defenses and flammability scaling; no attached fire. -->
+  <DamageDef ParentName="Flame">
+    <defName>TM_ReforgeFireclawDamage</defName>
+    <label>fireclaw burn</label>
+    <workerClass>TorannMagic.Reforge.DamageWorker_Fireclaw</workerClass>
+    <isExplosive>true</isExplosive>
+    <defaultArmorPenetration>0</defaultArmorPenetration>
+  </DamageDef>
+</Defs>

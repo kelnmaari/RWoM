@@ -51,6 +51,13 @@ namespace TorannMagic
 
         public override void DoWindowContents(Rect inRect)
         {
+#if RW17
+            if (Reforge.FireMageGameplay.BlocksClassic(pawn))
+            {
+                Reforge.FireMageGrimoire.Draw(inRect, pawn, ref scrollPos);
+                return;
+            }
+#endif
             EnsureFilters();
 
             float viewWidth = inRect.width - 20f;

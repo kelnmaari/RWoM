@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native flame injury, Heat armor and eligible attached fire. No explosion caller. -->
+  <DamageDef ParentName="Flame">
+    <defName>TM_ReforgeFireboltDamage</defName>
+    <label>precision firebolt</label>
+  </DamageDef>
+</Defs>

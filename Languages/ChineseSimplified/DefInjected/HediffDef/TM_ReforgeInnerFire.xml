@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeInnerFireRecipientV1.label>内在之火</TM_ReforgeInnerFireRecipientV1.label>
+  <TM_ReforgeInnerFireRecipientV1.description>施法者维持内在之火时，它会减轻饥饿与疲劳，促进自然愈合，并帮助抵御寒冷和精神压力。</TM_ReforgeInnerFireRecipientV1.description>
+  <TM_ReforgeInnerFireSourceV1.label>燃起的内在之火</TM_ReforgeInnerFireSourceV1.label>
+  <TM_ReforgeInnerFireSourceV1.description>维持内在之火会使法力容量降低0.4，法力恢复降低0.3。</TM_ReforgeInnerFireSourceV1.description>
+</LanguageData>

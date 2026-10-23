@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReforgeInnerFireRecipientV1.label>внутрішній вогонь</TM_ReforgeInnerFireRecipientV1.label>
+  <TM_ReforgeInnerFireRecipientV1.description>Поки заклинач підтримує внутрішній вогонь, він зменшує голод і втому, прискорює природне загоєння та допомагає витримувати холод і душевне напруження.</TM_ReforgeInnerFireRecipientV1.description>
+  <TM_ReforgeInnerFireSourceV1.label>розпалений внутрішній вогонь</TM_ReforgeInnerFireSourceV1.label>
+  <TM_ReforgeInnerFireSourceV1.description>Підтримання внутрішнього вогню зменшує місткість мани на 0,4 та її відновлення на 0,3.</TM_ReforgeInnerFireSourceV1.description>
+</LanguageData>

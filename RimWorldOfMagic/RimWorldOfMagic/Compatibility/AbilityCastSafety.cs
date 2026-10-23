@@ -46,6 +46,7 @@ namespace TorannMagic.Compatibility
         public static bool AllowsStart(Verb verb, LocalTargetInfo target)
         {
             if (!(verb is Verb_UseAbility abilityVerb) || !(abilityVerb.Ability?.Def is TMAbilityDef ability)) return true;
+            if (Reforge.ProductionCareers.BlocksClassic(verb.CasterPawn)) return false;
             return AllowsSelfTarget(verb.caster, ability, target)
                 && (!IsAutomaticCast(verb) || CanAutocast(verb, target));
         }

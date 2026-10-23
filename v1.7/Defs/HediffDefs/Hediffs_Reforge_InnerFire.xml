@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Owned recipient; benefits require the maintained source and exact accepted membership. -->
+  <HediffDef>
+    <defName>TM_ReforgeInnerFireRecipientV1</defName>
+    <label>inner fire</label>
+    <description>While maintained by its caster, Inner Fire reduces hunger and fatigue, improves natural healing and helps withstand cold and mental strain.</description>
+    <hediffClass>TorannMagic.Reforge.Hediff_InnerFireRecipient</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+  </HediffDef>
+</Defs>

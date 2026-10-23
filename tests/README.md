@@ -1,5 +1,9 @@
 # RWoM 1.7 regression checks
 
+`-Filter ReforgeCrown.` exercises the native Crown reservation, 300-tick preparation and 1200-tick stationary effect. It covers exact nominal affordability, held ordinary-payment availability/revisions, one-time cancellation, unavoidable native reductions, fee-before-capacity reconciliation (including direct aura release and saturated refresh), player/NPC native recovery, fixed cohort/rain/corridor behavior, fire teardown/guards, callback-safe dispatch and actual archive/need/job-driver Scribe reconstruction. `ReforgeTree.UltimateReachableWithOnlyActiveB` checks the shared either-active ultimate prerequisite.
+
+The fixture runs actual native job timing, needs, fire destruction and patched defense queries. Map registration, rendering, final pawn injury storage and selected world collaborators remain controlled. These checks do not establish rendered targeting/progress, a complete colony save, multiplayer compatibility or earned Crown trial routes. Production profile/bootstrap/UI and progression integration belong to the complete playable block; these dependency tests do not activate a Ready profile.
+
 Run from PowerShell 7 with the .NET 10 SDK and a local RimWorld 1.7 installation:
 
 ```powershell
@@ -30,7 +34,71 @@ Use a fresh artifacts directory for each comparison. Build logs, test output and
 
 ## Current verification status
 
-The prepared 1.7 update records **227 passed / 2 failed / 229 total**, including 14 ability-projectile and 17 cast-safety checks, with a production build of 0 errors and 395 existing warnings. The two failures remain visible: `Grimoire.Metadata` and `Grimoire.InstalledIsekaiExactNameGate`. The intentionally retained name `A RimWorld of Magic — 1.7 (Unofficial)` differs from the exact name expected by the tested Isekai XML integration. Both failures also occur against the unchanged pre-fix DLL. These are known unresolved compatibility failures, not a fully green suite. No assertion is skipped or weakened to hide them.
+The latest completed full run records **2290 passed / 0 failed / 2290 active tests**, at the reviewed playable Fire Mage checkpoint. Its verified production SHA256 is `7E3D6921ADC9AE7FB7B1708B82130CF48A80947F18739459E7D92765AB0F81BC`; the repository 1.7 DLL matches that checkpoint. The installed mod was not updated. The production build has 0 errors and 395 existing warnings. Older counts below describe earlier checkpoints.
+
+Priest implementation is in progress and remains dormant. Its shared patient-care accounting passed 22 focused cases; its closed core policy and native wound operation passed 23 focused cases after an independently reviewed malformed-list refusal correction. These isolated candidates have not replaced the repository DLL and are not a new full-suite result. The completed Fire Mage suite order is preserved, with new groups appended. Full regression is reserved for the completed Priest block; focused checks cover intermediate work.
+
+At the maintainer's request on 2026-10-22, the exact display-name assertion inside `Grimoire.Metadata` and the registration of `Grimoire.InstalledIsekaiExactNameGate` are temporarily commented out during coordination with the Isekai developers. The intentionally retained name `A RimWorld of Magic — 1.7 (Unofficial)` differs from the exact name expected by the tested Isekai XML integration. `Grimoire.Metadata` still checks the stable package ID and Workshop description budget. The runner prints a DEFERRED notice; restore both commented checks when the integration contract is agreed. Passing active tests does not establish Isekai compatibility.
+
+## Reforge progression accounting
+
+`ReforgeProgression` exercises the compiled explicit ledger using actual Verse Scribe round trips. It checks reference thresholds, fixed-point precision/storage exhaustion, 39 lifetime point entitlement with continued levels, shared family/source/day limits, training clipping at level 10, persistent encounter caps, service marks, replay protection, day rollover and fail-closed corrupt/unsupported records. Tests include reaching levels 40 and 41 via daily credited awards rather than only setting a level field.
+
+There is no automatic pawn attachment, ownership lifecycle, real damage/healing/work eligibility adapter, skill spending or gameplay provider in this slice. Inputs are trusted receipts, not independently verified world actions. The 4,096 attempted-receipts/day operational ceiling is tested and exposed; batching, encounter closure and live event-volume profiling are required before integration. These tests do not prove campaign anti-farming, complete pawn-save migration or Multiplayer behavior. See [the accounting contract](../RimWorldOfMagic/RimWorldOfMagic/Reforge/README.md).
+
+## Reforge legal trees and trials
+
+`ReforgeTree` cases exercise sequential rank purchases against credited progression, active-family ownership, exclusive doctrines and 39-point budgets. All three authored pilot profiles can earn their ultimate at level 30 after the specified service, rank and trial gates; completing the whole tree gates the pure post-40 mastery query. Actual Verse Scribe round trips distinguish absent legacy builds from malformed explicit-null/duplicate builds and retain corruption rejection after re-save.
+
+These are domain accounting tests. Trial receipts and native capability are trusted adapter inputs; they do not establish real trial performance, native resource changes, class abilities or tree UI. The registry and eventual gameplay adapters must enforce those separate boundaries.
+
+## Reforge registration and single-owner decisions
+
+`ReforgeRegistry` exercises exact package/trait/degree identity, authored aliases, whole-career fallback, readiness and dependency-exception decisions. Ambiguous registrations are rejected in either input order. Tests mutate the original arrays after construction and attempt writes through exposed collections to verify the snapshot remains immutable. Unknown or mixed selectors cannot partially select a Reforge owner.
+
+These tests use explicit descriptors, not actual Kure loaded definitions or a running provider dispatcher. They establish the decision model only; automatic discovery, manifest inclusion, pawn lifecycle and consistent XP/stat/cast integration remain pending.
+
+## Reforge ultimate reservations
+
+`ReforgeReservation` exercises one- and two-pool reservations, insufficient-resource atomic rejection, ordinary spending and gains during preparation, warmup boundaries, success/interruption costs, cooldowns, attempt replay and integer exhaustion. Real Scribe round trips cover preparation and settled states plus persistent corruption refusal. Inputs are explicit domain pools; tests do not execute native needs, a cast job or an ultimate effect. Native overcharge, coherent ownership of every resource writer, discrete item costs and world-effect recovery require separate integration.
+
+## Reforge pawn archive persistence
+
+`ReforgePawn` verifies the actual Pawn.ExposeData patch metadata and invokes the repository through real Scribe envelopes. Absent records remain absent, cached state is cleared on repeated loading, attachment cannot replace state or share one ledger object across pawns, and valid XP/ranks/trials survive round trips. Separate checks cover dormant archives in both modes, dead/unspawned/trait-removed pawns, equal textual IDs on different objects and unchanged Classic component data. Invalid envelope identities, schemas, scalar literals and duplicate/null payloads remain invalid after re-save.
+
+The fixture envelope does not load a complete Pawn graph or colony. Possession, cross-body evolution, worldwide duplicate-lineage detection, native reservations and live provider enrollment are not certified by these storage checks.
+
+## Reforge scalar corruption handling
+
+`ReforgeSerialization` reproduces the engine behavior where an explicit null scalar is read as zero, including a book subcap that could otherwise reopen. Reforge-only typed readers reject malformed, overflowing, duplicate, missing and null numeric fields before engine parsing and persist invalidity across a second save/load. Existing clean schema-1 records without the new invalid flags, empty families and legacy missing trees remain readable. Collection tests also reproduce discarded replay receipts and reopened encounter limits from duplicate list envelopes, then verify both duplicate orderings and durable refusal. Campaign checks reject explicitly null markers/scalars and nested scalar values through both direct validation and file preflight. These tests protect the new Reforge format; Classic serializers and user saves are not rewritten.
+
+## Reforge saved provider authority
+
+`ReforgeAuthority` tests exact persisted lineage/family/provider/version decisions, declared title aliases, unbound legacy archives and refused missing or incompatible providers. A durable commitment marker prevents a committed archive whose binding payload is lost or null from becoming ordinary Classic. Malformed fields, marker contradictions and second-roundtrip persistence are checked with real Scribe. Authority queries leave earned progression intact. This is not runtime enrollment, native spell dispatch or whole-campaign compatibility certification.
+
+## Reforge Firebreak effect
+
+`ReforgeFirebreak` tests the internal map-effect primitive, including complete selection validation, connected cells, range/line of sight, all rank/doctrine durations, overlapping expiry, real native ignition prefixes and unchanged RNG on pass-through. Attached-fire cases move the parent before its fire's grid position catches up. Real Scribe envelopes check absolute expiry, malformed data and durable invalidity; patch metadata confirms the map hook runs after map information is loaded.
+
+These checks do not execute a playable cast, mana payment, cooldown or trial credit. Fire removal uses native destruction and attachment handling with a headless replacement for map despawning. Full rendered map lifecycle and whole-map save loading remain unverified.
+
+## Reforge paid native Firebreak
+
+`ReforgePaid` exercises actual Need_Mana amount access and Scribe, including nominal versus storable capacity, legal overcharge, finite/representable payment and a removed component still present in the old lookup cache. It checks rank/authority refusal before spending, pure immutable effect preparation, exact attempt sequence, saved cooldown, committed receipt corruption and saved Executing without replay. Native callback tests cover same-attempt and different-caster re-entry, finally-released map dispatch, retained charge/deadline after failure, bounded original exception detail and unchanged Classic XP/weakness.
+
+The need tracker fixture bypasses UI/need creation while retaining its real lookup and actual need methods. It uses the installed engine's EnsureEnglish bootstrap culture and restores it afterward. Fire destruction uses the same headless DeSpawn replacement as Firebreak. These cases do not certify a visible command, complete campaign, ultimate escrow, cross-thread execution, full map teardown or Multiplayer.
+
+## Reforge Ember Writ effect
+
+`ReforgeEmberWrit` covers rank/doctrine values, complete target-list validation, per-caster ownership, one-shot consumption, expiry, refresh and nested damage suppression. A successful native hit may down its target before its bonus resolves. Real Scribe reference resolution and corrupted-envelope re-save checks cover ownership persistence. An unresolved source reference produces the expected engine load warning once; subsequent refused effect calls do not spam warnings. The owned damage XML is loaded through Verse inheritance and object creation, with seven localized labels checked.
+
+Tests intercept the real `Thing.TakeDamage` boundary to inspect the bonus and re-entry behavior; full armor, injury, rendering and native projectile provenance are not simulated. No playable cast, mana payment, cooldown or general fire-hit hook is added by this effect primitive.
+
+## Reforge startup/save foundation
+
+`Reforge` tests cover once-only configuration capture, the next-start preference, explicit Multiplayer fallback, legacy/matching/malformed/unknown campaign markers and actual Scribe settings/marker round trips. Three discovered Harmony hooks are exercised: normal load refusal retains the current Game and source-file hash; direct file-load refusal occurs before replacement Game construction; the lower Scribe guard stops before saved component deserialization. The saving case executes the real production prefix while skipping the engine body because the headless Game lacks story/quest managers.
+
+This increment enables no redesigned class providers or conversion transactions. Matching XML policy is not a full colony load, dependency certification or Multiplayer handshake. The Multiplayer null-file bypass may already clear its world before the lower refusal; Reforge startup is therefore disabled with Multiplayer present. The [live acceptance checklist](smoke-tests/reforge-foundation-1.7.md) remains pending.
 
 ## Coverage and limits
 
@@ -111,3 +179,107 @@ FleshCasting checks real UI dispatch to an ordered-job boundary, then run the ac
 FleshStat checks exercise the registered stat hooks, explanations and cache invalidation, including dependent crafting stats. The Health entries describe progression and active effects without applying a second set of stat bonuses. FleshBite checks exercise conversion to vanilla Bite damage and combat-log rules, critical bites, toxicity, Feast body-part consumption and eligible wound infection. Controlled fixtures isolate hit orchestration, damage-worker and anatomy/death side effects; they do not prove full battle-log rendering or manual Devour behavior in a live battle.
 
 UndeadRelease checks request collapse on the first normal/interval callback after confirmed owner death, preserve living/unresolved links and skeleton exclusions, and verify re-entry protection. Guest reset runs the real engine method with the production prefix. Recording Pawn overrides isolate Kill and SetFaction for other cases; injected failures before/after faction assignment verify one release attempt and preservation of the real exception stack. They do not establish full corpse creation, all third-party faction callbacks or actual world scheduling. The original reported NullReferenceException's exact source remains unproven because the old handler discarded its stack.
+
+## Reforge owned precision Firebolt
+
+`ReforgeFirebolt` executes the owned projectile impact and the engine's recipient selection on controlled maps. Cases cover all base/rank values, launch snapshots, real caster attribution, shields/misses/cover, ownership loss, readonly Writ queries, fractional Controlled Burn scaling and unscaled Writ bonus. Lifecycle and damage callback reentry/throwing cases verify consumption precedes callbacks and cannot replay.
+
+Actual projectile Scribe and reference phases retain provenance and consumed state. Missing/null/duplicate/unsupported payloads remain disabled after resaving; the simulation clock is validated after load rather than against its provisional LoadingVars value. Shipped ThingDef/DamageDef XML is loaded with Verse inheritance, with seven visible-label translations checked. Renderer-heavy destruction/clamor and TakeDamage are controlled fixture boundaries: these are not full armor/injury, fire attachment, rendered flight, campaign save or Multiplayer tests. No live provider, launch command or paid cast is enabled by these tests.
+
+## Reforge paid Ember Writ
+
+`ReforgePaidWrit` checks 25% native payment, independently advancing Firebreak/Writ sequences and cooldowns, both same-tick cast orders, legacy Firebreak-only archives, and swapped/corrupt receipt rejection through repeated Scribe round trips. Actual need amounts and mark caster references persist separately. Prepared selections retain exact references and state, reject a newly downed caster, and are immutable, mutation-free during preparation, and single-use.
+
+Controlled callback cases prove that a Firebreak destruction callback cannot pay Writ recursively, that both guards release after exceptions, and that post-debit invalidation/throwing retains the accepted debit and fault deadline. A paid mark followed by the owned Firebolt's actual Impact produces a 22-point Controlled Burn hit and one unscaled 8-point bonus. Damage, renderer and map cleanup boundaries remain controlled fixtures; these checks do not establish live commands, a paid projectile launch, complete campaign saves, armor/injury behavior or Multiplayer.
+
+## Reforge paid Firebolt preparation
+
+`ReforgePaidFirebolt` exercises actual native StartJob/MakeDriver/SetupToils/DriverTick transitions, retained ThingMaker/GenSpawn object dispatch and native Projectile.Launch. It checks exactly 60 elapsed ticks in both admission phases, progress before completion, interruption without payment, initial-down/new-down targeting, current range/line of sight, independent attempt/payment counters, 15% nominal native mana, legal overcharge and 240-tick cooldown. Failure callbacks cover handoff, debit, creation, spawn, launch, stamping and cleanup; partial candidates are revoked before cleanup and cannot use the standalone stamping seam.
+
+Actual Scribe phases retain job/driver/projectile/need/archive fields with registered stable caster/target/map references. Cases distinguish explicit trusted rebind from unpaid cancellation after missing runtime evidence, and interrupted dispatch from finalized flight. Malformed committed envelopes remain unavailable after resave. Terminal target/map disappearance does not invalidate the career. Multiple finalized projectiles retain independent snapshots when a new cast launches; actual paid impact integrates Controlled Burn and the fixed Writ bonus without another payment.
+
+The fixture substitutes headless map registration/cleanup, UI posture/ForcePaused, renderer/clamor and damage boundaries. It does not exercise full Game/Pawn/Map deep serialization, rendered progress/flight, complete armor/injury or multiplayer. Changed aiming data and simulation speed verify the owned fixed-duration design, not a full equipment/verb integration. Full-restart automatic authority rebind and live player/NPC commands remain future integration work. Run with `-Filter ReforgePaidFirebolt.`.
+
+## Reforge owned Fireball
+
+`ReforgeFireball` exercises native projectile Launch, Explosion.StartExplosion geometry, real wall occlusion, timed propagation, TakeDamage dispatch and non-pawn damage arithmetic. It covers actual versus intended recipients, damage ranks/falloff, Controlled Burn and Writ returns, shield/location impacts, collateral, legitimate nested explosions, copied-packet refusal, owner loss, failure cleanup and strict projectile/explosion Scribe state. The existing Symbiosis prefix runs in a bounded fixture to verify its transfer and single reduced host hit.
+
+The tests retain native explosion geometry and timing while substituting map registration, rendering/audio/heat, fire creation, log storage and pawn injury collaborators. Building damage uses native arithmetic with controlled flammability and storage-only hit points. These are not proofs of live anatomy/armor, rendered fire/flight, full reconstructed world saves, third-party Harmony stacks or multiplayer. Run with `-Filter ReforgeFireball.`.
+
+## Reforge fire-defense compatibility
+
+`ReforgeFireDefense` invokes actual native gene and hediff FactorForDamage queries with the owned Firebolt, Fireball and Writ definitions. Installed Biotech/Anomaly XML supplies the resistance, weakness and Metalblood reference values. Cases cover per-source exact override precedence, duplicate factors, active/age-overridden genes, stage changes, empty guards, unrelated original/cache behavior, spoofed same-name objects, cache/table isolation and automatic Harmony discovery.
+
+Bounded ordering cases execute Pawn.PreApplyDamage and the native AddInjury internal multiplication path: Metalblood's one fire factor and its independent general reduction combine once each. Hit-part choice, the health callback and final injury creation are controlled; armor is deliberately excluded. A normal temporary StatWorker supplies the verified generic factor. These tests establish query and multiplication behavior, not full anatomy, live addon stacks or naturally generated gene/hediff stat derivation. Run with `-Filter ReforgeFireDefense`.
+
+
+## Reforge paid Fireball preparation
+
+`ReforgePaidFireball` adds 138 cases for the actual native 90-tick preparation and paid launch. It checks Thing/location tags, moving Things, initial/new downing, current range/LOS, interrupted preparation,50% nominal mana with legal overcharge, 1200-tick cooldown, separate preparation/payment counters and callback failures through cleanup. Shared timing/parser extraction is also covered by the existing 124 Firebolt cases.
+
+Real Scribe checks include strict optional archive slots, mixed-target rejection, malformed native delays, explicit trusted rebind, missing terminal references and interrupted/finalized projectile states. Older finalized flights survive later receipt changes. One integration follows native paid Launch into the owned blast, Controlled Burn and Writ. The Writ fault fixture hooks the real Prepared.Apply method so its original post-debit failure assertions remain effective after the longer test prefix.
+
+Map registration/teardown, rendering and injury outcomes use controlled collaborators. These are not full game saves, rendered casting, live fog/invisibility/equipment eligibility or multiplayer tests. Run with `-Filter ReforgePaidFireball`.
+
+
+## Reforge detached Inner Fire recipient
+
+`ReforgeInnerFireRecipient` covers authored rank combinations, isolated stage values, exact owner/recipient identity, strict XML shape and real deep Scribe/reference resolution. Valid and invalid saved descriptors remain inert; corruption is local to the effect. Tests also preserve career serialization and Classic definitions.
+
+Native HediffSet rest/hunger, StatWorker offsets, MentalBreaker thresholds and both pawn temperature-range overloads consume the neutral stage. A bounded native HealthTickInterval fixture executes the natural-stage multiplier and separate tending branch, with a plain authored Hediff positive control. Immunity/bleeding/eligibility and terminal injury observation are controlled; native health-tick arithmetic and general stat queries are not replaced. Fixtures restore temporary definitions, current game and their narrow Harmony hooks.
+
+These tests establish detached neutrality and authored values. Accepted membership and upkeep are exercised by the separate aura suite below. Run with `-Filter ReforgeInnerFireRecipient`.
+
+## Reforge Inner Fire source
+
+`ReforgeInnerFireSource` adds 116 cases for native 300-tick preparation, source attachment, exact generation authority, 600-tick activation cooldown and one-pass native enchantment upkeep. Tests cover callback reentry, shared paid-cast exclusion, actual Firebolt/Fireball debit boundaries, source removal and replacement, invalid definitions, Need replacement, insolvency, exceptions and real Scribe rebind-or-cancel behavior. Matching coefficient leases release only their own writes; loaded coefficients are never guessed back to a baseline.
+
+Native health insertion/removal and resolver bodies execute with bounded graphics/capacity notification collaborators. Lifecycle hooks run while unavailable world/lord transition bodies are suppressed. These are not full-world saves, rendered-map or multiplayer certification. Source-only fixtures do not themselves supply finalized recipient membership.
+
+Flesh stat tests preserve native calculations while scoped late patch registration regenerates its native caller chain. A permanent same-pawn two-scope control checks restoration and exact bonus application; no returned stat value is substituted. Earlier diagnostic processes also exposed intermittent Firebolt fixture-hook failures; they did not recur in the integrated 1616-case run and are not claimed repaired by the stat fixture correction.
+
+## Reforge maintained Inner Fire aura
+
+`ReforgeInnerFireAura` adds 166 cases using real accepted source activation, native insertion and upkeep. Coverage includes all 24 rank combinations, one precommitted attempt per 4,800 ticks, cap three, deterministic selection, pending callbacks, exact winner ownership, Classic takeover, targeted populated-cache invalidation, native rest/hunger/healing readers, real Scribe history and trusted rebind. Removal callbacks exercise bounded reentry and later retry after failure. Two-source tests preserve an incoming ally aura when the recipient switches off its own source or loses its own upkeep; real pawn lifecycle transitions still retire it eagerly.
+
+Earlier processes intermittently bypassed expected Firebolt damage/destruction or source health fixture hooks. After further recurrences, separately reviewed test-only changes register Firebolt's four existing boundaries and source CheckForStateChange once, with explicit active-scope routing. Inactive prefixes preserve native behavior. Real impact and source/recipient cycles, native inactive controls, foreign-owner coexistence and exception/disposal checks cover those lifetimes. Source's DirtyCache and caller patches remain scoped; no production caller body is replaced. The exact runtime cause is still unproven, and these bounded checks do not guarantee compatibility with arbitrary patch sets. Original failures and assertions are preserved. The final independently built full suite passed 1,859/1,859. Run with `-Filter ReforgeInnerFireAura` for this suite. Headless fixture limits above still apply.
+
+## Reforge Ash Reader
+
+`-Filter ReforgeAshReader` runs 69 cases covering the current unsaved career binding, actual Passive3 purchases, observed loss/rebind, LoadingVars invalidation, ordinary equipped weapon eligibility and the native BlindSmoke accuracy factor. Actual GasGrid, AddEquipment and ShotReport operations execute; rank 1 recovers .7 to .712 and rank 5 to .760. Every other report field is compared with an unbound native control, including cover, weather, darkness, posture, size and clamps. A skipped-original report is a negative control only.
+
+The fixture supplies bounded stat/light inputs and minimal definition/world collaborators. It does not render smoke flecks, replay projectile scatter, certify full world loading or enable a player/NPC provider. Old and new archives require explicit trusted current-runtime binding. Tests do not claim observation of owner changes that occur and reverse between eligible reads.
+
+## Reforge owned Fireclaw
+
+`-Filter ReforgeFireclaw` runs 112 cases for the mastered-Core2 effect: deterministic three-branch routes, dynamic doors/walls/corners, native radius-.4 Start/Tick geometry and wall damage, shared six-pawn/32-object first-contact limits, native fire defenses and Writ receipts, exact callback authority, retained children, and quiescent/interrupted Scribe. Both cross-reference load orders and missing/corrupt live/terminal records are covered. The new suites run after the complete existing test prefix to preserve older first-initialization expectations.
+
+Native spawn registration, visuals, final injury storage and roof-drop collaborators are bounded by the fixture; actual explosion Start/Tick and final TakeDamage paths execute. Tests do not certify rendered effects, full colony saves or multiplayer. The carrier retains native overhead roof behavior; paid targeting and shared Fireball preparation/cooldown are covered by the separate paid suite below. The reviewed effect checkpoint passed 1971/1971.
+
+## Shared prepared-cast contracts
+
+Firebolt and Fireball now execute one production preparation lifecycle and one matching native-delay/cancellation test implementation. The existing paid suites retain their names, order, native World/Run scopes, authored expectation vectors and specialty cases. The common contract still observes actual Begin, DriverTick, mana, pending state, receipts and projectiles. It does not simulate an ability or derive expected values from production policy.
+
+The extraction preserves all 17 cancellation reasons and both admission-tick timing scenarios for each consumer. Exact source-expanded assertion/mutation equivalence and the full 1971-case order were checked. Driver types, saved fields/readers, typed coordinators and fixture patch lifetimes are unchanged. This behavior-preserving refactor uses existing characterization coverage rather than invented failing behavior tests.
+
+## Shared paid Fireclaw alternative
+
+`-Filter ReforgePaidFireclaw` runs 160 cases using the real shared Core2 coordinator and native preparation contract: both slot/cooldown orders, rank and target rules, genuine prior-DLL schema1 fixtures, schema2 corruption, payment/callback faults, interrupted saves and older finalized flight/controller persistence. The native-delay vector expects overhead effective flags None; original Bolt/Ball vectors retain All.
+
+Native adjacent flights exercise open/thin/late-thick roofs, captured origin, non-homing targets and tagged locations. Real ListerThings/CoverGrid/GasGrid are used; roof-collapse and interceptor responses remain controlled collaborators. A fresh interceptor-group control prevents cross-map fixture leakage. Longer headless flight paths, arbitrary shield families, rendered effects and whole-world saves are not certified.
+
+The related run initially failed1901/1902 at an original Fireball corruption test before the new suite ran. Exact-case and original-prefix diagnostics did not reproduce its preceding launch failure; safe live receipt/candidate prerequisites now preserve evidence before XML mutation. An earlier W post-stamp observation also remains unexplained. Original assertions are retained. Independent review found no code defect, and the final full run on the reviewed harness passed2131/2131 with both cases passing. This passing gate does not establish the cause of those earlier failures. Only the repository 1.7 DLL was updated.
+
+## Shared projectile dispatch contract
+
+The original Bolt/Ball `EarlyDispatchFault` cases now use one native-path body for create, candidate, unexpected spawn return and debit faults. Suite adapters preserve their existing World/Run scopes, callback hooks and literal mana/tick/cooldown expectations. Every original assertion and public position remains; W160 and the Ball preSave diagnostics are unchanged.
+
+The production extraction shares actual debit/create/spawn/Launch/stamp sequencing while retaining concrete authority and cleanup. Expanded-source equivalence checks and independent review confirmed original evaluation/short-circuit order and unchanged surrounding source. Focused Bolt124/Ball138/Claw160 and the final full2131/2131 passed; the complete public case sequence matches the prior checkpoint exactly. No fixture lifetime changes or historical failure repairs are claimed.
+
+## Playable experimental Fire Mage
+
+The completed provider connects the existing cast components to new-campaign enrollment, grimoire commands, native mana and equipment, earned combat/research progression, practical assessments, appraisal and the separately budgeted named NPC raid. Earlier sections describe their original component checkpoints; their statements about future command/bootstrap integration are historical. The actual release-gate suite checks admission without overriding the production getter, together with Classic, multiplayer and loaded-definition refusals. Existing foundation campaigns are not converted.
+
+Focused suites cover `ReforgeResourceDiscipline`, `ReforgeCrown`, `ReforgeResearchContribution`, `ReforgeFireMageAssessment`, `ReforgeAppraisal`, `ReforgeNpc`, `ReforgeCombatContribution`, `ReforgeRaidGeneration`, `ReforgeGameplay` and `ReforgeReleaseGate`. Preserve the complete existing case order. `ReforgeGameplay.CrossSuite.NativeScenarioAfterVisibility` reuses representative original cases after the real grimoire visibility fixture; its shared game supplies the required native Scenario parts so stat finalization and pawn-generation callbacks execute normally. Full-run failures and their focused reproductions remain recorded in external task artifacts; combined filtered results are not a passing full run.
+
+The NPC raid fixtures execute the public native generation/request/admission paths while controlling private fresh-body materialization and arrival placement. Letters, hostile-lord presentation, world generation, rendered commands/effects, physical ingredient collection and full colony saves require the [live smoke checklist](smoke-tests/reforge-fire-mage-pilot-1.7.md). The named raid's contribution wiring is independently reviewed; ordinary paid-hit cases provide the executed damage-credit checks. Multiplayer and generic mixed Classic/Kure raid certification remain separate work. Only the two explicitly deferred Isekai checks are excluded while upstream coordination continues.

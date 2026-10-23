@@ -270,12 +270,19 @@ namespace TorannMagic
         // processed independently so one invalid target method cannot abort the rest.
         private static void ApplyAttributePatches(Harmony harmonyInstance)
         {
+#if RW17
+            Reforge.FireMageCombatRegistration.Install(harmonyInstance);
+#endif
             Type baseType = typeof(HarmonyPatch);
             List<Type> patchClasses;
             try
             {
                 patchClasses = AccessTools.GetTypesFromAssembly(typeof(TorannMagicMod).Assembly)
-                    .Where(t => t.IsClass && t.GetCustomAttributes(baseType, false).Any())
+                    .Where(t => t.IsClass && t.GetCustomAttributes(baseType, false).Any()
+#if RW17
+                        && !Reforge.FireMageCombatRegistration.Owns(t)
+#endif
+                        )
                     .ToList();
             }
             catch (Exception ex)
@@ -6507,6 +6514,9 @@ namespace TorannMagic
         {
             private static void Postfix(Pawn pawn)
             {
+#if RW17
+                if (Reforge.FireMageRaid.SuppressIndependentClassRoll(pawn)) return;
+#endif
                 if (pawn.IsShambler) goto TraitEnd;
                 if (pawn.IsGhoul) goto TraitEnd;
 

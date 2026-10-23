@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>TM_ReforgeInnerFire</defName>
+    <driverClass>TorannMagic.Reforge.JobDriver_CastInnerFire</driverClass>
+    <reportString>kindling inner fire.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+    <suspendable>false</suspendable>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>
