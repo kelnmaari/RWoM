@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "format": "gameMajor.gameMinor.modMajor.modRevision",
+  "components": [
+    {
+      "id": "content",
+      "packageId": "Torann.ARimworldOfMagic",
+      "about": "About/About.xml",
+      "version": "1.7.2.0"
+    },
+    {
+      "id": "core",
+      "packageId": "huginn.rwom.core",
+      "about": "TorannMagic.Core/About/About.xml",
+      "version": "1.7.2.0"
+    },
+    {
+      "id": "integrations",
+      "packageId": "huginn.rwom.integrations",
+      "about": "TorannMagic.Integrations/About/About.xml",
+      "version": "1.7.2.0"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.0",
+      "components": [
+        "content",
+        "core",
+        "integrations"
+      ],
+      "note": "Initial unified version scheme for the existing release; no gameplay changes. Previous metadata: Content 3.0, Core absent, Integrations 0.1. Progression 2.0 remains a design proposal."
+    }
+  ]
+}

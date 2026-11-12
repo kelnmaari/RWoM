@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "layout": "Nested independent repositories; parent tracks ordinary file snapshots",
+  "repositories": [
+    {
+      "path": "TorannMagic.Core",
+      "remote": "git@github.com:kelnmaari/RWOM-Core.git",
+      "commit": "55f688805201cd7d3f4f03ad74e4f20623219747",
+      "version": "1.7.2.0"
+    },
+    {
+      "path": "TorannMagic.Integrations",
+      "remote": "git@github.com:kelnmaari/RWOM-Integrations.git",
+      "commit": "871b79a062cf60c183a3cb1ce224e62a49849c58",
+      "version": "1.7.2.0"
+    }
+  ]
+}

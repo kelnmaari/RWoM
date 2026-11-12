@@ -12,3 +12,4 @@ docs/
 !/docs/
 /docs/*
 !/docs/integrations/
+!/docs/releases/
