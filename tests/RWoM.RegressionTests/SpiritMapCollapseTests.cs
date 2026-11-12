@@ -732,6 +732,30 @@ internal static partial class SpiritMapCollapseTests
                 sky = RoundTripSummon(r, "storm-falling-body", sky, c.Original);
                 Verify(sky, c.Original);
             }));
+        yield return new("LightningEye.NativeFlightClockDeadlinesAndScaleScribe", r =>
+            SpiritRebirthRitualTransactionTests.Run(r, c =>
+            {
+                using var fixture = new Fixture(r, c);
+                using var material = new Patch(typeof(MaterialPool).GetMethod("MatFrom", [typeof(string), typeof(bool)])!, nameof(CancelNative));
+                using var shadow = new Patch(typeof(MaterialPool).GetMethod("MatFrom", [typeof(string), typeof(UnityEngine.Shader)])!, nameof(CancelNative));
+                var def = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                def.defName = "RegressionLightningEye"; def.comps = []; def.category = ThingCategory.Projectile;
+                def.thingClass = typeof(FlyingObject_EyeOfTheStorm); def.projectile = new ProjectileProperties();
+                DefDatabase<ThingDef>.Add(def);
+                var eye = new FlyingObject_EyeOfTheStorm { def = def, thingIDNumber = 19883 };
+                Set(eye, "launcher", c.Original); Set(eye, "pawn", c.Original);
+                Set(eye, "origin", new UnityEngine.Vector3(10.5f, 0, 10.5f));
+                Set(eye, "destination", new UnityEngine.Vector3(30.5f, 0, 10.5f));
+                Set(eye, "ticksToImpact", 230); Set(eye, "searchDelay", 86);
+                Set(eye, "age", 123); Set(eye, "lastStrike", 157); Set(eye, "lastStrikeBldg", 169); Set(eye, "arcaneDmg", 1.75f);
+                // Searching between due strikes must not advance the flight clock.
+                eye.GetType().GetMethod("SearchForTargets")!.Invoke(eye, [IntVec3.Zero, 8f]);
+                Check.Equal(123, (int)eye.GetType().GetField("age", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(eye)!, "target search does not age the flying object a second time");
+                eye = RoundTripSummon(r, "eye-active-clock", eye, c.Original);
+                foreach (var value in new[] { ("age", 123), ("lastStrike", 157), ("lastStrikeBldg", 169), ("ticksToImpact", 230), ("searchDelay", 86) })
+                    Check.Equal(value.Item2, (int)typeof(FlyingObject_EyeOfTheStorm).GetField(value.Item1, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(eye)!, "Eye native save preserves " + value.Item1);
+                Check.Equal(1.75f, (float)typeof(FlyingObject_EyeOfTheStorm).GetField("arcaneDmg", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(eye)!, "Eye snapshots damage scale instead of retuning on load");
+            }));
         yield return new("SpiritProjectedCast.FirestormDelayedShrapnelCellsAndOwnerSurviveLoad", r =>
             SpiritRebirthRitualTransactionTests.Run(r, c =>
             {

@@ -13,6 +13,9 @@ internal static class BrightmageLifecycleTests
     const BindingFlags Fields = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("BrightmageLifecycle.LightBurstRepeatedCommandsRestartSeries", RepeatedBurst);
+        yield return new("BrightmageLifecycle.LightBurstSavedSeriesDoesNotRepay", SavedBurst);
+        yield return new("BrightmageLifecycle.SpiritClockUsesEveryGameTickWithoutIntervalReplay", SpiritClock);
         yield return new("BrightmageLifecycle.NativeMissingResourceOnlyAndProfileGate", Resource);
         yield return new("BrightmageLifecycle.NativeLightSaveChargeAndBurstPayment", ResourceSavePayment);
         yield return new("BrightmageLifecycle.SavedSpiritControlsPreserveEnergyActionAndInheritedOwner", Spirit);
@@ -56,7 +59,7 @@ internal static class BrightmageLifecycleTests
             DefDatabase<HediffDef>.Add(ResourceDef); TorannMagicDefOf.TM_LightCapacitanceHD = ResourceDef;
             DefDatabase<ClassDisciplineDef>.Clear(); DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef { defName = "BrightLifecycle", profileId = "rwom.brightmage", domain = DisciplineDomain.Magic });
         }
-        void Patch(MethodInfo method, string name)
+        public void Patch(MethodInfo method, string name)
         {
             var assembly = Assembly.Load("0Harmony");
             var hook = Activator.CreateInstance(assembly.GetType("HarmonyLib.HarmonyMethod")!, typeof(BrightmageLifecycleTests).GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic)!)!;
@@ -86,6 +89,48 @@ internal static class BrightmageLifecycleTests
         }
     }
     static bool SkipBoundary() => false;
+    static int burstFlashes;
+    static bool CountBurstFlash() { burstFlashes++; return false; }
+    static void SavedBurst(RuntimeFixture runtime)
+    {
+        using var f=new Fixture(runtime);var p=f.Caster();BrightmageLifecycle.Restore(p.magic);
+        var energy=p.pawn.health.hediffSet.GetFirstHediffOfDef(f.ResourceDef).TryGetComp<HediffComp_LightCapacitance>();energy.LightEnergy=70;
+        var ability=new AbilityUser.PawnAbility(p.magic) { Def=TorannMagicDefOf.TM_LightBurst };
+        Verb_LightBurst? verb=new() { Ability=ability,caster=p.pawn };
+        Set(verb,"initialized",true);Set(verb,"burstCount",3);Set(verb,"lightPotency",1.6f);Set(verb,"arcaneDmg",1f);
+        var file=Path.Combine(runtime.WorkingDirectory,"lightburst-series.xml");
+        try
+        {
+            Scribe.saver.InitSaving(file,"cast");Scribe_Deep.Look(ref verb,"verb");Scribe.saver.FinalizeSaving();Scribe.ForceStop();
+            verb=null;Scribe.loader.InitLoading(file);Scribe_Deep.Look(ref verb,"verb");Scribe.loader.FinalizeLoading();Scribe.ForceStop();
+            verb!.Ability=ability;verb.caster=p.pawn;
+            f.Patch(typeof(Verb_LightBurst).GetMethod("EmitFlash",Fields)!,nameof(CountBurstFlash));
+            burstFlashes=0;
+            for(int shot=0;shot<4;shot++)if(!(bool)typeof(Verb_LightBurst).GetMethod("TryCastShot",Fields)!.Invoke(verb,null)!)break;
+            Check.Equal(3,burstFlashes,"only the remaining paid flashes resume");
+            Check.Equal(70f,energy.LightEnergy,"loaded series does not initialize and pay light again");
+        }
+        finally { Scribe.ForceStop(); }
+    }
+    static void RepeatedBurst(RuntimeFixture runtime)
+    {
+        using var f=new Fixture(runtime);var p=f.Caster();
+        BrightmageLifecycle.Restore(p.magic);
+        var energy=p.pawn.health.hediffSet.GetFirstHediffOfDef(f.ResourceDef).TryGetComp<HediffComp_LightCapacitance>();
+        energy.LightEnergy=80;
+        var ability=new AbilityUser.PawnAbility(p.magic) { Def=TorannMagicDefOf.TM_LightBurst };
+        var verb=new Verb_LightBurst { Ability=ability, caster=p.pawn };
+        f.Patch(typeof(AbilityUser.Verb_UseAbility).GetMethod("WarmupComplete")!,nameof(SkipBoundary));
+        f.Patch(typeof(Verb_LightBurst).GetMethod("EmitFlash",Fields)!,nameof(CountBurstFlash));
+        for(int cast=1;cast<=2;cast++)
+        {
+            burstFlashes=0;verb.WarmupComplete();
+            for(int shot=0;shot<4;shot++)
+                if(!(bool)typeof(Verb_LightBurst).GetMethod("TryCastShot",Fields)!.Invoke(verb,null)!)break;
+            Check.Equal(2,burstFlashes,"base-rank flash count on command "+cast);
+            Check.Equal(80f-5f*cast,energy.LightEnergy,"each new command pays light once");
+        }
+    }
     static bool DrawPosition(ref UnityEngine.Vector3 __result) { __result = UnityEngine.Vector3.zero; return false; }
     static void EnsureSpiritPresentationInitialized()
     {
@@ -118,6 +163,22 @@ internal static class BrightmageLifecycleTests
         spirit.LightEnergy = 47f; return spirit;
     }
     static int Controls(CompAbilityUserMagic comp) => comp.AbilityData.Powers.Count(p => p.Def == TorannMagicDefOf.TM_SoL_Equalize);
+    static void SpiritClock(RuntimeFixture runtime)
+    {
+        using var f = new Fixture(runtime); var p=f.Caster(); var spirit=SpiritObject();
+        Set(spirit,"pawn",p.pawn);Set(spirit,"initialized",true);Set(spirit,"age",0);Set(spirit,"ticksToImpact",100);
+        Set(spirit,"speed",1f);
+        var type=typeof(FlyingObject_SpiritOfLight);
+        for(int i=1;i<=30;i++)
+        {
+            Set(Find.TickManager,"ticksGameInt",1000+i);
+            type.GetMethod("Tick",Fields)!.Invoke(spirit,null);
+        }
+        Check.Equal(30,(int)type.GetField("age",Fields)!.GetValue(spirit)!,"native Spirit of Light advances once per actual game tick, not once per 15-tick dispatch");
+        Check.Equal(70,(int)type.GetField("ticksToImpact",Fields)!.GetValue(spirit)!,"movement countdown consumes elapsed game ticks");
+        type.GetMethod("TickInterval",Fields)!.Invoke(spirit,[15]);
+        Check.Equal(30,(int)type.GetField("age",Fields)!.GetValue(spirit)!,"periodic native dispatch cannot replay movement or actions");
+    }
     static void Resource(RuntimeFixture runtime)
     {
         using var f = new Fixture(runtime); var p = f.Caster();

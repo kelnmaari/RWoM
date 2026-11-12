@@ -17,6 +17,14 @@ namespace TorannMagic
         private int strikeNum = 1;
         private bool initialized = false;
 
+        protected override void Tick()
+        {
+            base.Tick();
+            // In 1.7 terminal projectile impacts occur every 15 ticks, which
+            // can permanently miss the three-tick ring cadence.
+            if (initialized && !Destroyed) Impact(null);
+        }
+
         private void Initialize(Pawn pawn)
         {
             GenClamor.DoClamor(this.launcher, 5f, ClamorDefOf.Impact);

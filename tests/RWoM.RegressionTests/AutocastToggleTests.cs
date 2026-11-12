@@ -21,6 +21,19 @@ internal static class AutocastToggleTests
         yield return new("AutocastToggle.CreatesMissingEntry", CreatesMissingEntry);
         yield return new("AutocastToggle.WithoutStoreStillToggles", WithoutStoreStillToggles);
         yield return new("AutocastToggle.MightMirror", MightMirror);
+        yield return new("AutocastToggle.OnlyAutomaticAbilitiesOfferConfiguration", OnlyAutomaticAbilitiesOfferConfiguration);
+    }
+
+    private static void OnlyAutomaticAbilitiesOfferConfiguration(RuntimeFixture _)
+    {
+        var policy=typeof(TorannMagic.TMDefs.TM_AutocastDefaults).GetMethod("CanConfigureAutocast",BindingFlags.Public|BindingFlags.Static);
+        Check.NotNull(policy,"UI must share a policy that excludes maintained toggles and manual spells");
+        foreach(var family in new[]{"TM_CommanderAura","TM_ProvisionerAura","TM_TaskMasterAura","TM_Stoneskin","TM_Invisibility","TM_FitnessBrand"})
+            foreach(var suffix in new[]{"","_I","_II","_III"})
+                Check.Equal(false,(bool)policy!.Invoke(null,[Ability(family+suffix)])!,family+suffix+" must not offer an ineffective autocast toggle");
+        foreach(var family in new[]{"TM_Heal","TM_Fireball","TM_FirstAid"})
+            Check.Equal(true,(bool)policy!.Invoke(null,[Ability(family)])!,family+" keeps autocast controls");
+        Check.Equal(false,(bool)policy!.Invoke(null,[null])!,"no ability has no control");
     }
 
     private static TMAbilityDef Ability(string name)

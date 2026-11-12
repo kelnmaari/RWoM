@@ -8,17 +8,21 @@ namespace TorannMagic
 {
     public static class TM_ChaosProgression
     {
+        internal static bool IsScrollOwned(CompAbilityUserMagic comp, MagicPower power) =>
+            power?.TMabilityDefs != null && ClassProgression.ClassSpellAccess.FlagAbilities(comp)
+                .Any(def => def != null && power.TMabilityDefs.Contains(def));
+
         // learned owners are serialized; chaosPowers also contains ungranted preview
         // slots and is rebuilt on load, so it cannot be the progression authority.
         public static List<MagicPower> ActivePowers(CompAbilityUserMagic comp)
         {
             if (comp?.ExistingMagicData != null && ClassProgression.ChaosDiscipline.Path(comp.Pawn) is ClassProgression.DisciplineProgress path)
-                return ClassProgression.ChaosDiscipline.Active(comp,path);
+                return ClassProgression.ChaosDiscipline.Active(comp,path).Where(p => !IsScrollOwned(comp, p)).ToList();
             if (comp?.MagicData == null || (comp.Pawn?.story?.traits?.HasTrait(TorannMagicDefOf.ChaosMage) != true
                 && comp.customClass?.classMageAbilities?.Contains(TorannMagicDefOf.TM_ChaosTradition) != true))
                 return new List<MagicPower>();
             return comp.MagicData.AllMagicPowersForChaosMage.Where(p => p != null && p.learned
-                && p.TMabilityDefs != null && p.TMabilityDefs.Count > 0).Distinct().ToList();
+                && p.TMabilityDefs != null && p.TMabilityDefs.Count > 0 && !IsScrollOwned(comp, p)).Distinct().ToList();
         }
 
         private static IEnumerable<MagicPowerSkill> Skills(MagicData data, MagicPower power)

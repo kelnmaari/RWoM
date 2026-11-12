@@ -47,7 +47,7 @@
       <li>TM_MagofuelRefining</li>
     </researchPrerequisites>
     <comps>
-      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Reservoir</state><diameter>0.48</diameter><north>(0.49,0.225)</north><east>(0.49,0.225)</east><south>(0.49,0.225)</south><west>(0.49,0.225)</west></li>
+      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Reservoir</state><diameter>0.48</diameter><north>(0.4996,0.3369)</north><east>(0.4996,0.3369)</east><south>(0.4996,0.3369)</south><west>(0.4996,0.3369)</west></li>
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>500</fuelCapacity>
         <initialFuelPercent>0</initialFuelPercent>

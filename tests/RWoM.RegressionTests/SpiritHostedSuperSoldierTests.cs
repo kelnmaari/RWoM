@@ -128,7 +128,7 @@ internal static partial class SpiritMapCollapseTests
     private static bool SoldierMortarSpawn(ref Thing __result){__result=soldierMortar!;return false;}
     private static bool SoldierMortarCell(ref IntVec3 __result){__result=new IntVec3(31,0,30);return false;}
     private static bool SoldierManningOrder(Job job){soldierManning=job;return false;}
-    private static void SoldierMortarDeployment(Pawn body,Pawn soul)
+    private static void SoldierMortarDeployment(Pawn body,Pawn soul,bool native=false)
     {
         var def=TorannMagicDefOf.TM_60mmMortar;var source=soul.GetCompAbilityUserMight();
         var oldMortar=TorannMagicDefOf.TM_60mmMortar_Base;
@@ -149,6 +149,24 @@ internal static partial class SpiritMapCollapseTests
             using var order=new Patch(typeof(Pawn_JobTracker).GetMethod(nameof(Pawn_JobTracker.TryTakeOrderedJob))!,nameof(SoldierManningOrder));
             using var mote=new Patch(typeof(TM_MoteMaker).GetMethod(nameof(TM_MoteMaker.ThrowGenericFleck))!,nameof(CancelNative));
             using var smoke=new Patch(typeof(FleckMaker).GetMethod(nameof(FleckMaker.ThrowSmoke))!,nameof(CancelNative));
+            if(native)
+            {
+                soldierManning=null;
+                soldierMortar=new Building_60mmMortar{def=TorannMagicDefOf.TM_60mmMortar_Base};Set(soldierMortar,"mapIndexOrState",(sbyte)0);Set(soldierMortar,"positionInt",body.Position+IntVec3.East);
+                var nativeOffset=soldierMortar.def.interactionCellOffset;
+                float nativeBefore=source.Stamina.CurLevel;
+                var verb=new Verb_60mmMortar{caster=body,Ability=power,verbProps=def.MainVerb};
+                typeof(Verb_60mmMortar).GetMethod("TryCastShot",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(verb,null);
+                Check.Equal(nativeOffset,soldierMortar.def.interactionCellOffset,"ordinary deployment cannot move the interaction cell of every mortar");
+                Check.Equal(true,Math.Abs(source.Stamina.CurLevel-(nativeBefore-source.ActualStaminaCost(def)))<.001f,"ordinary deployment pays once");
+                Check.NotNull(soldierManning,"ordinary deployment orders manning");
+                Check.Same(soldierMortar,soldierManning!.targetA.Thing,"ordinary order uses deployed instance");
+                var fields=BindingFlags.Instance|BindingFlags.NonPublic;
+                Check.Same(body,typeof(Building_60mmMortar).GetField("trainingBody",fields)!.GetValue(soldierMortar),"ordinary mortar remembers approaching operator");
+                Check.Same(body,typeof(Building_60mmMortar).GetField("trainingSoul",fields)!.GetValue(soldierMortar),"ordinary mortar keeps its own training source");
+                Check.Equal(true,(int)typeof(Building_60mmMortar).GetField("mortarTicksToFire",fields)!.GetValue(soldierMortar)!>Find.TickManager.TicksGame,"ordinary deployment gets bounded approach time");
+                return;
+            }
             var execute=Production("SuperSoldierCast").GetMethod("Execute",BindingFlags.Static|BindingFlags.NonPublic)!;
             bool Deploy()=>(bool)execute.Invoke(null,[body,soul,"TM_SpiritCast60mmMortar",new LocalTargetInfo(body)])!;
             soldierMortar=null;soldierManning=null;float before=source.Stamina.CurLevel;int cooldownBefore=power.CooldownTicksLeft;
@@ -403,7 +421,7 @@ internal static partial class SpiritMapCollapseTests
             Check.Equal(3,(int)Field(after.Charge,"verVal"),"captured charge rank survives");
             }
         });
-        foreach(string check in new[]{"ChargeBlastSave","MortarResume","MortarVolley","MortarApproach","OriginalMigrationDepleted","OriginalMigration","WeaponProfile","PistolCooldown","WeaponReload","SerumHostEligibility","OriginalIdentity","OriginalAmbiguous","OriginalRetention","MortarDeployment","MortarTraining","SuppressingJob","BuckshotJob","SuppressingSave","SuppressingNativeRepeat","BuckshotNativeRepeat","DressingJob","DressingCancel","InstantOrders","Owner","CqcSource","CqcCombat","ImpactDamage","PistolWhip","NativePistolWhip","GrenadeSnapshot","ChargeSnapshot","Buckshot","Doctrine","Rifle","Dressing","MedicalWork","MedicalDepletion","WeaponService","NativeWeaponService","WeaponTrial","WeaponTrialDepletion","NativeWeaponTrial"})
+        foreach(string check in new[]{"ChargeBlastSave","MortarResume","MortarVolley","MortarApproach","OriginalMigrationDepleted","OriginalMigration","WeaponProfile","PistolCooldown","WeaponReload","SerumHostEligibility","OriginalIdentity","OriginalAmbiguous","OriginalRetention","MortarDeployment","NativeMortarDeployment","MortarTraining","SuppressingJob","BuckshotJob","SuppressingSave","SuppressingNativeRepeat","BuckshotNativeRepeat","DressingJob","DressingCancel","InstantOrders","Owner","CqcSource","CqcCombat","ImpactDamage","PistolWhip","NativePistolWhip","GrenadeSnapshot","ChargeSnapshot","Buckshot","Doctrine","Rifle","Dressing","MedicalWork","MedicalDepletion","WeaponService","NativeWeaponService","WeaponTrial","WeaponTrialDepletion","NativeWeaponTrial"})
             yield return new("SuperSoldierProjection."+check,r=>SpiritRebirthRitualTransactionTests.Run(r,c=> {
                 using var fixture=new Fixture(r,c);
                 using var definitions=SuperSoldierCareerTests.Setup(r);
@@ -438,6 +456,14 @@ internal static partial class SpiritMapCollapseTests
                     } finally {TorannMagicDefOf.TM_SS_SerumHD=oldSerum;}
                 } else if(check=="OriginalRetention" || check=="OriginalIdentity" || check=="OriginalAmbiguous") {
                     SoldierOriginalRetention(c.Creator,check=="OriginalIdentity"?r:null,check=="OriginalAmbiguous");
+                } else if(check=="NativeMortarDeployment") {
+                    var nativeComp=new CompAbilityUserMight{parent=c.Creator,customIndex=-1};
+                    c.Creator.AllComps.Add(nativeComp);
+                    Set(nativeComp,"mightData",new MightData(nativeComp));
+                    c.Creator.ageTracker=new Pawn_AgeTracker(c.Creator);
+                    Set(c.Creator.ageTracker,"ageBiologicalTicksInt",30L*3600000);
+                    c.Creator.needs.AllNeeds.Add(new Need_Stamina(c.Creator){def=TorannMagicDefOf.TM_Stamina,CurLevel=1});
+                    SoldierMortarDeployment(c.Creator,c.Creator,true);
                 } else if(check=="MortarDeployment") {
                     SoldierMortarDeployment(c.Creator,c.Original);
                 } else if(check=="MortarTraining") {

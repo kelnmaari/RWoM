@@ -21,6 +21,7 @@ internal static class CommanderFieldTests
         var map=commander.Map; var info=map.info; var grid=map.thingGrid; var indices=map.cellIndices;
         var edifices=map.edificeGrid;var fog=map.fogGrid;var pos=commander.Position;
         var oldJobs=commander.jobs;
+        int originalTick=Find.TickManager.TicksGame;
         var lib=Assembly.Load("0Harmony");var ht=lib.GetType("HarmonyLib.Harmony")!;
         var id="rwom.commander.field."+Guid.NewGuid();var harmony=Activator.CreateInstance(ht,id)!;
         const BindingFlags impl=BindingFlags.NonPublic|BindingFlags.Static;
@@ -85,6 +86,9 @@ internal static class CommanderFieldTests
             var data=api.GetMethod("Data",impl)!.Invoke(null,[path])!;
             var supplies=(List<int>)data.GetType().GetField("Supplies",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(data)!;
             Check.Equal(true,worker.carryTracker.innerContainer.TryAdd(material),"real item enters worker carry container");
+            int issuedAt=Find.TickManager.TicksGame;
+            Set(Find.TickManager,"ticksGameInt",issuedAt+1100);
+            Check.Equal(false,effect.ShouldRemove,"slow delivery remains coordinated beyond the old ten-second limit");
             var deposit=Toils_Haul.DepositHauledThingInContainer(TargetIndex.B,TargetIndex.None);
             deposit.actor=worker;deposit.initAction();
             Check.Equal(3,box.GetDirectlyHeldThings().TotalStackCountOfDef(material.def),"real delivery keeps the load");
@@ -93,6 +97,9 @@ internal static class CommanderFieldTests
                 Check.Equal(true,supplies.Contains(201),"completed native haul credits commander");
                 supplies.Remove(201);
             }
+            Set(Find.TickManager,"ticksGameInt",issuedAt+1800);
+            Check.Equal(true,effect.ShouldRemove,"work order expires at thirty seconds");
+            Set(Find.TickManager,"ticksGameInt",issuedAt+1100);
             if(disciplineOwner!=null)
             {
                 Check.Same(commander,orderType.GetField("Commander",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(effect)!,"receipt retains physical commander");
@@ -220,6 +227,7 @@ internal static class CommanderFieldTests
         }
         finally
         {
+            Set(Find.TickManager,"ticksGameInt",originalTick);
             ht.GetMethod("UnpatchAll")!.Invoke(harmony,[id]);
             DefDatabase<HediffDef>.Clear();foreach(var d in oldHediffs)DefDatabase<HediffDef>.Add(d);
             DefDatabase<JobDef>.Clear();foreach(var d in oldJobDefs)DefDatabase<JobDef>.Add(d);

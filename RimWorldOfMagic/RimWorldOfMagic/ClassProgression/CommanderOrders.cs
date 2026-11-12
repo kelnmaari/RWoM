@@ -197,7 +197,9 @@ namespace TorannMagic.ClassProgression
                 effect.InitialHP=ally.CurJob?.targetA.Thing?.HitPoints??0;
                 effect.DisasterRepair=CommanderWorkReceipts.WasDisaster(ally.CurJob?.targetA.Thing);
                 effect.Rank=data.CrewRank;
-                effect.Until=now+(order==CommanderOrder.Crew?600:order==CommanderOrder.Rally?480:1200);
+                // A haul includes travel and deposit; ten seconds expired before
+                // ordinary slower workers could complete even a nearby delivery.
+                effect.Until=now+(order==CommanderOrder.Crew?1800:order==CommanderOrder.Rally?480:1200);
                 effect.Guard=order==CommanderOrder.Rally?15:order==CommanderOrder.Evacuate?25:0;
                 if(path.Stage==InitiationStage.Adept)
                     effect.Threat=NearestThreat(ally);

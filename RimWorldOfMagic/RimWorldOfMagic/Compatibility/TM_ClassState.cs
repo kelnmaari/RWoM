@@ -484,8 +484,15 @@ namespace TorannMagic
             var data = comp.MagicData;
             return data.MagicPowersStandalone.Contains(power) || data.MagicPowersCustomStandalone.Contains(power) || IsIndependentCustomCantrip(comp, power) ||
                 MagicClasses(comp.Pawn, data).Any(c => Matches(c.Abilities, power.TMabilityDefs)) ||
-                KnowledgeLearned(comp.Pawn, power.TMabilityDefs);
+                KnowledgeLearned(comp.Pawn, power.TMabilityDefs) || LegacySharedScrollLearned(comp, power);
         }
+
+        // Older custom-class scroll reads committed the canonical learned owner
+        // without dual-writing knowledge. Recover only the five explicit shared
+        // scroll families, never arbitrary retained powers of a former class.
+        private static bool LegacySharedScrollLearned(CompAbilityUserMagic comp, MagicPower power)
+            => comp.customClass != null && power.learned && power.TMabilityDefs.OfType<TMAbilityDef>().Any(a =>
+                a.learnItem != null && ReferenceEquals(ClassProgression.ClassSpellAccess.SharedScrollOwner(comp.MagicData, a.learnItem), power));
 
         // A scroll legitimately learned while another class owned the power
         // (a Brightmage reading Heal) keeps its knowledge entry across saves,

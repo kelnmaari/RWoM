@@ -15,6 +15,11 @@ namespace TorannMagic.ClassProgression
         public int Practiced => practiced.Count;
         public int DiverseSets => diverseSets;
         internal bool Contains(string id) => id != null && borrowed.Contains(id);
+        internal void RemoveBorrowed(string id)
+        {
+            borrowed.Remove(id);
+            if (anchor == id) anchor = null;
+        }
         internal bool SelectAnchor(string id, DisciplineProgress path)
         {
             if (!ReferenceEquals(path?.Chaos, this) || path.ClassId != "rwom.chaos" || path.Stage != InitiationStage.Ascended || (id != null && !Contains(id))) return false;

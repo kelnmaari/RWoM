@@ -15,7 +15,34 @@ internal static class IntegrationPackageTests
     internal static string Patch(RuntimeFixture f, string file) => Path.Combine(Root(f), "v1.7/Patches", file);
     public static IEnumerable<TestCase> Cases()
     {
+        foreach(var test in GizmoFinderAdapterTests.Cases())yield return test;
         yield return new("IntegrationPackage.MetadataAndSingleOwnership", Ownership);
+        yield return new("IntegrationPackage.ScrollableResourcesStayScoped", _ =>
+        {
+            var asm=Assembly.LoadFrom(Environment.GetEnvironmentVariable("RWOM_INTEGRATIONS_ASSEMBLY")!);
+            var scope=asm.GetType("TorannMagic.Integrations.ScrollableResourceGizmos",true)!;
+            var window=asm.GetType("TorannMagic.Integrations.ScrollableResourceWindow",true)!;
+            var flags=BindingFlags.Static|BindingFlags.NonPublic;
+            var active=typeof(ModsConfig).GetField("activeModsHashSet",flags)!;
+            var oldActive=active.GetValue(null);
+            var depth=scope.GetField("Drawing",flags)!;
+            var oldDepth=depth.GetValue(null);
+            try
+            {
+                active.SetValue(null,new HashSet<string>());
+                Check.Equal(false,(bool)scope.GetMethod("Prepare",flags)!.Invoke(null,null)!,"no Scrollable mod means no adapter patches");
+                var methods=(IEnumerable<MethodBase>)scope.GetMethod("TargetMethods",flags)!.Invoke(null,null)!;
+                Check.Equal("Gizmo_EnergyStatus,Gizmo_StatusBar",string.Join(',',methods.Select(m=>m.DeclaringType!.Name)),"only RWoM resource renderers enter scope");
+                var prefix=window.GetMethod("Prefix",flags)!;
+                depth.SetValue(null,0);
+                Check.Equal(true,(bool)prefix.Invoke(null,[984698,new UnityEngine.Rect(),null,false])!,"outside RWoM drawing preserves normal window");
+                depth.SetValue(null,1);
+                Check.Equal(true,(bool)prefix.Invoke(null,[42,new UnityEngine.Rect(),null,false])!,"unrelated windows remain untouched even inside scope");
+                scope.GetMethod("Finalizer",flags)!.Invoke(null,[true]);
+                Check.Equal(0,(int)depth.GetValue(null)!,"exception finalizer releases drawing scope");
+            }
+            finally {active.SetValue(null,oldActive);depth.SetValue(null,oldDepth);}
+        });
         yield return new("IntegrationPackage.NativeContentEnumeration", Enumeration);
         yield return new("IntegrationPackage.IsekaiSingleOwnership", IsekaiOwnership);
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RWOM_STAGED_RELEASE")))
@@ -171,7 +198,7 @@ internal static class IntegrationPackageTests
         var parentFiles = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(f.Repository)).Values.ToArray();
         var ownFiles = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(Root(f))).Values.ToArray();
         Check.Equal(true, parentFiles.Length > 0, "native loader actually reads main patch content");
-        Check.Equal(10, ownFiles.Length, "native loader finds three shared, four VGE and three Ability AI patches");
+        Check.Equal(11, ownFiles.Length, "native loader finds shared, VGE, Ability AI and Kindred patches");
         foreach (var file in ownFiles)
         {
             var hash = SHA256.HashData(File.ReadAllBytes(file.FullName));
@@ -187,7 +214,7 @@ internal static class IntegrationPackageTests
         Check.Equal("1.7", string.Join(",", about.Element("supportedVersions")!.Elements().Select(x => x.Value)), "no accidental v1.6 migration");
         Check.Equal("huginn.rwom.core,Torann.ARimworldOfMagic", string.Join(",", about.Element("modDependencies")!.Elements().Select(x => x.Element("packageId")!.Value)), "Core contract and Content required; vendor mods stay optional");
         var folders = XDocument.Load(Path.Combine(Root(f), "LoadFolders.xml"));
-        Check.Equal("v1.7,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/AbilityAICompat,v1.7/CECompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
+        Check.Equal("v1.7,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/AbilityAICompat,v1.7/CECompat,v1.7/KindredCompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
         var parent = XDocument.Load(Path.Combine(f.Repository, "LoadFolders.xml"));
         Check.Equal(false, parent.Descendants("li").Any(x => x.Value.Contains("TorannMagic.Integrations")), "parent does not load independent package");
         foreach (var (file, hash) in new[] {

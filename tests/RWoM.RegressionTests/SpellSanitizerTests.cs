@@ -23,10 +23,102 @@ internal static class SpellSanitizerTests
         yield return new("SpellSanitizer.MightPurgesNullsAndClamps", MightPurgesNullsAndClamps);
         yield return new("SpellSanitizer.DeadRuntimeWrapperDropped", DeadRuntimeWrapperDropped);
         yield return new("SpellSanitizer.MissingSkillLabelDefaults", MissingSkillLabelDefaults);
+        yield return new("SpellSanitizer.LullabyLegacyDefaultOnly", LullabyLegacyDefaultOnly);
+        yield return new("SpellSanitizer.PsychicShockLegacyDefaultOnly", PsychicShockLegacyDefaultOnly);
+        yield return new("SpellSanitizer.AutocastFactionSave", AutocastFactionSave);
+        yield return new("SpellSanitizer.PsychicShockLegacySave", PsychicShockLegacySave);
+        yield return new("SpellSanitizer.BloodShieldLegacySaveAndCustomization", BloodShieldLegacySave);
+    }
+
+    private static void BloodShieldLegacySave(RuntimeFixture _)
+    {
+        TM_Autocast Old()=>new TM_Autocast {type=AutocastType.OnSelf,magicUser=true,drafted=true,targetType="Pawn",AIUsable=true};
+        foreach(bool legacy in new[]{false,true})
+        {
+            var power=Power(Ability("TM_BloodShield"));power.autocast=true;power.ticksUntilNextCast=123;
+            power.autocasting=RoundTrip(Old(),legacy);SpellSanitizer.Sanitize(power);
+            Check.Equal(AutocastType.OnNearby,power.autocasting.type,"saved stock self target repaired");
+            Check.Equal(true,power.autocasting.targetFriendly&&!power.autocasting.includeSelf,"other allies admitted, caster excluded");
+            Check.Equal(true,power.learned&&power.autocast,"ownership/enabled retained");Check.Equal(123,power.ticksUntilNextCast,"scheduled evaluation retained");
+            var repaired=power.autocasting;SpellSanitizer.Sanitize(power);Check.Same(repaired,power.autocasting,"repair idempotent");
+            foreach(var change in new Action<TM_Autocast>[] {x=>x.maxRange=17,x=>x.targetNoFaction=false,x=>x.undrafted=true,x=>x.AIUsable=false,x=>x.advancedConditionDefs=["TM_BelowMaxHealth"]})
+            {
+                var custom=Old();change(custom);power.autocasting=RoundTrip(custom);var saved=power.autocasting;SpellSanitizer.Sanitize(power);Check.Same(saved,power.autocasting,"custom saved targeting untouched");
+            }
+        }
     }
 
 
     private static int id;
+
+    private static TM_Autocast RoundTrip(TM_Autocast config, bool legacy = false)
+    {
+        var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "rwom-autocast-" + Guid.NewGuid() + ".xml");
+        try
+        {
+            try { Scribe.saver.InitSaving(path,"test"); Scribe_Deep.Look(ref config,"config"); Scribe.saver.FinalizeSaving(); } finally { Scribe.ForceStop(); }
+            if(legacy)
+            {
+                var xml = new System.Xml.XmlDocument(); xml.Load(path);
+                var node = xml.SelectSingleNode("//targetNoFaction"); node?.ParentNode?.RemoveChild(node); xml.Save(path);
+            }
+            TM_Autocast loaded = null!;
+            try { Scribe.loader.InitLoading(path); Scribe_Deep.Look(ref loaded,"config"); Scribe.loader.FinalizeLoading(); } finally { Scribe.ForceStop(); }
+            return loaded;
+        }
+        finally { System.IO.File.Delete(path); }
+    }
+
+    private static void AutocastFactionSave(RuntimeFixture _)
+    {
+        foreach(bool value in new[]{false,true})
+            Check.Equal(value,RoundTrip(new TM_Autocast {targetNoFaction=value}).targetNoFaction,"explicit faction filter survives save");
+        Check.Equal(true,RoundTrip(new TM_Autocast {targetNoFaction=false},true).targetNoFaction,"missing legacy key retains historical default");
+    }
+
+    private static void PsychicShockLegacySave(RuntimeFixture _)
+    {
+        foreach(bool legacy in new[]{true,false})
+        {
+            var config=new TM_Autocast {type=AutocastType.OnTarget,magicUser=true,drafted=true,targetType="Pawn",AIUsable=true,targetEnemy=true,targetNeutral=false,targetNoFaction=true};
+            var power=Power(Ability("TM_PsychicShock")); power.autocasting=RoundTrip(config,legacy);
+            SpellSanitizer.Sanitize(power);
+            Check.Equal(legacy?AutocastType.OnSelf:AutocastType.OnTarget,power.autocasting.type,"legacy missing key repaired, explicit custom true preserved");
+            config.maxRange=17;power.autocasting=RoundTrip(config,legacy);SpellSanitizer.Sanitize(power);
+            Check.Equal(17f,power.autocasting.maxRange,"custom saved range preserved");
+            Check.Equal(AutocastType.OnTarget,power.autocasting.type,"custom saved targeting preserved");
+        }
+    }
+
+    private static void PsychicShockLegacyDefaultOnly(RuntimeFixture _)
+    {
+        var power=Power(Ability("TM_PsychicShock"));power.autocast=true;power.ticksUntilNextCast=123;
+        var legacy=new TM_Autocast {type=AutocastType.OnTarget,magicUser=true,drafted=true,undrafted=false,targetType="Pawn",AIUsable=true,targetEnemy=true,targetNeutral=false,targetFriendly=false,targetNoFaction=false,includeSelf=false};
+        power.autocasting=legacy;SpellSanitizer.Sanitize(power);
+        Check.Equal(AutocastType.OnSelf,power.autocasting.type,"exact old violent fallback repaired");
+        Check.Equal(true,power.learned&&power.autocast,"learned/enabled retained");Check.Equal(123,power.ticksUntilNextCast,"timing retained");
+        var repaired=power.autocasting;SpellSanitizer.Sanitize(power);Check.Same(repaired,power.autocasting,"idempotent");
+        legacy.maxRange=17;power.autocasting=legacy;SpellSanitizer.Sanitize(power);Check.Same(legacy,power.autocasting,"custom range retained");
+    }
+
+    private static void LullabyLegacyDefaultOnly(RuntimeFixture _)
+    {
+        foreach(var suffix in new[]{"","_I","_II","_III"})
+        {
+            var power=Power(Ability("TM_Lullaby"+suffix));power.autocast=true;power.ticksUntilNextCast=123;
+            var legacy=new TM_Autocast {type=AutocastType.OnSelf,magicUser=true,drafted=true,undrafted=true,targetType="Pawn"};
+            power.autocasting=legacy;SpellSanitizer.Sanitize(power);
+            Check.Equal(AutocastType.OnNearby,power.autocasting.type,"old fallback repaired on load");
+            Check.Equal(true,power.learned&&power.autocast,"player enable and knowledge retained");
+            Check.Equal(123,power.ticksUntilNextCast,"timing retained");
+            var repaired=power.autocasting;SpellSanitizer.Sanitize(power);Check.Same(repaired,power.autocasting,"repair idempotent");
+            legacy.maxRange=17;power.autocasting=legacy;SpellSanitizer.Sanitize(power);
+            Check.Same(legacy,power.autocasting,"custom range config retained");
+        }
+        var other=Power(Ability("TM_UnrelatedNonViolent"));
+        var config=new TM_Autocast {type=AutocastType.OnSelf,magicUser=true,drafted=true,undrafted=true,targetType="Pawn"};
+        other.autocasting=config;SpellSanitizer.Sanitize(other);Check.Same(config,other.autocasting,"other spells retained");
+    }
 
     private static TMAbilityDef Ability(string name)
     {

@@ -17,11 +17,14 @@ namespace TorannMagic.Resources
             if (richAsteroid)
             {
                 if (map.ParentHolder is SpaceMapParent parent && parent.def?.defName == "TM_MagicyteAsteroid")
-                    GenerateVeins(map, Rand.RangeInclusive(3, 5));
+                    GenerateVeins(map, RequestedVeinCount(true));
             }
             else if (map.Tile.Valid && map.Tile.Layer.IsRootSurface)
-                GenerateVeins(map, Rand.RangeInclusive(0, 2));
+                GenerateVeins(map, RequestedVeinCount(false));
         }
+
+        // Double the old seeded budget without changing deposit size or the zero-vein chance.
+        internal static int RequestedVeinCount(bool rich) => Rand.RangeInclusive(rich ? 3 : 0, rich ? 5 : 2) * 2;
 
         internal static bool EligibleRock(ThingDef def)
         {

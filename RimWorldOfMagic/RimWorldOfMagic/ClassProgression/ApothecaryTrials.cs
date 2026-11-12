@@ -72,22 +72,29 @@ namespace TorannMagic.ClassProgression
     [HarmonyPatch(typeof(TendUtility),nameof(TendUtility.DoTend),new[]{typeof(Pawn),typeof(Pawn),typeof(Medicine)})]
     internal static class ApothecaryWoundTrial
     {
-        private static void Prefix(Pawn doctor,Pawn patient,out List<Hediff> __state)
+        private sealed class TreatmentReceipt
+        {
+            public Pawn Owner;
+            public List<Hediff> Wounds = new();
+        }
+        private static void Prefix(Pawn doctor,Pawn patient,out TreatmentReceipt __state)
         {
             __state=null;
-            var path=ApothecaryMartialPath.Path(doctor);
+            var owner=ApothecaryMartialPath.Owner(doctor);
+            var path=ApothecaryMartialPath.Path(owner);
             if (path==null || path.Stage==InitiationStage.Foundation || path.Stage==InitiationStage.Ascended ||
                 doctor?.Spawned!=true || doctor==patient || patient?.Spawned!=true || patient.Dead || patient.IsPrisoner ||
                 patient.Faction==null || patient.Faction!=doctor.Faction || patient.Map!=doctor.Map ||
                 doctor.jobs?.curDriver is not JobDriver_TendPatient || doctor.CurJob.targetA.Thing!=patient) return;
             foreach(var wound in patient.health.hediffSet.hediffs)
-                if(ApothecaryEpisodes.Wound(wound) && wound.TendableNow()) (__state??=new()).Add(wound);
+                if(ApothecaryEpisodes.Wound(wound) && wound.TendableNow())
+                    (__state??=new TreatmentReceipt{Owner=owner}).Wounds.Add(wound);
         }
-        private static void Postfix(Pawn doctor,List<Hediff> __state)
+        private static void Postfix(TreatmentReceipt __state)
         {
             if(__state==null) return;
-            foreach(var wound in __state)
-                if(!wound.TendableNow()) { ApothecaryMartialPath.Treatment(doctor,wound.loadID,false);break; }
+            foreach(var wound in __state.Wounds)
+                if(!wound.TendableNow()) { ApothecaryMartialPath.Treatment(__state.Owner,wound.loadID,false);break; }
         }
     }
 

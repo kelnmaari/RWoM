@@ -31,8 +31,8 @@ namespace TorannMagic.TMDefs
         private static readonly HashSet<string> SelfBuff = new HashSet<string>
         {
             "TM_Shield", "TM_ManaShield", "TM_Blur", "TM_HeatShield", "TM_Stoneskin", "TM_Overdrive",
-            "TM_BlankMind", "TM_BattleHymn", "TM_BloodShield", "TM_BloodGift", "TM_EnchantedAura",
-            "TM_EnchantedBody", "TM_Invisibility", "TM_Refraction", "TM_TechnoShield", "TM_TechnoWeapon",
+            "TM_BlankMind", "TM_BattleHymn", "TM_BloodGift", "TM_EnchantedAura",
+            "TM_EnchantedBody", "TM_Invisibility", "TM_TechnoShield", "TM_TechnoWeapon",
             "TM_TechnoBit", "TM_ChargeBattery", "TM_NanoStimulant", "TM_ChaosTradition", "TM_AMP",
             "TM_Prediction", "TM_BardTraining", "TM_BowTraining", "TM_BladeArt", "TM_BladeFocus",
             "TM_FightersFocus", "TM_Fortitude", "TM_ThickSkin", "TM_CQC", "TM_BurningFury",
@@ -89,7 +89,11 @@ namespace TorannMagic.TMDefs
         // Saved AC settings cannot override this admission rule.
         private static readonly HashSet<string> NoAutocast = new HashSet<string>
         {
-            "TM_Summon", "TM_Meteor", "TM_OrbitalStrike",
+            "TM_Summon", "TM_Meteor", "TM_OrbitalStrike", "TM_SpiritOfLight",
+            // Placement requires a player-chosen cell; generic self/enemy targets cannot define it.
+            "TM_PoisonTrap", "TM_RangerSafeTrail",
+            // The wall requires two player-chosen endpoints.
+            "TM_Refraction",
             "TM_Branding", "TM_SiphonBrand", "TM_FitnessBrand", "TM_EmotionBrand",
             "TM_VitalityBrand", "TM_ProtectionBrand", "TM_AwarenessBrand", "TM_DispelBranding"
         };
@@ -111,7 +115,7 @@ namespace TorannMagic.TMDefs
             "TM_GearRepair", "TM_HeatShield", "TM_HeavyBlow", "TM_InnerHealing", "TM_Invisibility",
             "TM_MageLight", "TM_ManaShield", "TM_Prediction", "TM_ReverseTime", "TM_SniperFocus",
             "TM_SoulBond", "TM_Sprint", "TM_Stoneskin", "TM_StrongBack", "TM_ThickSkin",
-            "TM_SuppressiveAura", "TM_Nightshade"
+            "TM_SuppressiveAura", "TM_Nightshade", "TM_SpiritOfLight"
         };
 
         public static bool IsManualOnly(TMAbilityDef def)
@@ -123,6 +127,11 @@ namespace TorannMagic.TMDefs
         {
             return def != null && MaintainedNoAutocast.Contains(BaseName(def.defName));
         }
+
+        // Maintained powers use recasting as an off switch, not an automatic
+        // repeat command. Their gizmos must not offer an ineffective checkbox.
+        public static bool CanConfigureAutocast(TMAbilityDef def)
+            => def != null && !IsManualOnly(def) && !NeverAutocast(def);
 
         public static bool AllowsContext(TMAbilityDef def, AbilityContext context)
         {
@@ -177,7 +186,44 @@ namespace TorannMagic.TMDefs
                     magicUser = !mightUser
                 };
             }
-            if (HealAllies.Contains(baseName))
+            if (baseName == "TM_BloodShield")
+            {
+                ac.type = AutocastType.OnNearby;
+                ac.drafted = true;
+                ac.undrafted = false;
+                ac.AIUsable = true;
+                ac.targetFriendly = true;
+                ac.targetNeutral = false;
+                ac.targetEnemy = false;
+                ac.targetNoFaction = false;
+                ac.includeSelf = false;
+                ac.maxRange = 30f;
+                ac.advancedConditionDefs = new List<string> { "TM_BelowMaxHealth" };
+            }
+            else if (baseName == "TM_PsychicShock")
+            {
+                ac.type = AutocastType.OnSelf;
+                ac.drafted = true;
+                ac.undrafted = false;
+                ac.AIUsable = true;
+                ac.includeSelf = true;
+                ac.targetNeutral = false;
+                ac.targetNoFaction = false;
+            }
+            else if (baseName == "TM_Lullaby")
+            {
+                ac.type = AutocastType.OnNearby;
+                ac.drafted = true;
+                ac.undrafted = false;
+                ac.AIUsable = true;
+                ac.targetEnemy = true;
+                ac.targetNeutral = false;
+                ac.targetFriendly = false;
+                ac.targetNoFaction = false;
+                ac.requiresLoS = true;
+                ac.maxRange = def.MainVerb.range;
+            }
+            else if (HealAllies.Contains(baseName))
             {
                 ac.type = AutocastType.OnNearby;
                 ac.drafted = true;

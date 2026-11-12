@@ -24,6 +24,7 @@ namespace TorannMagic.TMDefs
         public bool targetNeutral = true;
         public bool targetEnemy = false;
         public bool targetNoFaction = true;
+        internal bool legacyMissingNoFaction;
         public bool includeSelf = false;
         public bool requiresLoS = true;
         public bool AIUsable = false;
@@ -213,6 +214,8 @@ namespace TorannMagic.TMDefs
 
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+                legacyMissingNoFaction = Scribe.loader.curXmlParent["targetNoFaction"] == null;
             Scribe_Values.Look<bool>(ref this.mightUser, "mightUser", false);
             Scribe_Values.Look<bool>(ref this.magicUser, "magicUser", false);
             Scribe_Values.Look<bool>(ref this.drafted, "drafted", false);
@@ -223,6 +226,8 @@ namespace TorannMagic.TMDefs
             Scribe_Values.Look<bool>(ref this.targetFriendly, "targetFriendly", false);
             Scribe_Values.Look<bool>(ref this.targetNeutral, "targetNeutral", false);
             Scribe_Values.Look<bool>(ref this.targetEnemy, "targetEnemy", false);
+            // Always write the key to distinguish explicit settings from old saves.
+            Scribe_Values.Look<bool>(ref this.targetNoFaction, "targetNoFaction", true, forceSave: true);
             Scribe_Values.Look<bool>(ref this.includeSelf, "includeSelf", false);
             Scribe_Values.Look<bool>(ref this.requiresLoS, "requiresLoS", false);
             Scribe_Values.Look<bool>(ref this.AIUsable, "AIUsable", false);

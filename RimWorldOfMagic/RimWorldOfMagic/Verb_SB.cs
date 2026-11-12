@@ -18,6 +18,10 @@ namespace TorannMagic
             }
             if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
             {
+                // Blood Moon's overhead carrier cannot reach through thick rock.
+                // Reject before the ordinary or projected cast can spend blood.
+                if (verbProps.defaultProjectile?.thingClass == typeof(Projectile_BloodMoon) &&
+                    CasterPawn.Map.roofGrid.RoofAt(targ.Cell)?.isThickRoof == true) return false;
                 if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
                 {
                     ShootLine shootLine;

@@ -47,7 +47,7 @@
       <li>OrbitalTech</li>
     </researchPrerequisites>
     <comps>
-      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Service</state><diameter>0.81</diameter><north>(0.5,0.275)</north><east>(0.367,0.29)</east><south>(0.49,0.275)</south><west>(0.63,0.29)</west></li>
+      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Service</state><diameter>0.81</diameter><north>(0.498,0.2747)</north><east>(0.7125,0.4226)</east><south>(0.504,0.6228)</south><west>(0.2819,0.4127)</west></li>
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>50</fuelCapacity>
         <initialFuelPercent>0</initialFuelPercent>

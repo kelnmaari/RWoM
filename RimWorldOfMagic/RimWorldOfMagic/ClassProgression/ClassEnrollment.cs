@@ -142,6 +142,10 @@ namespace TorannMagic.ClassProgression
             TM_PawnTracker.ResolveComps(pawn);
             TM_LegacyRecovery.Repair(pawn);
             ClassIdentity.Component(pawn).SynchronizeHealthDisplay();
+            // The route is the gene authority for mana/stamina: sync after the
+            // state, traits and comps are all in place (the trait-gain hook
+            // fires mid-setup, before the vocation is queryable everywhere).
+            TM_ClassGenes.SyncClassGenes(pawn);
             return true;
         }
 

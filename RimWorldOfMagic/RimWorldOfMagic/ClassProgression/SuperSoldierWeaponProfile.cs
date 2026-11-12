@@ -10,8 +10,8 @@ using Verse;
 
 namespace TorannMagic.ClassProgression
 {
-    // New progression keeps the real equipment, including its comps, stuff and save identity.
-    // Historical Spec_Base copies retain their old restoration path; never multiply them twice.
+    // Specialization modifies the real equipment, including in Classic. Legacy
+    // proxies migrate back to their originals; never share components or apply twice.
     internal static class SuperSoldierWeaponProfile
     {
         private sealed class VerbState
@@ -29,16 +29,20 @@ namespace TorannMagic.ClassProgression
             if(weapon?.def==null || weapon.Destroyed || weapon.def.defName?.Contains("Spec_Base")==true ||
                weapon.ParentHolder is not Pawn_EquipmentTracker tracker || tracker.Primary!=weapon || !weapon.def.IsRangedWeapon) return false;
             var body=tracker.pawn;
-            var owner=SuperSoldierMartialPath.Owner(body);
+            var owner=HasLegacySchool(body)?body:SuperSoldierMartialPath.Owner(body);
             var path=SuperSoldierMartialPath.Path(owner);
             school=SuperSoldierMartialPath.Existing(path)?.School;
             var comp=owner?.GetCompAbilityUserMight();
-            if(school==null || comp==null || !Matches(weapon.def,school)) return false;
+            if(comp==null) return false;
             // The owner can resolve to a soul or another pawn whose comp never
             // initialized might data; this runs inside vanilla gizmo/verb/stat
             // paths, so a stale mid-save state must degrade to "no profile".
             var data=comp.MightData;
             if(data==null) return false;
+            if(path==null && HasLegacySchool(owner))
+                school=data.MightPowersSS?.FirstOrDefault(p=>p?.learned==true &&
+                    SuperSoldierMartialPath.Schools.Contains(p.abilityDef?.defName) && Matches(weapon.def,p.abilityDef.defName))?.abilityDef.defName;
+            if(school==null || !Matches(weapon.def,school)) return false;
             string selectedSchool=school;
             var power=data.MightPowersSS?.FirstOrDefault(p=>p?.abilityDef?.defName==selectedSchool);
             if(power?.learned!=true) return false;
@@ -61,13 +65,16 @@ namespace TorannMagic.ClassProgression
         private static bool Listed(string weapon,string category) =>
             DefDatabase<WeaponCategoryList>.GetNamedSilentFail(category)?.weaponDefNames?.Any(name=>name==weapon || name=="*")==true;
         internal static bool HasWeapon(Pawn body) => TryGet(body?.equipment?.Primary,out _,out _);
+        private static bool HasLegacySchool(Pawn pawn) => pawn?.story?.traits?.HasTrait(TorannMagicDefOf.TM_SuperSoldier)==true ||
+            pawn?.GetCompAbilityUserMight()?.customClass?.classFighterAbilities?.Any(a=>a!=null && SuperSoldierMartialPath.Schools.Contains(a.defName))==true;
         internal static bool UsesOriginalEquipment(Pawn body)
         {
+            if(HasLegacySchool(body)) return true;
             var owner=SuperSoldierMartialPath.Owner(body);
             // Equipment custody survives depletion. This selects migration only;
             // TryGet still requires an active source before applying any bonuses.
             if(owner==null && SpiritRebirthState.TryGetPossessingSpirit(body,out var retained)) owner=retained;
-            if(SuperSoldierMartialPath.Path(owner)==null) return false;
+            if(SuperSoldierMartialPath.Path(owner)==null && !HasLegacySchool(owner)) return false;
             return owner==body || body?.GetCompAbilityUserMight()?.customClass==null;
         }
         internal static bool ReadyWeapon(Pawn body) => HasWeapon(body) || (body?.GetCompAbilityUserMight()?.specWpnRegNum??-1)>=0;

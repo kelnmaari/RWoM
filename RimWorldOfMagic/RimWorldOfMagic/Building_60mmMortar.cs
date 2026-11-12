@@ -47,8 +47,8 @@ namespace TorannMagic
 
         internal bool CaptureTraining(Pawn body, Pawn soul)
         {
-            if (initialized || body == null || soul == null || body == soul ||
-                ClassProgression.SuperSoldierMartialPath.Owner(body) != soul) return false;
+            if (initialized || body == null || soul?.GetCompAbilityUserMight() == null ||
+                (body != soul && ClassProgression.SuperSoldierMartialPath.Owner(body) != soul)) return false;
             InitializeTraining(soul);
             trainingBody = body;
             trainingSoul = soul;
@@ -57,7 +57,7 @@ namespace TorannMagic
         }
 
         internal bool CanOperate(Pawn actor) => !hostedTraining || actor == trainingBody && trainingSoul != null &&
-            ClassProgression.SuperSoldierMartialPath.Owner(actor) == trainingSoul;
+            (actor == trainingSoul || ClassProgression.SuperSoldierMartialPath.Owner(actor) == trainingSoul);
 
         private void InitializeTraining(Pawn source)
         {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_CommanderWorkCrew.label>Equipe de trabalho</TM_CommanderWorkCrew.label>
-  <TM_CommanderWorkCrew.description>Até três aliados que aceitem trabalham 10/15/20% mais rápido durante 10 segundos. Custo 20%, recarga 45 segundos.</TM_CommanderWorkCrew.description>
+  <TM_CommanderWorkCrew.description>Até três aliados que aceitem trabalham 10/15/20% mais rápido durante 30 segundos. Custo 20%, recarga 45 segundos.</TM_CommanderWorkCrew.description>
   <TM_CommanderRally.label>Ponto de reunião</TM_CommanderRally.label>
   <TM_CommanderRally.description>Alcance 12. Até 2/3/4 aliados num raio de três células recebem 15 de proteção por 8 segundos. Custo 25%, recarga 40 segundos.</TM_CommanderRally.description>
   <TM_CommanderOperationEvac.label>Todos para casa: evacuação</TM_CommanderOperationEvac.label>

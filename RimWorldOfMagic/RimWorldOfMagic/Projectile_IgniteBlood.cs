@@ -155,7 +155,7 @@ namespace TorannMagic
                 this.BF.Add(new BloodFire(base.Position, 0));
             }
 
-            if(this.age > 0 && Find.TickManager.TicksGame % this.spreadRate == 0)
+            if(this.age > 0 && this.age % this.spreadRate == 0)
             {
                 BurnBloodAtCell();
                 FindNearbyBloodCells();
@@ -250,7 +250,15 @@ namespace TorannMagic
             {
                 age++;
             }
-            base.Tick();            
+            base.Tick();
+            if (initialized && !Destroyed) Impact(null);
+        }
+
+        protected override void TickInterval(int delta)
+        {
+            // Once active, the saved age drives every pulse. Native 15-tick
+            // impacts can miss the spread interval or replay a pulse.
+            if (!initialized) base.TickInterval(delta);
         }
 
     }	

@@ -17,6 +17,44 @@ internal static class AutocastCombatTests
     }
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("AutocastCombat.PsychicShockSelectsSelf", f =>
+        {
+            var def=f.AddAbility("TM_PsychicShock");def.MainVerb.isViolent=true;def.MainVerb.range=0;def.MainVerb.AbilityTargetCategory=AbilityTargetCategory.TargetSelf;
+            var config=TorannMagic.TMDefs.TM_AutocastDefaults.For(def,false);
+            Check.Equal(TorannMagic.TMDefs.AutocastType.OnSelf,config.type,"zero-range wave starts at its caster");
+            Check.Equal(true,config.drafted&&!config.undrafted&&config.AIUsable,"combat-only default retained");
+        });
+        yield return new("AutocastCombat.PsychicShockNeedsReachableHostile", f => World(f,w =>
+        {
+            w.Def.defName="TM_PsychicShock";w.Def.MainVerb.AbilityTargetCategory=AbilityTargetCategory.TargetSelf;
+            Check.Equal(false,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Caster),"enemy eight cells away is outside initial base wave");
+            Set(w.Enemy,"positionInt",new IntVec3(10,0,4));
+            Check.Equal(true,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Caster),"base wave reaches six-cell hostile");
+            Check.Equal(false,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Enemy),"custom enemy target cannot relocate self wave");
+            Set(w.Enemy,"mapIndexOrState",(sbyte)-1);
+            Check.Equal(false,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Caster),"no live local hostile means no paid automatic pulse");
+        }));
+        yield return new("AutocastCombat.LullabyDefaultsSelectEnemies", f =>
+        {
+            foreach(var suffix in new[]{"","_I","_II","_III"})
+            {
+                var def=f.AddAbility("TM_Lullaby"+suffix);def.MainVerb.isViolent=false;
+                var config=TorannMagic.TMDefs.TM_AutocastDefaults.For(def,false);
+                Check.Equal(TorannMagic.TMDefs.AutocastType.OnNearby,config.type,"Lullaby searches enemy targets");
+                Check.Equal(true,config.targetEnemy,"enemy selection");
+                Check.Equal(false,config.targetFriendly||config.includeSelf||config.undrafted,"no peaceful self or allied cast");
+            }
+        });
+        yield return new("AutocastCombat.LullabyRejectsUnsafeSavedTargets", f => World(f,w =>
+        {
+            w.Def.defName="TM_Lullaby";
+            w.Def.MainVerb.TargetAoEProperties=new(){range=4};
+            Check.Equal(false,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Caster),"saved self config cannot harm caster");
+            Check.Equal(false,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Ally),"ally rejected");
+            Check.Equal(true,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Enemy),"isolated enemy admitted");
+            Set(w.Ally,"positionInt",new IntVec3(10,0,4));
+            Check.Equal(false,TM_AutocastCombat.UsefulTarget(w.Caster,w.Def,w.Enemy),"ally inside spell radius prevents cast");
+        }));
         yield return new("AutocastCombat.PeacefulCaravanJobCannotAdmitNPC", f => World(f, w =>
         {
             w.Job(new JobDef { defName = "TraderCaravanWander" });

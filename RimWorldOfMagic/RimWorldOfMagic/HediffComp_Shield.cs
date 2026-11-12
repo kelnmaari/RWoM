@@ -232,6 +232,9 @@ namespace TorannMagic
         {
             base.CompExposeData();
             Scribe_Values.Look<float>(ref this.energy, "energy", 0f, false);
+            // Old saves already contain the remaining timer. Only a new shield
+            // saved before its first tick should initialize after loading.
+            Scribe_Values.Look(ref initializing, "TM_shieldInitializing", false, true);
         }
     }
 }

@@ -13,14 +13,15 @@ namespace TorannMagic
         // Native DoEffect is the completed reading job's payment boundary.
         private bool TryCompleteEnrolledSharedScroll(Pawn user, CompAbilityUserMagic comp)
         {
-            if (comp.customClass != null || !ClassProgression.ClassIdentity.TryGetState(user, out _)) return false;
+            if (comp.customClass != null || (!ClassProgression.ClassIdentity.TryGetState(user, out _)
+                && user.story?.traits?.HasTrait(TorannMagicDefOf.ChaosMage) != true)) return false;
             var owner = ClassProgression.ClassSpellAccess.SharedScrollOwner(comp.MagicData, parent.def);
             if (owner == null) return false;
             if (!ClassProgression.ClassSpellAccess.CanLearnFromScroll(user, owner, parent.def)) return false;
             if (!sharedLearning.Add(owner)) return true;
             try
             {
-                if (owner.learned) return true;
+                if (owner.learned && !TM_ChaosProgression.ActivePowers(comp).Contains(owner)) return true;
                 bool flagOwned = parent.def.defName == "SpellOf_Rain" ? comp.spell_Rain
                     : parent.def.defName == "SpellOf_Blink" ? comp.spell_Blink
                     : parent.def.defName == "SpellOf_Teleport" ? comp.spell_Teleport
@@ -58,7 +59,12 @@ namespace TorannMagic
                     case "SpellOf_Heal": comp.spell_Heal = true; break;
                     case "SpellOf_SummonMinion": comp.spell_SummonMinion = true; break;
                 }
-                ClassProgression.ClassSpellAccess.RestoreLearned(comp);
+                ClassProgression.ChaosDiscipline.Path(user)?.Chaos?.RemoveBorrowed(ClassProgression.ChaosDiscipline.Id(owner));
+                if (!ClassProgression.ClassSpellAccess.RestoreLearned(comp))
+                {
+                    TM_ChaosProgression.RestorePower(comp, owner);
+                    GrimoireKnowledge.SyncEntry(user, owner.abilityDef, owner.level, true);
+                }
                 return true;
             }
             finally { sharedLearning.Remove(owner); }
@@ -203,6 +209,35 @@ namespace TorannMagic
             finally { sharedLearning.Remove(owner); }
         }
 
+        private bool CompleteCustomScroll(Pawn user, CompAbilityUserMagic comp, MagicPower owner, TMAbilityDef ability)
+        {
+            if (!sharedLearning.Add(owner)) return true;
+            try
+            {
+                if (owner.learned || parent.Destroyed || parent.stackCount < 1 || !parent.def.destroyable) return false;
+                var holder = parent.holdingOwner;
+                var payment = parent.SplitOff(1);
+                if (payment == null) return false;
+                try { payment.Destroy(DestroyMode.Vanish); }
+                catch
+                {
+                    if (!payment.Destroyed) { RestoreUnpaidScroll(user, payment, holder); throw; }
+                }
+                if (!payment.Destroyed) { RestoreUnpaidScroll(user, payment, holder); return false; }
+                // Commit both persisted receipts before any runtime callbacks.
+                owner.learned = true;
+                GrimoireKnowledge.SyncEntry(user, owner.abilityDef, owner.level, true);
+                if (ability.shouldInitialize)
+                {
+                    comp.RemovePawnAbility(ability);
+                    comp.AddPawnAbility(ability);
+                }
+                comp.InitializeSpell();
+                return true;
+            }
+            finally { sharedLearning.Remove(owner); }
+        }
+
         public override void DoEffect(Pawn user)
         {
             CompAbilityUserMagic comp = user.GetCompAbilityUserMagic();
@@ -275,30 +310,14 @@ namespace TorannMagic
                         {                            
                             if (!TM_Data.RestrictedAbilities.Contains(parent.def) && !comp.MagicData.AllMagicPowers[i].learned && hasRequiredTrait)
                             {                                
-                                itemUsed = true;
-                                comp.MagicData.AllMagicPowers[i].learned = true;
-                                if(ad.shouldInitialize)
-                                {
-                                    comp.RemovePawnAbility(ad);
-                                    comp.AddPawnAbility(ad);
-                                }
-                                comp.InitializeSpell();
-                                this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                                itemUsed = CompleteCustomScroll(user, comp, comp.MagicData.AllMagicPowers[i], ad);
                                 break;
                             }
                             else if ((TM_Data.RestrictedAbilities.Contains(parent.def) || hasRequiredTrait) && !comp.MagicData.AllMagicPowers[i].learned)
                             {                                
                                 if (comp.customClass.learnableSpells.Contains(parent.def))
                                 {
-                                    itemUsed = true;
-                                    comp.MagicData.AllMagicPowers[i].learned = true;
-                                    if(ad.shouldInitialize)
-                                    {
-                                        comp.RemovePawnAbility(ad);
-                                        comp.AddPawnAbility(ad);
-                                    }
-                                    comp.InitializeSpell();
-                                    this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                                    itemUsed = CompleteCustomScroll(user, comp, comp.MagicData.AllMagicPowers[i], ad);
                                     break;
                                 }
                                 else

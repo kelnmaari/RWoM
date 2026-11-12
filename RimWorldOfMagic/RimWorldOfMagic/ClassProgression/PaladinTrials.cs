@@ -45,7 +45,9 @@ namespace TorannMagic.ClassProgression
         static float InjurySeverity(Pawn target) => target.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h => h.Severity);
         public static Snapshot Capture(Pawn caster, Pawn target, PawnAbility ability)
         {
-            var path = ability?.Pawn == caster && Ally(caster, target) ? Owned(ability, TorannMagicDefOf.TM_Heal) : null;
+            var owner = SpiritRebirthCasting.SkillOwner(caster, ability);
+            var path = owner != null && owner == ability?.Pawn && target != owner && Ally(caster, target)
+                ? Owned(ability, TorannMagicDefOf.TM_Heal, caster) : null;
             if (path == null) return null;
             float severity = InjurySeverity(target);
             return severity >= 8 && !float.IsInfinity(severity) ? new Snapshot { caster = caster, target = target, ability = ability, path = path, severity = severity } : null;
@@ -54,7 +56,9 @@ namespace TorannMagic.ClassProgression
         {
             if (snapshot == null || snapshot.used) return false;
             snapshot.used = true;
-            if (!success || !Ally(snapshot.caster, snapshot.target) || Owned(snapshot.ability, TorannMagicDefOf.TM_Heal) != snapshot.path) return false;
+            if (!success || SpiritRebirthCasting.SkillOwner(snapshot.caster, snapshot.ability) != snapshot.ability.Pawn
+                || snapshot.target == snapshot.ability.Pawn || !Ally(snapshot.caster, snapshot.target)
+                || Owned(snapshot.ability, TorannMagicDefOf.TM_Heal, snapshot.caster) != snapshot.path) return false;
             float after = InjurySeverity(snapshot.target);
             return !float.IsNaN(after) && !float.IsInfinity(after) && snapshot.severity - after >= 8
                 && snapshot.path.RecordCompletedTrial(FoundationTrialId);

@@ -25,7 +25,7 @@ namespace TorannMagic.ClassProgression
 
         public static float StatOffset(Pawn pawn, StatDef stat)
             => SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn) ? 0f
-                : RangerFoundation.Offset(pawn,stat) + BladeFoundation.Offset(pawn,stat) + SniperFoundation.Offset(pawn,stat) + Offset(Demon(pawn), stat) + Offset(Priest(pawn), stat) + Offset(Necromancer(pawn), stat) + Offset(Lich(pawn), stat) + Offset(Fire(pawn), stat) + Offset(Ice(pawn), stat) + Offset(Lightning(pawn), stat) + Offset(Arcanist(pawn), stat) + Offset(Paladin(pawn), stat) + Offset(Summoner(pawn), stat) + Offset(Druid(pawn), stat) + Offset(Technomancer(pawn), stat) + Offset(Geomancer(pawn), stat) + Offset(BloodMage(pawn), stat) + Offset(Enchanter(pawn), stat) + Offset(Chronomancer(pawn), stat) + Offset(Brightmage(pawn), stat) + Offset(Golemancer(pawn), stat) + Offset(Empath(pawn), stat) + Offset(Shaman(pawn), stat) + (Bard(pawn)?.DataAtDegree(BardDegree(pawn))?.statOffsets?.Where(x => x.stat == stat).Sum(x => x.value) ?? 0f);
+                : RangerFoundation.Offset(pawn,stat) + BladeFoundation.Offset(pawn,stat) + SniperFoundation.Offset(pawn,stat) + Offset(Demon(pawn), stat) + Offset(Priest(pawn), stat) + Offset(Necromancer(pawn), stat) + Offset(Lich(pawn), stat) + Offset(Fire(pawn), stat) + Offset(Ice(pawn), stat) + Offset(Lightning(pawn), stat) + Offset(Arcanist(pawn), stat) + Offset(Paladin(pawn), stat) + Offset(Summoner(pawn), stat) + Offset(Druid(pawn), stat) + Offset(Technomancer(pawn), stat) + Offset(Geomancer(pawn), stat) + Offset(BloodMage(pawn), stat) + Offset(Enchanter(pawn), stat) + Offset(Chronomancer(pawn), stat) + Offset(Brightmage(pawn), stat) + Offset(Chaos(pawn), stat) + Offset(Golemancer(pawn), stat) + Offset(Empath(pawn), stat) + Offset(Shaman(pawn), stat) + (Bard(pawn)?.DataAtDegree(BardDegree(pawn))?.statOffsets?.Where(x => x.stat == stat).Sum(x => x.value) ?? 0f);
 
         private static TraitDef Fire(Pawn pawn)
         {
@@ -156,6 +156,17 @@ namespace TorannMagic.ClassProgression
             if (path?.Domain != DisciplineDomain.Magic || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended
                 || profile?.domain != DisciplineDomain.Magic || profile.legacyTrait != TorannMagicDefOf.Chronomancer
                 || pawn.story?.traits?.allTraits.Any(t => t.def == TorannMagicDefOf.Chronomancer) == true) return null;
+            return profile.legacyTrait;
+        }
+
+        private static TraitDef Chaos(Pawn pawn)
+        {
+            if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0) return null;
+            var path = state.Find("rwom.chaos");
+            var profile = ClassIdentity.Profile("rwom.chaos");
+            if (path?.Domain != DisciplineDomain.Magic || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended
+                || profile?.domain != DisciplineDomain.Magic || profile.legacyTrait != TorannMagicDefOf.ChaosMage
+                || pawn.story?.traits?.allTraits.Any(t => t.def == TorannMagicDefOf.ChaosMage) == true) return null;
             return profile.legacyTrait;
         }
 

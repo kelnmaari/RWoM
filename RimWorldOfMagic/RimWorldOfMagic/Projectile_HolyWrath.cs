@@ -96,6 +96,12 @@ namespace TorannMagic
                 }
             }
 
+        }
+
+        private void StrikeDueSmites()
+        {
+            var map = Map;
+            if (!initialized || Destroyed || map == null) return;
             for (int j = 0; j < smitePos.Count; j++)
             {
                 if (wrathAge[j] == this.timeToSmite/strikeNum)
@@ -224,6 +230,9 @@ namespace TorannMagic
             {
                 this.wrathAge[i]++;
             }
+            // Schedules advance every tick, not only at periodic impacts.
+            // Advancing before dispatch also avoids replaying a saved strike.
+            StrikeDueSmites();
         }
 
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)

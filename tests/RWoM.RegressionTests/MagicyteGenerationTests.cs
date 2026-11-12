@@ -16,9 +16,25 @@ internal static class MagicyteGenerationTests
         yield return new("Magicyte.Generation.NativeOreInheritance", Ore);
         yield return new("Magicyte.Generation.NativePatchAndOptionalAsteroid", Asteroid);
         yield return new("Magicyte.Generation.BoundedSeparatedVeins", Veins);
+        yield return new("Magicyte.Generation.DoubledSeededBudgets", DoubledBudgets);
         yield return new("Magicyte.Generation.SevenLanguages", Locales);
         yield return new("Magicyte.Generation.AsteroidNativeBoundaryAndNoRetrofit", Boundary);
         yield return new("Magicyte.Generation.NativeMapSelectionAndPlacement", Placement);
+    }
+    static void DoubledBudgets(RuntimeFixture f)
+    {
+        var method=typeof(GenStep_MagicyteVeins).GetMethod("RequestedVeinCount",BindingFlags.Static|BindingFlags.NonPublic)!;
+        foreach(bool rich in new[]{false,true})
+        for(int seed=0;seed<100;seed++)
+        {
+            int previous;
+            Rand.PushState(seed);
+            try { previous=rich?Rand.RangeInclusive(3,5):Rand.RangeInclusive(0,2); }
+            finally { Rand.PopState(); }
+            Rand.PushState(seed);
+            try { Check.Equal(previous*2,(int)method.Invoke(null,[rich])!,"exact doubled budget for the same seed; rich="+rich); }
+            finally { Rand.PopState(); }
+        }
     }
     static XmlDocument Read(string path) { var d = new XmlDocument(); d.Load(path); return d; }
     static string Game => Path.GetDirectoryName(typeof(Pawn).Assembly.Location)!;
@@ -108,7 +124,7 @@ internal static class MagicyteGenerationTests
                     step.Generate(map,default);
                     Check.Equal(i,veinCalls,"terrain pass never adds early magicyte");
                     lateStep.Generate(map,default);
-                    Check.Equal(true,requestedVeins>=3&&requestedVeins<=5,"rich asteroid caps at five veins");
+                    Check.Equal(true,requestedVeins>=6&&requestedVeins<=10&&requestedVeins%2==0,"rich asteroid requests twice the previous 3..5 veins");
                     Check.Equal(original,parent.preciousResource,"location resource identity restored");
                 }
             }
@@ -147,10 +163,76 @@ internal static class MagicyteGenerationTests
             Check.Equal(3,building.mineableScatterLumpSizeRange.min,"minimum deposit");
             Check.Equal(8,building.mineableScatterLumpSizeRange.max,"maximum deposit");
             Check.Equal("RawMagicyte",resolved.SelectSingleNode("building/mineableThing")!.InnerText,"resource reference");
-            Check.Equal("None",resolved.SelectSingleNode("graphicData/linkType")!.InnerText,"not a rock atlas");
-            Check.Equal(null,resolved.SelectSingleNode("graphicData/linkFlags"),"no inherited atlas flags");
+            var graphic=DirectXmlToObject.ObjectFromXml<GraphicData>(resolved.SelectSingleNode("graphicData")!,false);
+            Check.Equal(LinkDrawerType.CornerFiller,graphic.linkType,"native corner filler joins mixed stone and ore boundaries");
+            Check.Equal(LinkFlags.Rock|LinkFlags.MapEdge,graphic.linkFlags,"same native rock network, including map boundaries");
+            Check.Equal("Things/Building/Linked/RockFlecked_Atlas",graphic.texPath,"native ore atlas supplies every adjacency variant and matching mask");
+            Check.Equal(typeof(Graphic_Single),graphic.graphicClass,"native linker wraps the atlas, not a multi-direction object");
+            Check.Equal("CutoutComplex",resolved.SelectSingleNode("graphicData/shaderType")!.InnerText,"native ore mask separates rock from mineral tint");
+            Check.Equal(true,graphic.color.r==graphic.color.g&&graphic.color.g==graphic.color.b,"neutral stone, not an entire purple boulder");
+            Check.Equal(true,graphic.colorTwo.b>graphic.colorTwo.r&&graphic.colorTwo.r>graphic.colorTwo.g,"violet mineral tint only");
+            OreLinks(graphic,vanilla);
         }
         finally { XmlInheritance.Clear(); DirectXmlCrossRefLoader.Clear(); }
+    }
+    static void OreLinks(GraphicData graphic, XmlDocument vanilla)
+    {
+        var previous=Current.Game;
+        var map=(Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+        map.info=new MapInfo{Size=new IntVec3(8,1,8)};
+        map.cellIndices=new CellIndices(map);
+        map.thingGrid=new ThingGrid(map);
+        map.linkGrid=new LinkGrid(map);
+        map.terrainGrid=new TerrainGrid(map);
+        var game=(Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+        typeof(Game).GetField("maps",BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(game,new List<Map>{map});
+        Current.Game=game;
+        var linker=(Graphic_LinkedCornerFiller)RuntimeHelpers.GetUninitializedObject(typeof(Graphic_LinkedCornerFiller));
+        var center=new IntVec3(3,0,3);var east=center+IntVec3.East;
+        Building Rock(string name, GraphicData data, IntVec3 cell)
+        {
+            var def=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            def.defName=name;def.graphicData=data;def.size=new IntVec2(1,1);
+            var thing=(Building)RuntimeHelpers.GetUninitializedObject(typeof(Building));thing.def=def;
+            typeof(Thing).GetField("mapIndexOrState",BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(thing,(sbyte)0);
+            typeof(Thing).GetField("positionInt",BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(thing,cell);
+            map.thingGrid.ThingsListAt(cell).Add(thing);map.linkGrid.Notify_LinkerCreatedOrDestroyed(thing);
+            return thing;
+        }
+        try
+        {
+            var ore=Rock("TM_MineableMagicyte",graphic,center);
+            foreach(var name in new[]{"MineableSteel","MineableGold"})
+            {
+                var node=vanilla.SelectSingleNode($"Defs/ThingDef[defName='{name}']")!;
+                XmlInheritance.TryRegister(node,null);
+            }
+            XmlInheritance.Resolve();
+            var native=DirectXmlToObject.ObjectFromXml<GraphicData>(vanilla.SelectSingleNode("Defs/ThingDef[@Name='RockBase']/graphicData")!,false);
+            var neighbors=new List<(string,GraphicData)>{("naturalRock",native),("magicyte",graphic)};
+            foreach(var name in new[]{"MineableSteel","MineableGold"})
+            {
+                var node=vanilla.SelectSingleNode($"Defs/ThingDef[defName='{name}']")!;
+                neighbors.Add((name,DirectXmlToObject.ObjectFromXml<GraphicData>(XmlInheritance.GetResolvedNodeFor(node).SelectSingleNode("graphicData")!,false)));
+            }
+            foreach(var pair in neighbors)
+            {
+                var neighbor=Rock(pair.Item1,pair.Item2,east);
+                Check.Equal(true,linker.ShouldLinkWith(east,ore),"magicyte joins "+pair.Item1);
+                Check.Equal(true,linker.ShouldLinkWith(center,neighbor),pair.Item1+" joins magicyte reciprocally");
+                map.thingGrid.ThingsListAt(east).Clear();map.linkGrid.Notify_LinkerCreatedOrDestroyed(neighbor);
+            }
+            foreach(var flags in new[]{LinkFlags.None,LinkFlags.Wall})
+            {
+                var neighbor=Rock("nonrock",new GraphicData{linkFlags=flags},east);
+                Check.Equal(false,linker.ShouldLinkWith(east,ore),"non-rock flags cannot join ore");
+                Check.Equal(false,linker.ShouldLinkWith(center,neighbor),"non-rock reciprocal boundary stays separate");
+                map.thingGrid.ThingsListAt(east).Clear();map.linkGrid.Notify_LinkerCreatedOrDestroyed(neighbor);
+            }
+            Check.Equal(true,linker.ShouldLinkWith(new IntVec3(-1,0,3),ore),"native map-edge linkage retained");
+            Check.Equal(false,linker.ShouldLinkWith(center+IntVec3.North,ore),"exposed mined boundary stays open");
+        }
+        finally { Current.Game=previous; }
     }
     static void Asteroid(RuntimeFixture f)
     {
@@ -220,7 +302,7 @@ internal static class MagicyteGenerationTests
         rock.building.isNaturalRock=false;rock.building.isResourceRock=false;
         Check.Equal(false,(bool)eligible.Invoke(null,[rock])!,"buildings preserved");
         var cells=(from x in Enumerable.Range(0,30) from z in Enumerable.Range(0,30) select new IntVec3(x,0,z)).ToList();
-        foreach(var count in new[]{0,1,2,3,4,5})
+        foreach(var count in new[]{0,1,2,3,4,5,6,8,10})
         for(int seed=0;seed<40;seed++)
         {
             Rand.PushState(seed);

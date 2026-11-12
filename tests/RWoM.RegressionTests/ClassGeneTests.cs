@@ -57,7 +57,8 @@ internal static class ClassGeneTests
                 Check.Same(state,p.GetComp<TorannMagic.ClassProgression.CompClassProgression>().State,"assigned state preserved");
             }));
         }
-        yield return new("ClassGenes.MartialFoundationConsumesHiddenGene",f=>{
+            yield return new("ClassGenes.WandererRouteGrantsBothGenes",r=>Run(r,p=>WandererRouteGenes(p)));
+            yield return new("ClassGenes.MartialFoundationConsumesHiddenGene",f=>{
             // Beta martial foundation commits a discipline without any class
             // GainTrait event for might classes; the foundation itself must
             // consume the latent hidden warrior gene (live report: the gene
@@ -371,6 +372,48 @@ internal static class ClassGeneTests
             Check.Equal(natural,traits.HasTrait(traitDef),"gene removal after load respects trait ownership");
         } finally {p.genes=originalGenes;p.story.traits=originalTraits;System.Globalization.CultureInfo.CurrentCulture=culture;}
     }
+    // Live report (card 121): a wanderer who chose the Warrior Mage route
+    // received neither the mana nor the stamina gene. The wanderer route is
+    // vocation-driven: the pawn carries no legacy Wanderer class trait.
+    // The committed route must supply both gene markers even while the
+    // resource needs are unavailable.
+    private static void WandererRouteGenes(Pawn p)
+    {
+        var hiddenMage = DefDatabase<GeneDef>.GetNamed("TM_HiddenMageGene");
+        var sleepingWarrior = DefDatabase<GeneDef>.GetNamed("TM_SleepingWarriorGene");
+        p.genes.AddGene(hiddenMage, true);
+        p.genes.AddGene(sleepingWarrior, true);
+        Check.NotNull(p.genes.GetGene(hiddenMage), "mage potential present before route selection");
+        Check.NotNull(p.genes.GetGene(sleepingWarrior), "warrior potential present before route selection");
+        var state = new TorannMagic.ClassProgression.ClassProgressionState(TorannMagic.ClassProgression.Vocation.WarriorMage);
+        // ChooseWanderer is internal; the route method both sets the vocation
+        // bits and commits the rwom.wanderer discipline HasChosenClass checks.
+        var choseWanderer = typeof(TorannMagic.ClassProgression.ClassProgressionState).GetMethod(
+            "ChooseWanderer", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!;
+        Check.Equal(true, (bool)choseWanderer.Invoke(state, new object?[] { TorannMagic.ClassProgression.Vocation.WarriorMage })!,
+            "route discipline committed");
+        Set(p.GetComp<TorannMagic.ClassProgression.CompClassProgression>(), "state", state);
+        var vocationTrait = DefDatabase<TraitDef>.GetNamedSilentFail("TM_VocationWarriorMage");
+        if (vocationTrait == null)
+        {
+            vocationTrait = new TraitDef { defName = "TM_VocationWarriorMage" };
+            DefDatabase<TraitDef>.Add(vocationTrait);
+        }
+        if (vocationTrait.degreeDatas == null || vocationTrait.degreeDatas.Count == 0)
+            vocationTrait.degreeDatas = new() { new TraitDegreeData { degree = 0, label = "warrior mage" } };
+        // No TM_Wanderer/TM_Wayfarer trait: a vocation-route wanderer is
+        // defined by the progression state, not the legacy class trait.
+        Check.Equal(false, p.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer), "no legacy wanderer trait");
+        Check.Equal(false, TorannMagic.TM_Calc.IsMagicUser(p), "precondition: flags alone do not grant magic");
+        Check.Equal(false, TorannMagic.TM_Calc.IsMightUser(p), "precondition: flags alone do not grant might");
+
+        TM_ClassGenes.SyncClassGenes(p);
+        Check.NotNull(p.genes.GetGene(DefDatabase<GeneDef>.GetNamed("TM_ManaGene")), "mana gene granted for the warrior-mage route");
+        Check.NotNull(p.genes.GetGene(DefDatabase<GeneDef>.GetNamed("TM_StaminaGene")), "stamina gene granted for the warrior-mage route");
+        Check.Equal(false, p.genes.GetGene(hiddenMage) != null, "mage potential consumed by the chosen route");
+        Check.Equal(false, p.genes.GetGene(sleepingWarrior) != null, "warrior potential consumed by the chosen route");
+    }
+
     private static void Lifecycle(Pawn p,string name,string mode)
     {
         var def=DefDatabase<GeneDef>.GetNamed(name);

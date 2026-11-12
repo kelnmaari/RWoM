@@ -23,6 +23,7 @@ namespace TorannMagic
         private int lastStrike = 0;
 
         private int strikeInt = 0;
+        private bool activated;
 
         private int radius;
 
@@ -54,8 +55,15 @@ namespace TorannMagic
             Map map = base.Map;
             
             base.Impact(hitThing);
+            if (Destroyed || !Spawned) return;
+            activated = true;
+            Pulse(map);
+        }
+
+        private void Pulse(Map map)
+        {
             ThingDef def = this.def;
-            Pawn victim = hitThing as Pawn;
+            Pawn victim = null;
 
             var pawn = SpellInstigator as Pawn;
             if (!projected)
@@ -207,6 +215,9 @@ namespace TorannMagic
         {
             base.Tick();
             this.age++;
+            if (!activated || Destroyed || !Spawned) return;
+            if (age >= duration) { Destroy(); return; }
+            Pulse(Map);
         }
 
         public override void ExposeData()
@@ -218,6 +229,7 @@ namespace TorannMagic
             Scribe_Values.Look<int>(ref this.shockDelay, "shockDelay", 0, false);
             Scribe_Values.Look<int>(ref this.lastStrike, "lastStrike", 0, false);
             Scribe_Values.Look<int>(ref this.strikeInt, "strikeInt", 0, false);
+            Scribe_Values.Look(ref activated, "TM_lightningFieldActive", strikeInt > 0);
             Scribe_Values.Look<int>(ref this.radius, "radius", 6, false);
 
         }

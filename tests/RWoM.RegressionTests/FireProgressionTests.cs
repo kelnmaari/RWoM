@@ -14,6 +14,79 @@ internal static class FireProgressionTests
     public static IEnumerable<TestCase> Cases()
     {
         yield return new("ShadowDiscipline.BookAndCrossing", Shadow);
+        yield return new("ShadowDiscipline.CastDriverSavesRemainingPreparation", f =>
+        {
+            var driver=new TMJobDriver_CastAbilityVerb();
+            Set(driver,"duration",41); Set(driver,"wildCheck",true); Set(driver,"castStarted",true);
+            var file=System.IO.Path.Combine(f.WorkingDirectory,"cast-driver.xml");
+            try
+            {
+                Scribe.saver.InitSaving(file,"driver"); driver.ExposeData(); Scribe.saver.FinalizeSaving();
+                var root=XDocument.Load(file).Root!;
+                Check.Equal("41",root.Element("tmCastDuration")?.Value,"remaining preparation/watchdog preserved");
+                Check.Equal("True",root.Element("tmCastWildChecked")?.Value,"Chaos surge decision cannot replay after load");
+            }
+            finally { Scribe.ForceStop(); }
+        });
+        yield return new("ShadowDiscipline.SelfCastDriverSavesRemainingPreparation", f =>
+        {
+            var driver=new TMJobDriver_CastAbilitySelf();
+            Set(driver,"duration",41); Set(driver,"wildCheck",true); Set(driver,"castStarted",true);
+            var file=System.IO.Path.Combine(f.WorkingDirectory,"self-cast-driver.xml");
+            try
+            {
+                Scribe.saver.InitSaving(file,"driver"); driver.ExposeData(); Scribe.saver.FinalizeSaving();
+                var root=XDocument.Load(file).Root!;
+                Check.Equal("41",root.Element("tmCastDuration")?.Value,"self cast keeps remaining preparation");
+                Check.Equal("True",root.Element("tmCastWildChecked")?.Value,"self cast keeps Chaos decision");
+                Check.Equal("True",root.Element("tmCastStarted")?.Value,"self cast retains payment eligibility");
+            }
+            finally { Scribe.ForceStop(); }
+        });
+        yield return new("ShadowDiscipline.CastVerbSavesIdentity", f =>
+        {
+            using var w=new Fixture(f,false);
+            using var patches=new FleshStatTests.ProductionPatches();
+            foreach(string name in new[]{"AbilityVerbIdentityPatch"})
+                patches.Add(typeof(MagicAbility).Assembly.GetType("TorannMagic.Compatibility."+name)!);
+            var def=(TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            def.defName="SavedShadowVerb"; def.MainVerb=new AbilityUser.VerbProperties_Ability { verbClass=typeof(MagicAbility).Assembly.GetType("TorannMagic.Verb_ShadowWalk")! };
+            var first=new MagicAbility(w.Magic) { Def=def };
+            var second=new MagicAbility(w.Magic) { Def=def };
+            w.Magic.AbilityData.Powers.Add(first);
+            var might=new CompAbilityUserMight { parent=w.Caster };
+            var martial=new MightAbility(might) { Def=def };
+            might.AbilityData.Powers.Add(martial);
+            _=martial.Verb;
+            Check.Equal(false,string.IsNullOrEmpty(first.Verb.loadID),"owned cast has a resolvable save identity");
+            Check.Equal(false,first.Verb.GetUniqueLoadID()==second.Verb.GetUniqueLoadID(),"copied cast cannot alias owned verb");
+            string file=System.IO.Path.Combine(f.WorkingDirectory,"shadow-verb.xml");
+            try
+            {
+                Scribe.saver.InitSaving(file,"cast");
+                typeof(MagicAbility).Assembly.GetType("TorannMagic.Compatibility.AbilityVerbPersistence")!.GetMethod("Expose",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,[w.Magic]);
+                typeof(MagicAbility).Assembly.GetType("TorannMagic.Compatibility.AbilityVerbPersistence")!.GetMethod("Expose",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,[might]);
+                Scribe.saver.FinalizeSaving();
+                Check.Equal(first.Verb.loadID,XDocument.Load(file).Root!.Element("rwomMagicCastVerbs")?.Element("li")?.Element("verb")?.Element("loadID")?.Value,"comp owns serialized verb identity");
+                Check.Equal(martial.Verb.loadID,XDocument.Load(file).Root!.Element("rwomMightCastVerbs")?.Element("li")?.Element("verb")?.Element("loadID")?.Value,"both comps share a pawn XML node without aliasing records");
+            }
+            finally { Scribe.ForceStop(); }
+            var persistence=typeof(MagicAbility).Assembly.GetType("TorannMagic.Compatibility.AbilityVerbPersistence")!;
+            var bind=persistence.GetMethod("BindOwned",BindingFlags.Static|BindingFlags.NonPublic)!;
+            var saved=martial.Verb;
+            might.AbilityData.Powers.Clear();
+            bind.Invoke(null,[might]);
+            Check.Equal(0,might.AbilityData.Powers.Count,"load binding never grants a removed class power");
+            var rebuilt=new MightAbility(might) { Def=def };
+            var duplicate=new MightAbility(might) { Def=def };
+            might.AbilityData.Powers.Add(rebuilt); might.AbilityData.Powers.Add(duplicate);
+            bind.Invoke(null,[might]);
+            Check.Equal(false,ReferenceEquals(saved,rebuilt.Verb),"ambiguous ownership cannot steal a saved cast");
+            might.AbilityData.Powers.RemoveAt(1);
+            bind.Invoke(null,[might]);
+            Check.Equal(true,ReferenceEquals(saved,rebuilt.Verb),"late class recovery reconnects the exact saved cast");
+            Check.Equal(true,ReferenceEquals(saved.Ability,rebuilt),"saved cast belongs to rebuilt ability");
+        });
         yield return new("ChaosDiscipline.NativeAscension", r => ClassAscensionJobTests.Work(r, chaos:true));
         yield return new("ChaosDiscipline.BooksDrawsAnchorAndRefund", Chaos);
         foreach (var test in SpellMasteryTests.Cases()) yield return test;

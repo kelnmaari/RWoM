@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_CommanderWorkCrew.label>Робоча команда</TM_CommanderWorkCrew.label>
-  <TM_CommanderWorkCrew.description>До трьох союзників, які прийняли наказ, працюють на 10/15/20% швидше протягом 10 секунд. Вартість 20%, перезарядка 45 секунд.</TM_CommanderWorkCrew.description>
+  <TM_CommanderWorkCrew.description>До трьох союзників, які прийняли наказ, працюють на 10/15/20% швидше протягом 30 секунд. Вартість 20%, перезарядка 45 секунд.</TM_CommanderWorkCrew.description>
   <TM_CommanderRally.label>Точка збору</TM_CommanderRally.label>
   <TM_CommanderRally.description>У межах 12 клітин. До 2/3/4 союзників у радіусі трьох клітин отримують по 15 захисту на 8 секунд. Вартість 25%, перезарядка 40 секунд.</TM_CommanderRally.description>
   <TM_CommanderOperationEvac.label>Усі додому: евакуація</TM_CommanderOperationEvac.label>

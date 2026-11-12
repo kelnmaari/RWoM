@@ -19,6 +19,7 @@ namespace TorannMagic
 		private int duration = 60;
 		private int delay = 1;
 		private int lastStrike = 0;
+        private int lastAdvanceAge = -1;
 
         private bool cflag = true;
         private bool oflag = true;
@@ -104,6 +105,7 @@ namespace TorannMagic
             Scribe_Values.Look(ref age, "age", -1);
             Scribe_Values.Look(ref duration, "duration", 60);
             Scribe_Values.Look(ref lastStrike, "lastStrike");
+            Scribe_Values.Look(ref lastAdvanceAge, "TM_fireclawAdvanceAge", -1);
             Scribe_Values.Look(ref cflag, "calculateDirection", true);
             Scribe_Values.Look(ref oflag, "startPath", true);
             Scribe_Values.Look(ref primed, "primed", true);
@@ -154,7 +156,16 @@ namespace TorannMagic
 
             Map map = base.Map;
             base.Impact(hitThing);
-            
+            if (Destroyed || !Spawned) return;
+            AdvanceTendrils(map);
+        }
+
+        private void AdvanceTendrils(Map map)
+        {
+            // Native projectile impacts are periodic in 1.7. The living path must
+            // advance on its own clock, once per age even when Impact also runs.
+            if (lastAdvanceAge == age) return;
+            lastAdvanceAge = age;
             if (!projected)
             {
                 Pawn pawn = this.launcher as Pawn;
@@ -282,7 +293,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                if (currentPos.x != origin.x & currentPos.z != origin.z)
+                                if (currentPos.x != origin.x || currentPos.z != origin.z)
                                 {
                                     if (verVal >= 3)
                                     {
@@ -314,7 +325,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                if (currentPos1.x != origin.x & currentPos1.z != origin.z)
+                                if (currentPos1.x != origin.x || currentPos1.z != origin.z)
                                 {
                                     if (verVal >= 3)
                                     {
@@ -343,7 +354,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                if (currentPos11.x != origin.x & currentPos11.z != origin.z)
+                                if (currentPos11.x != origin.x || currentPos11.z != origin.z)
                                 {
                                     if (verVal >= 3)
                                     {
@@ -372,7 +383,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                if (currentPos12.x != origin.x & currentPos12.z != origin.z)
+                                if (currentPos12.x != origin.x || currentPos12.z != origin.z)
                                 {
                                     if (verVal >= 3)
                                     {
@@ -402,7 +413,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                if (currentPos2.x != origin.x & currentPos2.z != origin.z)
+                                if (currentPos2.x != origin.x || currentPos2.z != origin.z)
                                 {
                                     if (verVal >= 3)
                                     {
@@ -431,7 +442,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                if (currentPos21.x != origin.x & currentPos21.z != origin.z)
+                                if (currentPos21.x != origin.x || currentPos21.z != origin.z)
                                 {
                                     if (verVal >= 3)
                                     {
@@ -460,7 +471,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                if (currentPos22.x != origin.x & currentPos22.z != origin.z)
+                                if (currentPos22.x != origin.x || currentPos22.z != origin.z)
                                 {
                                     if (verVal >= 3)
                                     {
@@ -741,6 +752,9 @@ namespace TorannMagic
 		{
 			base.Tick();
 			this.age++;
+            if (Destroyed || !Spawned || cflag) return;
+            if (age >= duration) { Destroy(); return; }
+            AdvanceTendrils(Map);
 		}
 	}
 }

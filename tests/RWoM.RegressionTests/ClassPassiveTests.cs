@@ -13,6 +13,24 @@ internal static class ClassPassiveTests
     {
         yield return new("ClassPassive.SavedPriestOnlyAndLegacyDeduplication", Ownership);
         yield return new("ClassPassive.NativeOffsetStageMatcher", NativeMatcher);
+        yield return new("ChaosDiscipline.NativePassiveParityAndLegacyDeduplication", ChaosPassive);
+    }
+
+    static void ChaosPassive(RuntimeFixture f)
+    {
+        LoadBaseDefinitions(f);
+        var profiles=DefDatabase<ClassDisciplineDef>.AllDefsListForReading.ToArray();
+        try
+        {
+            DefDatabase<ClassDisciplineDef>.Clear();
+            var trait=TorannMagic.TorannMagicDefOf.ChaosMage;
+            DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef{defName="ChaosPassiveProfile",profileId="rwom.chaos",domain=DisciplineDomain.Magic,legacyTrait=trait});
+            var pawn=PawnWithComps(false,false).pawn;
+            var comp=new CompClassProgression{parent=pawn};pawn.AllComps.Add(comp);comp.BeginNewProgression(Vocation.Mage);
+            comp.State.TryAddFoundation("rwom.chaos",DisciplineDomain.Magic);
+            WarlockProgressionTests.CheckNativePassive(f,pawn,comp.State.Find("rwom.chaos"),trait);
+        }
+        finally{DefDatabase<ClassDisciplineDef>.Clear();foreach(var profile in profiles)DefDatabase<ClassDisciplineDef>.Add(profile);}
     }
 
     static void Ownership(RuntimeFixture f)

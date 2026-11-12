@@ -88,8 +88,14 @@ namespace TorannMagic
                         pawn.genes.GetGene(staminaGene) != null ? staminaGene : sleepingWarriorGene);
                 }
                 bool wanderer = pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer) || pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer);
-                bool magicClass = assigned && (wanderer || TM_Calc.IsMagicUser(pawn));
-                bool mightClass = assigned && (wanderer || TM_Calc.IsMightUser(pawn));
+                // Beta vocation traits replace the legacy class traits. Mirror
+                // the chosen role even while its resource needs are unavailable;
+                // genes mark class ownership, not permission to create needs.
+                bool hasVocation = ClassProgression.ClassIdentity.TryGetState(pawn, out var progressionState);
+                bool vocationMage = hasVocation && (progressionState.Vocation & ClassProgression.Vocation.Mage) != 0;
+                bool vocationMight = hasVocation && (progressionState.Vocation & ClassProgression.Vocation.Warrior) != 0;
+                bool magicClass = assigned && (wanderer || vocationMage || TM_Calc.IsMagicUser(pawn));
+                bool mightClass = assigned && (wanderer || vocationMight || TM_Calc.IsMightUser(pawn));
                 if (assigned)
                 {
                     ApplyGene(pawn, manaGene, magicClass);

@@ -195,6 +195,23 @@ namespace TorannMagic.Compatibility
                     TM_LegacyRecovery.Repair(__instance);
                 }
                 catch (Exception e) { TM_Log.Warning("SaveRecovery", "Pawn recovery incomplete: " + e); }
+#if RW17
+                finally
+                {
+                    if (__instance.jobs?.curDriver is TMJobDriver_CastAbilityVerb driver && driver.WaitingForLoadedToils)
+                    {
+                        AbilityVerbPersistence.BindOwned(__instance.GetCompAbilityUserMagic());
+                        AbilityVerbPersistence.BindOwned(__instance.GetCompAbilityUserMight());
+                        driver.RestoreLoadedToils();
+                    }
+                    if (AbilityVerbPersistence.WaitingSelf(__instance.jobs?.curDriver))
+                    {
+                        AbilityVerbPersistence.BindOwned(__instance.GetCompAbilityUserMagic());
+                        AbilityVerbPersistence.BindOwned(__instance.GetCompAbilityUserMight());
+                        AbilityVerbPersistence.RestoreSelf(__instance.jobs.curDriver);
+                    }
+                }
+#endif
             });
         }
     }

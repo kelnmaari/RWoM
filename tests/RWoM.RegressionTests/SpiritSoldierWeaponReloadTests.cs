@@ -202,14 +202,20 @@ internal static partial class SpiritMapCollapseTests
         var rebuild=Production("SuperSoldierWeaponReload").GetMethod("Rebuild",BindingFlags.NonPublic|BindingFlags.Static)!;
         using var failure=new Patch(typeof(Pawn_EquipmentTracker).GetMethod("Notify_EquipmentAdded")!,nameof(SoldierRejectOriginal));
         try {
-            foreach(string school in new[]{"Pistol","Rifle","Shotgun"}) {
+            foreach(string school in new[]{"Pistol","Rifle","Shotgun"}) foreach(bool multiple in new[]{false,true}) {
                 body.equipment=new Pawn_EquipmentTracker(body);comp.specWpnRegNum=19;
                 var original=SoldierReloadItem("Retained"+school,school);var other=SoldierReloadItem("Other"+school,school);
                 var copy=SoldierReloadItem("TM_"+school+"Spec_Base19","renamed copy");original.HitPoints=100;copy.HitPoints=73;
                 var retained=new SoldierRetainedComponent{parent=original};original.AllComps.Add(retained);copy.AllComps.Add(retained);
                 comp.equipmentContainer=new ThingOwner<ThingWithComps>();comp.equipmentContainer.TryAdd(other);comp.equipmentContainer.TryAdd(original);body.equipment.AddEquipment(copy);
+                var second=multiple?SoldierReloadItem("TM_"+school+"Spec_Base20","older ghost"):null;
+                if(second!=null) {
+                    var held=body.equipment.GetDirectlyHeldThings();
+                    ((List<ThingWithComps>)typeof(ThingOwner<ThingWithComps>).GetField("innerList",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(held)!).Add(second);
+                    Set(second,"holdingOwner",null);
+                }
                 var binding=Activator.CreateInstance(field.FieldType)!;field.SetValue(comp,binding);
-                binding.GetType().GetMethod("Bind",BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(binding,[original,copy]);
+                binding.GetType().GetMethod("Bind",BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(binding,[original,multiple?null:copy]);
                 soldierRejectedOriginal=original;
                 try {rebuild.Invoke(null,[comp]);throw new InvalidOperationException("expected equip failure");}
                 catch(TargetInvocationException ex) when(ex.InnerException?.Message=="Injected original equip failure") {}
@@ -217,6 +223,11 @@ internal static partial class SpiritMapCollapseTests
                 Check.Same(comp.equipmentContainer,original.holdingOwner,"failed original equip restores container ownership");
                 Check.Equal(100,original.HitPoints,"failed original equip restores cached condition");
                 Check.Equal(false,copy.Destroyed,"failed original equip keeps copy alive");
+                if(second!=null) {
+                    Check.Equal(false,second.Destroyed,"failed equip keeps second proxy alive");
+                    Check.Equal(2,body.equipment.GetDirectlyHeldThings().Count,"failed equip restores both proxies");
+                    Check.Same(body.equipment.GetDirectlyHeldThings(),second.holdingOwner,"second proxy ownership repaired on rollback");
+                }
                 Check.Equal(19,comp.specWpnRegNum,"failed original equip keeps registry");
                 soldierRejectedOriginal=null;
                 Check.Equal(true,(bool)rebuild.Invoke(null,[comp])!,"new progression restores original despite historical registry");
@@ -224,6 +235,7 @@ internal static partial class SpiritMapCollapseTests
                 Check.Same(body.equipment.GetDirectlyHeldThings(),original.holdingOwner,"real equipment owner");
                 Check.Equal(73,original.HitPoints,"physical wear preserved");Check.Equal(-1,comp.specWpnRegNum,"new profile no longer reserves registry");
                 Check.Equal(true,copy.Destroyed,"proxy discarded only after transfer");
+                if(second!=null) Check.Equal(true,second.Destroyed,"second proxy discarded after successful retry");
                 Check.Equal(false,retained.DestroyNotified,"discarding legacy alias never destroys original component state");
                 Check.Equal(97,retained.Payload,"arbitrary addon state retained");Check.Same(original,retained.parent,"component still belongs to original");
                 Check.Equal(true,original.AllComps.Contains(retained),"original component identity preserved");
@@ -280,24 +292,16 @@ internal static partial class SpiritMapCollapseTests
             var power=comp.MightData.MightPowersSS.First(p=>p.abilityDef.defName=="TM_"+school+"Spec");var oldLearned=power.learned;power.learned=true;
             try {
                 soldierRebuildFails=true;
-                try {rebuild.Invoke(null,[comp]);throw new InvalidOperationException("expected creation failure");}
-                catch(TargetInvocationException ex) when(ex.InnerException?.Message=="Injected weapon creation failure") {}
-                Check.Same(original,soldierRebuildOriginal!,"reload uses exact original, not first same-name item");
-                Check.Same(copy,body.equipment.Primary,"creation failure restores equipped copy");
-                Check.Equal(false,copy.Destroyed,"failed replacement does not destroy old equipment");
-                Check.Equal(100,original.HitPoints,"failure restores original cached condition");
-                Check.Equal(-1,comp.specWpnRegNum,"failure rolls back provisional registration");
-                Check.Same(comp.equipmentContainer,original.holdingOwner,"failed replacement retains original owner");
-                soldierRebuildFails=false;
-                Check.Equal(true,(bool)rebuild.Invoke(null,[comp])!,"successful replacement committed");
+                Check.Equal(true,(bool)rebuild.Invoke(null,[comp])!,"native Classic original migration committed");
+                Check.Same(null,soldierRebuildOriginal,"migration never invokes even a failing proxy factory");
                 Check.Equal(true,copy.Destroyed,"old copy destroyed only after successful replacement");
                 Check.Equal(true,comp.equipmentContainer.Contains(other),"unrelated original retained");
-                Check.Equal(true,comp.equipmentContainer.Contains(original),"exact original retained for future return");
-                Check.Equal(false,ReferenceEquals(copy,body.equipment.Primary),"new equipment attached");
+                Check.Equal(false,comp.equipmentContainer.Contains(original),"exact original leaves stash");
+                Check.Same(original,body.equipment.Primary,"exact original attached, not another same-name weapon");
                 Check.Equal(73,body.equipment.Primary.HitPoints,"reload does not repair equipped weapon");
                 var attached=body.equipment.Primary;
                 Check.Equal(false,(bool)rebuild.Invoke(null,[comp])!,"already restored registration is not rebuilt again");
-                Check.Same(attached,body.equipment.Primary,"repeat initialization preserves attached copy");
+                Check.Same(attached,body.equipment.Primary,"repeat initialization preserves original");
             } finally {power.learned=oldLearned;}
         } finally {body.story.traits.allTraits.Remove(nativeTrait);body.equipment=oldEquipment;comp.equipmentContainer=oldContainer;field.SetValue(comp,oldBinding);comp.specWpnRegNum=oldRegistry;soldierRebuildOriginal=null;soldierRebuildFails=false;}
     }

@@ -42,7 +42,7 @@
     </building>
     <comps>
       <li Class="TorannMagic.Odyssey.CompProperties_CoreReturn" />
-      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Reservoir</state><diameter>1.25</diameter><north>(0.5,0.4)</north><east>(0.5,0.4)</east><south>(0.5,0.4)</south><west>(0.5,0.4)</west></li>
+      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Reservoir</state><diameter>1.25</diameter><north>(0.499,0.3496)</north><east>(0.499,0.3496)</east><south>(0.499,0.3496)</south><west>(0.499,0.3496)</west></li>
       <li Class="CompProperties_SubstructureFootprint">
         <radius>18.9</radius>
       </li>

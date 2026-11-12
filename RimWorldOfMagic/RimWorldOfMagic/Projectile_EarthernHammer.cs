@@ -137,8 +137,13 @@ namespace TorannMagic
 
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
-            base.Impact(hitThing);                       
+            base.Impact(hitThing);
+            if (Destroyed || !Spawned) return;
+            AdvanceHammer();
+        }
 
+        private void AdvanceHammer()
+        {
             if (launcher is not Pawn physical || !physical.Spawned || physical.Map != Map || physical.Dead || physical.Downed ||
                 projectedOwner != null && (!ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(physical,out var held) || held != projectedOwner))
             {
@@ -260,6 +265,11 @@ namespace TorannMagic
         {
             base.Tick();
             this.age++;
+            if (Destroyed || !Spawned) return;
+            if (age >= duration) { Destroy(); return; }
+            // Initialization is performed only by the first authorized impact.
+            // Thereafter the saved deadline owns cadence, not periodic Impact.
+            if (initialized) AdvanceHammer();
         }
 
         public void SingleSpawnLoop(SpawnThings spawnables, IntVec3 position, Map map)

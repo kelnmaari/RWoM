@@ -13,6 +13,38 @@ internal static class WarlockProgressionTests
     {
         yield return new("WarlockProgression.NativeBooksExactBranchAndStageGates", Books);
         yield return new("WarlockProgression.SharedChoiceOrderAndGenericUseRejected", Choice);
+        yield return new("WarlockProgression.NativePassiveParityAndLegacyDeduplication", Passive);
+    }
+    static void Passive(RuntimeFixture f)
+    {
+        using var w = new Fixture(f);
+        CheckNativePassive(f,w.Caster,w.Path,TorannMagicDefOf.Warlock);
+    }
+    internal static void CheckNativePassive(RuntimeFixture f,Pawn caster,DisciplineProgress path,TraitDef trait)
+    {
+        var previous = trait.degreeDatas;
+        try
+        {
+            var xml = XDocument.Load(System.IO.Path.Combine(f.Repository, "v1.7/Defs/TraitDefs/Traits.xml"));
+            var node = xml.Root!.Elements().Single(e => (string?)e.Element("defName") == trait.defName);
+            var offsets = node.Element("degreeDatas")!.Element("li")!.Element("statOffsets")!.Elements()
+                .Select(e => new StatModifier { stat = new StatDef { defName = e.Name.LocalName }, value = float.Parse(e.Value, System.Globalization.CultureInfo.InvariantCulture) }).ToList();
+            trait.degreeDatas = [new TraitDegreeData { degree = 0, statOffsets = offsets }];
+            var native = new Trait(trait);
+            foreach (var offset in offsets)
+                Check.Equal(native.OffsetOfStat(offset.stat), ClassPassiveEffects.StatOffset(caster, offset.stat), trait.defName+" saved path preserves native " + offset.stat.defName);
+            caster.story.traits.allTraits.Add(native);
+            foreach (var offset in offsets)
+                Check.Equal(0f, ClassPassiveEffects.StatOffset(caster, offset.stat), "legacy trait remains sole stat owner");
+            native.suppressedByTrait = true;
+            foreach (var offset in offsets)
+                Check.Equal(0f, ClassPassiveEffects.StatOffset(caster, offset.stat), "suppression never restores an extra passive");
+            caster.story.traits.allTraits.Clear();
+            Set(path, "stage", (InitiationStage)0);
+            foreach (var offset in offsets)
+                Check.Equal(0f, ClassPassiveEffects.StatOffset(caster, offset.stat), "invalid stage grants no native passive");
+        }
+        finally { trait.degreeDatas = previous; }
     }
     internal sealed class Fixture : IDisposable
     {

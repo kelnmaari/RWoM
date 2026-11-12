@@ -29,6 +29,16 @@ namespace TorannMagic
         {
             base.Tick();
             this.age--;
+            if (!initialized || Destroyed) return;
+            if (age <= 0) Destroy();
+            else Impact(null);
+        }
+
+        protected override void TickInterval(int delta)
+        {
+            // After arming, the saved countdown owns the effect. Native 15-tick
+            // impacts can skip age 1 or repeat it on a surviving undead target.
+            if (!initialized) base.TickInterval(delta);
         }
 
         public void Initialize()

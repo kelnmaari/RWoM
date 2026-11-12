@@ -993,7 +993,7 @@ Due to its weight, the Mark-IV cannot be moved while deployed.</description>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
 	<hasInteractionCell>True</hasInteractionCell>
-    <interactionCellOffset>(0,0,0)</interactionCellOffset>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <stealable>false</stealable>
 	<tradeability>None</tradeability>
     <statBases>

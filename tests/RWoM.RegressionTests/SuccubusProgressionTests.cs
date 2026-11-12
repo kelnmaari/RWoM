@@ -13,6 +13,12 @@ internal static class SuccubusProgressionTests
     {
         yield return new("SuccubusProgression.NativeBooksExactBranchAndStageGates", Books);
         yield return new("SuccubusProgression.SharedChoiceOrderAndGenericUseRejected", Choice);
+        yield return new("SuccubusProgression.NativePassiveParityAndLegacyDeduplication", Passive);
+    }
+    static void Passive(RuntimeFixture f)
+    {
+        using var w = new Fixture(f);
+        WarlockProgressionTests.CheckNativePassive(f,w.Caster,w.Path,TorannMagicDefOf.Succubus);
     }
     internal sealed class Fixture : IDisposable
     {

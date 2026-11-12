@@ -78,6 +78,25 @@ internal static class AutocastTests
 
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("Autocast.SpiritOfLightCannotAutomaticallyDismissMaintainedSpirit", f =>
+        {
+            var def=f.AddAbility("TM_SpiritOfLight");
+            var owner=new MagicPower(new List<AbilityDef>{def});
+            Check.Equal(true,TM_AutocastDefaults.NeverAutocast(def),"recasting a living SpiritOfLight dismisses it, so maintained-toggle policy must block automatic repeats");
+            Check.Equal(AutocastType.Null,owner.autocasting.type,"new owner cannot offer automatic dismissal");
+            var magic=EmptyMagic();owner.learned=true;owner.autocast=true;
+            owner.autocasting=new TM_Autocast{type=AutocastType.OnSelf,magicUser=true,drafted=true,AIUsable=true,targetType="Pawn"};
+            magic.magicPowerIF.Add(owner);
+            Check.Same(null,MagicToggle(magic,def),"saved enabled flag must not expose automatic dismissal toggle");
+            Check.Equal(0,MagicCandidates(magic).Count(),"saved enabled flag is not an automatic candidate");
+        });
+        yield return new("Autocast.BloodShieldCannotTargetItsCaster", f =>
+        {
+            var def=f.AddAbility("TM_BloodShield");
+            var owner=new MagicPower(new List<AbilityDef>{def});
+            Check.Equal(false,owner.autocasting.type==AutocastType.OnSelf,"Blood Shield native verb and XML forbid self: default must select another valid recipient");
+            Check.Equal(false,owner.autocasting.includeSelf,"caster is excluded from automatic recipients");
+        });
         yield return new("Autocast.AreaSelection", AreaSelection);
         foreach (string family in new[] { "TM_Meteor", "TM_OrbitalStrike", "TM_Blink" })
             foreach (string suffix in new[] { "", "_I", "_II", "_III" })
@@ -119,9 +138,52 @@ internal static class AutocastTests
         yield return new("Autocast.SharedMagicPathRejectsInjuryBeforeJob", SharedMagicRejectsInjury);
         yield return new("Autocast.SharedMightPathRejectsWrongMechaniteTarget", SharedMightRejectsFlu);
         yield return new("Autocast.StandaloneAndLeveledPowersKeepSavedOwners", FullCollections);
+        yield return new("Grimoire.NoviceStandaloneOwnersAppearOnceInAggregate", f =>
+        {
+            var data=EmptyMagic();
+            _=data.MagicPowersCustom;
+            foreach(string name in new[]{"TM_Cooler","TM_ArcaneBolt"})
+            {
+                var owner=new MagicPower([f.AddAbility(name)]){learned=true};
+                data.MagicPowersStandalone.Add(owner);
+            }
+            foreach(var owner in data.MagicPowersStandalone)
+            {
+                Check.Equal(1,data.AllMagicPowersWithSkills.Count(p=>ReferenceEquals(p,owner)),"upgrade list retains original standalone owner once");
+                Check.Equal(1,data.AllMagicPowers.Count(p=>ReferenceEquals(p,owner)),"grimoire enumeration must not repeat the same standalone owner");
+            }
+        });
         yield return new("Autocast.HerbalClarityAndBlissKeepXmlConditions", HerbalConditions);
         yield return new("Autocast.CommanderAurasStayManualToggles", CommanderAurasManual);
         yield return new("Autocast.BrandsStayTargetedManualCasts", BrandsManual);
+        yield return new("Autocast.RangerPlacementRequiresChosenCell", RangerPlacementManual);
+        yield return new("Autocast.RefractionRequiresTwoChosenEndpoints", f =>
+        {
+            var magic=EmptyMagic();var def=f.AddAbility("TM_Refraction");
+            Check.Equal(AutocastType.Null,TM_AutocastDefaults.For(def,false).type,"two-endpoint wall cannot use generic self/enemy targeting");
+            Check.Equal(true,TM_AutocastDefaults.AllowsContext(def,AbilityContext.Player),"manual wall endpoints remain available");
+            Check.Equal(false,TM_AutocastDefaults.AllowsContext(def,AbilityContext.AI),"automatic wall cannot invent the second player-chosen endpoint");
+            magic.magicPowerIF.Add(new MagicPower { TMabilityDefs=[def],learned=true,autocast=true,
+                autocasting=new TM_Autocast { type=AutocastType.OnSelf,magicUser=true,drafted=true,AIUsable=true,targetType="Pawn" } });
+            Check.Same(null,MagicToggle(magic,def),"legacy enabled setting cannot advertise an ineffective toggle");
+            Check.Equal(0,MagicCandidates(magic).Count(),"legacy setting cannot schedule wall jobs without endpoint selection");
+        });
+    }
+
+    private static void RangerPlacementManual(RuntimeFixture fixture)
+    {
+        var might = EmptyMight();
+        foreach (string family in new[] { "TM_PoisonTrap", "TM_RangerSafeTrail" })
+        {
+            var def = fixture.AddAbility(family);
+            Check.Equal(AutocastType.Null, TM_AutocastDefaults.For(def, true).type, family + " requires a chosen location, not the caster pawn");
+            Check.Equal(true, TM_AutocastDefaults.AllowsContext(def, AbilityContext.Player), "manual placement remains available");
+            Check.Equal(false, TM_AutocastDefaults.AllowsContext(def, AbilityContext.AI), "no automatic placement without a destination policy");
+            might.mightPowerG.Add(new MightPower { TMabilityDefs = [def], learned = true, autocast = true,
+                autocasting = new TM_Autocast { type = AutocastType.OnSelf, mightUser = true, drafted = true, undrafted = true, AIUsable = true } });
+            Check.Same(null, MightToggle(might, def), "saved enabled setting cannot expose an ineffective toggle");
+        }
+        Check.Equal(0, MightCandidates(might).Count(), "stale placement settings cannot schedule automatic jobs");
     }
 
     // Brands are semi-permanent upkeep links between two chosen pawns; autocasting

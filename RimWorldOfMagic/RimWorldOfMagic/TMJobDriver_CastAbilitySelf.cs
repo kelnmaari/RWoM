@@ -19,6 +19,20 @@ namespace TorannMagic
         private bool wildCheck = false;
         private int duration;
         private bool castStarted;
+        // Some self abilities replace their own job after explicitly paying.
+        // Their finish action must not charge the same cast again.
+        internal void NotifyPaymentCompleted() { castStarted=false; }
+#if RW17
+        internal bool RebuildingLoadedToils;
+        internal void CancelLoadedCast() { castStarted=false; }
+#endif
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref castStarted, "tmCastStarted", false);
+            Scribe_Values.Look(ref duration, "tmCastDuration", 0);
+            Scribe_Values.Look(ref wildCheck, "tmCastWildChecked", false);
+        }
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
@@ -35,7 +49,11 @@ namespace TorannMagic
                 CompAbilityUserMagic compMagic = this.pawn.GetCompAbilityUserMagic();
                 if (tmAbility.manaCost > 0 && pawn.story != null && pawn.story.traits != null && !pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
                 {
-                    if (this.pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
+                    if (
+#if RW17
+                        !RebuildingLoadedToils &&
+#endif
+                        this.pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
                     {
                         int amt = Mathf.RoundToInt(compMagic.ActualManaCost(tmAbility) * 100f);
                         if (amt > 5)

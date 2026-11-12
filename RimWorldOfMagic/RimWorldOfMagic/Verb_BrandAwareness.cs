@@ -17,9 +17,9 @@ namespace TorannMagic
 
         protected override bool TryCastShot()
         {
-            if (!ApplyHostedEffect())
+            bool result = ApplyHostedEffect();
+            if (!result)
                 Messages.Message("TM_InvalidTarget".Translate(CasterPawn.LabelShort, Ability.Def.label), MessageTypeDefOf.RejectInput);
-            bool result = false;
             PostCastShot(result, out result);
             return result;
         }

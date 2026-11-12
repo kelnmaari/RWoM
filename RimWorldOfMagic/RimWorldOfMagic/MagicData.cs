@@ -4032,7 +4032,8 @@ namespace TorannMagic
                     allMagicPowersList = new List<MagicPower>();
                     allMagicPowersList.Clear();
                     allMagicPowersList.AddRange(powersWithSkills);
-                    allMagicPowersList.AddRange(this.MagicPowersStandalone);
+                    // Standalone/novice powers already belong to powersWithSkills.
+                    // Adding them again repeats the same saved owner in consumers.
                     allMagicPowersList.AddRange(this.MagicPowersCustomStandalone.Where(p => p?.TMabilityDefs?.Any(def => def != null) == true));
                 }
                 return allMagicPowersList;

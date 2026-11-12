@@ -99,13 +99,17 @@ namespace TorannMagic.ClassProgression
         {
             var equipment=comp.Pawn.equipment;var container=comp.equipmentContainer;
             var previous=equipment.Primary;
-            if(previous!=null && previous.def?.defName?.Contains("Spec_Base")!=true) return false;
+            var held=equipment.GetDirectlyHeldThings();
+            if(held.Any(item=>!(item is ThingWithComps))) return false;
+            var proxies=held.Cast<ThingWithComps>().ToList();
+            if(proxies.Any(item=>item.def?.defName?.Contains("Spec_Base")!=true)) return false;
             var original=comp.specializedWeapon.ForReload(previous,container);
             if(original==null || original.Destroyed) return false;
             int condition=original.HitPoints;bool committed=false;
-            if(previous!=null && !Detach(previous,equipment,container)) return false;
             try
             {
+                foreach(var proxy in proxies)
+                    if(!Detach(proxy,equipment,container)) return false;
                 if(previous!=null) original.HitPoints=previous.HitPoints;
                 if(container.TryTransferToContainer(original,equipment.GetDirectlyHeldThings(),1)!=1 || equipment.Primary!=original) return false;
                 committed=true;
@@ -113,10 +117,10 @@ namespace TorannMagic.ClassProgression
                 comp.specializedWeapon.Released(original);
                 // Old copies could alias original components with an original parent.
                 // Destroying the discarded proxy must not notify those original components.
-                if(previous!=null)
+                foreach(var proxy in proxies)
                 {
-                    previous.AllComps.RemoveAll(c=>c.parent!=previous);
-                    previous.Destroy(DestroyMode.Vanish);
+                    proxy.AllComps.RemoveAll(c=>c.parent!=proxy);
+                    proxy.Destroy(DestroyMode.Vanish);
                 }
                 return true;
             }
@@ -128,10 +132,12 @@ namespace TorannMagic.ClassProgression
                     if(equipment.GetDirectlyHeldThings().Contains(original))
                         equipment.GetDirectlyHeldThings().TryTransferToContainer(original,container,1);
                     else if(original.holdingOwner==null) container.TryAdd(original);
-                    if(previous!=null && !previous.Destroyed && previous.holdingOwner==null)
+                    var slotOccupied=held.Any(item=>!proxies.Contains(item));
+                    foreach(var proxy in proxies)
                     {
-                        if(equipment.Primary==null) equipment.GetDirectlyHeldThings().TryAdd(previous);
-                        else container.TryAdd(previous);
+                        if(proxy.Destroyed || proxy.holdingOwner!=null) continue;
+                        if(!slotOccupied) held.TryAdd(proxy);
+                        else container.TryAdd(proxy);
                     }
                 }
             }

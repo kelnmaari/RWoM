@@ -24,6 +24,32 @@ internal static class SuperSoldierWeaponProfileTests
     {
         yield return new("SuperSoldierWeaponProfile.NullMightDataDegradesToNoProfile", NullMightDataDegradesToNoProfile);
         yield return new("SuperSoldierWeaponProfile.EquipmentAddToleratesMissingData", EquipmentAddToleratesMissingData);
+        yield return new("SuperSoldierWeaponProfile.ClassicSpecializationsUseOriginalEquipment", ClassicSpecializationsUseOriginalEquipment);
+    }
+
+    private static void ClassicSpecializationsUseOriginalEquipment(RuntimeFixture f)
+    {
+        var prior=ClassProgressionFeature.Enabled;
+        try
+        {
+            var pawn=StaleSoldier(f,out var tracker);ClassProgressionFeature.Enabled=false;
+            var might=pawn.GetCompAbilityUserMight();Set(might,"isMightUser",true);
+            var data=might.MightData;
+            var profile=Production("SuperSoldierWeaponProfile");
+            Check.Equal(true,(bool)profile.GetMethod("UsesOriginalEquipment",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,[pawn])!,"Classic retains original component ownership");
+            foreach(var row in new[]{("TM_PistolSpec","Gun_Autopistol",1.12f),("TM_RifleSpec","Gun_AssaultRifle",1.08f),("TM_ShotgunSpec","Gun_PumpShotgun",1.08f)})
+            {
+                tracker.Primary.def.defName=row.Item2;
+                foreach(var power in data.MightPowersSS)power.learned=power.abilityDef.defName==row.Item1;
+                var selected=data.MightPowersSS.Single(p=>p.abilityDef.defName==row.Item1);
+                data.GetSkill_Power((TMAbilityDef)selected.abilityDef).level=4;
+                object?[] args=[tracker.Primary,null,null];
+                Check.Equal(true,(bool)profile.GetMethod("TryGet",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,args)!,"Classic original weapon profile: "+row.Item1);
+                Check.Equal(row.Item1,args[1],"matching school");Check.Equal(4,args[2],"saved rank");
+                Check.Equal(row.Item3,(float)profile.GetMethod("Factor",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,[tracker.Primary,StatDefOf.RangedWeapon_DamageMultiplier])!,"specialization damage retained");
+            }
+        }
+        finally { ClassProgressionFeature.Enabled=prior; }
     }
 
     // A pawn holding the martial discipline and the trait, but whose comp has

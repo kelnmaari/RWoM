@@ -17,6 +17,17 @@ namespace TorannMagic
         private float arcaneDmg = 1f;
         private float lightPotency = .5f;
 
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref initialized, "lightBurstInitialized", false);
+            Scribe_Values.Look(ref burstCount, "lightBurstRemaining", 2);
+            Scribe_Values.Look(ref pwrVal, "lightBurstPower", 0);
+            Scribe_Values.Look(ref verVal, "lightBurstVersatility", 0);
+            Scribe_Values.Look(ref arcaneDmg, "lightBurstArcaneDamage", 1f);
+            Scribe_Values.Look(ref lightPotency, "lightBurstPotency", .5f);
+        }
+
         internal sealed class FlashSeries : IExposable
         {
             public int count, power;
@@ -68,6 +79,14 @@ namespace TorannMagic
                 this.lightPotency = hd.LightPotency;
                 hd.LightEnergy -= (2.5f * this.burstCount);
             }
+        }
+
+        public override void WarmupComplete()
+        {
+            // The ability reuses its verb across commands. A new burst needs a
+            // fresh rank/resource snapshot; subsequent shots keep that snapshot.
+            initialized = false;
+            base.WarmupComplete();
         }
 
         protected override bool TryCastShot()

@@ -51,10 +51,11 @@ namespace TorannMagic.ClassProgression
             {
                 if(equipped==null || equipped==copy) return original!=null && container.Contains(original) ? original : null;
                 // The equipped orphan is not the bound copy because the copy was
-                // destroyed by a failed cycle; a lone stashed original is still
-                // an unambiguous restoration for the orphan proxy.
+                // destroyed by a failed cycle. The saved original identity is
+                // authoritative even when earlier cycles retained other weapons.
                 if(copy==null && equipped.def?.defName?.Contains("Spec_Base")==true)
-                    return container.Count==1 && container[0]==original ? original : null;
+                    return original!=null && original.def?.defName?.Contains("Spec_Base")!=true
+                        && container.Contains(original) ? original : null;
                 return null;
             }
             if(equipped!=null) return Find(equipped,container);

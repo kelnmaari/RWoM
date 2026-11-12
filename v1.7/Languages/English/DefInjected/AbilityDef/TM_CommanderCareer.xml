@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Bridge_CommanderWorkCrew.label>Work Crew</TM_Bridge_CommanderWorkCrew.label>
-  <TM_Bridge_CommanderWorkCrew.description>Give a work order to up to three nearby allies. Accepted orders grant 10/15/20% work speed for 10 seconds while they continue their job. Costs 20% stamina. Cooldown 45 seconds.</TM_Bridge_CommanderWorkCrew.description>
+  <TM_Bridge_CommanderWorkCrew.description>Give a work order to up to three nearby allies. Accepted orders grant 10/15/20% work speed for 30 seconds while they continue their job. Costs 20% stamina. Cooldown 45 seconds.</TM_Bridge_CommanderWorkCrew.description>
   <TM_Bridge_CommanderRally.label>Rally Point</TM_Bridge_CommanderRally.label>
   <TM_Bridge_CommanderRally.description>Set a point within 12 cells. Up to 2/3/4 accepting allies inside its three-cell radius receive 15 protection for eight seconds. Costs 25% stamina. Cooldown 40 seconds.</TM_Bridge_CommanderRally.description>
   <TM_Bridge_CommanderOperationEvac.label>Everyone Home: evacuation</TM_Bridge_CommanderOperationEvac.label>

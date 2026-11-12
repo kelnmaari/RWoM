@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Bridge_CommanderWorkCrew.label>Рабочая команда</TM_Bridge_CommanderWorkCrew.label>
-  <TM_Bridge_CommanderWorkCrew.description>До трёх ближайших союзников могут принять приказ. Их текущая работа ускоряется на 10/15/20% на десять секунд. Расход — 20% выносливости, перезарядка — 45 секунд.</TM_Bridge_CommanderWorkCrew.description>
+  <TM_Bridge_CommanderWorkCrew.description>До трёх ближайших союзников могут принять приказ. Их текущая работа ускоряется на 10/15/20% на тридцать секунд. Расход — 20% выносливости, перезарядка — 45 секунд.</TM_Bridge_CommanderWorkCrew.description>
   <TM_Bridge_CommanderRally.label>Точка сбора</TM_Bridge_CommanderRally.label>
   <TM_Bridge_CommanderRally.description>Отметьте точку в пределах 12 клеток. До 2/3/4 принявших приказ союзников в радиусе трёх клеток получают по 15 защиты на восемь секунд. Расход — 25% выносливости, перезарядка — 40 секунд.</TM_Bridge_CommanderRally.description>
   <TM_Bridge_CommanderOperationEvac.label>Все домой: эвакуация</TM_Bridge_CommanderOperationEvac.label>

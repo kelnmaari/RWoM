@@ -28,6 +28,9 @@ internal static class KnowledgeRestoreTests
         yield return new("KnowledgeRestore.LearnedEntryAuthorizesOffClassPower", LearnedEntryAuthorizesOffClassPower);
         yield return new("KnowledgeRestore.UnlearnedEntryStaysUnauthorized", UnlearnedEntryStaysUnauthorized);
         yield return new("KnowledgeRestore.NoKnowledgeCompStaysUnauthorized", NoKnowledgeCompStaysUnauthorized);
+        yield return new("KnowledgeRestore.PaidLegacySharedScrollSurvivesMissingKnowledge", PaidLegacySharedScrollSurvivesMissingKnowledge);
+        yield return new("KnowledgeRestore.UnlearnedSharedScrollIsNotRecovered", UnlearnedSharedScrollIsNotRecovered);
+        yield return new("KnowledgeRestore.CustomScrollCommitsKnowledgeOnlyAfterPayment", CustomScrollCommitsKnowledgeOnlyAfterPayment);
     }
 
     private static (Pawn pawn, CompAbilityUserMagic magic, MagicPower healPower) CustomMage(RuntimeFixture f)
@@ -66,6 +69,69 @@ internal static class KnowledgeRestoreTests
     {
         var state = typeof(TM_ClassState).GetMethod("IsMagicPowerAuthorized", Flags)!;
         return (bool)state.Invoke(null, new object?[] { magic, power })!;
+    }
+
+    private static void PaidLegacySharedScrollSurvivesMissingKnowledge(RuntimeFixture f)
+    {
+        var (pawn,magic,heal)=CustomMage(f);
+        AttachKnowledge(pawn);
+        foreach(var def in new[]{TorannMagicDefOf.TM_Heal,TorannMagicDefOf.TM_Blink,TorannMagicDefOf.TM_Rainmaker})
+        {
+            var oldItem=def.learnItem;
+            var item=(ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            item.defName=def==TorannMagicDefOf.TM_Rainmaker?"SpellOf_Rain":def==TorannMagicDefOf.TM_Heal?"SpellOf_Heal":"SpellOf_Blink";
+            def.learnItem=item;
+            var owner=magic.MagicData.AllMagicPowers.Single(p=>p.TMabilityDefs.Contains(def));
+            owner.learned=true;
+            try { Check.Equal(true,Authorized(magic,owner),"paid canonical shared scroll survives missing dual-write: "+def.defName); }
+            finally { def.learnItem=oldItem; }
+        }
+    }
+
+    private static void UnlearnedSharedScrollIsNotRecovered(RuntimeFixture f)
+    {
+        var (pawn,magic,heal)=CustomMage(f);AttachKnowledge(pawn);heal.learned=false;
+        Check.Equal(false,Authorized(magic,heal),"missing receipt must not grant a shared spell");
+        var unrelated=magic.MagicData.MagicPowersP.First(p=>!p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Heal));unrelated.learned=true;
+        Check.Equal(false,Authorized(magic,unrelated),"a former class power is not a shared-scroll receipt");
+    }
+
+    private static void CustomScrollCommitsKnowledgeOnlyAfterPayment(RuntimeFixture f)
+    {
+        var (pawn,magic,owner)=CustomMage(f);var knowledge=AttachKnowledge(pawn);
+        var oldGame=Current.Game;var ability=TorannMagicDefOf.TM_Heal;var oldItem=ability.learnItem;var oldInit=ability.shouldInitialize;var oldClass=ability.abilityClass;
+        try
+        {
+            Current.Game=(Game)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Set(Current.Game,"maps",new List<Map>());Set(Current.Game,"tickManager",new TickManager());Set(Current.Game,"uniqueIDsManager",new UniqueIDsManager());
+            var item=(ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            item.defName="SpellOf_Heal";item.destroyable=true;item.category=ThingCategory.Item;item.stackLimit=25;item.thingClass=typeof(SharedClassScrollTests.ObservedScroll);item.comps=[];
+            ability.learnItem=item;ability.shouldInitialize=false;ability.abilityClass=typeof(AbilityUser.PawnAbility);owner.learned=false;
+            var scroll=new SharedClassScrollTests.ObservedScroll{def=item,stackCount=1};
+            var effect=new CompUseEffect_LearnSpell{parent=scroll};
+            var method=typeof(CompUseEffect_LearnSpell).GetMethod("CompleteCustomScroll",Flags)!;
+            bool Complete()=>(bool)method.Invoke(effect,[pawn,magic,owner,ability])!;
+            scroll.beforeDestroy=()=>throw new InvalidOperationException("custom-payment-before");
+            bool failed=false;
+            try { Complete(); } catch(TargetInvocationException ex) when(ex.InnerException?.Message=="custom-payment-before") { failed=true; }
+            Check.Equal(true,failed,"failed physical payment reaches caller");
+            Check.Equal(false,owner.learned,"failed payment cannot grant legacy ownership");
+            Check.Equal(null,knowledge.Find(SpellIds.Of(ability)),"failed payment cannot create authoritative knowledge");
+            Check.Equal(false,scroll.Destroyed,"failed payment retains scroll");
+            int calls=0;
+            scroll.beforeDestroy=()=>{
+                calls++;Check.Equal(false,owner.learned,"receipt is not committed before destruction");
+                Complete();Check.Equal(false,owner.learned,"reentrant completion cannot grant early");
+            };
+            scroll.afterDestroy=()=>throw new InvalidOperationException("custom-payment-after");
+            Complete();
+            Check.Equal(1,calls,"reentrant callback cannot consume twice");
+            Check.Equal(true,scroll.Destroyed,"payment is committed");
+            Check.Equal(true,owner.learned,"legacy receipt survives post-destruction callback exception");
+            Check.Equal(true,knowledge.Find(SpellIds.Of(ability))?.learned==true,"knowledge receipt follows actual payment");
+            Check.Equal(false,Complete(),"already learned completion cannot charge again");
+        }
+        finally { Current.Game=oldGame;ability.learnItem=oldItem;ability.shouldInitialize=oldInit;ability.abilityClass=oldClass; }
     }
 
     // The reporter's save state: knowledge holds rwom.tm_heal learned=True;

@@ -70,13 +70,32 @@ namespace TorannMagic
                 }
             }
 
+#if !RW17
             if(age >=0)
             {
                 age++;
             }
+#endif
 
             Destroy(DestroyMode.Vanish);
         }        
+
+#if RW17
+        protected override void Tick()
+        {
+            base.Tick();
+            if (!initialized || Destroyed) return;
+            // The return deadline is measured in game ticks, not the 1.7
+            // projectile impact interval. Persisted age survives saving mid-strike.
+            age++;
+            if (age >= duration) Destroy(DestroyMode.Vanish);
+        }
+
+        protected override void TickInterval(int delta)
+        {
+            if (!initialized) base.TickInterval(delta);
+        }
+#endif
 
         public bool DoMove(Thing target)
         {

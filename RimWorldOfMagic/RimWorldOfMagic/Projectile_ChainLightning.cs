@@ -103,6 +103,14 @@ namespace TorannMagic
                 else base.TickInterval(delta);
                 return;
             }
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            // Flight still uses the native impact dispatch. Once activated, the
+            // saved six-tick hop deadline must not be rounded to interval ticks.
+            if (!initialized || Destroyed || !Spawned) return;
             if (launcher is not Pawn body || !body.Spawned || body.Map != Map || body.Dead || body.Downed ||
                 SpellInstigator is not Pawn caster) { Destroy(); return; }
             if (Find.TickManager.TicksGame - lastStrikeTick < strikeDelay) { DrawStrikes(); return; }

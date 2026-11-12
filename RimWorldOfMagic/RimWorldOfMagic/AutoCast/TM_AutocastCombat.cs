@@ -100,6 +100,30 @@ namespace TorannMagic.AutoCast
             if (!TM_Calc.AutocastTargetAcceptable(caster, ability, target)) return false;
             Pawn pawn = target.Pawn;
             string name = TM_Calc.BaseAbilityDefName(ability.defName);
+            if (name == "TM_PsychicShock")
+            {
+                if (caster?.Map == null || pawn != caster) return false;
+                Pawn owner = ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(caster, out Pawn soul) ? soul : caster;
+                float radius = 6 + TM_Calc.GetSkillVersatilityLevel(owner, ability);
+                // The wave begins at the caster, not at the selected opponent.
+                // Avoid paying for a pulse that has no hostile in its first wave.
+                foreach (Pawn nearby in caster.Map.mapPawns.AllPawnsSpawned)
+                    if (nearby != caster && nearby.Spawned && nearby.Map == caster.Map && !nearby.Dead && !nearby.Downed
+                        && !nearby.IsPrisoner && nearby.HostileTo(caster) && nearby.Position.InHorDistOf(caster.Position, radius)) return true;
+                return false;
+            }
+            if (name == "TM_Lullaby")
+            {
+                // This AoE can hit allies. Also guard saved/custom configurations
+                // and external AI jobs; deliberate player targeting stays separate.
+                if (caster?.Map == null || pawn == null || pawn == caster || !pawn.Spawned
+                    || pawn.Map != caster.Map || pawn.Downed || !pawn.HostileTo(caster)) return false;
+                float radius = ability.MainVerb.TargetAoEProperties?.range ?? 0f;
+                foreach (Pawn nearby in caster.Map.mapPawns.AllPawnsSpawned)
+                    if (!nearby.Dead && !nearby.HostileTo(caster)
+                        && (nearby.Position - pawn.Position).LengthHorizontal <= radius) return false;
+                return true;
+            }
             if (name == "TM_Heal" || name == "TM_AdvancedHeal" || name == "TM_Regenerate")
             {
                 if (pawn?.health?.hediffSet == null) return false;

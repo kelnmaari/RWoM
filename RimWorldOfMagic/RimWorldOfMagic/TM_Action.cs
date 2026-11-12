@@ -2922,7 +2922,7 @@ namespace TorannMagic
                 {
                     UIHighlighter.HighlightOpportunity(rect, com.HighlightTag);
                 }
-                if (comp != null && comp.MagicData != null && tmAbilityDef != null && !TMDefs.TM_AutocastDefaults.IsManualOnly(tmAbilityDef))
+                if (comp != null && comp.MagicData != null && TMDefs.TM_AutocastDefaults.CanConfigureAutocast(tmAbilityDef))
                 {
                     if(com.pawnAbility.Def == TorannMagicDefOf.TM_IncitePassion)
                     {
@@ -3299,7 +3299,7 @@ namespace TorannMagic
                         }
                     }
                 }
-                if (mightComp != null && mightComp.MightData != null && tmAbilityDef != null && !TMDefs.TM_AutocastDefaults.IsManualOnly(tmAbilityDef))
+                if (mightComp != null && mightComp.MightData != null && TMDefs.TM_AutocastDefaults.CanConfigureAutocast(tmAbilityDef))
                 {
                     //might abilities
                     MightPower genericPower = GetAutocastMightPower(mightComp.MightData, tmAbilityDef);

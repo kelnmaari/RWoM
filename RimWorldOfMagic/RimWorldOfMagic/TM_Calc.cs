@@ -3795,6 +3795,7 @@ namespace TorannMagic
             var pool = comp?.MagicData?.AllMagicPowersForChaosMage;
             if (pool == null) return null;
             var candidates = pool.Where(p => p?.TMabilityDefs?.Count > 0 && p.abilityDef is TMAbilityDef
+                && !TM_ChaosProgression.IsScrollOwned(comp, p)
                 && comp.chaosPowers?.Any(slot => slot?.Ability == p.abilityDef) != true).ToList();
             return candidates.Count == 0 ? null : candidates.RandomElement();
         }

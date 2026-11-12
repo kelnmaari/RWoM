@@ -16,6 +16,29 @@ internal static partial class SpiritMapCollapseTests
 {
     internal static IEnumerable<TestCase> HostedPaladinCases()
     {
+        yield return new("SpiritHostedPaladin.HealTrialOwnershipAndSingleCredit",r=>SpiritRebirthRitualTransactionTests.Run(r,c=>
+        {
+            using var fixture=new Fixture(r,c);var soul=c.Original;var body=c.Creator;
+            var state=new ClassProgressionState(Vocation.Mage);Set(ClassIdentity.Component(soul),"state",state);
+            state.TryAddFoundation("rwom.paladin",DisciplineDomain.Magic);
+            var magic=soul.GetCompAbilityUserMagic();var def=TorannMagicDefOf.TM_Heal;
+            magic.MagicData.MagicPowersP.Single(p=>p.TMabilityDefs.Contains(def)).learned=true;
+            var ability=new MagicAbility(magic){Def=def};magic.AbilityData.Powers.Add(ability);magic.AbilityData.AllPowers=null;
+            var ally=PawnWithComps(false,false).pawn;ally.def.race.body=body.def.race.body;
+            Set(ally,"factionInt",body.Faction);Set(ally,"mapIndexOrState",(sbyte)c.Map.Index);ally.guest=new Pawn_GuestTracker(ally);
+            var injury=new Hediff_Injury{pawn=ally,def=new HediffDef{defName="HostedPaladinTrialInjury"}};
+            ally.health.hediffSet.hediffs.Add(injury);Set(injury,"severityInt",16f);
+            Check.Equal(null,PaladinTrials.Capture(body,body,ability),"physical self healing earns nothing");
+            Check.Equal(null,PaladinTrials.Capture(body,ally,new MagicAbility(magic){Def=def}),"unregistered ability cannot earn trial");
+            var revoked=PaladinTrials.Capture(body,ally,ability);Check.Equal(true,revoked!=null,"real host captures soul-owned healing");
+            magic.AbilityData.Powers.Remove(ability);Set(injury,"severityInt",8f);
+            Check.Equal(false,PaladinTrials.Complete(revoked,true),"removed ownership invalidates pending receipt");
+            magic.AbilityData.Powers.Add(ability);Set(injury,"severityInt",16f);
+            var valid=PaladinTrials.Capture(body,ally,ability);Set(injury,"severityInt",8f);
+            Check.Equal(true,PaladinTrials.Complete(valid,true),"actual allied healing earns original soul trial");
+            Check.Equal(false,PaladinTrials.Complete(valid,true),"same healing cannot credit twice");
+            Check.Equal(1,state.Find("rwom.paladin").CompletedTrials.Count,"one persistent receipt");
+        }));
         foreach (var spell in new[] { "HolyWrath", "P_RayofHope", "P_RayofHope_III", "RayofHope", "RayofHope_III", "Shadow", "Shadow_I", "Shadow_II", "Shadow_III", "Soothe", "Soothe_I", "Soothe_II", "Soothe_III" })
             yield return new((spell.StartsWith("Shadow") || spell.StartsWith("Soothe") ? "SpiritHostedAura" : "SpiritHostedPaladin") + ".OwnerAndLocalDuplicate." + spell, r => SpiritRebirthRitualTransactionTests.Run(r, c =>
             {

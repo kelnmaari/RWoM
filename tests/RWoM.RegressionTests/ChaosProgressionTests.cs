@@ -12,6 +12,24 @@ internal static class ChaosProgressionTests
     const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("ChaosProgression.ReleasePreservesScrollOwnedBlinkInvestment", f =>
+        {
+            var comp = Prepare(f); var data = comp.MagicData;
+            var blink = data.AllMagicPowersForChaosMage.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Blink));
+            // The persisted scroll flag is the receipt; learned alone also covers borrowed powers.
+            comp.spell_Blink = true; blink.learned = true;
+            var skill = data.MagicPowerSkill_Blink[0];
+            skill.level = 2; data.MagicAbilityPoints = 7;
+            TM_ChaosProgression.RestorePower(comp, blink);
+            TM_ChaosProgression.ReleasePowers(comp);
+            Check.Equal(true, blink.learned, "scroll-owned spell stays learned");
+            Check.Equal(2, skill.level, "scroll-owned upgrade is not reset");
+            Check.Equal(7, data.MagicAbilityPoints, "permanent investment is not refunded");
+            Check.Equal(1, comp.AbilityData.Powers.Count(a => blink.TMabilityDefs.Contains(a.Def)), "permanent runtime remains unique");
+            var pool = data.AllMagicPowersForChaosMage;
+            pool.Clear(); pool.Add(blink);
+            Check.Equal(true, TM_Calc.GetRandomMagicPower(comp) == null, "scroll-owned family cannot occupy a random slot");
+        });
         yield return new("ChaosProgression.PacifistCanRerollWhileUndrafted", f =>
         {
             var root = Path.Combine(f.Repository, "v1.7", "Defs", "AbilityDefs");

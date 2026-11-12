@@ -7,11 +7,12 @@
     <thingClass>TorannMagic.Resources.MineableMagicyte</thingClass>
     <!-- Individual contents must survive saves; RockBase normally compresses rocks. -->
     <saveCompressible>false</saveCompressible>
-    <graphicData Inherit="False">
-      <texPath>Things/Building/MagicyteOre</texPath>
+    <graphicData>
+      <texPath>Things/Building/Linked/RockFlecked_Atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <shaderType>Cutout</shaderType>
-      <linkType>None</linkType>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(105,105,105)</color>
+      <colorTwo>(163,124,196)</colorTwo>
     </graphicData>
     <statBases><MaxHitPoints>1800</MaxHitPoints></statBases>
     <building>

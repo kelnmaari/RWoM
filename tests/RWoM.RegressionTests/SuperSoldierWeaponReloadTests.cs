@@ -24,13 +24,24 @@ internal static class SuperSoldierWeaponReloadTests
     private static readonly BindingFlags Flags =
         BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
-    // Real Spec weapons carry CompEquippable; the vanilla add-notify binds
-    // their verbs to the pawn and dereferences the comp on every container
-    // transfer. Stub weapons have no comps, so the fixture scope skips that
-    // notify while production rebuild code runs. The prefix passes through
-    // to the original whenever the scope is inactive, so other suites that
-    // exercise real comps keep the vanilla behavior.
     private static bool testFactoryActive;
+
+    // Native container notifications walk every map's designation manager.
+    // Other suites may leave partial maps behind; use a complete local shell
+    // rather than mutating or inheriting their singleton state.
+    private sealed class GameScope : IDisposable
+    {
+        private readonly Game previous = Current.Game;
+        internal GameScope()
+        {
+            var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            typeof(Game).GetField("tickManager", Flags)!.SetValue(game, new TickManager());
+            typeof(Game).GetField("uniqueIDsManager", Flags)!.SetValue(game, new UniqueIDsManager());
+            typeof(Game).GetField("maps", Flags)!.SetValue(game, new List<Map>());
+            Current.Game = game;
+        }
+        public void Dispose() => Current.Game = previous;
+    }
 
     // The real factories construct a fresh ThingDef, whose constructor loads
     // shader content that does not exist headless. The double keeps the
@@ -75,8 +86,9 @@ internal static class SuperSoldierWeaponReloadTests
 
     public static IEnumerable<TestCase> Cases()
     {
-        yield return new("Reload.CorruptedProxyIsReclaimedAndCopyRebuilt", CorruptedProxyIsReclaimedAndCopyRebuilt);
+        yield return new("Reload.CorruptedProxyIsReclaimedAndOriginalRestored", CorruptedProxyIsReclaimedAndCopyRebuilt);
         yield return new("Reload.OrphanBindingRestoresOriginal", OrphanBindingRestoresOriginal);
+        yield return new("Reload.ReporterMultipleProxiesAndStashedWeapons", ReporterMultipleProxiesAndStashedWeapons);
         yield return new("Reload.OrdinaryPrimaryIsNeverReplaced", OrdinaryPrimaryIsNeverReplaced);
     }
 
@@ -132,22 +144,6 @@ internal static class SuperSoldierWeaponReloadTests
     {
         TorannMagic.ModOptions.Constants.SetRifleSpecCount(0);
         EnsureFireDef();
-        // The reload chain needs a game shell (thing IDs from MakeThing) and
-        // ThingOwner.NotifyAdded iterates Find.Maps; provide both when the
-        // suite has no shell. The shell stays installed for later suites.
-        var mapsField = typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-        if (Current.Game == null)
-        {
-            var shell = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
-            typeof(Game).GetField("tickManager", Flags)!.SetValue(shell, new TickManager());
-            typeof(Game).GetField("uniqueIDsManager", Flags)!.SetValue(shell, new UniqueIDsManager());
-            mapsField!.SetValue(shell, new List<Map>());
-            Current.Game = shell;
-        }
-        else if (mapsField!.GetValue(Current.Game) is not List<Map>)
-        {
-            mapsField.SetValue(Current.Game, new List<Map>());
-        }
         GrimoireProgressionTests.LoadBaseDefinitions(f);
         var (pawn, _, might) = PawnWithComps(false, true);
         pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.TM_SuperSoldier));
@@ -206,6 +202,7 @@ internal static class SuperSoldierWeaponReloadTests
     // tracker, so the old removal silently failed and leaked the fresh copy.
     private static void CorruptedProxyIsReclaimedAndCopyRebuilt(RuntimeFixture f)
     {
+        using var game = new GameScope();
         var (pawn, might, tracker, stash, binding) = Soldier(f);
         RegisterDef(RangedDef("TM_RifleSpec_Base1"));
         var original = new ThingWithComps { def = RangedDef("ReloadTestBattleRifle") };
@@ -222,9 +219,8 @@ internal static class SuperSoldierWeaponReloadTests
 
         Check.NotEqual(proxy, tracker.Primary, "stale proxy left the primary slot");
         Check.Equal(true, proxy.Destroyed, "stale proxy destroyed after the swap");
-        Check.NotEqual(null, tracker.Primary, "a fresh copy holds the primary slot");
-        Check.Equal(true, tracker.Primary.def.defName.Contains("Spec_Base"), "fresh copy is a spec weapon");
-        Check.Equal(true, stash.Contains(original), "the original stays stashed");
+        Check.Same(original, tracker.Primary, "original owns its components in the primary slot");
+        Check.Equal(false, stash.Contains(original), "original is no longer hidden in a stash");
     }
 
     // The state saved by every already-affected cycle: the binding's copy
@@ -232,6 +228,7 @@ internal static class SuperSoldierWeaponReloadTests
     // back instead of stacking another copy.
     private static void OrphanBindingRestoresOriginal(RuntimeFixture f)
     {
+        using var game = new GameScope();
         var (pawn, might, tracker, stash, binding) = Soldier(f);
         var original = new ThingWithComps { def = RangedDef("ReloadTestBattleRifle") };
         MakeNotifySafe(original);
@@ -251,8 +248,41 @@ internal static class SuperSoldierWeaponReloadTests
             "registry released");
     }
 
+    private static void ReporterMultipleProxiesAndStashedWeapons(RuntimeFixture f)
+    {
+        using var game = new GameScope();
+        var (_, might, tracker, stash, binding) = Soldier(f);
+        var def = RangedDef("ReporterBattleRifle");
+        var unrelated = new ThingWithComps { def = def };
+        var original = new ThingWithComps { def = def };
+        MakeNotifySafe(unrelated);
+        MakeNotifySafe(original);
+        stash.TryAdd(unrelated);
+        stash.TryAdd(original);
+        var first = new ThingWithComps { def = RangedDef("TM_RifleSpec_Base1") };
+        var second = new ThingWithComps { def = RangedDef("TM_RifleSpec_Base2") };
+        Equip(tracker, first);
+        MakeNotifySafe(second);
+        var held = tracker.GetDirectlyHeldThings();
+        ((List<ThingWithComps>)typeof(ThingOwner<ThingWithComps>)
+            .GetField("innerList", Flags)!.GetValue(held)!).Add(second);
+        Set(first, "holdingOwner", null);
+        Set(second, "holdingOwner", null);
+        InvokeBind(binding, original, null);
+
+        Check.Equal(true, InvokeRebuild(might), "reporter multi-item orphan recovers by exact binding");
+        Check.Same(original, tracker.Primary, "bound original, not identically named older weapon");
+        Check.Equal(1, held.Count, "only the original remains equipped");
+        Check.Equal(true, first.Destroyed && second.Destroyed, "both equipped ghosts reclaimed");
+        Check.Equal(true, stash.Contains(unrelated), "unrelated stored weapon preserved");
+        Check.Equal(false, unrelated.Destroyed, "unrelated weapon is alive");
+        Check.Equal(false, InvokeRebuild(might), "repeat load cannot consume another stored weapon");
+        Check.Same(original, tracker.Primary, "repeat preserves identity");
+    }
+
     private static void OrdinaryPrimaryIsNeverReplaced(RuntimeFixture f)
     {
+        using var game = new GameScope();
         var (pawn, might, tracker, stash, binding) = Soldier(f);
         var original = new ThingWithComps { def = RangedDef("ReloadTestBattleRifle") };
         MakeNotifySafe(original);

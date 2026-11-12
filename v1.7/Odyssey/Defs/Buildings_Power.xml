@@ -46,7 +46,7 @@
       <li>Electricity</li>
     </researchPrerequisites>
     <comps>
-      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Power</state><diameter>0.7</diameter><north>(0.49,0.3)</north><east>(0.49,0.3)</east><south>(0.49,0.3)</south><west>(0.49,0.3)</west></li>
+      <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Power</state><diameter>0.7</diameter><north>(0.4992,0.4011)</north><east>(0.4992,0.4011)</east><south>(0.4992,0.4011)</south><west>(0.4992,0.4011)</west></li>
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>50</fuelCapacity>
         <initialFuelPercent>0</initialFuelPercent>

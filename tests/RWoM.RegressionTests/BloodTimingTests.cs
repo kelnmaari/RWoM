@@ -13,11 +13,57 @@ internal static class BloodTimingTests
 {
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("BloodIgnite.PulsesIndependentOfNativeIntervalPhase", IgnitePulses);
         yield return new("BloodGift.OffMapCastRejectedBeforeEffects", f => OffMap());
         yield return new("Timing.GlobalScopeDefaultsAndInvalidValues", f => Timing());
         yield return new("BloodGift.HeadAndEyesExcluded", f => Head());
         yield return new("Timing.NativeGetterHooks", f => NativeTiming());
         yield return new("Timing.SettingsScribeAndLegacyDefaults", SaveTiming);
+    }
+    static readonly List<int> ignitePulseAges = new();
+    static bool SkipIgniteFlight()=>false;
+    static bool SkipIgniteSpread()=>false;
+    static bool ObserveIgnitePulse(Projectile_IgniteBlood __instance)
+    {
+        ignitePulseAges.Add((int)typeof(Projectile_IgniteBlood).GetField("age",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(__instance)!);
+        return false;
+    }
+    static void IgnitePulses(RuntimeFixture _)
+    {
+        const BindingFlags flags=BindingFlags.NonPublic|BindingFlags.Public|BindingFlags.Instance;
+        var type=typeof(Projectile_IgniteBlood);var previous=Current.Game;
+        var assembly=Assembly.Load("0Harmony");var id="rwom.ignite.pulses."+Guid.NewGuid();
+        var harmony=Activator.CreateInstance(assembly.GetType("HarmonyLib.Harmony")!,id)!;
+        void Patch(MethodInfo target,string hook)
+        {
+            var method=Activator.CreateInstance(assembly.GetType("HarmonyLib.HarmonyMethod")!,typeof(BloodTimingTests).GetMethod(hook,BindingFlags.Static|BindingFlags.NonPublic)!)!;
+            harmony.GetType().GetMethod("Patch")!.Invoke(harmony,[target,method,null,null,null]);
+        }
+        try
+        {
+            Current.Game=(Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            typeof(Game).GetField("tickManager",flags)!.SetValue(Current.Game,new TickManager());
+            Patch(type.BaseType!.GetMethod("Tick",flags)!,nameof(SkipIgniteFlight));
+            Patch(type.GetMethod("BurnBloodAtCell")!,nameof(ObserveIgnitePulse));
+            Patch(type.GetMethod("FindNearbyBloodCells")!,nameof(SkipIgniteSpread));
+            foreach(int phase in new[]{0,1,2})
+            {
+                var field=new Projectile_IgniteBlood();
+                type.GetField("initialized",flags)!.SetValue(field,true);
+                type.GetField("age",flags)!.SetValue(field,0);
+                type.GetField("BF",flags)!.SetValue(field,new List<BloodFire>{new BloodFire(IntVec3.Zero,0)});
+                ignitePulseAges.Clear();
+                for(int age=1;age<=36;age++)
+                {
+                    typeof(TickManager).GetField("ticksGameInt",flags)!.SetValue(Find.TickManager,1000+phase+age);
+                    type.GetMethod("Tick",flags)!.Invoke(field,null);
+                }
+                Check.Equal("12,24,36",string.Join(",",ignitePulseAges),"initialized field burns at exact saved-age cadence independently of world tick phase "+phase);
+                type.GetMethod("TickInterval",flags)!.Invoke(field,[15]);
+                Check.Equal("12,24,36",string.Join(",",ignitePulseAges),"native interval cannot replay an initialized field pulse");
+            }
+        }
+        finally {harmony.GetType().GetMethod("UnpatchAll")!.Invoke(harmony,[id]);Current.Game=previous;}
     }
     static void Head()
     {

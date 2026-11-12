@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using AbilityUser;
@@ -182,7 +182,7 @@ namespace TorannMagic
             // global stat skills (Clarity / Focus / Spirit), 1 point per level
             y = DrawStatBlock(view, y, "TM_Stats", magicStats);
 
-            foreach (MagicPower power in magic.MagicData.AllMagicPowersWithSkills)
+            foreach (MagicPower power in magic.MagicData.AllMagicPowers)
             {
                 TMAbilityDef ability = power.abilityDef as TMAbilityDef;
                 if (ability == null || !magicRenderable.Contains(power))
@@ -370,7 +370,7 @@ namespace TorannMagic
 
             y = DrawStatBlock(view, y, "TM_StatsMight", mightStats);
 
-            foreach (MightPower power in might.MightData.AllMightPowersWithSkills)
+            foreach (MightPower power in might.MightData.AllMightPowers)
             {
                 TMAbilityDef ability = power.abilityDef as TMAbilityDef;
                 if (ability == null || !mightRenderable.Contains(power))
@@ -709,6 +709,9 @@ namespace TorannMagic
             var list = magicGroup == null ? new List<TMAbilityDef>()
                 : magicGroup.SelectMany(p => p.TMabilityDefs).OfType<TMAbilityDef>().ToList();
             list.AddRange(OwnMagicClassDefs());
+            if (magic?.MagicData != null)
+                list.AddRange(magic.MagicData.AllMagicPowers.Where(p => p?.learned == true)
+                    .SelectMany(p => p.TMabilityDefs).OfType<TMAbilityDef>());
             // These scroll-taught support spells are shared by all mage classes.
             // Their definitions are absent when Odyssey is disabled.
             TMAbilityDef etherShell = DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_EtherShell");
@@ -723,6 +726,9 @@ namespace TorannMagic
             var list = mightGroup == null ? new List<TMAbilityDef>()
                 : mightGroup.SelectMany(p => p.TMabilityDefs).OfType<TMAbilityDef>().ToList();
             list.AddRange(OwnMightClassDefs());
+            if (might?.MightData != null)
+                list.AddRange(might.MightData.AllMightPowers.Where(p => p?.learned == true)
+                    .SelectMany(p => p.TMabilityDefs).OfType<TMAbilityDef>());
             return list;
         }
 
@@ -767,14 +773,14 @@ namespace TorannMagic
                 key = key * 31 + (AbilityKnowledgeComp.ActiveFor(pawn)?.Spells.Count ?? 0);
                 if (magic != null && magic.IsMagicUser && magic.MagicData != null)
                 {
-                    foreach (MagicPower p in magic.MagicData.AllMagicPowersWithSkills)
+                    foreach (MagicPower p in magic.MagicData.AllMagicPowers)
                     {
                         key = key * 31 + p.level;
                     }
                 }
                 if (might != null && might.IsMightUser && might.MightData != null)
                 {
-                    foreach (MightPower p in might.MightData.AllMightPowersWithSkills)
+                    foreach (MightPower p in might.MightData.AllMightPowers)
                     {
                         key = key * 31 + p.level;
                     }
@@ -796,7 +802,7 @@ namespace TorannMagic
             {
                 h += 30f + (compactLayout ? ClassProgressHeight : 0f) + 22f;                       // header + info panel + gap + section label
                 h += StatBlockHeight(magicStats, width);
-                foreach (MagicPower power in magic.MagicData.AllMagicPowersWithSkills)
+                foreach (MagicPower power in magic.MagicData.AllMagicPowers)
                 {
                     TMAbilityDef ability = power.abilityDef as TMAbilityDef;
                     if (ability == null || !magicRenderable.Contains(power))
@@ -811,7 +817,7 @@ namespace TorannMagic
             {
                 h += 30f + (compactLayout ? ClassProgressHeight : 0f) + 22f;
                 h += StatBlockHeight(mightStats, width);
-                foreach (MightPower power in might.MightData.AllMightPowersWithSkills)
+                foreach (MightPower power in might.MightData.AllMightPowers)
                 {
                     TMAbilityDef ability = power.abilityDef as TMAbilityDef;
                     if (ability == null || !mightRenderable.Contains(power))
@@ -840,14 +846,21 @@ namespace TorannMagic
         private int progressionRevision;
         private bool spaceResearchSnapshot;
         private HashSet<MagicPower> chaosSnapshot = new HashSet<MagicPower>();
+        private HashSet<MagicPower> learnedMagicSnapshot = new HashSet<MagicPower>();
+        private HashSet<MightPower> learnedMightSnapshot = new HashSet<MightPower>();
 
         private void EnsureFilters()
         {
             var progression = ClassProgression.ClassIdentity.Component(pawn)?.State;
             var activeChaos = new HashSet<MagicPower>(TM_ChaosProgression.ActivePowers(magic));
+            var learnedMagic = new HashSet<MagicPower>(magic?.IsMagicUser == true
+                ? magic.MagicData.AllMagicPowers.Where(p => p?.learned == true) : Enumerable.Empty<MagicPower>());
+            var learnedMight = new HashSet<MightPower>(might?.IsMightUser == true
+                ? might.MightData.AllMightPowers.Where(p => p?.learned == true) : Enumerable.Empty<MightPower>());
             if (filtersBuilt && ReferenceEquals(progressionSnapshot, progression) && progressionRevision == (progression?.Revision ?? 0)
                 && spaceResearchSnapshot == Odyssey.SpaceSpellProgression.ResearchComplete
-                && chaosSnapshot.SetEquals(activeChaos))
+                && chaosSnapshot.SetEquals(activeChaos) && learnedMagicSnapshot.SetEquals(learnedMagic)
+                && learnedMightSnapshot.SetEquals(learnedMight))
             {
                 return;
             }
@@ -879,6 +892,8 @@ namespace TorannMagic
             progressionSnapshot = progression;
             progressionRevision = progression?.Revision ?? 0;
             spaceResearchSnapshot = Odyssey.SpaceSpellProgression.ResearchComplete;
+            learnedMagicSnapshot = learnedMagic;
+            learnedMightSnapshot = learnedMight;
         }
 
         // Shared abilities have separate saved owners in different class lists.
@@ -891,15 +906,19 @@ namespace TorannMagic
             {
                 return allowed;
             }
-            List<MagicPower> all = magic.MagicData.AllMagicPowersWithSkills;
+            List<MagicPower> all = magic.MagicData.AllMagicPowers;
             List<TMAbilityDef> ownDefs = OwnMagicClassDefs();
             var claimed = new HashSet<AbilityUser.AbilityDef>();
             AddRenderable(allowed, claimed, chaosSnapshot, magicFilter, null);
             List<MagicPower> classGroup = magic.customClass == null ? GetMagicClassGroup() : null;
+            AddRenderable(allowed, claimed, classGroup?.Where(p => p?.learned == true), magicFilter, null);
+            AddRenderable(allowed, claimed, all.Where(p => p?.learned == true), magicFilter, ownDefs);
+            AddRenderable(allowed, claimed, all.Where(p => p?.learned == true), magicFilter, null);
             AddRenderable(allowed, claimed, classGroup, magicFilter, null);
             AddRenderable(allowed, claimed, all, magicFilter, ownDefs);
             AddRenderable(allowed, claimed, all, magicFilter, null);
             allowed.RemoveWhere(p => !Odyssey.SpaceSpellProgression.Visible(p));
+            allowed.RemoveWhere(p => !p.learned && !magic.MagicData.AllMagicPowersWithSkills.Contains(p));
             return allowed;
         }
 
@@ -931,13 +950,17 @@ namespace TorannMagic
             {
                 return allowed;
             }
-            List<MightPower> all = might.MightData.AllMightPowersWithSkills;
+            List<MightPower> all = might.MightData.AllMightPowers;
             List<TMAbilityDef> ownDefs = OwnMightClassDefs();
             var claimed = new HashSet<AbilityUser.AbilityDef>();
             List<MightPower> classGroup = might.customClass == null ? GetMightClassGroup() : null;
+            AddRenderableMight(allowed, claimed, classGroup?.Where(p => p?.learned == true), mightFilter, null);
+            AddRenderableMight(allowed, claimed, all.Where(p => p?.learned == true), mightFilter, ownDefs);
+            AddRenderableMight(allowed, claimed, all.Where(p => p?.learned == true), mightFilter, null);
             AddRenderableMight(allowed, claimed, classGroup, mightFilter, null);
             AddRenderableMight(allowed, claimed, all, mightFilter, ownDefs);
             AddRenderableMight(allowed, claimed, all, mightFilter, null);
+            allowed.RemoveWhere(p => !p.learned && !might.MightData.AllMightPowersWithSkills.Contains(p));
             return allowed;
         }
 

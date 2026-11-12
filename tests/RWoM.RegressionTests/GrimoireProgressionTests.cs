@@ -20,6 +20,45 @@ internal static class GrimoireProgressionTests
 
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("GrimoireProgression.ScrollLearningRefreshesOpenWindow",f=>
+        {
+            LoadBaseDefinitions(f);var p=PawnWithComps(false,true);p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.TM_Sniper));
+            var owner=p.might.MightData.ReturnMatchingMightPower(TorannMagicDefOf.TM_Sprint);owner.learned=false;
+            var window=Build(p.pawn);Check.Equal(false,MightRows(window).Any(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)),"unlearned foreign skill is not offered");
+            owner.learned=true;typeof(Window_TMGrimoire).GetMethod("EnsureFilters",Flags)!.Invoke(window,null);
+            Check.Same(owner,MightRows(window).SingleOrDefault(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)),"open window observes newly learned scroll owner without reopening");
+            owner.learned=false;typeof(Window_TMGrimoire).GetMethod("EnsureFilters",Flags)!.Invoke(window,null);
+            Check.Equal(false,MightRows(window).Any(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)),"revoked foreign ownership cannot leave a learnable ghost card");
+        });
+        yield return new("GrimoireProgression.LearnedOwnerWinsOverUnlearnedClassDuplicate",f=>
+        {
+            LoadBaseDefinitions(f);var p=PawnWithComps(true,false);p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Warlock));
+            var native=p.magic.MagicData.MagicPowersWD.Single(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_ShadowBolt));
+            var learned=p.magic.MagicData.MagicPowersSD.Single(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_ShadowBolt));native.learned=false;learned.learned=true;
+            var rows=MagicRows(Build(p.pawn));Check.Same(learned,rows.SingleOrDefault(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_ShadowBolt)),"card retains actual learned owner instead of offering duplicate learning");
+        });
+        foreach(bool mage in new[]{false,true})
+        yield return new("GrimoireProgression.AllLearnedFamilies."+(mage?"Magic":"Might"),f=>
+        {
+            LoadBaseDefinitions(f);var p=PawnWithComps(mage,!mage);
+            p.pawn.story.traits.allTraits.Add(new Trait(mage?TorannMagicDefOf.Warlock:TorannMagicDefOf.TM_Sniper));
+            if(mage)
+            {
+                var all=p.magic.MagicData.AllMagicPowers.Where(x=>x.TMabilityDefs?.FirstOrDefault() is TMAbilityDef).ToArray();
+                foreach(var power in all)power.learned=true;
+                var rows=MagicRows(Build(p.pawn));
+                var missing=all.Where(x=>!rows.Any(r=>r.learned&&r.TMabilityDefs[0]==x.TMabilityDefs[0])).Select(x=>x.TMabilityDefs[0].defName).Distinct().ToArray();
+                Check.Equal("",string.Join(",",missing),"all learned magical families, including standalone scrolls, have a card");
+            }
+            else
+            {
+                var all=p.might.MightData.AllMightPowers.Where(x=>x.TMabilityDefs?.FirstOrDefault() is TMAbilityDef).ToArray();
+                foreach(var power in all)power.learned=true;
+                var rows=MightRows(Build(p.pawn));
+                var missing=all.Where(x=>!rows.Any(r=>r.learned&&r.TMabilityDefs[0]==x.TMabilityDefs[0])).Select(x=>x.TMabilityDefs[0].defName).Distinct().ToArray();
+                Check.Equal("",string.Join(",",missing),"all learned martial families, including standalone scrolls, have a card");
+            }
+        });
         yield return new("GrimoireProgression.StageTitlesPreserveLearnedAndHybridAccess", f =>
         {
             var previous = DefDatabase<TorannMagic.ClassProgression.ClassDisciplineDef>.AllDefsListForReading.ToArray();

@@ -538,10 +538,11 @@ namespace TorannMagic
             this.ticksToImpact = this.StartingTicksToImpact;            
         }
 
+        // Movement, charge and queued actions use game ticks. The engine's
+        // interval dispatcher must not advance this independent flight again.
+        protected override void TickInterval(int delta) { }
+
         protected override void Tick()
-        {
-        }
-        protected override void TickInterval(int delta)
         {
             age++;
             Vector3 exactPosition = this.ExactPosition;

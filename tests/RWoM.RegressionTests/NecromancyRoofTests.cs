@@ -9,6 +9,41 @@ internal static partial class AbilityProjectileTests
     static int roofImpacts, roofDestroys;
     static bool ObserveRoofImpact() { roofImpacts++; return false; }
     static bool ObserveRoofDestroy() { roofDestroys++; return false; }
+    static readonly List<int> corpseTickAges = new();
+    static bool ObserveCorpseTick(Projectile_AbilityBase __instance)
+    {
+        corpseTickAges.Add((int)__instance.GetType().GetField("age",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(__instance)!);
+        return false;
+    }
+    static bool SkipCorpseFlightTick()=>false;
+    static void CorpseTimer(RuntimeFixture _)
+    {
+        var type=typeof(MagicAbility).Assembly.GetType("TorannMagic.Projectile_CorpseExplosion")!;
+        var projectile=(Projectile_AbilityBase)Activator.CreateInstance(type)!;
+        type.GetField("initialized",BindingFlags.NonPublic|BindingFlags.Instance)!.SetValue(projectile,true);
+        type.GetField("age",BindingFlags.NonPublic|BindingFlags.Instance)!.SetValue(projectile,2);
+        var assembly=Assembly.Load("0Harmony");var id="rwom.corpse.timer."+Guid.NewGuid();
+        var harmony=Activator.CreateInstance(assembly.GetType("HarmonyLib.Harmony")!,id)!;
+        void Patch(MethodInfo target,string method)
+        {
+            var hook=Activator.CreateInstance(assembly.GetType("HarmonyLib.HarmonyMethod")!,typeof(AbilityProjectileTests).GetMethod(method,BindingFlags.NonPublic|BindingFlags.Static)!)!;
+            harmony.GetType().GetMethod("Patch")!.Invoke(harmony,[target,hook,null,null,null]);
+        }
+        try
+        {
+            var inheritedTick=type.BaseType!.GetMethod("Tick",BindingFlags.NonPublic|BindingFlags.Instance)!;
+            Patch(inheritedTick.DeclaringType!.GetMethod("Tick",BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.DeclaredOnly)!,nameof(SkipCorpseFlightTick));
+            Patch(type.GetMethod("Impact",BindingFlags.NonPublic|BindingFlags.Instance)!,nameof(ObserveCorpseTick));
+            corpseTickAges.Clear();
+            type.GetMethod("Tick",BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(projectile,null);
+            Check.Equal(1,(int)type.GetField("age",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(projectile)!,"armed countdown advances one tick");
+            Check.Equal(1,corpseTickAges.Count,"detonation deadline dispatches without waiting for a 15-tick projectile interval");
+            Check.Equal(1,corpseTickAges[0],"dispatch sees the exact saved countdown deadline");
+            type.GetMethod("TickInterval",BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(projectile,[15]);
+            Check.Equal(1,corpseTickAges.Count,"native terminal interval cannot replay detonation on surviving undead");
+        }
+        finally {harmony.GetType().GetMethod("UnpatchAll")!.Invoke(harmony,[id]);}
+    }
     static void SetLaunchField<T>(Projectile projectile,string name,T value)
     {
         var setter=new DynamicMethod("RoofSet"+name,typeof(void),new[]{typeof(Projectile),typeof(T)},true);
@@ -26,6 +61,19 @@ internal static partial class AbilityProjectileTests
     };
     static IEnumerable<TestCase> GenericRoofCases()
     {
+        foreach(var ability in new[]{"TM_HerbalClarity","TM_HerbalBliss"})
+        {
+            string name=ability;
+            yield return new("NecromancyRoof.Apothecary."+name,f=>World(f,(caster,victim,projectile)=>
+            {
+                projectile.def.defName="Projectile_Default";
+                projectile.localAbilityDef.defName=name;
+                var roofs=new RoofDef[400];roofs[126]=new RoofDef{isThickRoof=true};Set(projectile.Map.roofGrid,"roofGrid",roofs);
+                projectile.Resolve();
+                Check.Equal(false,projectile.WasDestroyed,"contact herbal dose reaches its target beneath a mountain roof");
+                Check.Same(victim,EffectRecipients.Single(),"herbal dose affects exactly the selected patient");
+            }));
+        }
         foreach(var name in IndoorGenericDefs)
         {
             string definition=name;
@@ -58,13 +106,14 @@ internal static partial class AbilityProjectileTests
         "Projectile_LightSkipMass", "Projectile_Mk203GL", "Projectile_BreachingCharge" };
     public static IEnumerable<TestCase> RoofCases()
     {
+        yield return new("NecromancyRoof.CorpseExplosionExactDeadline",CorpseTimer);
         foreach(var test in GenericRoofCases()) yield return test;
         foreach(string name in new[] {"Projectile_RaiseUndead","Projectile_FogOfTorment","Projectile_HealingCircle",
-            "Projectile_Teleport","Projectile_IgniteBlood","Projectile_AccelerateTime","Projectile_GraveBlade",
-            "Projectile_Attraction","Projectile_Repulsion","Projectile_PsychicShock","Projectile_Encase","Projectile_LightningCloud",
+            "Projectile_Teleport","Projectile_IgniteBlood","Projectile_AccelerateTime","Projectile_GraveBlade","Projectile_WaveOfFear","Projectile_ShadowStrike","Projectile_Headshot","Projectile_DisablingShot","Projectile_AntiArmor","Projectile_Overwhelm","Projectile_Fireclaw",
+            "Projectile_Attraction","Projectile_Repulsion","Projectile_PsychicShock","Projectile_CorpseExplosion","Projectile_Encase","Projectile_LightningCloud","Projectile_Sentinel","Projectile_ChainLightning",
             "Projectile_DistortSpirit","Projectile_SummonSpiritAnimals","Projectile_PsionicBlast","Projectile_Sunlight","Projectile_DryGround","Projectile_WetGround",
             "Projectile_SmokeCloud","Projectile_Extinguish","Projectile_EMP","Projectile_FertileLands","Projectile_Explosion","Projectile_SummonPoppi","Projectile_Sabotage",
-            "Projectile_SummonMinion","Projectile_SummonExplosive","Projectile_SummonPylon","Projectile_SummonDemon","Projectile_SummonElemental","Projectile_SpiritPossession"}.Concat(BlockedRoofClasses))
+            "Projectile_SummonMinion","Projectile_SummonExplosive","Projectile_SummonPylon","Projectile_SummonDemon","Projectile_SummonElemental","Projectile_SpiritPossession","Projectile_Possess"}.Concat(BlockedRoofClasses))
         foreach(string roof in name is "Projectile_RaiseUndead" or "Projectile_FogOfTorment" or "Projectile_HealingCircle"
             ? new[] {"None","Constructed","ThinRock","ThickRock"} : new[] {"ThickRock"})
         {
@@ -74,6 +123,7 @@ internal static partial class AbilityProjectileTests
                 var type=typeof(MagicAbility).Assembly.GetType("TorannMagic."+spell)!;
                 var projectile=(Projectile_AbilityBase)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(type);
                 projectile.def=template.def; projectile.localAbilityDef=template.localAbilityDef;
+                if (projectile is Projectile_SniperRound) { projectile.def=(ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef)); projectile.def.projectile=new ProjectileProperties {flyOverhead=false}; } // Actual weapon bullet, not the overhead spell fixture.
                 projectile.usedTarget=projectile.intendedTarget=new IntVec3(6,0,6);
                 projectile.HitFlags=ProjectileHitFlags.IntendedTarget;
                 SetLaunchField<Thing>(projectile,"launcher",caster); SetLaunchField(projectile,"destination",new UnityEngine.Vector3(6.5f,0,6.5f));
@@ -98,7 +148,7 @@ internal static partial class AbilityProjectileTests
                     typeof(Projectile_AbilityBase).GetMethod("ImpactSomething",BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(projectile,null);
                     Check.Equal(BlockedRoofClasses.Contains(spell)?0:1,roofImpacts,"real JecsLite dispatch follows audited indoor/sky policy");
                     Check.Equal(BlockedRoofClasses.Contains(spell)?1:0,roofDestroys,"only audited indoor effects bypass roof cancellation");
-                    Check.Equal(true,projectile.def.projectile.flyOverhead,"shared flight/interception policy unchanged");
+                    Check.Equal(projectile is not Projectile_SniperRound,projectile.def.projectile.flyOverhead,"shared flight/interception policy unchanged");
                     Check.Same(roofGrid[126],projectile.Map.roofGrid.RoofAt(new IntVec3(6,0,6)),"map roof never mutated");
                 }
                 finally {harmony.GetType().GetMethod("UnpatchAll")!.Invoke(harmony,[id]);}
@@ -106,10 +156,3 @@ internal static partial class AbilityProjectileTests
         }
     }
 }
-
-
-
-
-
-
-

@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using RimWorld;
 using TorannMagic;
@@ -26,6 +26,25 @@ internal static partial class SpiritMapCollapseTests
     }
     private static IEnumerable<TestCase> HostedApothecaryCases()
     {
+        foreach(var mode in new[]{"Hosted","NativeCarrier","Depleted"})
+        yield return new("ApothecaryProjection.NativeTendOwner."+mode,r=>SpiritRebirthRitualTransactionTests.Run(r,c=>{
+            using var fixture=new Fixture(r,c);using var setup=ApothecaryCareerTests.Setup(r);
+            void Enroll(Pawn pawn){var state=new ClassProgressionState(Vocation.Warrior);state.TryAddFoundation("rwom.apothecary",DisciplineDomain.Might);Set(ClassIdentity.Component(pawn),"state",state);Set(state.Find("rwom.apothecary")!,"stage",InitiationStage.Adept);}
+            Enroll(c.Original);if(mode=="NativeCarrier")Enroll(c.Creator);
+            if(mode=="Depleted")Set(ClassIdentity.Component(c.Original).SpiritRebirth,"depletionPending",true);
+            var patient=PawnWithComps(false,false).pawn;Set(patient,"mapIndexOrState",(sbyte)0);Set(patient,"factionInt",c.Creator.Faction);patient.guest=new Pawn_GuestTracker(patient);
+            var part=ApothecaryPatient(patient);
+            Set(patient.def.race,"fleshType",new FleshTypeDef{isOrganic=true});
+            var wound=new Hediff_Injury{pawn=patient,Part=part,def=new HediffDef{defName="TendOwnerCut",injuryProps=new InjuryProps(),tendable=true}};
+            Set(wound,"severityInt",4f);wound.comps=[new HediffComp_TendDuration{parent=wound,props=new HediffCompProperties_TendDuration()}];patient.health.hediffSet.hediffs.Add(wound);
+            var job=new Verse.AI.Job{def=new JobDef{defName="TendPatient"},targetA=patient};Set(c.Creator.jobs,"curJob",job);Set(c.Creator.jobs,"curDriver",new JobDriver_TendPatient{pawn=c.Creator,job=job});
+            var api=Production("ApothecaryWoundTrial");object?[] args=[c.Creator,patient,null];api.GetMethod("Prefix",BindingFlags.NonPublic|BindingFlags.Static)!.Invoke(null,args);
+            Check.Equal(mode!="Depleted",args[2]!=null,"native tend captures active original owner, including hosted source");
+            if(mode=="Depleted")return;
+            var receipt=args[2]!;var captured=receipt as List<Hediff>??(List<Hediff>)receipt.GetType().GetField("Wounds")!.GetValue(receipt)!;
+            Check.Same(wound,captured.Single(),"only real eligible patient wound captured");
+            if(receipt is not List<Hediff>)Check.Same(mode=="NativeCarrier"?c.Creator:c.Original,receipt.GetType().GetField("Owner")!.GetValue(receipt),"native carrier takes precedence over soul");
+        }));
         yield return new("ApothecaryProjection.FullPawnSave.Native",ApothecaryNativePawnSave);
         yield return new("ApothecaryProjection.FullPawnSave.Hosted",ApothecaryHostedPawnSave);
         foreach(var test in ApothecaryCaravanCases()) yield return test;

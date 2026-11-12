@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -110,6 +110,12 @@ namespace TorannMagic
             Scribe_Values.Look<int>(ref this.ticksToImpact, "ticksToImpact", 0, false);
             Scribe_Values.Look<int>(ref this.timesToDamage, "timesToDamage", 0, false);
             Scribe_Values.Look<int>(ref this.searchDelay, "searchDelay", 210, false);
+            // Older saves kept the remaining search countdown, which shares the
+            // flight clock. Missing old attack deadlines resume conservatively.
+            Scribe_Values.Look(ref age, "TM_eyeAge", 209 - searchDelay, true);
+            Scribe_Values.Look(ref lastStrike, "TM_eyePawnStrike", age + maxStrikeDelay);
+            Scribe_Values.Look(ref lastStrikeBldg, "TM_eyeBuildingStrike", age + maxStrikeDelayBldg);
+            Scribe_Values.Look(ref arcaneDmg, "TM_eyeDamageScale", 1f);
             Scribe_Values.Look<int>(ref this.pwrVal, "pwrVal", 0, false);
             Scribe_Values.Look<int>(ref this.verVal, "verVal", 0, false);
             Scribe_Values.Look<bool>(ref this.damageLaunched, "damageLaunched", true, false);
@@ -179,12 +185,11 @@ namespace TorannMagic
             this.Initialize();
         }
 
+        // Custom flight owns its per-tick position and clocks. Native interval
+        // callbacks must not advance it again or run base projectile movement.
+        protected override void TickInterval(int delta) { }
         protected override void Tick()
         {
-        }
-        protected override void TickInterval(int delta)
-        {
-            //base.Tick();
             age++;
             this.searchDelay--;
             Vector3 exactPosition = this.ExactPosition;
@@ -310,7 +315,6 @@ namespace TorannMagic
 
             //}
             DrawStrikeFading();
-            age++;
         }
 
         public void DrawStrike(IntVec3 center, Vector3 dest)

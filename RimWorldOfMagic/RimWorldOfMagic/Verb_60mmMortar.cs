@@ -72,7 +72,7 @@ namespace TorannMagic
                     try
                     {
                         this.mortar = TM_Action.SingleSpawnLoop(pawn, tempPod, shiftPos, map, 1200, true, false, pawn.Faction);
-                        if (this.mortar is Building_60mmMortar deployed && this.Ability?.Pawn != pawn)
+                        if (this.mortar is Building_60mmMortar deployed)
                             deployed.CaptureTraining(pawn, this.Ability?.Pawn);
 
                         for (int i = 0; i < 3; i++)
@@ -109,7 +109,9 @@ namespace TorannMagic
             if ((mortar != null && mortar.Spawned && mortar.Position.IsValid))
             {
                 this.Ability.PostAbilityAttempt();
-                mortar.def.interactionCellOffset = (caster.Position - mortar.Position);
+                (pawn.jobs.curDriver as TMJobDriver_CastAbilitySelf)?.NotifyPaymentCompleted();
+                // The building's normal interaction cell belongs to its definition.
+                // Moving it here would also move every other deployed mortar's cell.
                 Job job = new Job(JobDefOf.ManTurret, mortar);
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
                 //this.Ability.PostAbilityAttempt();

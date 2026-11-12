@@ -18,7 +18,7 @@ internal static class GolemancerTrialTests
         yield return new("GolemancerTrial.TransferKeepsExactPairsAndRejectsStaleDispel", Transfer);
         yield return new("GolemancerTrial.NativeRecipePaymentFailureAndBypass", NativeRecipe);
     }
-    sealed class Fixture : IDisposable
+    internal sealed class Fixture : IDisposable
     {
         readonly Game previous = Current.Game;
         readonly PawnCapacityDef[] capacities = DefDatabase<PawnCapacityDef>.AllDefsListForReading.ToArray();

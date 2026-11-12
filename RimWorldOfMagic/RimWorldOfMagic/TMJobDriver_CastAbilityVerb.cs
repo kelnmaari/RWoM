@@ -21,13 +21,44 @@ namespace TorannMagic
         bool energyFlag = false;
         bool validCastFlag = false;
         private bool castStarted;
+#if RW17
+        internal bool WaitingForLoadedToils;
+        private bool rebuildingLoadedToils;
+#endif
 
         public override void ExposeData()
         {
             //Scribe_Deep.Look<Verb_UseAbility>(ref verb, "verb");
             base.ExposeData();
             Scribe_Values.Look(ref castStarted, "tmCastStarted", false);
+            Scribe_Values.Look(ref duration, "tmCastDuration", 0);
+            Scribe_Values.Look(ref wildCheck, "tmCastWildChecked", false);
         }
+
+#if RW17
+        internal void RestoreLoadedToils()
+        {
+            WaitingForLoadedToils = false;
+            if (pawn?.jobs?.curDriver != this || pawn.CurJob != job) return;
+            var restored = job.verbToUse as Verb_UseAbility;
+            var ability = restored?.Ability;
+            if (ability == null || ability.Pawn != pawn ||
+                !ability.AbilityUser.AbilityData.Powers.Contains(ability) ||
+                !ReferenceEquals(ability.Verb, restored) || pawn.Dead || !pawn.Spawned)
+            {
+                castStarted = false;
+                pawn.stances?.SetStance(new Stance_Mobile());
+                EndJobWith(JobCondition.Incompletable);
+                return;
+            }
+            // Build delegates only. Preserve the loaded toil index, warmup stance,
+            // remaining duration and verb state; do not execute initAction again.
+            int savedDuration = duration;
+            rebuildingLoadedToils = true;
+            try { HarmonyLib.AccessTools.Method(typeof(JobDriver), "SetupToils").Invoke(this, null); }
+            finally { duration = savedDuration; rebuildingLoadedToils = false; }
+        }
+#endif
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
@@ -78,7 +109,11 @@ namespace TorannMagic
                     //}
                     if (tmAbility.manaCost > 0 && pawn.story != null && pawn.story.traits != null && !pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
                     {
-                        if (this.pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
+                        if (
+#if RW17
+                            !rebuildingLoadedToils &&
+#endif
+                            this.pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
                         {
                             //DamageInfo dinfo2;
                             //BodyPartRecord vitalPart = null;

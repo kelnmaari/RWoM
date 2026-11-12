@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Bridge_CommanderWorkCrew.label>工作队</TM_Bridge_CommanderWorkCrew.label>
-  <TM_Bridge_CommanderWorkCrew.description>最多三名接受命令的盟友在10秒内工作速度提高10/15/20%。消耗20%耐力，冷却45秒。</TM_Bridge_CommanderWorkCrew.description>
+  <TM_Bridge_CommanderWorkCrew.description>最多三名接受命令的盟友在30秒内工作速度提高10/15/20%。消耗20%耐力，冷却45秒。</TM_Bridge_CommanderWorkCrew.description>
   <TM_Bridge_CommanderRally.label>集合点</TM_Bridge_CommanderRally.label>
   <TM_Bridge_CommanderRally.description>范围12格。半径3格内最多2/3/4名接受命令的盟友在8秒内获得15点防护。消耗25%耐力，冷却40秒。</TM_Bridge_CommanderRally.description>
   <TM_Bridge_CommanderOperationEvac.label>全员归队：撤离</TM_Bridge_CommanderOperationEvac.label>

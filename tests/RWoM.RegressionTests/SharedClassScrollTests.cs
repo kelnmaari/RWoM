@@ -49,6 +49,49 @@ internal static class SharedClassScrollTests
 
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("SharedClassScroll.ChaosBorrowedBlinkBecomesPaidPermanent", f =>
+        {
+          foreach(bool classic in new[] { false, true })
+          {
+            GrimoireProgressionTests.LoadBaseDefinitions(f);
+            var oldGame = Current.Game;
+            var ability = TorannMagicDefOf.TM_Blink;
+            var oldItem = ability.learnItem; var oldClass = ability.abilityClass; bool oldInitialize = ability.shouldInitialize;
+            try
+            {
+                Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+                GrimoireProgressionTests.Set(Current.Game, "maps", new List<Map>());
+                GrimoireProgressionTests.Set(Current.Game, "tickManager", new TickManager());
+                GrimoireProgressionTests.Set(Current.Game, "uniqueIDsManager", new UniqueIDsManager());
+                var p = GrimoireProgressionTests.PawnWithComps(true, false);
+                var c = new CompClassProgression { parent = p.pawn }; p.pawn.AllComps.Add(c);
+                if(classic)p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.ChaosMage));
+                else { c.BeginNewProgression(Vocation.Mage); c.State.TryAddFoundation("rwom.chaos", DisciplineDomain.Magic); }
+                p.pawn.needs.AllNeeds.Add((Need_Mana)RuntimeHelpers.GetUninitializedObject(typeof(Need_Mana)));
+                var item = Scroll("SpellOf_Blink"); item.thingClass = typeof(ThingWithComps); item.stackLimit = 25; item.destroyable = true; item.comps = []; item.category = ThingCategory.Item;
+                ability.learnItem = item; ability.abilityClass = typeof(AbilityUser.PawnAbility); ability.shouldInitialize = true;
+                var owner = p.magic.MagicData.MagicPowersA.Single(power => power.TMabilityDefs.Contains(ability));
+                owner.learned = !classic; p.magic.MagicData.MagicPowerSkill_Blink[0].level = 2;
+                var path = c.State?.Find("rwom.chaos");
+                if(!classic) {
+                    var ledger = typeof(DisciplineProgress).GetMethod("EnsureChaos", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(path, null)!;
+                    ledger.GetType().GetMethod("Dealt", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(ledger, [new[] { SpellIds.Of(ability) }]);
+                }
+                var scroll = new ThingWithComps { def = item, stackCount = 2 };
+                var effect = new CompUseEffect_LearnSpell { parent = scroll };
+                effect.DoEffect(p.pawn);
+                Check.Equal(true, p.magic.spell_Blink, "borrowed owner becomes permanently scroll-owned");
+                Check.Equal(1, scroll.stackCount, "conversion consumes exactly one scroll");
+                if(!classic)Check.Equal(false, path.Chaos.Borrowed.Contains(SpellIds.Of(ability)), "permanent spell leaves borrowed ledger");
+                effect.DoEffect(p.pawn);
+                Check.Equal(1, scroll.stackCount, "repeat completion does not repay");
+                TM_ChaosProgression.ReleasePowers(p.magic);
+                Check.Equal(true, owner.learned, "converted spell survives release");
+                Check.Equal(2, p.magic.MagicData.MagicPowerSkill_Blink[0].level, "conversion retains existing upgrades");
+            }
+            finally { ability.learnItem = oldItem; ability.abilityClass = oldClass; ability.shouldInitialize = oldInitialize; Current.Game = oldGame; }
+          }
+        });
         yield return new("SharedClassScroll.PaidAccessDoesNotUnlockClassButtons", f =>
         {
             GrimoireProgressionTests.LoadBaseDefinitions(f);

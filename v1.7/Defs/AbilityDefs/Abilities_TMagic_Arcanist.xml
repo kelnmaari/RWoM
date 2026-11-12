@@ -596,6 +596,7 @@ Range: 30</description>
             <range>30</range>
 			<isViolent>false</isViolent>
 			<requiresLineOfSight>false</requiresLineOfSight>
+            <requireLineOfSight>false</requireLineOfSight>
 			<stopBurstWithoutLos>false</stopBurstWithoutLos>
             <burstShotCount>1</burstShotCount>
             <ticksBetweenBurstShots>1</ticksBetweenBurstShots>
@@ -628,6 +629,7 @@ Range: 50</description>
             <verbClass>TorannMagic.Verb_Blink</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
 			<requiresLineOfSight>false</requiresLineOfSight>
+            <requireLineOfSight>false</requireLineOfSight>
             <defaultProjectile>Projectile_Blink</defaultProjectile>
             <abilityDef>TM_Blink_I</abilityDef>
             <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>
@@ -670,6 +672,7 @@ Range: 70</description>
             <verbClass>TorannMagic.Verb_Blink</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
 			<requiresLineOfSight>false</requiresLineOfSight>
+            <requireLineOfSight>false</requireLineOfSight>
             <defaultProjectile>Projectile_Blink</defaultProjectile>
             <abilityDef>TM_Blink_II</abilityDef>
             <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>
@@ -711,6 +714,7 @@ Range: 90</description>
             <verbClass>TorannMagic.Verb_Blink</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
 			<requiresLineOfSight>false</requiresLineOfSight>
+            <requireLineOfSight>false</requireLineOfSight>
             <defaultProjectile>Projectile_Blink</defaultProjectile>
             <abilityDef>TM_Blink_III</abilityDef>
             <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>

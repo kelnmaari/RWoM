@@ -22,6 +22,22 @@ internal static class TargeterLosTests
     {
         yield return new("TargeterLos.NoSightSpellReleasesTargeterFlag", NoSightSpellReleasesTargeterFlag);
         yield return new("TargeterLos.SightSpellKeepsTargeterFlag", SightSpellKeepsTargeterFlag);
+        yield return new("TargeterLos.BlinkXmlDisablesNativeAndLegacySightAtEveryRank", BlinkXmlDisablesNativeAndLegacySightAtEveryRank);
+    }
+
+    private static void BlinkXmlDisablesNativeAndLegacySightAtEveryRank(RuntimeFixture f)
+    {
+        foreach(var relative in new[]{"v1.7/Defs/AbilityDefs/Abilities_TMagic_Arcanist.xml","v1.7/Defs/AbilityDefs/Bridge/Bridge_Abilities_TMagic_Arcanist.xml"})
+        {
+            var xml=System.Xml.Linq.XDocument.Load(Path.Combine(f.Repository,relative));
+            var verbs=xml.Descendants().Where(e=>(e.Name.LocalName=="MainVerb"||e.Name.LocalName=="verbProperties")&&(string?)e.Element("verbClass")=="TorannMagic.Verb_Blink").ToList();
+            Check.Equal(4,verbs.Count,"all four Blink ranks are checked: "+relative);
+            foreach(var verb in verbs)
+            {
+                Check.Equal("false",((string?)verb.Element("requiresLineOfSight"))?.ToLowerInvariant(),"legacy LOS disabled: "+verb.Parent?.Element("defName")?.Value);
+                Check.Equal("false",((string?)verb.Element("requireLineOfSight"))?.ToLowerInvariant(),"native 1.7 LOS must be explicit, not constructor-dependent: "+verb.Parent?.Element("defName")?.Value);
+            }
+        }
     }
 
     private static Verb_UseAbility LosVerb(bool requireLineOfSight)
