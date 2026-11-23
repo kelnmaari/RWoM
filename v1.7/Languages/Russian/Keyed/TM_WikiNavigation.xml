@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>Справочник гримуара</TM_WikiTitle>
+  <TM_WikiBestiary>Бестиарий</TM_WikiBestiary>
+  <TM_WikiSpells>Заклинания</TM_WikiSpells>
+  <TM_WikiSearch>Поиск по названию</TM_WikiSearch>
+  <TM_WikiEmpty>Ничего не найдено.</TM_WikiEmpty>
+  <TM_WikiConversionHelp>При включённой бета-прогрессии выберите пешку с подходящим старым классом и используйте команду перехода. Уровень и опыт сохранятся, а старая черта класса сменится чертой призвания. При обычной загрузке старая черта остаётся. После подтверждённого перехода отключение бета-прогрессии её не вернёт.</TM_WikiConversionHelp>
+</LanguageData>

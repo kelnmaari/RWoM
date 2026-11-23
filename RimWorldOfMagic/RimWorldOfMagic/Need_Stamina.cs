@@ -214,11 +214,13 @@ namespace TorannMagic
                             amount *= hdRegen.Severity;
                         }
                     }
+                    amount = RoyaltyResourceRecovery.Gain(pawn, amount);
                     this.modifiedStaminaGain = amount - this.baseStaminaGain;
                     // Upkeep can reduce capacity between need ticks (e.g. a new animal bond).
                     // Clamp the excess once, before applying the ordinary regeneration rate.
                     float maxLevel = Mathf.Max(0f, MaxLevel);
                     curLevelInt = Mathf.Min(curLevelInt, maxLevel);
+                    amount = ClassProgression.InfiniteAttributeEffects.Regeneration(pawn,false,amount);
                     amount = Mathf.Min(amount, maxLevel - curLevelInt);
                     this.lastGainPct = amount;
                     this.lastGainTick = Find.TickManager.TicksGame;

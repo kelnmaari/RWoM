@@ -183,7 +183,7 @@ namespace TorannMagic.ClassProgression
             // A work-speed buff on a colonist already doing that exact job is
             // never refused by the worker; the wider radius covers a workshop
             // area instead of the three cells around one clicked tile.
-            float radius=order==CommanderOrder.Crew?6:order==CommanderOrder.Rally?3:5;
+            float radius=order==CommanderOrder.Crew ? 6 + CareerFiniteSkills.CoordinationBonus(source, CommanderMartialPath.Crew) : order==CommanderOrder.Rally ? 3 : 5;
             var candidates=GenRadial.RadialDistinctThingsAround(center,commander.Map,radius,true).OfType<Pawn>()
                 .Where(p=>Eligible(commander,p,order)).OrderBy(p=>p.Position.DistanceToSquared(center)).ThenBy(p=>p.thingIDNumber).Take(limit).ToList();
             int accepted=0;
@@ -199,7 +199,7 @@ namespace TorannMagic.ClassProgression
                 effect.Rank=data.CrewRank;
                 // A haul includes travel and deposit; ten seconds expired before
                 // ordinary slower workers could complete even a nearby delivery.
-                effect.Until=now+(order==CommanderOrder.Crew?1800:order==CommanderOrder.Rally?480:1200);
+                effect.Until=now+(order==CommanderOrder.Crew ? CareerFiniteSkills.Duration(source, CommanderMartialPath.Crew, 1800) : order==CommanderOrder.Rally ? 480 : CareerFiniteSkills.Duration(source, CommanderMartialPath.Evac, 1200));
                 effect.Guard=order==CommanderOrder.Rally?15:order==CommanderOrder.Evacuate?25:0;
                 if(path.Stage==InitiationStage.Adept)
                     effect.Threat=NearestThreat(ally);
@@ -215,6 +215,13 @@ namespace TorannMagic.ClassProgression
 
     public sealed class Verb_CommanderCoordination : Verb_UseAbility
     {
+        public override float EffectiveRange => Ability?.Def?.defName switch
+        {
+            CommanderMartialPath.Evac or CommanderMartialPath.Aid => CareerFiniteSkills.OperationRange(Ability.Pawn),
+            CommanderMartialPath.Rally => base.EffectiveRange + FiniteSkillTrees.Rank(Ability.Pawn, CommanderMartialPath.Rally, 0),
+            _ => base.EffectiveRange
+        };
+
         internal const string CrewOrder="TM_SpiritCommanderCrew", RallyOrder="TM_SpiritCommanderRally";
         internal static bool Handles(string job) => job==CrewOrder || job==RallyOrder;
         internal static Verb_CommanderCoordination For(Pawn body,MightAbility power) =>

@@ -11,6 +11,21 @@ namespace TorannMagic
     {
         public int verVal, pwrVal, effVal;
         protected virtual bool DireWolf => false;
+        private bool completingNativeCast;
+        private CompPolymorph pendingForm;
+
+        public override void WarmupComplete()
+        {
+            completingNativeCast = true;
+            try { base.WarmupComplete(); }
+            finally
+            {
+                completingNativeCast = false;
+                var form = pendingForm;
+                pendingForm = null;
+                form?.EnterSelfForm();
+            }
+        }
 
         protected override bool TryCastShot()
         {
@@ -39,14 +54,17 @@ namespace TorannMagic
                 var bounds = verVal >= 3 ? (200,500) : verVal == 2 ? (150,420) : verVal == 1 ? (120,320) : (80,250);
                 TM_Action.AssignRandomCreatureDef(form, bounds.Item1, bounds.Item2);
             }
-            int duration = Mathf.Max(1, Mathf.RoundToInt((1800 + 360 * effVal) * magic.arcaneDmg));
+            int duration = Mathf.Max(1, Mathf.RoundToInt((1800 + 360 * effVal) * magic.arcaneDmg * (DireWolf ? ClassProgression.FiniteSkillEffects.Factor(owner, "TM_ShapeshiftDW", 0, .05f) : 1f)));
             var animal = TM_Action.PolymorphPawn(owner, body, body, form, body.Position, effVal < 3, duration, body.Faction);
             if (animal == null) return false;
             FleckMaker.ThrowSmoke(animal.DrawPos, animal.Map, 2);
             FleckMaker.ThrowMicroSparks(animal.DrawPos, animal.Map);
             FleckMaker.ThrowHeatGlow(animal.Position, animal.Map, 2);
             HealthUtility.AdjustSeverity(animal, HediffDef.Named("TM_ShapeshiftHD"), .5f + pwrVal);
-            animal.GetComp<CompPolymorph>().EnterSelfForm();
+            // The native cast still emits effects at the caster's position on the map.
+            var polymorph = animal.GetComp<CompPolymorph>();
+            if (completingNativeCast) pendingForm = polymorph;
+            else polymorph.EnterSelfForm();
             return true;
         }
     }

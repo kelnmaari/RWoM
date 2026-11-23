@@ -24,9 +24,9 @@ internal static class BladeFoundationTests
             degree=(int)x.Element("degree")!, statOffsets=[new StatModifier{stat=stat,value=(float)x.Element("statOffsets")!.Element(stat.defName)!}]}).ToList();
         try
         {
-            Check.Equal(memory?0f:3f,ClassPassiveEffects.StatOffset(pawn,stat),"initial classic focus or conditional memory");
+            Check.Equal(3f,ClassPassiveEffects.StatOffset(pawn,stat),"initial classic focus or conditional memory");
             focus.level=focus.levelMax;
-            Check.Equal(memory?0f:15f,ClassPassiveEffects.StatOffset(pawn,stat),"maximum classic focus");
+            Check.Equal(15f,ClassPassiveEffects.StatOffset(pawn,stat),"maximum classic focus");
             if (memory) Melee(pawn);
         }
         finally {focus.level=0;TorannMagicDefOf.Bladedancer.degreeDatas=oldDegrees;}

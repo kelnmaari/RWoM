@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InfiniteTitle>Бесконечная прогрессия</TM_InfiniteTitle>
+  <TM_InfiniteRequirements>Достигните обычного предела уровня и завершите дисциплину каждой стороны своего призвания, чтобы открыть атрибуты.</TM_InfiniteRequirements>
+  <TM_InfiniteBalance>Уровень {0}     Опыт {1} / {2}     Свободные очки {3}</TM_InfiniteBalance>
+  <TM_InfiniteUnlocked>Для {0} открыта бесконечная прогрессия.</TM_InfiniteUnlocked>
+  <TM_Infinite_MagicPower>Могущество</TM_Infinite_MagicPower>
+  <TM_Infinite_Focus>Сосредоточенность</TM_Infinite_Focus>
+  <TM_Infinite_Frugality>Бережливость</TM_Infinite_Frugality>
+  <TM_Infinite_ManaRecovery>Восстановление маны</TM_Infinite_ManaRecovery>
+  <TM_Infinite_Concentration>Устойчивость концентрации</TM_Infinite_Concentration>
+  <TM_Infinite_CombatPower>Боевая сила</TM_Infinite_CombatPower>
+  <TM_Infinite_Technique>Техника</TM_Infinite_Technique>
+  <TM_Infinite_Endurance>Выносливое исполнение</TM_Infinite_Endurance>
+  <TM_Infinite_SecondWind>Второе дыхание</TM_Infinite_SecondWind>
+  <TM_Infinite_Fortitude>Стойкость</TM_Infinite_Fortitude>
+  <TM_Infinite_MagicArt>Магическое искусство</TM_Infinite_MagicArt>
+  <TM_Infinite_MartialArt>Воинское искусство</TM_Infinite_MartialArt>
+  <TM_Infinite_Coordination>Согласованность</TM_Infinite_Coordination>
+  <TM_Infinite_Balance>Равновесие</TM_Infinite_Balance>
+  <TM_Infinite_Rhythm>Смена ритма</TM_Infinite_Rhythm>
+  <TM_Infinite_Composure>Собранность</TM_Infinite_Composure>
+  <TM_ClassEffectsTitle>Бонусы и штрафы класса</TM_ClassEffectsTitle>
+  <TM_ClassEffectsEmpty>У этой пешки нет активных классовых модификаторов.</TM_ClassEffectsEmpty>
+  <TM_InfiniteRespec>Перераспределить очки</TM_InfiniteRespec>
+  <TM_InfiniteRespecCancel>Отменить перераспределение</TM_InfiniteRespecCancel>
+  <TM_InfiniteRespecTime>До перераспределения осталось {0}.</TM_InfiniteRespecTime>
+  <TM_FiniteTitle>Улучшения навыков</TM_FiniteTitle>
+  <TM_FiniteEmpty>У пешки пока нет изученных навыков с ветками улучшений.</TM_FiniteEmpty>
+  <TM_FiniteMagicPoints>Очки магии: {0}</TM_FiniteMagicPoints>
+  <TM_FiniteMightPoints>Очки силы: {0}</TM_FiniteMightPoints>
+  <TM_InfiniteTip_MagicPower>Увеличивает урон изученных огненных, ледяных и магических стрел и огненного шара. Лечение каждой раны усиливается максимум на 25%. Прибавка к урону: 4% × log₂(1 + очки/5).</TM_InfiniteTip_MagicPower>
+  <TM_InfiniteTip_CombatPower>Увеличивает основной физический урон оружия ближнего боя, пуль и поддерживаемых боевых приёмов. Прибавка к урону: 4% × log₂(1 + очки/5).</TM_InfiniteTip_CombatPower>
+  <TM_InfiniteTip_Focus>Сокращает подготовку изученных заклинаний. Предел: 20%</TM_InfiniteTip_Focus>
+  <TM_InfiniteTip_Frugality>Снижает расход маны на заклинания до штатной минимальной цены. Предел: 20%</TM_InfiniteTip_Frugality>
+  <TM_InfiniteTip_ManaRecovery>Ускоряет положительное восстановление маны после затрат на поддержание. Предел: 25%</TM_InfiniteTip_ManaRecovery>
+  <TM_InfiniteTip_Concentration>Сокращает помеху от Печати ладони монаха и первого импульса Безмолвного меридиана. Предел: 15%</TM_InfiniteTip_Concentration>
+  <TM_InfiniteTip_Technique>Сокращает подготовку изученных боевых приёмов. Предел: 15%</TM_InfiniteTip_Technique>
+  <TM_InfiniteTip_Endurance>Снижает расход выносливости на приёмы до штатной минимальной цены. Предел: 20%</TM_InfiniteTip_Endurance>
+  <TM_InfiniteTip_SecondWind>Ускоряет положительное восстановление выносливости после затрат на поддержание. Предел: 25%</TM_InfiniteTip_SecondWind>
+  <TM_InfiniteTip_Fortitude>Снижает входящий физический урон и урон поддерживаемых заклинаний от других пешек. Предел: 10%</TM_InfiniteTip_Fortitude>
+  <TM_InfiniteTip_Coordination>Снижает расход маны и выносливости на способности до их штатной минимальной цены. Предел: 10%</TM_InfiniteTip_Coordination>
+  <TM_InfiniteTip_Balance>Ускоряет положительное восстановление маны и выносливости после затрат на поддержание. Предел: 15%</TM_InfiniteTip_Balance>
+  <TM_InfiniteTip_Rhythm>После действия, принёсшего опыт вне обучения, сокращает подготовку следующей способности другой дисциплины в течение 300 тиков. Предел: 15%</TM_InfiniteTip_Rhythm>
+  <TM_InfiniteTip_MagicArt>Увеличивает урон изученных огненных, ледяных и магических стрел и огненного шара. Лечение каждой раны усиливается максимум на 25%. Прибавка к урону: 4% × log₂(1 + очки/5).</TM_InfiniteTip_MagicArt>
+  <TM_InfiniteTip_MartialArt>Увеличивает основной физический урон оружия ближнего боя, пуль и поддерживаемых боевых приёмов. Прибавка к урону: 4% × log₂(1 + очки/5).</TM_InfiniteTip_MartialArt>
+  <TM_InfiniteTip_Composure>Снижает входящий физический урон и урон поддерживаемых заклинаний от других пешек. Предел: 8%</TM_InfiniteTip_Composure>
+  <TM_InfiniteArchived>Прежние вложения в этой роли заморожены до перераспределения очков.</TM_InfiniteArchived>
+</LanguageData>

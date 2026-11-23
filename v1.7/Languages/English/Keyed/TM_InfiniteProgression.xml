@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InfiniteTitle>Endless progression</TM_InfiniteTitle>
+  <TM_InfiniteRequirements>Reach the normal level cap and finish a discipline on each side of your vocation to unlock attributes.</TM_InfiniteRequirements>
+  <TM_InfiniteBalance>Level {0}     XP {1} / {2}     Available points {3}</TM_InfiniteBalance>
+  <TM_InfiniteUnlocked>{0} has unlocked endless progression.</TM_InfiniteUnlocked>
+  <TM_Infinite_MagicPower>Spell power</TM_Infinite_MagicPower>
+  <TM_Infinite_Focus>Focus</TM_Infinite_Focus>
+  <TM_Infinite_Frugality>Frugality</TM_Infinite_Frugality>
+  <TM_Infinite_ManaRecovery>Mana recovery</TM_Infinite_ManaRecovery>
+  <TM_Infinite_Concentration>Concentration</TM_Infinite_Concentration>
+  <TM_Infinite_CombatPower>Combat power</TM_Infinite_CombatPower>
+  <TM_Infinite_Technique>Technique</TM_Infinite_Technique>
+  <TM_Infinite_Endurance>Endurance</TM_Infinite_Endurance>
+  <TM_Infinite_SecondWind>Second wind</TM_Infinite_SecondWind>
+  <TM_Infinite_Fortitude>Fortitude</TM_Infinite_Fortitude>
+  <TM_Infinite_MagicArt>Arcane arts</TM_Infinite_MagicArt>
+  <TM_Infinite_MartialArt>Martial arts</TM_Infinite_MartialArt>
+  <TM_Infinite_Coordination>Coordination</TM_Infinite_Coordination>
+  <TM_Infinite_Balance>Balance</TM_Infinite_Balance>
+  <TM_Infinite_Rhythm>Change of rhythm</TM_Infinite_Rhythm>
+  <TM_Infinite_Composure>Composure</TM_Infinite_Composure>
+  <TM_ClassEffectsTitle>Class bonuses and penalties</TM_ClassEffectsTitle>
+  <TM_ClassEffectsEmpty>This pawn has no active class modifiers.</TM_ClassEffectsEmpty>
+  <TM_InfiniteRespec>Redistribute points</TM_InfiniteRespec>
+  <TM_InfiniteRespecCancel>Cancel redistribution</TM_InfiniteRespecCancel>
+  <TM_InfiniteRespecTime>Redistribution completes in {0}.</TM_InfiniteRespecTime>
+  <TM_FiniteTitle>Skill upgrades</TM_FiniteTitle>
+  <TM_FiniteEmpty>This pawn has no learned abilities with available upgrade lines.</TM_FiniteEmpty>
+  <TM_FiniteMagicPoints>Magic points: {0}</TM_FiniteMagicPoints>
+  <TM_FiniteMightPoints>Might points: {0}</TM_FiniteMightPoints>
+  <TM_InfiniteTip_MagicPower>Increases damage from learned Firebolt, Fireball, Icebolt and Magic Missile spells. Healing per wound gains up to 25%. Damage bonus: 4% × log₂(1 + points/5).</TM_InfiniteTip_MagicPower>
+  <TM_InfiniteTip_CombatPower>Increases primary physical damage from melee weapons, bullets and supported combat techniques. Damage bonus: 4% × log₂(1 + points/5).</TM_InfiniteTip_CombatPower>
+  <TM_InfiniteTip_Focus>Shortens preparation for learned spells. Limit: 20%</TM_InfiniteTip_Focus>
+  <TM_InfiniteTip_Frugality>Reduces mana spent on casts, within the usual minimum cost. Limit: 20%</TM_InfiniteTip_Frugality>
+  <TM_InfiniteTip_ManaRecovery>Increases positive mana regeneration after upkeep. Limit: 25%</TM_InfiniteTip_ManaRecovery>
+  <TM_InfiniteTip_Concentration>Shortens disruption from the monk’s Palm Seal and the first pulse of Silent Meridian. Limit: 15%</TM_InfiniteTip_Concentration>
+  <TM_InfiniteTip_Technique>Shortens preparation for learned combat techniques. Limit: 15%</TM_InfiniteTip_Technique>
+  <TM_InfiniteTip_Endurance>Reduces stamina spent on techniques, within the usual minimum cost. Limit: 20%</TM_InfiniteTip_Endurance>
+  <TM_InfiniteTip_SecondWind>Increases positive stamina regeneration after upkeep. Limit: 25%</TM_InfiniteTip_SecondWind>
+  <TM_InfiniteTip_Fortitude>Reduces supported physical and spell damage from other pawns. Limit: 10%</TM_InfiniteTip_Fortitude>
+  <TM_InfiniteTip_Coordination>Reduces mana and stamina spent on abilities, within their usual minimum costs. Limit: 10%</TM_InfiniteTip_Coordination>
+  <TM_InfiniteTip_Balance>Increases positive regeneration of both mana and stamina after upkeep. Limit: 15%</TM_InfiniteTip_Balance>
+  <TM_InfiniteTip_Rhythm>After earning experience outside training, shortens preparation for the next ability of the opposite discipline within 300 ticks. Limit: 15%</TM_InfiniteTip_Rhythm>
+  <TM_InfiniteTip_MagicArt>Increases damage from learned Firebolt, Fireball, Icebolt and Magic Missile spells. Healing per wound gains up to 25%. Damage bonus: 4% × log₂(1 + points/5).</TM_InfiniteTip_MagicArt>
+  <TM_InfiniteTip_MartialArt>Increases primary physical damage from melee weapons, bullets and supported combat techniques. Damage bonus: 4% × log₂(1 + points/5).</TM_InfiniteTip_MartialArt>
+  <TM_InfiniteTip_Composure>Reduces supported physical and spell damage from other pawns. Limit: 8%</TM_InfiniteTip_Composure>
+  <TM_InfiniteArchived>Previous allocations are inactive in this role until you redistribute your points.</TM_InfiniteArchived>
+</LanguageData>

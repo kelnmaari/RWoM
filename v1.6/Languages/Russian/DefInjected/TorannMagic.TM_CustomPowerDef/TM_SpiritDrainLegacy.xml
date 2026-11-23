@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<TM_SpiritDrain.customPower.skills.0.description>Увеличивает количество высасывания духа, применяемого к врагам, и уменьшает количество, применяемое к союзникам, на 15% за уровень навыка.</TM_SpiritDrain.customPower.skills.0.description>
+	<TM_SpiritDrain.customPower.skills.1.description>Увеличивает количество энергии духа, получаемой из любого источника, на 10 % за каждый уровень навыка.</TM_SpiritDrain.customPower.skills.1.description>
+	<TM_SpiritDrain.customPower.skills.2.description>Уменьшает продолжительность иссушения духа на 15% за уровень навыка; количество примененного высасывания духа и поглощенной энергии духа остается прежним.</TM_SpiritDrain.customPower.skills.2.description>
+</LanguageData>

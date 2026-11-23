@@ -95,6 +95,8 @@ namespace TorannMagic
         {
             if (def == TorannMagicDefOf.TM_MindOverBody && skillLabel == "TM_MindOverBody_pwr")
                 ClassProgression.MonkMartialPath.RefreshTraining(pawn);
+            if (def == TorannMagicDefOf.TM_LightSkip && skillLabel == "TM_LightSkip_pwr")
+                ClassProgression.ClassSpellAccess.RestoreBrightmageChildren(pawn?.GetCompAbilityUserMagic());
             int role = RoleOf(skillLabel);
             if (def == null || role < 0) return;
             AbilityKnowledgeComp knowledge = pawn?.TryGetComp<AbilityKnowledgeComp>();

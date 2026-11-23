@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InfiniteTitle>Progresión infinita</TM_InfiniteTitle>
+  <TM_InfiniteRequirements>Alcanza el límite de nivel normal y completa una disciplina de cada rama de tu vocación para desbloquear los atributos.</TM_InfiniteRequirements>
+  <TM_InfiniteBalance>Nivel {0}     Experiencia {1} / {2}     Puntos disponibles {3}</TM_InfiniteBalance>
+  <TM_InfiniteUnlocked>{0} ha desbloqueado la progresión infinita.</TM_InfiniteUnlocked>
+  <TM_Infinite_MagicPower>Poder mágico</TM_Infinite_MagicPower>
+  <TM_Infinite_Focus>Enfoque</TM_Infinite_Focus>
+  <TM_Infinite_Frugality>Ahorro</TM_Infinite_Frugality>
+  <TM_Infinite_ManaRecovery>Recuperación de maná</TM_Infinite_ManaRecovery>
+  <TM_Infinite_Concentration>Concentración</TM_Infinite_Concentration>
+  <TM_Infinite_CombatPower>Poder de combate</TM_Infinite_CombatPower>
+  <TM_Infinite_Technique>Técnica</TM_Infinite_Technique>
+  <TM_Infinite_Endurance>Aguante</TM_Infinite_Endurance>
+  <TM_Infinite_SecondWind>Segundo aliento</TM_Infinite_SecondWind>
+  <TM_Infinite_Fortitude>Fortaleza</TM_Infinite_Fortitude>
+  <TM_Infinite_MagicArt>Artes arcanas</TM_Infinite_MagicArt>
+  <TM_Infinite_MartialArt>Artes marciales</TM_Infinite_MartialArt>
+  <TM_Infinite_Coordination>Coordinación</TM_Infinite_Coordination>
+  <TM_Infinite_Balance>Equilibrio</TM_Infinite_Balance>
+  <TM_Infinite_Rhythm>Cambio de ritmo</TM_Infinite_Rhythm>
+  <TM_Infinite_Composure>Compostura</TM_Infinite_Composure>
+  <TM_ClassEffectsTitle>Bonificaciones y penalizaciones de clase</TM_ClassEffectsTitle>
+  <TM_ClassEffectsEmpty>Este personaje no tiene modificadores de clase activos.</TM_ClassEffectsEmpty>
+  <TM_InfiniteRespec>Redistribuir puntos</TM_InfiniteRespec>
+  <TM_InfiniteRespecCancel>Cancelar la redistribución</TM_InfiniteRespecCancel>
+  <TM_InfiniteRespecTime>Tiempo hasta la redistribución: {0}.</TM_InfiniteRespecTime>
+  <TM_FiniteTitle>Mejoras de habilidades</TM_FiniteTitle>
+  <TM_FiniteEmpty>Este personaje aún no ha aprendido habilidades con ramas de mejora.</TM_FiniteEmpty>
+  <TM_FiniteMagicPoints>Puntos de magia: {0}</TM_FiniteMagicPoints>
+  <TM_FiniteMightPoints>Puntos de combate: {0}</TM_FiniteMightPoints>
+  <TM_InfiniteTip_MagicPower>Aumenta el daño de los proyectiles de fuego, hielo y magia aprendidos y de la bola de fuego. La curación por herida aumenta hasta un 25%. Bonificación al daño: 4% × log₂(1 + puntos/5).</TM_InfiniteTip_MagicPower>
+  <TM_InfiniteTip_CombatPower>Aumenta el daño físico principal de armas cuerpo a cuerpo, balas y técnicas compatibles. Bonificación al daño: 4% × log₂(1 + puntos/5).</TM_InfiniteTip_CombatPower>
+  <TM_InfiniteTip_Focus>Acorta la preparación de hechizos aprendidos. Límite: 20%</TM_InfiniteTip_Focus>
+  <TM_InfiniteTip_Frugality>Reduce el maná gastado al lanzar hechizos, respetando el coste mínimo habitual. Límite: 20%</TM_InfiniteTip_Frugality>
+  <TM_InfiniteTip_ManaRecovery>Aumenta la regeneración positiva de maná tras el mantenimiento. Límite: 25%</TM_InfiniteTip_ManaRecovery>
+  <TM_InfiniteTip_Concentration>Acorta la interrupción del Sello de la palma del monje y del primer pulso del Meridiano silencioso. Límite: 15%</TM_InfiniteTip_Concentration>
+  <TM_InfiniteTip_Technique>Acorta la preparación de técnicas de combate aprendidas. Límite: 15%</TM_InfiniteTip_Technique>
+  <TM_InfiniteTip_Endurance>Reduce la resistencia gastada en técnicas, respetando el coste mínimo habitual. Límite: 20%</TM_InfiniteTip_Endurance>
+  <TM_InfiniteTip_SecondWind>Aumenta la regeneración positiva de resistencia tras el mantenimiento. Límite: 25%</TM_InfiniteTip_SecondWind>
+  <TM_InfiniteTip_Fortitude>Reduce el daño físico y el de hechizos compatibles causado por otros personajes. Límite: 10%</TM_InfiniteTip_Fortitude>
+  <TM_InfiniteTip_Coordination>Reduce el gasto de maná y resistencia en habilidades, respetando el coste mínimo habitual. Límite: 10%</TM_InfiniteTip_Coordination>
+  <TM_InfiniteTip_Balance>Aumenta la regeneración positiva de maná y resistencia tras el mantenimiento. Límite: 15%</TM_InfiniteTip_Balance>
+  <TM_InfiniteTip_Rhythm>Tras obtener experiencia fuera del entrenamiento, acorta la preparación de la siguiente habilidad de la otra disciplina durante 300 tics. Límite: 15%</TM_InfiniteTip_Rhythm>
+  <TM_InfiniteTip_MagicArt>Aumenta el daño de los proyectiles de fuego, hielo y magia aprendidos y de la bola de fuego. La curación por herida aumenta hasta un 25%. Bonificación al daño: 4% × log₂(1 + puntos/5).</TM_InfiniteTip_MagicArt>
+  <TM_InfiniteTip_MartialArt>Aumenta el daño físico principal de armas cuerpo a cuerpo, balas y técnicas compatibles. Bonificación al daño: 4% × log₂(1 + puntos/5).</TM_InfiniteTip_MartialArt>
+  <TM_InfiniteTip_Composure>Reduce el daño físico y el de hechizos compatibles causado por otros personajes. Límite: 8%</TM_InfiniteTip_Composure>
+  <TM_InfiniteArchived>Los puntos anteriores permanecerán inactivos en este rol hasta que los redistribuyas.</TM_InfiniteArchived>
+</LanguageData>

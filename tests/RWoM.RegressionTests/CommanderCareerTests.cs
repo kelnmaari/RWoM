@@ -59,6 +59,13 @@ internal static class CommanderCareerTests
         Check.Equal(true,(bool)Run("Train",pawn,false,2)!,"purchased rank saved");
         Check.Equal(0,might.MightData.MightAbilityPoints,"two points spent once");
         might.MightData.MightAbilityPoints=pts;
+        if (alternate)
+        {
+            might.MightData.MightAbilityPoints += 6;
+            for (int rank = 0; rank < 3; rank++)
+                foreach (int line in new[] { 0, 1 })
+                    Check.Equal(true, FiniteSkillTrees.TryBuy(pawn, "TM_CommanderWorkCrew", line, rank), "purchased working crew coordination");
+        }
         CommanderFieldTests.Verify(f,pawn,might,false);
         for(int i=1;i<=12;i++)
         {

@@ -259,13 +259,33 @@
   
   <ThoughtDef>
     <defName>TM_SpiritPossessedTD</defName>
-    <workerClass>TorannMagic.Thoughts.ThoughtWorker_TM_LivingPossessed</workerClass>
+    <workerClass>TorannMagic.Thoughts.ThoughtWorker_TM_PossessionMood</workerClass>
     <validWhileDespawned>true</validWhileDespawned>
     <stages>
       <li>
         <label>possessed</label>
         <description>My body is possessed by another spirit.</description>
         <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+      <li>
+        <label>adjusting to possession</label>
+        <description>I'm getting used to sharing my body with a spirit.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+      <li>
+        <label>sharing my body</label>
+        <description>Sharing this body is starting to feel normal.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>my inner friend</label>
+        <description>The spirit and I have learned to live together.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <li>
+        <label>new body</label>
+        <description>I have a body of my own again.</description>
+        <baseMoodEffect>5</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

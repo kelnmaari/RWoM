@@ -1,0 +1,10 @@
+<Defs>
+  <ScenPartDef>
+    <defName>TM_MagicalCrew</defName>
+    <label>magical crew</label>
+    <category>Fixed</category>
+    <scenPartClass>TorannMagic.ScenPart_MagicalCrew</scenPartClass>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+    <canBePlayerAddedRemoved>false</canBePlayerAddedRemoved>
+  </ScenPartDef>
+</Defs>

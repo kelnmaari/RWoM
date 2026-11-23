@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionStartupTitle>Прогрессия классов</TM_ProgressionStartupTitle>
+  <TM_ProgressionStartupDescription>По умолчанию включена бета-прогрессия. Пешки осваивают классовые способности через обучение, тома и испытания. Выбор можно изменить в настройках мода. Изменение вступает в силу после перезапуска.</TM_ProgressionStartupDescription>
+  <TM_ProgressionStartupKeep>Оставить включённой</TM_ProgressionStartupKeep>
+  <TM_ProgressionStartupDisable>Отключить и перезапустить</TM_ProgressionStartupDisable>
+  <TM_ProgressionStartupSaveFailed>Не удалось сохранить выбор. Проверьте доступ к папке настроек RimWorld и попробуйте снова.</TM_ProgressionStartupSaveFailed>
+</LanguageData>

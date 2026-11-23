@@ -91,8 +91,9 @@ namespace TorannMagic.ClassProgression
             var other = GenAdj.AdjacentCells.Select(offset => caster.Position + offset)
                 .Where(cell => cell.InBounds(caster.Map) && cell.AdjacentTo8WayOrInside(primary.Position))
                 .Select(cell => cell.GetFirstPawn(caster.Map)).FirstOrDefault(p => p != primary && Victim(caster,p));
-            float amount = Mathf.Max(1f, strike.verbProps.AdjustedMeleeDamageAmount(strike, caster) * .65f);
+            float amount = Mathf.Max(1f, strike.verbProps.AdjustedMeleeDamageAmount(strike, caster) * .65f * FiniteSkillEffects.Factor(Ability?.Pawn ?? caster, "TM_GladiatorSweep", 0, .03f));
             var hit = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_Cleave, amount, 0f, -1f, caster, null, weapon.def);
+            InfiniteCombat.Technique(Ability, ref hit);
             primary.TakeDamage(hit);
             if (caster.Spawned && !caster.Dead && !caster.Downed && Victim(caster,other)) other.TakeDamage(hit);
             return true;

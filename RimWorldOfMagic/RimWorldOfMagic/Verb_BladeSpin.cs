@@ -114,7 +114,7 @@ namespace TorannMagic
             amt = (int)((float)amt * Rand.Range(.7f, 1.3f));
             dinfo = new DamageInfo(type, amt, 0, (float)-1, this.CasterPawn, hitPart, null, DamageInfo.SourceCategory.ThingOrUnknown);            
             dinfo.SetAllowDamagePropagation(false);
-            victim.TakeDamage(dinfo);
+            ClassProgression.InfiniteActionExperience.Strike(CasterPawn, Ability, victim, dinfo);
         }
     }
 }

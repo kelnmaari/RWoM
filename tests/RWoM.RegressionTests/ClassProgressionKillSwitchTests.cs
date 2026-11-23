@@ -41,11 +41,34 @@ internal static class ClassProgressionKillSwitchTests
             Set(pack,"rootDirInt",new DirectoryInfo(Path.Combine(f.WorkingDirectory,"SampleRWoM")));
             var bootstrap=(TorannMagicMod)RuntimeHelpers.GetUninitializedObject(typeof(TorannMagicMod));
             Set(bootstrap,"intContent",pack);
-            File.WriteAllText(Path.Combine(profile,"Config","Mod_SampleRWoM_Controller.xml"),
-                "<SettingsBlock><ModSettings Class=\"TorannMagic.ModOptions.Settings\"><newProgressionBeta>True</newProgressionBeta></ModSettings></SettingsBlock>");
-            TorannMagic.ModOptions.Settings.Instance=null;
-            ClassProgressionFeature.SnapshotFromSettings(bootstrap);
-            Check.Equal(true,ClassProgressionFeature.Enabled,"early bootstrap reads the owner of the saved setting");
+            var file = Path.Combine(profile, "Config", "Mod_SampleRWoM_Controller.xml");
+            void ReadSettings()
+            {
+                TorannMagic.ModOptions.Settings.Instance = null;
+                ClassProgressionFeature.SnapshotFromSettings(bootstrap);
+            }
+            ReadSettings();
+            Check.Equal(true, ClassProgressionFeature.Enabled, "first launch enables beta before other mods patch");
+            var pending = typeof(TorannMagic.ModOptions.Settings).GetField("progressionStartupChoicePending",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!;
+            bool PromptPending() => (bool)pending.GetValue(TorannMagic.ModOptions.Settings.Instance)!;
+            Check.Equal(true, PromptPending(), "first launch has a pending main menu choice");
+
+            foreach (var (savedFields, expectedBeta, expectedPrompt) in new[]
+            {
+                ("", false, false),
+                ("<newProgressionBeta>False</newProgressionBeta>", false, false),
+                ("<newProgressionBeta>True</newProgressionBeta>", true, false),
+                ("<newProgressionBeta>True</newProgressionBeta><progressionStartupChoicePending>True</progressionStartupChoicePending>", true, true)
+            })
+            {
+                File.WriteAllText(file, "<SettingsBlock><ModSettings Class=\"TorannMagic.ModOptions.Settings\"><xpMultiplier>1.25</xpMultiplier>"
+                    + savedFields + "</ModSettings></SettingsBlock>");
+                ReadSettings();
+                Check.Equal(expectedBeta,ClassProgressionFeature.Enabled,"early bootstrap preserves the saved beta state");
+                Check.Equal(expectedPrompt, PromptPending(), "only a new profile with an unfinished choice receives the prompt");
+                Check.Equal(1.25f, TorannMagic.ModOptions.Settings.Instance.xpMultiplier, "other saved settings are retained");
+            }
             TorannMagic.ModOptions.Settings.Instance.newProgressionBeta=false;
             ClassProgressionFeature.SnapshotFromSettings(bootstrap);
             Check.Equal(false,ClassProgressionFeature.Enabled,"constructed settings owner takes precedence");

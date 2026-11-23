@@ -99,7 +99,7 @@ namespace TorannMagic.ClassProgression
         {
             AddFinishAction(_=>Finish());this.FailOn(()=>!InPlace());
             yield return Toils_General.Do(()=>{if(!ReadyFrom(pawn,SkillOwner)){EndJobWith(JobCondition.Incompletable);return;}mapId=pawn.Map.uniqueID;begun=true;});
-            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300*Compatibility.AbilityTiming.WarmupMultiplier)),TargetIndex.A).WithProgressBarToilDelay(TargetIndex.A);
+            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300 * Compatibility.AbilityTiming.WarmupMultiplier * FiniteSkillEffects.Factor(SkillOwner, PsionicMartialPath.Crucible, 1, -.05f))),TargetIndex.A).CareerPreparation(this, SkillOwner, PsionicMartialPath.Crucible).WithProgressBarToilDelay(TargetIndex.A);
             yield return Toils_General.Do(()=>{if(!paid&&!Commit())EndJobWith(JobCondition.Incompletable);});
             for(int i=0;i<4;i++)
             {
@@ -145,7 +145,7 @@ namespace TorannMagic.ClassProgression
             {
                 if(!Enemy(target,pawn) || target.Map!=pawn.Map || !target.Position.InHorDistOf(cell,3) ||
                     !GenSight.LineOfSight(cell,target.Position,pawn.Map))continue;
-                target.TakeDamage(new DamageInfo(TMDamageDefOf.DamageDefOf.TM_PsionicInjury,14,0,-1,pawn));
+                target.TakeDamage(new DamageInfo(TMDamageDefOf.DamageDefOf.TM_PsionicInjury,14 * FiniteSkillEffects.Factor(SkillOwner, PsionicMartialPath.Crucible, 0, .05f),0,-1,pawn));
                 if(index==0 && Enemy(target,pawn) && target.Map==pawn.Map)Push(target,cell);
             }
         }

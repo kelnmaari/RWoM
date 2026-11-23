@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>TM_MageHunterFieldCamp</defName>
+    <label>mage hunter field camp</label>
+    <workerClass>TorannMagic.Factions.IncidentWorker_MageHunterFieldCamp</workerClass>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <baseChance>0.45</baseChance>
+    <earliestDay>25</earliestDay>
+    <minRefireDays>25</minRefireDays>
+    <pointsScaleable>true</pointsScaleable>
+  </IncidentDef>
+</Defs>

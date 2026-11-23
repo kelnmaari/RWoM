@@ -7,6 +7,6 @@
   <BookOfEmpathy.description>Teaches Suppressive Aura to an empath who has completed the Foundation trial. Reading completes Adept initiation and consumes the tome.</BookOfEmpathy.description>
   <BookOfEmpathy.comps.1.useLabel>Read {0_label}</BookOfEmpathy.comps.1.useLabel>
   <TM_MasterTomeEmpath.label>master tome: empath</TM_MasterTomeEmpath.label>
-  <TM_MasterTomeEmpath.description>Teaches Harvest Passion and its Incite Passion ability to an empath who has completed the mastery trial. Reading completes Master initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</TM_MasterTomeEmpath.description>
+  <TM_MasterTomeEmpath.description>Teaches Harvest Passion and its Incite Passion ability to an empath who has completed the mastery trial. Reading completes Master initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</TM_MasterTomeEmpath.description>
   <TM_MasterTomeEmpath.comps.1.useLabel>Read {0_label}</TM_MasterTomeEmpath.comps.1.useLabel>
 </LanguageData>

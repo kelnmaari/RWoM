@@ -1,0 +1,9 @@
+<LanguageData>
+  <TM_MageTowerServiceStair.label>служебный проход</TM_MageTowerServiceStair.label>
+  <TM_MageTowerServiceStair.description>Письмо хранителя открыло путь к кухням. На служебном этаже два враждебных каменных стража. Подготовьте отряд перед входом; обратный проход остаётся открытым.</TM_MageTowerServiceStair.description>
+  <TM_TowerKitchenLedger.label>журнал распорядителя</TM_TowerKitchenLedger.label>
+  <TM_TowerKitchenLedger.description>Запись о банкете, который не состоялся. Обезвредьте двух стражей, затем отправьте поселенца изучить журнал.</TM_TowerKitchenLedger.description>
+  <TM_TowerServitor.label>каменный кухонный слуга</TM_TowerServitor.label>
+  <TM_TowerServitor.description>Потрескавшийся каменный слуга. Его последний приказ — никого не впускать до начала банкета. Гости не пришли, но приказ остался.</TM_TowerServitor.description>
+  <TM_TowerServitor.tools.0.label>каменный кулак</TM_TowerServitor.tools.0.label>
+</LanguageData>

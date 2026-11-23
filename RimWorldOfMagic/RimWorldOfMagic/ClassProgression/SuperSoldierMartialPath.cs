@@ -78,7 +78,10 @@ namespace TorannMagic.ClassProgression
             Grant(might,school,false);
             return true;
         }
-        internal static bool CanInject(Pawn p) => Path(Owner(p))!=null && p.Spawned && !p.Downed && !p.Dead && p.health?.hediffSet!=null &&
+        internal static bool HasSerumAccess(Pawn pawn) =>
+            WandererLessons.Path(pawn) != null || Path(Owner(pawn)) != null;
+
+        internal static bool CanInject(Pawn p) => HasSerumAccess(p) && p.Spawned && !p.Downed && !p.Dead && p.health?.hediffSet!=null &&
             TorannMagicDefOf.TM_SS_SerumHD!=null && !p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_SS_SerumHD);
         internal static bool Inject(Pawn p,Thing serum)
         {
@@ -175,9 +178,16 @@ namespace TorannMagic.ClassProgression
             };
         }
         internal static bool Advance(Pawn pawn,bool support)
+            => AdvanceCore(pawn,support,false);
+
+        internal static bool AdvanceFromEditor(Pawn pawn,bool support) => AdvanceCore(pawn,support,true);
+
+        private static bool AdvanceCore(Pawn pawn,bool support,bool editor)
         {
             var path=Path(pawn);
-            if(!Ready(pawn,path)) return false;
+            if(editor ? path==null||Existing(path)?.School==null||!path.CompletedTrials.Contains(PathId+"."+path.Stage) : !Ready(pawn,path)) return false;
+            if(pawn.GetCompAbilityUserMight()?.ExistingMightData==null ||
+                path.Stage==InitiationStage.Master&&pawn.GetCompAbilityUserMight().ExistingMightData.MightUserLevel<30) return false;
             var stage=path.Stage;
             string trial=PathId+"."+stage;
             path.RecordCompletedTrial(trial);

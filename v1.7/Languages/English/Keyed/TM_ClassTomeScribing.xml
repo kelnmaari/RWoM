@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BeginnerTomeLabel>Beginner Tome: {0}</TM_BeginnerTomeLabel>
+  <TM_AdeptTomeLabel>Adept Tome: {0}</TM_AdeptTomeLabel>
+  <TM_BeginnerTomeDescription>An apprentice's introduction to {0}. A gifted pawn can read it to begin this discipline at Foundation.</TM_BeginnerTomeDescription>
+  <TM_AdeptTomeDescription>A training manual for {0}. A Foundation mage can read it after completing the discipline's first trial to become an Adept.</TM_AdeptTomeDescription>
+  <TM_MasterScribingRequiresAscended>Only an Ascended mage with a Master Tome for their discipline can inscribe this book.</TM_MasterScribingRequiresAscended>
+</LanguageData>

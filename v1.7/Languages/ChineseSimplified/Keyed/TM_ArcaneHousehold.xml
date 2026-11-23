@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneStoveMealLimit>简餐储备（{0}）</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>设置灶台在此地图维持的简餐数量。</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} 份简餐</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveStock>地图上的简餐：{0}/{1}</TM_ArcaneStoveStock>
+</LanguageData>

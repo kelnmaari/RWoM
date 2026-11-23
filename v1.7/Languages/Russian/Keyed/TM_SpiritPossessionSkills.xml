@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPossessionSkillsHeader>Навыки вселившегося духа {0}:</TM_SpiritPossessionSkillsHeader>
+  <TM_SpiritPossessionPassionMajor>(сильная страсть)</TM_SpiritPossessionPassionMajor>
+  <TM_SpiritPossessionPassionMinor>(слабая страсть)</TM_SpiritPossessionPassionMinor>
+  <TM_SpiritPossessionSkillDisabled>(недоступен)</TM_SpiritPossessionSkillDisabled>
+</LanguageData>

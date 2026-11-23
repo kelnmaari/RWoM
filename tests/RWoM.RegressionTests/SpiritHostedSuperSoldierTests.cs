@@ -189,7 +189,7 @@ internal static partial class SpiritMapCollapseTests
         SoldierWeaponTrial(actor,owner,false,(target,_)=>{
             var source=owner.GetCompAbilityUserMight();source.mightPwr=2;
             source.MightData.GetSkill_Efficiency(TorannMagicDefOf.TM_RifleSpec).level=2;
-            var projectile=(ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));projectile.defName="SoldierBurstBullet";projectile.projectile=new ProjectileProperties{damageDef=DamageDefOf.Bullet,stoppingPower=0};Set(projectile.projectile,"damageAmountBase",10);
+            var projectile=(ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));projectile.defName="SoldierBurstBullet";projectile.thingClass=typeof(Bullet);projectile.projectile=new ProjectileProperties{damageDef=DamageDefOf.Bullet,stoppingPower=0};Set(projectile.projectile,"damageAmountBase",10);
             var weapon=actor.equipment.Primary.def.Verbs[0];weapon.defaultProjectile=projectile;weapon.burstShotCount=3;
             using var stats=new Patch(typeof(StatExtension).GetMethods().Single(m=>m.Name=="GetStatValue"&&m.GetParameters().Length==4&&m.GetParameters()[0].ParameterType==typeof(Thing)),nameof(SoldierMedicinePotency));
             using var draw=new Patch(typeof(Pawn_DrawTracker).GetProperty(nameof(Pawn_DrawTracker.DrawPos))!.GetMethod!,nameof(ShroudBodyDraw));

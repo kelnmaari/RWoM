@@ -265,6 +265,16 @@ namespace TorannMagic
         {
             bool drafter = this.ParentPawn.Drafted;
             bool selected = Find.Selector.IsSelected(this.ParentPawn);
+            if (spawner == original)
+            {
+                // Older self-forms can retain an unfinished casting verb on the stored pawn.
+                if (original.stances?.curStance is Stance_Warmup warmup && warmup.verb is Verb_Shapeshift)
+                    warmup.Interrupt();
+                var powers = original.GetCompAbilityUserMagic()?.AbilityData?.Powers;
+                if (powers != null)
+                    foreach (var power in powers)
+                        if (power?.Verb is Verb_Shapeshift { Bursting: true } unfinished) unfinished.Reset();
+            }
             GenSpawn.Spawn(original, ParentPawn.Position, map, WipeMode.Vanish);
             TransmutateEffects(ParentPawn.Position, map);
             if(drafter && this.original.drafter != null)

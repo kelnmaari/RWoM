@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BeginnerTomeLabel>Начальный том: {0}</TM_BeginnerTomeLabel>
+  <TM_AdeptTomeLabel>Том адепта: {0}</TM_AdeptTomeLabel>
+  <TM_BeginnerTomeDescription>Учебник для начинающих по дисциплине «{0}». Одарённая пешка может прочитать его, чтобы освоить основы этой школы.</TM_BeginnerTomeDescription>
+  <TM_AdeptTomeDescription>Учебник по дисциплине «{0}». После первого испытания маг, освоивший основы, может прочитать его и стать адептом.</TM_AdeptTomeDescription>
+  <TM_MasterScribingRequiresAscended>Написать этот том может только Вознесённый маг, у школы которого есть мастерский том.</TM_MasterScribingRequiresAscended>
+</LanguageData>

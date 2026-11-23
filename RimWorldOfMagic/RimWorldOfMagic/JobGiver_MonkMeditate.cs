@@ -25,7 +25,8 @@ namespace TorannMagic
             {
                 return 0f;
             }
-            if ((int)chiHD.Severity > 80)
+            bool cultivation = ClassProgression.MonkMartialPath.Path(pawn)?.MartialAlternate == true;
+            if (!JobDriver_Meditate.HasRoomForRecovery(pawn, chiHD, cultivation))
             {
                 return 0f;
             }
@@ -50,11 +51,7 @@ namespace TorannMagic
                 {
                     return 8f;
                 }
-                else if(curLevel < 70.0f)
-                {
-                    return 4f;
-                }
-                return 0f;
+                return 4f;
             }
             if (timeAssignmentDef == TimeAssignmentDefOf.Work)
             {
@@ -62,11 +59,7 @@ namespace TorannMagic
             }
             if (timeAssignmentDef == TimeAssignmentDefOf.Joy)
             {
-                if (curLevel < 70f)
-                {
-                    return 8f;
-                }
-                return 0f;
+                return 8f;
             }
             if (timeAssignmentDef == TimeAssignmentDefOf.Sleep)
             {
@@ -74,7 +67,7 @@ namespace TorannMagic
                 {
                     return 8f;
                 }
-                else if(curLevel < 70 && verVal >= 2)
+                else if(verVal >= 2)
                 {
                     return 6f;
                 }

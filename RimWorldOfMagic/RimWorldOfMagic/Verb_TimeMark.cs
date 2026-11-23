@@ -27,7 +27,7 @@ namespace TorannMagic
             SetRecallPosition();
             comp.recallBodyId = body.thingIDNumber;
             comp.recallSet = true;
-            comp.recallExpiration = Find.TickManager.TicksGame + Mathf.RoundToInt(50000 * (1 + .2f * pwrVal));
+            comp.recallExpiration = Find.TickManager.TicksGame + Mathf.RoundToInt(50000 * (1 + .2f * pwrVal) * ClassProgression.FiniteSkillEffects.Factor(comp.Pawn, "TM_TimeMark", 0, .05f));
             if (owner != body)
             {
                 TM_ClassState.AddRuntimeAbility(comp, TorannMagicDefOf.TM_Recall);

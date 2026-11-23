@@ -11,4 +11,14 @@
 		</thinkRoot>
 	</ThinkTreeDef>
 	
+    <ThinkTreeDef>
+        <defName>TM_UndeadScavenge</defName>
+        <insertTag>Humanlike_PreMain</insertTag>
+        <thinkRoot Class="TorannMagic.FleshDevelopment.JobGiver_UndeadScavenge"/>
+    </ThinkTreeDef>
+    <ThinkTreeDef>
+        <defName>TM_UndeadAnimalScavenge</defName>
+        <insertTag>Animal_PreWander</insertTag>
+        <thinkRoot Class="TorannMagic.FleshDevelopment.JobGiver_UndeadScavenge"/>
+    </ThinkTreeDef>
 </Defs>

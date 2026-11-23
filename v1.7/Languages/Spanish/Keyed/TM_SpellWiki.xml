@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellWikiDiscipline>Disciplina y etapa mínima</TM_SpellWikiDiscipline>
+  <TM_SpellWikiClassic>Lista del sistema clásico</TM_SpellWikiClassic>
+  <TM_SpellWikiCustom>Habilidad de clase</TM_SpellWikiCustom>
+  <TM_SpellWikiNovice>El mago novato puede elegir dos conjuros iniciales distintos.</TM_SpellWikiNovice>
+  <TM_SpellWikiChaos>El mago del caos puede recibirlo temporalmente al cambiar de repertorio.</TM_SpellWikiChaos>
+  <TM_SpellWikiScroll>Pergamino de aprendizaje (se consume al aprender)</TM_SpellWikiScroll>
+  <TM_SpellWikiNativeReader>Solo esta disciplina puede aprenderlo por la vía nativa</TM_SpellWikiNativeReader>
+  <TM_SpellWikiMageReader>Los magos y los errantes pueden leer este pergamino.</TM_SpellWikiMageReader>
+  <TM_SpellWikiTraits>Se requiere uno de estos rasgos</TM_SpellWikiTraits>
+  <TM_SpellWikiShared>Este pergamino también enseña el conjuro fuera de su disciplina y antes de esa etapa.</TM_SpellWikiShared>
+  <TM_SpellWikiBrand>Se requiere un golemante adepto con Marcado aprendido. Marcado también otorga hasta dos marcas aleatorias.</TM_SpellWikiBrand>
+  <TM_SpellWikiViolence>El pergamino comprueba la restricción de violencia del lector.</TM_SpellWikiViolence>
+  <TM_SpellWikiCustomReaders>Clases personalizadas con permiso explícito</TM_SpellWikiCustomReaders>
+  <TM_SpellWikiNoCustom>Ninguna clase de mago personalizada cargada admite este pergamino restringido.</TM_SpellWikiNoCustom>
+  <TM_SpellWikiCustomCantrip>Las clases personalizadas usan el permiso de trucos o los rasgos que indica el pergamino.</TM_SpellWikiCustomCantrip>
+  <TM_SpellWikiParent>Lo otorga la habilidad principal</TM_SpellWikiParent>
+  <TM_SpellWikiChain>Disponible tras usar</TM_SpellWikiChain>
+  <TM_SpellWikiItem>Lanzamiento con un objeto sin aprender el conjuro</TM_SpellWikiItem>
+  <TM_SpellWikiInnate>Habilidad innata de la criatura</TM_SpellWikiInnate>
+  <TM_SpellWikiCopy>El Sin Rostro puede imitar un eco de esta habilidad.</TM_SpellWikiCopy>
+  <TM_SpellWikiNoRoute>Esta habilidad carece de una vía de aprendizaje independiente registrada.</TM_SpellWikiNoRoute>
+  <TM_SpellWikiSpace>El grimorio requiere Odyssey, tecnología orbital y escritura avanzada.</TM_SpellWikiSpace>
+  <TM_SpellWikiLich>Se obtiene al convertirse el nigromante en liche.</TM_SpellWikiLich>
+  <TM_SpellWikiAura>Encantador con Cuerpo encantado aprendido.</TM_SpellWikiAura>
+  <TM_SpellWikiWolf>Encantador con Cambio de forma y versatilidad 3.</TM_SpellWikiWolf>
+  <TM_SpellWikiTimeMark>Lo otorga Retorno. Volver requiere una marca temporal activa.</TM_SpellWikiTimeMark>
+  <TM_SpellWikiMass>Mago de luz con Salto de luz de potencia 1.</TM_SpellWikiMass>
+  <TM_SpellWikiGlobal>Mago de luz con Salto de luz de potencia 2.</TM_SpellWikiGlobal>
+  <TM_SpellWikiNano>Lo otorga la especialización de arma del tecnomante.</TM_SpellWikiNano>
+  <TM_SpellWikiCurrent>Etapa del personaje seleccionado</TM_SpellWikiCurrent>
+  <TM_SpellWikiWanderer>Un errante mágico puede elegirlo si aparece tras una prueba y un libro de clase. Puede elegir hasta dos de seis lecciones.</TM_SpellWikiWanderer>
+  <TM_SpellWikiOtherClasses>Las demás disciplinas no lo enseñan al avanzar de etapa. Otras vías de aprendizaje se indican por separado.</TM_SpellWikiOtherClasses>
+  <TM_SpellWikiOtherReaders>Quienes no tengan una de las vías mágicas indicadas no pueden aprenderlo leyendo este pergamino.</TM_SpellWikiOtherReaders>
+  <TM_SpellWikiAscend>Lo otorga el ritual de ascensión en un círculo mágico grande. Ofrenda consumida</TM_SpellWikiAscend>
+  <TM_SpellWikiTeach>Los magos lo adquieren al nivel 20 de magia.</TM_SpellWikiTeach>
+  <TM_SpellWikiBond>Orden de viaje otorgada por un vínculo de almas con un compañero vivo.</TM_SpellWikiBond>
+  <TM_SpellWikiOtherClassic>Las demás clases clásicas no obtienen acceso mediante esta lista. Consulta las otras vías indicadas.</TM_SpellWikiOtherClassic>
+  <TM_SpellWikiEnrolledReader>En el sistema de disciplinas, solo esta disciplina puede estudiarlo</TM_SpellWikiEnrolledReader>
+  <TM_SpellWikiClassicBrand>En el sistema clásico, los magos normales y los errantes mágicos pueden leer la marca. Las clases personalizadas usan sus permisos.</TM_SpellWikiClassicBrand>
+</LanguageData>

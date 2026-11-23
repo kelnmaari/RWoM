@@ -949,9 +949,9 @@ namespace TorannMagic
             }
             if (ability == null || chi == null) return false;
             if (ability.CooldownTicksLeft > 0) return false;
-            if (ClassProgression.MonkMartialPath.Path(pawn)?.MartialAlternate == true && !CultivationIdle(pawn)) return false;
-            if (chi.Severity >= 70) return false;
-            return true;
+            if (IsMeditating(pawn)) return false;
+            bool cultivation = ClassProgression.MonkMartialPath.Path(pawn)?.MartialAlternate == true;
+            return (!cultivation || CultivationIdle(pawn)) && JobDriver_Meditate.HasRoomForRecovery(pawn, chi, cultivation);
         }
 
         // Autocast utility gate for the monk's Meditate (player report: the autocast
@@ -963,22 +963,23 @@ namespace TorannMagic
         private static bool CultivationIdle(Pawn pawn) => !pawn.Drafted && (pawn.CurJob == null ||
             (pawn.CurJob.def?.isIdle == true && !pawn.CurJob.playerForced && pawn.CurJob.workGiverDef == null));
 
+        private static bool IsMeditating(Pawn pawn) => pawn.CurJobDef is JobDef job &&
+            (job == TorannMagicDefOf.JobDriver_TM_Meditate || job.defName == JobDriver_Meditate.HostedJob);
+
         public static bool MonkMeditateWorthAutocast(Pawn pawn)
         {
             if (pawn?.health?.hediffSet == null) return false;
+            Hediff chi = ClassProgression.MonkMartialPath.Chi(pawn);
+            if (chi == null || IsMeditating(pawn)) return false;
             if (ClassProgression.MonkMartialPath.Path(pawn)?.MartialAlternate == true)
-                return CultivationIdle(pawn) && ClassProgression.MonkMartialPath.Chi(pawn)?.Severity < 70f;
+                return CultivationIdle(pawn) && JobDriver_Meditate.HasRoomForRecovery(pawn, chi, cultivation: true);
             if (IsPawnInjured(pawn, 0)) return true;
             if ((GetPawnAfflictions(pawn)?.Count ?? 0) > 0) return true;
             if ((GetPawnAddictions(pawn)?.Count ?? 0) > 0) return true;
             if (BreakRiskAlertUtility.PawnsAtRiskMinor.Contains(pawn)
                 || BreakRiskAlertUtility.PawnsAtRiskMajor.Contains(pawn)
                 || BreakRiskAlertUtility.PawnsAtRiskExtreme.Contains(pawn)) return true;
-            Hediff chi = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ChiHD);
-            // No chi hediff yet (just gained the class, grant tick pending): the
-            // meditate job cannot track chi and would error — skip until it exists.
-            if (chi == null) return false;
-            if (chi.Severity >= 70f) return false;   // chi already high
+            if (!JobDriver_Meditate.HasRoomForRecovery(pawn, chi, cultivation: false)) return false;
             float rest = pawn.needs?.rest?.CurLevelPercentage ?? 1f;
             if (rest < 0.5f) return true;                           // tired: the rest trickle helps
             return pawn.CurJob?.workGiverDef == null;               // idle: building chi is fine; don't interrupt work
@@ -2033,7 +2034,7 @@ namespace TorannMagic
                 resistance += (pawn.health.capacities.GetLevel(PawnCapacityDefOf.Consciousness) - 1);
             }
 
-            return resistance;
+            return resistance + Factions.MageHunterSuppression.EquipmentResistance(pawn);
         }
 
         public static float GetSpellPenetration(Pawn pawn)
@@ -3832,6 +3833,9 @@ namespace TorannMagic
 
         public static bool IsUsingPistol(Pawn p)
         {
+            var category = ClassProgression.SuperSoldierWeapons.CategoryOverride(p?.equipment?.Primary?.def);
+            if (category != ClassProgression.SuperSoldierWeaponCategory.Auto)
+                return ClassProgression.SuperSoldierWeapons.Matches(p?.equipment?.Primary?.def, "TM_PistolSpec");
             bool result = false;
             if (TM_Calc.IsUsingRanged(p))
             {
@@ -3872,6 +3876,9 @@ namespace TorannMagic
 
         public static bool IsUsingRifle(Pawn p)
         {
+            var category = ClassProgression.SuperSoldierWeapons.CategoryOverride(p?.equipment?.Primary?.def);
+            if (category != ClassProgression.SuperSoldierWeaponCategory.Auto)
+                return ClassProgression.SuperSoldierWeapons.Matches(p?.equipment?.Primary?.def, "TM_RifleSpec");
             bool result = false;
             if (IsUsingRanged(p))
             {
@@ -3912,6 +3919,9 @@ namespace TorannMagic
 
         public static bool IsUsingShotgun(Pawn p)
         {
+            var category = ClassProgression.SuperSoldierWeapons.CategoryOverride(p?.equipment?.Primary?.def);
+            if (category != ClassProgression.SuperSoldierWeaponCategory.Auto)
+                return ClassProgression.SuperSoldierWeapons.Matches(p?.equipment?.Primary?.def, "TM_ShotgunSpec");
             bool result = false;
             if (IsUsingRanged(p))
             {

@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using AbilityUser;
 using Verse;
 using System.Linq;
@@ -94,6 +94,7 @@ namespace TorannMagic
                     bldgComp.Temporary = false;
                     bldgComp.Spawner = this.launcher as Pawn;
                     bldgComp.sustained = true;
+                    if (thing is Building_TMPowerNode node) node.outputFactor = ClassProgression.FiniteSkillEffects.Factor(comp.Pawn, "TM_PowerNode", 0, .05f);
                     GenSpawn.Spawn(thing, position, map, Rot4.North, WipeMode.Vanish, false);
                     comp.summonedPowerNodes.Add(thing);
                     Building_TMPowerNode pNode = thing as Building_TMPowerNode;

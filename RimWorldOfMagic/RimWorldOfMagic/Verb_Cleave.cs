@@ -96,6 +96,7 @@ namespace TorannMagic
                 {
                     
                     dinfo = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_Cleave, dmgNum, 0, (float)-1, this.CasterPawn, null, null, DamageInfo.SourceCategory.ThingOrUnknown);
+                    ClassProgression.InfiniteCombat.Technique(Ability, ref dinfo);
                     ApplyCleaveDamage(dinfo, this.CasterPawn, victim, map, ver.level);
                     DrawCleaving(victim, base.CasterPawn, 10);
                     i = 8;

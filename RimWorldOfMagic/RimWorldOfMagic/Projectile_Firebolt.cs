@@ -33,7 +33,8 @@ namespace TorannMagic
                 }
             }
             
-            GenExplosion.DoExplosion(base.Position, map, 0.4f, TMDamageDefOf.DamageDefOf.Firebolt, SpellInstigator, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1, null) * arcaneDmg), 0, this.def.projectile.soundExplode, def, this.equipmentDef, this.intendedTarget.Thing, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.6f, false);
+            using (CaptureInfiniteExplosion())
+                GenExplosion.DoExplosion(base.Position, map, 0.4f, TMDamageDefOf.DamageDefOf.Firebolt, SpellInstigator, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1, null) * arcaneDmg * (1 + infinitePower)), 0, this.def.projectile.soundExplode, def, this.equipmentDef, this.intendedTarget.Thing, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.6f, false);
             CellRect cellRect = CellRect.CenteredOn(base.Position, 3);
             cellRect.ClipInsideMap(map);
 
@@ -57,7 +58,10 @@ namespace TorannMagic
             {
                 var trial = type == TMDamageDefOf.DamageDefOf.Firebolt
                     ? ClassProgression.FireboltDamageTrial.Capture(SpellInstigator as Pawn, e) : null;
+                dinfo.SetAmount(dinfo.Amount * (1 + infinitePower));
+                bool eligible = InfiniteOpponent(e);
                 var damage = e.TakeDamage(dinfo);
+                if (eligible && damage?.totalDamageDealt > 0) ConfirmInfiniteHit();
                 ClassProgression.FireboltDamageTrial.Complete(trial, damage?.totalDamageDealt ?? 0f);
             }
         }

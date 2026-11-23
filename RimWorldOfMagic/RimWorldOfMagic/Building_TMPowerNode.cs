@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using UnityEngine;
 using RimWorld;
 using System.Collections.Generic;
@@ -9,6 +9,7 @@ namespace TorannMagic
     public class Building_TMPowerNode : Building
     {
 
+        internal float outputFactor = 1f;
         private float arcaneEnergyCur = 0;
         private float arcaneEnergyMax = 1;
 
@@ -34,6 +35,7 @@ namespace TorannMagic
 
         public override void ExposeData()
         {
+            Scribe_Values.Look(ref outputFactor, "finitePowerOutput", 1f);
             Scribe_Values.Look<bool>(ref this.defensive, "defensive", false, false);
             Scribe_Values.Look<bool>(ref this.buffShock, "buffShock", false, false);
             Scribe_Values.Look<bool>(ref this.buffJolt, "buffJolt", false, false);

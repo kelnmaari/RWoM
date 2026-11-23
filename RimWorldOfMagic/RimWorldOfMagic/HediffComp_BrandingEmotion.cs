@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -16,6 +16,7 @@ namespace TorannMagic
             {
                 float sev = surging ? 2 * this.parent.Severity : this.parent.Severity;
 
+                sev *= ClassProgression.FiniteSkillEffects.Factor(BranderPawn, "TM_EmotionBrand", 0, .03f);
                 if(base.Pawn.InMentalState && Rand.Chance(sev * .05f))
                 {
                     this.Pawn.MentalState.RecoverFromState();

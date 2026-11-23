@@ -99,11 +99,17 @@ namespace TorannMagic.ClassProgression
             };
         }
         internal bool Claim(Pawn p,bool operation)
+            => ClaimCore(p,operation,false);
+
+        internal bool ClaimFromEditor(Pawn p,bool operation) => ClaimCore(p,operation,true);
+
+        private bool ClaimCore(Pawn p,bool operation,bool editor)
         {
             if (LegacyMartialConversion.AlternativeConflicts(p,operation)) return false;
-            if (!Ready(p)) return false;
+            if(editor ? Path(p)==null||!Path(p).CompletedTrials.Contains(PathId+"."+Path(p).Stage) : !Ready(p)) return false;
             var path=Path(p);var stage=path.Stage;
             var might=p.GetCompAbilityUserMight();
+            if(might?.ExistingMightData==null||stage==InitiationStage.Master&&might.MightData.MightUserLevel<30)return false;
             bool definitions = stage switch {
                 InitiationStage.Foundation => TorannMagicDefOf.TM_MoveOut!=null && TorannMagicDefOf.TM_StayAlert!=null,
                 InitiationStage.Adept => TorannMagicDefOf.TM_HoldTheLine!=null && Def(Rally)!=null,

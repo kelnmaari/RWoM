@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
@@ -100,11 +101,15 @@ namespace TorannMagic.ClassProgression
     }
 
     [HarmonyPatch(typeof(DamageWorker_AddInjury), "ApplyDamageToPart")]
+    [HarmonyAfter("CombatExtended.HarmonyCE")]
     internal static class SniperBreachArmorRoll
     {
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var code = instructions.ToList();
+            if (code.Any(instruction => instruction.operand is MethodInfo method && method.Name == "ArmorReroute" &&
+                method.DeclaringType?.FullName == "CombatExtended.HarmonyCE.Harmony_DamageWorker_AddInjury_ApplyDamageToPart"))
+                return code; // The integration handles the same opening inside CE's armor calculation.
             var read = AccessTools.PropertyGetter(typeof(DamageInfo), nameof(DamageInfo.ArmorPenetrationInt));
             int at = code.FindIndex(c => c.Calls(read));
             if (at < 0 || code.Skip(at + 1).Any(c => c.Calls(read)))

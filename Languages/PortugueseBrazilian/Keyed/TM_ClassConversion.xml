@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ConvertClassicClass>Converter para a progressão beta</TM_ConvertClassicClass>
+  <TM_ConvertClassicClassConfirm>Substitui os traços de classe clássicos pela vocação correspondente e exibe cada disciplina na aba Saúde. Os níveis, a experiência, os pontos e as habilidades aprendidas são preservados. A vocação usa a progressão beta. Continuar?</TM_ConvertClassicClassConfirm>
+  <TM_ConvertClassicClassUnavailable>A conversão exige uma classe compatível, progresso salvo sem ambiguidades e traços de classe que possam ser removidos.</TM_ConvertClassicClassUnavailable>
+</LanguageData>

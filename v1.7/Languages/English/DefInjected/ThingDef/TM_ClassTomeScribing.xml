@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_UnfinishedMasterTome.label>unfinished master tome</TM_UnfinishedMasterTome.label>
+  <TM_UnfinishedMasterTome.description>An Ascended mage can inscribe this blank as a Master Tome for their own discipline.</TM_UnfinishedMasterTome.description>
+  <TM_UnfinishedMasterTome.comps.0.useLabel>Inscribe {0_label}</TM_UnfinishedMasterTome.comps.0.useLabel>
+</LanguageData>

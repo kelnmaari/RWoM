@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -24,7 +24,7 @@ namespace TorannMagic
                 DamageInfo dinfo = new DamageInfo(DamageDefOf.Stun, Mathf.RoundToInt(ClassProgression.SuperSoldierMartialPath.ImpactDamage(caster,comp) * TorannMagicDefOf.TM_PistolWhip.weaponDamageFactor + ver.level), 4, (float)-1, this.CasterPawn, null, null, DamageInfo.SourceCategory.ThingOrUnknown);
                 BodyPartRecord hitPart = pawn.health.hediffSet.GetRandomNotMissingPart(dinfo.Def, BodyPartHeight.Undefined, BodyPartDepth.Outside, null);
                 dinfo.SetHitPart(hitPart);
-                DamageInfo dinfo2 = new DamageInfo(DamageDefOf.Blunt, Mathf.RoundToInt((Rand.Range(6f, 8f) + ver.level) * comp.mightPwr), 2, -1.0f, caster, hitPart, null, DamageInfo.SourceCategory.ThingOrUnknown);
+                DamageInfo dinfo2 = new DamageInfo(DamageDefOf.Blunt, Mathf.RoundToInt((Rand.Range(6f, 8f) + ver.level) * comp.mightPwr * ClassProgression.FiniteSkillEffects.Factor(caster, "TM_PistolWhip", 0, .03f)), 2, -1.0f, caster, hitPart, null, DamageInfo.SourceCategory.ThingOrUnknown);
 
                 Vector3 strikeStartVec = caster.DrawPos;
                 strikeStartVec.z += .5f;

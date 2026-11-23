@@ -140,7 +140,7 @@ namespace TorannMagic.ClassProgression
             var illness=Episode(p,currentTarget.Pawn);var stock=ApothecaryMartialPath.Stock(owner);
             if (illness==null || stock==null || stock.Severity<stock.MaxSeverity*.20f) return false;
             ApothecaryEpisodes.Detoxed(illness);
-            illness.Severity*=.80f;
+            illness.Severity *= 1f - .20f * FiniteSkillEffects.Factor(owner, ApothecaryMartialPath.Toxin, 0, .05f);
             stock.Severity-=stock.MaxSeverity*.20f;
             if(Ability!=null) Ability.CooldownTicksLeft=Compatibility.AbilityTiming.Cooldown(2400);
             ApothecaryMartialPath.Treatment(owner,illness.loadID,true);

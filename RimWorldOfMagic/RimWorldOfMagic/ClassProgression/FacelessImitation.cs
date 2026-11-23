@@ -98,11 +98,12 @@ namespace TorannMagic.ClassProgression
             var kind=Kind(d.Sample);
             int rank=owner.GetCompAbilityUserMight().MightData.MightPowerSkill_Mimic.FirstOrDefault(s=>s.label=="TM_Mimic_pwr")?.level??0;
             float factor=1f+.05f*Mathf.Clamp(rank,0,5)+(path.MartialAlternate ? .2f : 0f)+(d.Virtuoso ? .5f : 0f);
+            float echoFactor = FiniteSkillEffects.Factor(owner, FacelessMartialPath.Echo, 0, .03f);
             if(kind==EchoKind.Remedy)
             {
                 var injury=target.health.hediffSet.hediffs.OfType<Hediff_Injury>().Where(h=>h.CanHealNaturally() && h.Severity>0)
                     .OrderByDescending(h=>h.Severity).First();
-                injury.Heal(4f*factor);
+                injury.Heal(4f * factor * echoFactor);
             }
             else
             {
@@ -111,7 +112,7 @@ namespace TorannMagic.ClassProgression
                     EchoKind.Storm=>TMDamageDefOf.DamageDefOf.TM_Lightning,
                     EchoKind.Blade=>DamageDefOf.Cut, _=>DamageDefOf.Blunt };
                 if (type==null) return false;
-                if (target.TakeDamage(new DamageInfo(type,Mathf.RoundToInt(12f*factor),instigator:pawn)).totalDamageDealt<=0) return true;
+                if (target.TakeDamage(new DamageInfo(type,Mathf.RoundToInt(12f*factor) * echoFactor,instigator:pawn)).totalDamageDealt<=0) return true;
             }
             FacelessMartialPath.Performed(path);
             return true;

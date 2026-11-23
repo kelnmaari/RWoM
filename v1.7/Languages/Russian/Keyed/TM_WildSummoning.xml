@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>Нужен маг и свободная соседняя клетка на карте с атмосферой.</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>Из свитка появилось существо — {0}.</TM_WildSummoningResult>
+</LanguageData>

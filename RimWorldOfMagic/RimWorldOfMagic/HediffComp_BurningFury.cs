@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using Verse;
 using System.Collections.Generic;
 using System;
@@ -123,7 +123,7 @@ namespace TorannMagic
             Pawn victim = TM_Calc.FindNearbyEnemy(this.Pawn, 2);
             if (victim != null)
             {
-                TM_Action.DamageEntities(victim, null, Rand.Range(4, 6), DamageDefOf.Burn, this.Pawn);
+                TM_Action.DamageEntities(victim, null, Rand.Range(4, 6) * ClassProgression.FiniteSkillEffects.Factor(Pawn, "TM_BurningFury", 0, .03f), DamageDefOf.Burn, this.Pawn);
                 TM_MoteMaker.ThrowFlames(victim.DrawPos, victim.Map, Rand.Range(.1f, .4f));
             }
 

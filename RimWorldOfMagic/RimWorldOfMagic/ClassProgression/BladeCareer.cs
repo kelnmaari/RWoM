@@ -36,7 +36,7 @@ namespace TorannMagic.ClassProgression
         internal static int PassageRange(Pawn pawn)
         {
             int rank = PassageRank(pawn);
-            return rank == 0 ? 0 : 4 + 2 * rank;
+            return rank == 0 ? 0 : 4 + 2 * rank + FiniteSkillTrees.Rank(pawn, "TM_BladePassage", 0);
         }
         internal static bool TrainPassage(Pawn pawn, int displayedRank)
         {

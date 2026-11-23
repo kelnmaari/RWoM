@@ -29,7 +29,10 @@ internal static class SuperSoldierWeaponProfileTests
 
     private static void ClassicSpecializationsUseOriginalEquipment(RuntimeFixture f)
     {
+        LoadBaseDefinitions(f);
         var prior=ClassProgressionFeature.Enabled;
+        var priorDamage=StatDefOf.RangedWeapon_DamageMultiplier;
+        StatDefOf.RangedWeapon_DamageMultiplier ??= new StatDef{defName="RangedWeapon_DamageMultiplier"};
         try
         {
             var pawn=StaleSoldier(f,out var tracker);ClassProgressionFeature.Enabled=false;
@@ -49,7 +52,7 @@ internal static class SuperSoldierWeaponProfileTests
                 Check.Equal(row.Item3,(float)profile.GetMethod("Factor",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,[tracker.Primary,StatDefOf.RangedWeapon_DamageMultiplier])!,"specialization damage retained");
             }
         }
-        finally { ClassProgressionFeature.Enabled=prior; }
+        finally { ClassProgressionFeature.Enabled=prior;StatDefOf.RangedWeapon_DamageMultiplier=priorDamage; }
     }
 
     // A pawn holding the martial discipline and the trait, but whose comp has

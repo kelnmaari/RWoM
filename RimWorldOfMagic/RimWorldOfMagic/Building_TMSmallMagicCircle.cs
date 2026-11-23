@@ -48,7 +48,7 @@ namespace TorannMagic
             {
                 if(Stuff != null)
                 {
-                    if (this.Stuff == ThingDef.Named("Jade"))
+                    if (TM_CircleMaterialExtension.HasJadeSpellBonus(this.Stuff))
                     {
                         return .15f;
                     }

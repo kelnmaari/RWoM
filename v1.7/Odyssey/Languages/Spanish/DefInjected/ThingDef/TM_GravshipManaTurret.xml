@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>torreta de maná de gravinave</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>Una torreta automática para defender una gravinave. Conéctala mediante balizas de maná a un depósito en modo de envío. Almacena 30 de maná y consume 3 por proyectil arcano. Puede seguir disparando con la carga almacenada si se desconecta.</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>lente de enfoque arcano</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>Esta lente transforma el maná almacenado en un proyectil arcano.</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>proyectil arcano de torreta</TM_GravshipManaBolt.label>
+</LanguageData>

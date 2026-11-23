@@ -6,6 +6,7 @@ using TorannMagic;
 using Verse;
 using Verse.AI;
 using AbilityUser;
+using TorannMagic.ClassProgression;
 
 namespace RWoM.RegressionTests;
 
@@ -20,6 +21,9 @@ internal static class MonkMeditateTests
         yield return new("MonkMeditate.HealthyIdleBuildsChi", HealthyIdle);
         yield return new("MonkMeditate.WorkingPawnNotInterruptedForTrickle", WorkingTrickle);
         yield return new("MonkMeditate.HighChiSkips", HighChi);
+        yield return new("MonkMeditate.FullSessionThreshold", FullSessionThreshold);
+        yield return new("MonkMeditate.CultivationThreshold", CultivationThreshold);
+        yield return new("MonkMeditate.ActiveMeditationDoesNotRestart", ActiveMeditationDoesNotRestart);
         yield return new("MonkMeditate.TiredBuildsRest", Tired);
         yield return new("MonkMeditate.InjuryAlwaysWorthIt", Injured);
         yield return new("MonkMeditate.NoChiHediffSkipsUntilGrant", NoChi);
@@ -140,8 +144,78 @@ internal static class MonkMeditateTests
     static void HighChi(RuntimeFixture _)
     {
         var pawn = Pawn(working: false);
-        SetChi(pawn, 90f);
+        SetChi(pawn, 99f);
         Check.Equal(false, Worth(pawn), "high chi skips the cast even when idle");
+    }
+
+    static void CheckAutocast(Pawn pawn, float chi, bool expected, string reason)
+    {
+        FindChi(pawn).Severity = chi;
+        var power = new MightPower(new List<AbilityUser.AbilityDef> { MeditateDef() }) { learned = true, autocast = true };
+        var ability = new PawnAbility { Def = power.abilityDef };
+        Check.Equal(expected, Worth(pawn), reason + " (ability)");
+        Check.Equal(expected, TM_Calc.MonkMeditateJobGate(pawn, power, ability, FindChi(pawn)), reason + " (scheduled job)");
+    }
+
+    static void FullSessionThreshold(RuntimeFixture _)
+    {
+        var pawn = Pawn(working: false);
+        SetChi(pawn, 99f);
+        var might = new CompAbilityUserMight { parent = pawn };
+        var data = new MightData(might);
+        GrimoireProgressionTests.Set(might, "mightData", data);
+        pawn.AllComps.Add(might);
+        var deepMeditation = data.MightPowerSkill_Meditate.Single(s => s.label == "TM_Meditate_eff");
+
+        float untrainedBoundary = 100f - 134 * .3f;
+        CheckAutocast(pawn, untrainedBoundary, false, "a deficit equal to one session waits");
+        CheckAutocast(pawn, 59f, true, "a deficit greater than one session allows meditation");
+        deepMeditation.level = 3;
+        CheckAutocast(pawn, 59f, false, "Deep Meditation raises the recovery threshold");
+        CheckAutocast(pawn, 47f, true, "trained recovery fits the available capacity");
+    }
+
+    static void CultivationThreshold(RuntimeFixture _)
+    {
+        var pawn = Pawn(working: false);
+        var state = new ClassProgressionState(Vocation.Warrior);
+        state.TryAddFoundation("rwom.monk", DisciplineDomain.Might);
+        var path = state.Find("rwom.monk")!;
+        GrimoireProgressionTests.Set(path, "MartialAlternate", true);
+        var progression = new CompClassProgression { parent = pawn };
+        pawn.AllComps.Add(progression);
+        GrimoireProgressionTests.Set(progression, "state", state);
+        SetChi(pawn, 99f);
+
+        bool oldEnabled = ClassProgressionFeature.Enabled;
+        try
+        {
+            ClassProgressionFeature.Enabled = true;
+            CheckAutocast(pawn, 99f, false, "one missing chi does not start cultivation");
+            CheckAutocast(pawn, 94f, false, "six missing chi equals the first rank's recovery");
+            CheckAutocast(pawn, 93f, true, "the first rank can recover six of seven missing chi");
+            var api = typeof(MightAbility).Assembly.GetType("TorannMagic.ClassProgression.MonkMartialPath", true)!;
+            var data = api.GetMethod("Writable", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [path])!;
+            GrimoireProgressionTests.Set(data, "SealUpgrades", 2);
+            CheckAutocast(pawn, 93f, false, "the third rank recovers ten chi");
+            CheckAutocast(pawn, 89f, true, "the third rank's recovery fits with eleven missing chi");
+        }
+        finally { ClassProgressionFeature.Enabled = oldEnabled; }
+    }
+
+    static void ActiveMeditationDoesNotRestart(RuntimeFixture _)
+    {
+        var pawn = Pawn(working: false);
+        SetChi(pawn, 10f);
+        var oldJob = TorannMagicDefOf.JobDriver_TM_Meditate;
+        var meditateJob = new JobDef { defName = "JobDriver_TM_Meditate" };
+        TorannMagicDefOf.JobDriver_TM_Meditate = meditateJob;
+        try
+        {
+            FleshStatTests.Set(pawn.jobs, "curJob", new Job { def = meditateJob });
+            CheckAutocast(pawn, 10f, false, "an in-progress meditation is allowed to finish");
+        }
+        finally { TorannMagicDefOf.JobDriver_TM_Meditate = oldJob; }
     }
 
     static void Tired(RuntimeFixture _)
@@ -162,6 +236,7 @@ internal static class MonkMeditateTests
     static void Injured(RuntimeFixture _)
     {
         var pawn = Pawn(working: true);
+        SetChi(pawn, 99f);
         var injury = new Hediff_Injury
         {
             def = new HediffDef { defName = "MonkMeditateScratch", hediffClass = typeof(Hediff_Injury) },

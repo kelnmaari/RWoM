@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellWikiDiscipline>Дисципліна й мінімальний ступінь</TM_SpellWikiDiscipline>
+  <TM_SpellWikiClassic>Закляття класичного класу</TM_SpellWikiClassic>
+  <TM_SpellWikiCustom>Здібність класу</TM_SpellWikiCustom>
+  <TM_SpellWikiNovice>Маг-початківець може вибрати до двох різних початкових заклять.</TM_SpellWikiNovice>
+  <TM_SpellWikiChaos>Маг хаосу може тимчасово отримати це закляття під час зміни набору.</TM_SpellWikiChaos>
+  <TM_SpellWikiScroll>Навчальний сувій (витрачається під час вивчення)</TM_SpellWikiScroll>
+  <TM_SpellWikiNativeReader>Цим способом сувій можуть вивчити лише представники зазначеної дисципліни</TM_SpellWikiNativeReader>
+  <TM_SpellWikiMageReader>Навчальний сувій доступний магам і мандрівникам.</TM_SpellWikiMageReader>
+  <TM_SpellWikiTraits>Потрібна одна із зазначених рис читача</TM_SpellWikiTraits>
+  <TM_SpellWikiShared>Сувій дозволяє вивчити закляття поза рідною дисципліною й до її зазначеного ступеня.</TM_SpellWikiShared>
+  <TM_SpellWikiBrand>Големанту потрібен ступінь адепта та вивчене таврування. Таврування також дає до двох випадкових тавр.</TM_SpellWikiBrand>
+  <TM_SpellWikiViolence>Під час читання сувою гра враховує заборону на насильство.</TM_SpellWikiViolence>
+  <TM_SpellWikiCustomReaders>Користувацькі класи з дозволом на цей сувій</TM_SpellWikiCustomReaders>
+  <TM_SpellWikiNoCustom>Жоден завантажений користувацький клас мага не вказує цей обмежений сувій.</TM_SpellWikiNoCustom>
+  <TM_SpellWikiCustomCantrip>Для користувацького класу мага враховується дозвіл на замовляння або зазначені на сувої риси читача.</TM_SpellWikiCustomCantrip>
+  <TM_SpellWikiParent>Дає батьківська здібність</TM_SpellWikiParent>
+  <TM_SpellWikiChain>З’являється після застосування</TM_SpellWikiChain>
+  <TM_SpellWikiItem>Застосування через предмет без вивчення закляття</TM_SpellWikiItem>
+  <TM_SpellWikiInnate>Вроджена здібність істоти</TM_SpellWikiInnate>
+  <TM_SpellWikiCopy>Безликий може відтворити відлуння цієї здібності.</TM_SpellWikiCopy>
+  <TM_SpellWikiNoRoute>Для цієї здібності окремий спосіб вивчення не вказаний.</TM_SpellWikiNoRoute>
+  <TM_SpellWikiSpace>Для доступу через ґримуар потрібні Odyssey, орбітальні технології та вдосконалене писарство.</TM_SpellWikiSpace>
+  <TM_SpellWikiLich>З’являється після перетворення некроманта на ліча.</TM_SpellWikiLich>
+  <TM_SpellWikiAura>Чародію потрібно вивчити зачароване тіло.</TM_SpellWikiAura>
+  <TM_SpellWikiWolf>Чародію потрібні перевтілення та універсальність перевтілення 3.</TM_SpellWikiWolf>
+  <TM_SpellWikiTimeMark>Дає закляття повернення. Для повернення потрібна чинна часова мітка.</TM_SpellWikiTimeMark>
+  <TM_SpellWikiMass>Магу світла потрібен світловий перехід із силою 1.</TM_SpellWikiMass>
+  <TM_SpellWikiGlobal>Магу світла потрібен світловий перехід із силою 2.</TM_SpellWikiGlobal>
+  <TM_SpellWikiNano>Дає збройова спеціалізація техноманта.</TM_SpellWikiNano>
+  <TM_SpellWikiCurrent>Ступінь обраного персонажа</TM_SpellWikiCurrent>
+  <TM_SpellWikiWanderer>Мандрівник із магічним покликанням може вивчити закляття, якщо його запропонують після випробування та читання класової книги. Можна вибрати до двох із шести уроків.</TM_SpellWikiWanderer>
+  <TM_SpellWikiOtherClasses>Підвищення ступеня в іншій дисципліні не дає цього закляття. Інші способи вивчення перелічено окремо.</TM_SpellWikiOtherClasses>
+  <TM_SpellWikiOtherReaders>Персонажі без відповідного магічного покликання чи класу не можуть вивчити закляття за цим сувоєм.</TM_SpellWikiOtherReaders>
+  <TM_SpellWikiAscend>Надається при вознесінні біля великого магічного кола. Підношення для ритуалу</TM_SpellWikiAscend>
+  <TM_SpellWikiTeach>Маги отримують цю здібність на 20-му рівні магії.</TM_SpellWikiTeach>
+  <TM_SpellWikiBond>Команда переміщення з’являється за чинного зв’язку душ із живим партнером.</TM_SpellWikiBond>
+  <TM_SpellWikiOtherClassic>Решта класичних класів не отримує доступу через цей класовий список. Інші способи вказано вище.</TM_SpellWikiOtherClassic>
+  <TM_SpellWikiEnrolledReader>У системі дисциплін читати цей сувій може лише зазначений клас</TM_SpellWikiEnrolledReader>
+  <TM_SpellWikiClassicBrand>За класичними правилами звичайні маги та магічні мандрівники можуть прочитати сувій тавра. Користувацькі класи користуються власними дозволами.</TM_SpellWikiClassicBrand>
+</LanguageData>

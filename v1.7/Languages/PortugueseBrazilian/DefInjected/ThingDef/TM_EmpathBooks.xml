@@ -7,6 +7,6 @@
   <BookOfEmpathy.description>Ensina Aura esmagadora a um empata que tenha concluído a prova básica. A leitura conclui a iniciação como adepto e consome o tomo.</BookOfEmpathy.description>
   <BookOfEmpathy.comps.1.useLabel>Ler {0_label}</BookOfEmpathy.comps.1.useLabel>
   <TM_MasterTomeEmpath.label>tomo de mestre: empata</TM_MasterTomeEmpath.label>
-  <TM_MasterTomeEmpath.description>Ensina Colher paixão e a habilidade associada Incitar paixão a um empata que tenha concluído a prova de maestria. A leitura conclui a iniciação como mestre e consome o tomo. Disponível com comerciantes e como recompensa de missões; não pode ser fabricado.</TM_MasterTomeEmpath.description>
+  <TM_MasterTomeEmpath.description>Ensina Colher paixão e a habilidade associada Incitar paixão a um empata que tenha concluído a prova de maestria. A leitura conclui a iniciação como mestre e consome o tomo. Disponível com comerciantes e como recompensa de missões. Um mago ascendido da mesma disciplina pode escrever uma cópia.</TM_MasterTomeEmpath.description>
   <TM_MasterTomeEmpath.comps.1.useLabel>Ler {0_label}</TM_MasterTomeEmpath.comps.1.useLabel>
 </LanguageData>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellWikiDiscipline>学派与最低阶段</TM_SpellWikiDiscipline>
+  <TM_SpellWikiClassic>经典职业法术表</TM_SpellWikiClassic>
+  <TM_SpellWikiCustom>职业能力</TM_SpellWikiCustom>
+  <TM_SpellWikiNovice>新手法师最多可选择两种不同的初始法术。</TM_SpellWikiNovice>
+  <TM_SpellWikiChaos>混沌法师更换法术时可能暂时获得此能力。</TM_SpellWikiChaos>
+  <TM_SpellWikiScroll>学习卷轴（学习时消耗）</TM_SpellWikiScroll>
+  <TM_SpellWikiNativeReader>原生学习途径仅限此学派</TM_SpellWikiNativeReader>
+  <TM_SpellWikiMageReader>法师与流浪者可以阅读该卷轴。</TM_SpellWikiMageReader>
+  <TM_SpellWikiTraits>阅读者需要以下任一特性</TM_SpellWikiTraits>
+  <TM_SpellWikiShared>此卷轴允许跨学派学习，无需达到该职业阶段。</TM_SpellWikiShared>
+  <TM_SpellWikiBrand>需要达到熟练阶段并学会烙印术的魔像师。学会烙印术时还可获得最多两种随机烙印。</TM_SpellWikiBrand>
+  <TM_SpellWikiViolence>卷轴会检查阅读者的暴力工作限制。</TM_SpellWikiViolence>
+  <TM_SpellWikiCustomReaders>明确允许学习此卷轴的自定义职业</TM_SpellWikiCustomReaders>
+  <TM_SpellWikiNoCustom>已加载的自定义法师职业均未列出此受限卷轴。</TM_SpellWikiNoCustom>
+  <TM_SpellWikiCustomCantrip>自定义法师职业受戏法学习权限或卷轴所列阅读者特性限制。</TM_SpellWikiCustomCantrip>
+  <TM_SpellWikiParent>由上级能力授予</TM_SpellWikiParent>
+  <TM_SpellWikiChain>在使用以下能力后出现</TM_SpellWikiChain>
+  <TM_SpellWikiItem>通过物品施放，无需学会法术</TM_SpellWikiItem>
+  <TM_SpellWikiInnate>生物的天生能力</TM_SpellWikiInnate>
+  <TM_SpellWikiCopy>无面者可以模仿此能力的回响。</TM_SpellWikiCopy>
+  <TM_SpellWikiNoRoute>此能力未列出独立学习途径。</TM_SpellWikiNoRoute>
+  <TM_SpellWikiSpace>通过魔法书学习需要 Odyssey、轨道技术和高级铭文研究。</TM_SpellWikiSpace>
+  <TM_SpellWikiLich>死灵法师转化为巫妖时获得。</TM_SpellWikiLich>
+  <TM_SpellWikiAura>附魔师需学会附魔之躯。</TM_SpellWikiAura>
+  <TM_SpellWikiWolf>附魔师需学会变形并将多样性升至三级。</TM_SpellWikiWolf>
+  <TM_SpellWikiTimeMark>由回溯授予，返回时需要有效的时间标记。</TM_SpellWikiTimeMark>
+  <TM_SpellWikiMass>光明法师需要一级强度的光跃。</TM_SpellWikiMass>
+  <TM_SpellWikiGlobal>光明法师需要二级强度的光跃。</TM_SpellWikiGlobal>
+  <TM_SpellWikiNano>由科技法师的武器专精授予。</TM_SpellWikiNano>
+  <TM_SpellWikiCurrent>所选角色的阶段</TM_SpellWikiCurrent>
+  <TM_SpellWikiWanderer>有魔法志向的流浪者完成试炼并阅读职业书后，若抽到此课即可选择，最多可从六课中选两课。</TM_SpellWikiWanderer>
+  <TM_SpellWikiOtherClasses>其他学派不能通过晋阶教授此术。其他学习途径另列。</TM_SpellWikiOtherClasses>
+  <TM_SpellWikiOtherReaders>不符合所列魔法途径的角色无法通过阅读此卷轴学会该法术。</TM_SpellWikiOtherReaders>
+  <TM_SpellWikiAscend>由大型魔法阵的飞升仪式授予。消耗的祭品</TM_SpellWikiAscend>
+  <TM_SpellWikiTeach>法师的魔法等级达到20时获得此能力。</TM_SpellWikiTeach>
+  <TM_SpellWikiBond>与存活的伙伴缔结灵魂连接后获得的移动指令。</TM_SpellWikiBond>
+  <TM_SpellWikiOtherClassic>其他经典职业不能通过此职业列表获取此术。其他途径见上文。</TM_SpellWikiOtherClassic>
+  <TM_SpellWikiEnrolledReader>采用学派成长系统时，仅此学派可学习此卷轴</TM_SpellWikiEnrolledReader>
+  <TM_SpellWikiClassicBrand>经典规则下，普通法师及魔法流浪者均可阅读烙印卷轴。自定义职业受各自的卷轴权限限制。</TM_SpellWikiClassicBrand>
+</LanguageData>

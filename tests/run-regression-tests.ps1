@@ -10,6 +10,7 @@ param(
     [string]$VgeDir = 'C:/Program Files (x86)/Steam/steamapps/workshop/content/294100/3609835606/1.7/Assemblies',
     [string]$AbilityAIDir,
     [string]$CEDir = 'C:/Program Files (x86)/Steam/steamapps/workshop/content/294100/1874644848/v1.7/Assemblies',
+    [string]$AchievementsDir = 'C:/Program Files (x86)/Steam/steamapps/workshop/content/294100/2288125657/1.7/Assemblies',
     [string]$ArtifactsDir = (Join-Path ([IO.Path]::GetTempPath()) ('rwom-regression-' + [Guid]::NewGuid().ToString('N'))),
     [string]$Filter = '',
     [switch]$Reverse
@@ -68,6 +69,9 @@ $integrationProject = Join-Path $repo 'TorannMagic.Integrations/Source/TorannMag
 & dotnet build $integrationProject -c Release "-p:OutputPath=$ArtifactsDir/integrations/out/" "-p:BaseIntermediateOutputPath=$ArtifactsDir/integrations/obj/" "-p:ModAssemblyPath=$ModAssembly" "-p:CoreAssemblyPath=$coreForBuild" "-p:GameDir=$GameDir" "-p:HarmonyDir=$HarmonyDir" "-p:JecsDir=$JecsDir" 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'integrations-build.log')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $env:RWOM_INTEGRATIONS_ASSEMBLY = Join-Path $ArtifactsDir 'integrations/out/TorannMagic.Integrations.dll'
+$royaltyProject = Join-Path $repo 'TorannMagic.Integrations/Source/TorannMagic.Royalty/TorannMagic.Royalty.csproj'
+& dotnet build $royaltyProject -c Release "-p:OutputPath=$ArtifactsDir/royalty/out/" "-p:BaseIntermediateOutputPath=$ArtifactsDir/royalty/obj/" "-p:ModAssemblyPath=$ModAssembly" "-p:GameDir=$GameDir" 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'royalty-build.log')
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $mpProject = Join-Path $repo 'TorannMagic.Integrations/Source/TorannMagic.Multiplayer/TorannMagic.Multiplayer.csproj'
 & dotnet build $mpProject -c Release "-p:OutputPath=$ArtifactsDir/multiplayer/out/" "-p:BaseIntermediateOutputPath=$ArtifactsDir/multiplayer/obj/" "-p:ModAssemblyPath=$ModAssembly" "-p:GameDir=$GameDir" "-p:HarmonyDir=$HarmonyDir" "-p:JecsDir=$JecsDir" '-p:NuGetAudit=false' 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'multiplayer-build.log')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -99,6 +103,14 @@ if (Test-Path (Join-Path $CEDir 'CharacterEditor.dll')) {
     $env:RWOM_CECOMPAT_ADAPTER = Join-Path $ArtifactsDir 'cecompat/out/TorannMagic.CharacterEditor.dll'
 }
 
+$env:RWOM_ACHIEVEMENTS_ADAPTER = ''
+$env:RWOM_ACHIEVEMENTS_VENDOR = Join-Path $AchievementsDir 'AchievementsExpanded.dll'
+if (Test-Path -LiteralPath $env:RWOM_ACHIEVEMENTS_VENDOR) {
+    $achievementProject = Join-Path $repo 'TorannMagic.Integrations/Source/TorannMagic.Achievements/TorannMagic.Achievements.csproj'
+    & dotnet build $achievementProject -c Release "-p:OutputPath=$ArtifactsDir/achievements/out/" "-p:BaseIntermediateOutputPath=$ArtifactsDir/achievements/obj/" "-p:ModAssemblyPath=$ModAssembly" "-p:GameDir=$GameDir" "-p:AchievementsDir=$AchievementsDir" 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'achievements-build.log')
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $env:RWOM_ACHIEVEMENTS_ADAPTER = Join-Path $ArtifactsDir 'achievements/out/TorannMagic.Achievements.dll'
+}
 $harness = Join-Path $PSScriptRoot 'RWoM.RegressionTests/RWoM.RegressionTests.csproj'
 if ($StagedRelease) {
     # Build-time checks above still compile source, but runtime acceptance must use
@@ -111,6 +123,8 @@ if ($StagedRelease) {
     $env:RWOM_ABILITYAI_ADAPTER = if (Test-Path -LiteralPath $stagedAbilityAI) { $stagedAbilityAI } else { '' }
     $stagedCE = Join-Path $StagedRelease 'Integrations/v1.7/CECompat/Assemblies/TorannMagic.CharacterEditor.dll'
     $env:RWOM_CECOMPAT_ADAPTER = if (Test-Path -LiteralPath $stagedCE) { $stagedCE } else { '' }
+    $stagedAchievements = Join-Path $StagedRelease 'Integrations/v1.7/AchievementsCompat/Assemblies/TorannMagic.Achievements.dll'
+    $env:RWOM_ACHIEVEMENTS_ADAPTER = if (Test-Path -LiteralPath $stagedAchievements) { $stagedAchievements } else { '' }
     foreach ($assembly in @($env:RWOM_INTEGRATIONS_ASSEMBLY,$env:RWOM_MULTIPLAYER_ADAPTER,$env:RWOM_VGE_ADAPTER)) {
         if (!(Test-Path -LiteralPath $assembly)) { throw "Staged assembly missing: $assembly" }
     }

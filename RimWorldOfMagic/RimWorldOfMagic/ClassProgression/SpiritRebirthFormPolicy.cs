@@ -6,9 +6,11 @@ namespace TorannMagic.ClassProgression
     internal static class SpiritRebirthFormPolicy
     {
         internal static bool IsEthereal(Pawn pawn)
-            => pawn != null && !pawn.Dead && HasFreeCustody(pawn)
-                && SpiritRebirthState.TryGet(pawn, out var state)
-                && state.Form == SpiritRebirthForm.Ethereal && state.Host == null && state.Stone == null;
+            // Other mods can read physical stats from their ThingComp.Initialize,
+            // before Pawn.PostMake has installed the health tracker.
+            => SpiritRebirthState.TryGet(pawn, out var state)
+                && state.Form == SpiritRebirthForm.Ethereal && state.Host == null && state.Stone == null
+                && pawn.health != null && !pawn.Dead && HasFreeCustody(pawn);
 
         internal static bool IsSpawnedEthereal(Pawn pawn)
             => IsEthereal(pawn) && pawn.Spawned;

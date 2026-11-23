@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+<TM_LoneSpirit.label>Одинокий дух</TM_LoneSpirit.label>
+<TM_LoneSpirit.description>Вы пробуждаетесь без тела. Мир живых продолжает существовать рядом. Найдите носителя и решите, какой станет ваша вторая жизнь. Требуется beta-прогрессия классов.</TM_LoneSpirit.description>
+<TM_LoneSpirit.scenario.summary>Один бесплотный дух. Подготовленного носителя нет: тело предстоит найти самостоятельно. Требуется beta-прогрессия.</TM_LoneSpirit.scenario.summary>
+<TM_VillageGraveyardSpirits.label>Духи с деревенского кладбища</TM_VillageGraveyardSpirits.label>
+<TM_VillageGraveyardSpirits.description>Три души пробуждаются среди могил забытой деревни. Могилы вскрыты, тела доступны. Выберите носителей и начните новую жизнь. Требуется beta-прогрессия классов.</TM_VillageGraveyardSpirits.description>
+<TM_VillageGraveyardSpirits.scenario.summary>Три бесплотных духа, три вскрытые могилы и три доступных тела. Момент вселения выбираете вы. Требуется beta-прогрессия.</TM_VillageGraveyardSpirits.scenario.summary>
+</LanguageData>

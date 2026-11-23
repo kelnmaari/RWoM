@@ -1,4 +1,4 @@
-﻿using AbilityUser;
+using AbilityUser;
 using RimWorld;
 using Verse;
 using System.Collections.Generic;
@@ -23,11 +23,9 @@ namespace TorannMagic
             TerrainDef terrain;
             float radius = this.def.projectile.explosionRadius;
 
-            IntVec3 curCell;
-            IEnumerable<IntVec3> cells = GenRadial.RadialCellsAround(c, radius, true);
-            for (int i = 0; i < cells.Count(); i++)
+            IEnumerable<IntVec3> cells = ClassProgression.FiniteSkillEffects.Area(c, radius, map, ClassProgression.FiniteSkillTrees.Rank(launcher as Pawn, "TM_WetGround", 0), cell => cell.GetTerrain(map).defName is "Sand" or "Gravel" or "SoftSand");
+            foreach (IntVec3 curCell in cells)
             {
-                curCell = cells.ToArray<IntVec3>()[i];                
                 if (curCell.InBoundsWithNullCheck(map) && curCell.IsValid)
                 {
                     terrain = curCell.GetTerrain(map);

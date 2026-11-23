@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Collections.Generic;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -38,45 +37,11 @@ namespace TorannMagic.Odyssey
     [HarmonyPatch(typeof(RimWorld.GravshipUtility), nameof(RimWorld.GravshipUtility.GetPlayerGravEngine_NewTemp))]
     public static class MagicalGravEngineMapLookupPatch
     {
-        // The native getter caches per map/tick, but its postfix still runs on every
-        // cache hit. Cache misses too; otherwise quest maps repeatedly walk every
-        // thing and inventory. Weak keys do not retain discarded expedition maps.
-        private sealed class Lookup
-        {
-            public int tick = int.MinValue;
-            public Building_MagicalGravEngine engine;
-        }
-        private static readonly ConditionalWeakTable<Map, Lookup> lookups = new ConditionalWeakTable<Map, Lookup>();
-
         public static void Postfix(Map map, ref Building_GravEngine __result)
         {
             if (__result is Building_MagicalGravEngine && __result.Faction?.IsPlayer != true) __result = null;
             if (__result != null || !ModsConfig.OdysseyActive || map == null) return;
-            Lookup cached = lookups.GetOrCreateValue(map);
-            int tick = Find.TickManager.TicksGame;
-            if (cached.tick == tick && (cached.engine == null ||
-                (!cached.engine.Destroyed && cached.engine.Faction?.IsPlayer == true && cached.engine.MapHeld == map)))
-            {
-                __result = cached.engine;
-                return;
-            }
-            cached.engine = null;
-            foreach (Thing thing in map.listerThings.AllThings)
-            {
-                if (thing.GetInnerIfMinified() is Building_MagicalGravEngine engine && engine.Faction?.IsPlayer == true)
-                { cached.engine = engine; break; }
-            }
-            if (cached.engine == null) cached.engine = FindHeldEngine(map);
-            cached.tick = tick;
-            __result = cached.engine;
-        }
-
-        internal static Building_MagicalGravEngine FindHeldEngine(IThingHolder holder)
-        {
-            foreach (Thing thing in ThingOwnerUtility.GetAllThingsRecursively(holder))
-                if (thing.GetInnerIfMinified() is Building_MagicalGravEngine engine && engine.Faction?.IsPlayer == true)
-                    return engine;
-            return null;
+            __result = Building_MagicalGravEngine.FindPlayerEngineOnMap(map);
         }
     }
 

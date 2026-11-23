@@ -14,6 +14,8 @@ namespace TorannMagic.Compatibility
             if (!(verb is Verb_UseAbility abilityVerb) || !(abilityVerb.Ability?.Def is TMAbilityDef)) return true;
             // Caravans and other off-map holders cannot execute map abilities.
             return verb.caster != null && verb.caster.Spawned && verb.caster.Map != null
+                && !Factions.MageHunterSuppression.Blocks(verb.CasterPawn, abilityVerb.Ability)
+                && ClassProgression.WeatherMageProgression.AllowsCast(verb.CasterPawn, abilityVerb.Ability)
                 && ClassProgression.SpiritRebirthCasting.Allows(verb.CasterPawn, abilityVerb.Ability.Def);
         }
 

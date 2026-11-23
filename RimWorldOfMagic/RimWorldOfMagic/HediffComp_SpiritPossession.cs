@@ -76,8 +76,9 @@ namespace TorannMagic
             {
                 if(innerContainer == null)
                 {
-                    innerContainer = new ThingOwner<Thing>();
-                    innerContainer.Clear();
+                    // Own the container so held souls expose a correct ParentHolder
+                    // chain (spirit-skill reads check it while possessing).
+                    innerContainer = new ThingOwner<Thing>(this);
                 }
                 innerContainer.TryAddOrTransfer(value.SplitOff(1), false);
             }
@@ -220,6 +221,43 @@ namespace TorannMagic
         }
 
         public override string CompLabelInBracketsExtra => SpiritPawn != null ? SpiritPawn.LabelShort + ": " + CRatio.ToString("#.#") + base.CompLabelInBracketsExtra : base.CompLabelInBracketsExtra;
+
+        // The possessed body works with the soul's ordinary skills (see
+        // SpiritSkillProjection), so the tooltip lists them for the player:
+        // level, passion and a marker for skills the soul cannot use. Pure read;
+        // degraded states contribute nothing instead of an empty section.
+        public override string CompTipStringExtra
+        {
+            get
+            {
+                var spirit = SpiritPawn;
+                if (spirit == null || spirit == Pawn || spirit.skills?.skills == null) return null;
+                var entries = spirit.skills.skills
+                    .Where(skill => skill?.def != null)
+                    .OrderByDescending(skill => skill.Level)
+                    .ThenBy(skill => skill.def.label, StringComparer.CurrentCultureIgnoreCase)
+                    .ToList();
+                if (entries.Count == 0) return null;
+                var builder = new System.Text.StringBuilder();
+                // string.Format instead of Translate(args): the grammar resolver
+                // is unavailable in degraded headless states, and the header has
+                // no plural/gender rules to resolve.
+                builder.AppendLine(string.Format(
+                    "TM_SpiritPossessionSkillsHeader".Translate().ToString(), spirit.LabelShortCap).TrimEndNewlines());
+                foreach (var skill in entries)
+                {
+                    string passion = skill.passion switch
+                    {
+                        Passion.Major => " " + "TM_SpiritPossessionPassionMajor".Translate(),
+                        Passion.Minor => " " + "TM_SpiritPossessionPassionMinor".Translate(),
+                        _ => string.Empty
+                    };
+                    string disabled = skill.TotallyDisabled ? " " + "TM_SpiritPossessionSkillDisabled".Translate() : string.Empty;
+                    builder.AppendLine($"  - {skill.def.LabelCap}: {skill.Level}{passion}{disabled}");
+                }
+                return builder.ToString().TrimEndNewlines();
+            }
+        }
 
         public string labelCap
         {

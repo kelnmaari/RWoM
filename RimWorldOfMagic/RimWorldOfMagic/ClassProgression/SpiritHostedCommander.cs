@@ -61,7 +61,7 @@ namespace TorannMagic.ClassProgression
 
         internal static bool Target(Pawn body,CommanderOperationAbility ability,LocalTargetInfo target) =>
             Ready(body,ability) && target.IsValid && target.Cell.InBounds(body.Map) && !target.Cell.Fogged(body.Map) &&
-            body.Position.InHorDistOf(target.Cell,14) && GenSight.LineOfSight(body.Position,target.Cell,body.Map);
+            body.Position.InHorDistOf(target.Cell,CareerFiniteSkills.OperationRange(ability.Pawn)) && GenSight.LineOfSight(body.Position,target.Cell,body.Map);
 
         internal static IEnumerable<Gizmo> Commands(Pawn body,Pawn soul)
         {
@@ -77,7 +77,7 @@ namespace TorannMagic.ClassProgression
                             canTargetBuildings=false,canTargetItems=false,validator=t=>Target(body,power,new LocalTargetInfo(t.Cell))},
                             target=> {if(body.CurJobDef!=job && Target(body,power,target))
                                 body.jobs.TryTakeOrderedJob(power.MakeJobFor(body,target,AbilityContext.Player),JobTag.Misc);},
-                            highlightAction:_=>GenDraw.DrawRadiusRing(body.Position,14),
+                            highlightAction:_=>GenDraw.DrawRadiusRing(body.Position,CareerFiniteSkills.OperationRange(power.Pawn)),
                             targetValidator:target=>Target(body,power,target),caster:body);
                     }};
                 if(body.CurJobDef==job || !Ready(body,power)) command.Disable("TM_CommanderOperationUnavailable".Translate());

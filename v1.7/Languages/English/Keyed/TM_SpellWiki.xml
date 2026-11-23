@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellWikiDiscipline>Discipline and minimum stage</TM_SpellWikiDiscipline>
+  <TM_SpellWikiClassic>Classic class spell list</TM_SpellWikiClassic>
+  <TM_SpellWikiCustom>Class ability</TM_SpellWikiCustom>
+  <TM_SpellWikiNovice>Novice mage. Choose up to two different starting spells.</TM_SpellWikiNovice>
+  <TM_SpellWikiChaos>Chaos mages can temporarily draw this spell.</TM_SpellWikiChaos>
+  <TM_SpellWikiScroll>Learning scroll (consumed on learning)</TM_SpellWikiScroll>
+  <TM_SpellWikiNativeReader>Only this discipline can use the native learning route</TM_SpellWikiNativeReader>
+  <TM_SpellWikiMageReader>Native scroll readers include mages and wanderers.</TM_SpellWikiMageReader>
+  <TM_SpellWikiTraits>Required reader trait (any listed)</TM_SpellWikiTraits>
+  <TM_SpellWikiShared>This scroll also teaches the spell outside its discipline, without the class stage.</TM_SpellWikiShared>
+  <TM_SpellWikiBrand>Golemancer at Adept or higher with Branding learned. Learning Branding can also grant two random brands.</TM_SpellWikiBrand>
+  <TM_SpellWikiViolence>The native scroll checks the reader’s violence work restriction.</TM_SpellWikiViolence>
+  <TM_SpellWikiCustomReaders>Custom classes with explicit scroll access</TM_SpellWikiCustomReaders>
+  <TM_SpellWikiNoCustom>No loaded custom mage class lists this restricted scroll.</TM_SpellWikiNoCustom>
+  <TM_SpellWikiCustomCantrip>Custom mage classes use their cantrip permission or the reader traits listed on the scroll.</TM_SpellWikiCustomCantrip>
+  <TM_SpellWikiParent>Granted by the parent ability</TM_SpellWikiParent>
+  <TM_SpellWikiChain>Available after using</TM_SpellWikiChain>
+  <TM_SpellWikiItem>Cast from an item, without learning the spell</TM_SpellWikiItem>
+  <TM_SpellWikiInnate>Innate creature ability</TM_SpellWikiInnate>
+  <TM_SpellWikiCopy>The Faceless can imitate an echo of this ability.</TM_SpellWikiCopy>
+  <TM_SpellWikiNoRoute>No independent learning route is listed for this ability.</TM_SpellWikiNoRoute>
+  <TM_SpellWikiSpace>Grimoire access requires Odyssey, Orbital technology and Advanced scribing.</TM_SpellWikiSpace>
+  <TM_SpellWikiLich>Granted when a necromancer becomes a lich.</TM_SpellWikiLich>
+  <TM_SpellWikiAura>Enchanter with Enchanted Body learned.</TM_SpellWikiAura>
+  <TM_SpellWikiWolf>Enchanter with Shapeshift and versatility 3.</TM_SpellWikiWolf>
+  <TM_SpellWikiTimeMark>Granted by Recall. Returning requires an active time mark.</TM_SpellWikiTimeMark>
+  <TM_SpellWikiMass>Brightmage with Light Skip power 1.</TM_SpellWikiMass>
+  <TM_SpellWikiGlobal>Brightmage with Light Skip power 2.</TM_SpellWikiGlobal>
+  <TM_SpellWikiNano>Granted by the technomancer’s TechnoWeapon specialization.</TM_SpellWikiNano>
+  <TM_SpellWikiCurrent>Selected pawn’s stage</TM_SpellWikiCurrent>
+  <TM_SpellWikiWanderer>A magical wanderer can choose this spell if offered after a trial and a class book. Choose up to two from up to six lessons.</TM_SpellWikiWanderer>
+  <TM_SpellWikiOtherClasses>Other disciplines cannot teach this spell through their stage progression. Additional learning routes are listed separately.</TM_SpellWikiOtherClasses>
+  <TM_SpellWikiOtherReaders>Readers outside the listed magical paths cannot learn this spell by reading the scroll.</TM_SpellWikiOtherReaders>
+  <TM_SpellWikiAscend>Granted by the ascension ritual at a full-sized magic circle. The ritual consumes</TM_SpellWikiAscend>
+  <TM_SpellWikiTeach>Mages acquire this ability at magic level 20.</TM_SpellWikiTeach>
+  <TM_SpellWikiBond>Travel command provided by a soul bond to a living partner.</TM_SpellWikiBond>
+  <TM_SpellWikiOtherClassic>This class list grants no access to other classic classes. Check the alternative routes above.</TM_SpellWikiOtherClassic>
+  <TM_SpellWikiEnrolledReader>With discipline progression enabled, only this discipline can study the scroll</TM_SpellWikiEnrolledReader>
+  <TM_SpellWikiClassicBrand>Under classic rules, ordinary mages and magical wanderers can read the brand scroll. Custom classes use their scroll permissions.</TM_SpellWikiClassicBrand>
+</LanguageData>

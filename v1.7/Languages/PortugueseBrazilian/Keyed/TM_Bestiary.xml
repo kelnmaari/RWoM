@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestiaryAttacks>Ataques naturais: {0}.</TM_BestiaryAttacks>
+  <TM_BestiaryRelated>Formas aparentadas: {0}.</TM_BestiaryRelated>
+  <TM_BestiaryGolem>O golem desperta em sua estação de trabalho. A estrutura determina as melhorias disponíveis e as tarefas que pode realizar.</TM_BestiaryGolem>
+  <TM_BestiaryElemental>Um mago pode invocar um elemental aliado. As fendas elementais também liberam elementais hostis. Cada elemento tem uma forma menor, uma comum e uma maior.</TM_BestiaryElemental>
+  <TM_BestiaryDemon>Surge durante um assalto demoníaco. Ambos os demônios podem se aproximar rapidamente e atacar à distância. O maior dispara rajadas.</TM_BestiaryDemon>
+  <TM_BestiaryMinion>Um mago pode invocar um lacaio para ajudar na colônia. O mesmo feitiço pode invocar um lacaio maior.</TM_BestiaryMinion>
+  <TM_BestiarySentinel>Uma sentinela emerge da pedra quando uma ameaça se aproxima. A potência do feitiço determina sua forma.</TM_BestiarySentinel>
+  <TM_BestiarySkeleton>Durante o evento do lich errante, o lich pode enviar esqueletos e esqueletos gigantes contra a colônia.</TM_BestiarySkeleton>
+  <TM_BestiarySpiritAnimal>Esses três animais podem surgir numa invocação coletiva de espíritos animais ou como espírito guardião vinculado.</TM_BestiarySpiritAnimal>
+  <TM_BestiarySpiritWolf>Os lobos espirituais podem ser chamados para o combate pela invocação de lobos ou pelo apelo aos espíritos.</TM_BestiarySpiritWolf>
+  <TM_BestiaryDireWolf>Um metamorfo pode assumir a forma deste lobo.</TM_BestiaryDireWolf>
+  <TM_BestiarySpirit>O ritual do círculo mágico invoca um espírito errante. Ao possuir um hospedeiro, o espírito consegue agir através dele.</TM_BestiarySpirit>
+  <TM_BestiaryPoppi>O poppi invocado salta em direção ao alvo. Quando morre, explode e provoca queimaduras em quem estiver por perto.</TM_BestiaryPoppi>
+  <TM_BestiaryTower>Guardião de jogos antigos com a torre do mago. Em um jogo novo não há um encontro normal com ele.</TM_BestiaryTower>
+  <TM_BestiaryEther>Odyssey. O portal etéreo consome 100 unidades de combustível mágico para invocar este trabalhador aliado por um dia.</TM_BestiaryEther>
+  <TM_BestiaryStation>Estação de trabalho: {0}.</TM_BestiaryStation>
+  <TM_BestiaryUpgrades>Melhorias disponíveis: {0}.</TM_BestiaryUpgrades>
+</LanguageData>

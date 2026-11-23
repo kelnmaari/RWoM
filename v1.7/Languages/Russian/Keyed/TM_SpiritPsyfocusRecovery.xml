@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPsyfocusRecovery>Психическая подпитка</TM_SpiritPsyfocusRecovery>
+  <TM_SpiritPsyfocusRecoveryDesc>Дух тратит 30 процентных пунктов собственного псифокуса и восстанавливает 25% максимальной энергии духа. Перезарядка занимает шесть игровых часов.</TM_SpiritPsyfocusRecoveryDesc>
+  <TM_SpiritPsyfocusRecoveryDepleted>Дух слишком истощён для подпитки.</TM_SpiritPsyfocusRecoveryDepleted>
+  <TM_SpiritPsyfocusRecoveryCooldown>Доступно через {0}.</TM_SpiritPsyfocusRecoveryCooldown>
+  <TM_SpiritPsyfocusRecoveryFull>Энергия духа уже полна.</TM_SpiritPsyfocusRecoveryFull>
+  <TM_SpiritPsyfocusRecoveryLowFocus>Духу требуется хотя бы 30% псифокуса.</TM_SpiritPsyfocusRecoveryLowFocus>
+</LanguageData>

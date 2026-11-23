@@ -7,6 +7,6 @@
   <BookOfEmpathy.description>Обучает подавляющей ауре эмпата, прошедшего начальное испытание. Прочтение завершает посвящение в адепты и расходует фолиант.</BookOfEmpathy.description>
   <BookOfEmpathy.comps.1.useLabel>Прочитать {0_label}</BookOfEmpathy.comps.1.useLabel>
   <TM_MasterTomeEmpath.label>фолиант мастера: эмпат</TM_MasterTomeEmpath.label>
-  <TM_MasterTomeEmpath.description>Обучает эмпата, прошедшего испытание мастерства, сбору страсти и связанной способности разжигания страсти. Прочтение завершает посвящение в мастера и расходует фолиант. Доступен у торговцев и в наградах за задания; изготовить его нельзя.</TM_MasterTomeEmpath.description>
+  <TM_MasterTomeEmpath.description>Обучает эмпата, прошедшего испытание мастерства, сбору страсти и связанной способности разжигания страсти. Прочтение завершает посвящение в мастера и расходует фолиант. Доступен у торговцев и в наградах за задания. Вознесённый маг той же школы может написать такой том.</TM_MasterTomeEmpath.description>
   <TM_MasterTomeEmpath.comps.1.useLabel>Прочитать {0_label}</TM_MasterTomeEmpath.comps.1.useLabel>
 </LanguageData>

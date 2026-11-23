@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_PathGuide>Guia de classe</TM_PathGuide>
+  <TM_PathGuideStartTitle>Como iniciar um caminho</TM_PathGuideStartTitle>
+  <TM_PathGuideStart>Selecione um colono com aptidão mágica, escolha se tornar mago e confirme. No grimório, escolha dois feitiços básicos. Com o mago selecionado, clique com o botão direito em um livro de fundamentos para estudar sua disciplina. Um colono com aptidão física pode iniciar o treinamento com um manual de combate.</TM_PathGuideStart>
+  <TM_PathGuideTomeTitle>Como usar um tomo de maestria</TM_PathGuideTomeTitle>
+  <TM_PathGuideTomes>O mago precisa atingir o grau de adepto na disciplina do tomo e concluir a prova de maestria. Selecione o mago e clique com o botão direito no tomo para estudá-lo. Ao terminar a leitura, uma cópia é consumida e o mago alcança o grau de mestre. Outra cópia não aumenta o grau da mesma disciplina novamente. Após a expedição, os andarilhos podem estudar um tomo de maestria de qualquer disciplina.</TM_PathGuideTomes>
+  <TM_PathGuideOldTitle>Jogos salvos e classes existentes</TM_PathGuideOldTitle>
+  <TM_PathGuideOld>Mantenha a classe atual. Com a nova progressão ativa, as classes compatíveis são importadas ao carregar o jogo. As habilidades salvas determinam a etapa inicial. O colono conserva as habilidades aprendidas e seus níveis. As demais classes seguem as regras clássicas. Se um mago de fogo e gelo aprendeu as duas habilidades finais, escolha no grimório a disciplina que vai ascender.</TM_PathGuideOld>
+  <TM_PathGuideBook>Livro: {0}</TM_PathGuideBook>
+  <TM_PathGuideDone>✓ {0} · concluída</TM_PathGuideDone>
+  <TM_PathGuideCurrent>▶ {0} · etapa atual</TM_PathGuideCurrent>
+  <TM_PathGuideLater>○ {0} · a alcançar</TM_PathGuideLater>
+  <TM_PathGuideNext>Próximos passos</TM_PathGuideNext>
+  <TM_PathGuideStudy>Estudar {0}</TM_PathGuideStudy>
+  <TM_PathGuideRelief>Treinar a troca de guarda</TM_PathGuideRelief>
+  <TM_PathGuideCover>Cobrir um aliado</TM_PathGuideCover>
+  <TM_PathGuideHold>Treinar a formação</TM_PathGuideHold>
+  <TM_PathGuideEvac>Treinar a evacuação</TM_PathGuideEvac>
+  <TM_PathGuideCircle>Lançar Último Círculo</TM_PathGuideCircle>
+</LanguageData>

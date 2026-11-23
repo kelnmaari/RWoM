@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>This scroll requires an available mage and a free adjacent cell on a map with an atmosphere.</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>The scroll summoned {0}.</TM_WildSummoningResult>
+</LanguageData>

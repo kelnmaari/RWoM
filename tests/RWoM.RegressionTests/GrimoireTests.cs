@@ -234,7 +234,19 @@ internal static class GrimoireTests
             }
             Check.Equal(false,Match("A RimWorld of Magic — 1.7 (Unofficial)",true),"Former unofficial identity does not match installed exact-name gate");
             Check.Equal(false,Match(name,false),"Inactive canonical mod does not match");
-            Check.Equal(true,Match(name,true),"Current About identity matches installed gate");
+            var assembly=Assembly.LoadFrom(Environment.GetEnvironmentVariable("RWOM_INTEGRATIONS_ASSEMBLY")!);
+            var alias=assembly.GetType("TorannMagic.Integrations.LegacyNameAlias");
+            Check.Equal(true,alias!=null,"Integrations provides early legacy-name compatibility");
+            var harmonyType=Assembly.Load("0Harmony").GetType("HarmonyLib.Harmony")!;
+            string patchId="rwom.tests.legacy-name."+Guid.NewGuid();
+            var harmony=Activator.CreateInstance(harmonyType,patchId)!;
+            try {
+                alias!.GetMethod("Install",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,[harmony]);
+                Check.Equal(true,Match(name,true),"Continued identity matches installed gate through integration");
+                Check.Equal(false,Match(name,false),"Alias does not activate disabled Content");
+                Check.Equal(false,Match("Unrelated mod",true),"Alias does not match another title");
+                Check.Equal(true,Match("A RimWorld of Magic",true),"Original identity still matches");
+            } finally { harmonyType.GetMethod("UnpatchAll")!.Invoke(harmony,[patchId]); }
         } finally { WriteIdentity(name); mods.Clear(); mods.AddRange(original); Set(typeof(ModsConfig),"activeModsHashSet",originalActive); }
     }
     static void Localization(RuntimeFixture f) {

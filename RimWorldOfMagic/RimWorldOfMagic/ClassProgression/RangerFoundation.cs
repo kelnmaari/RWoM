@@ -15,8 +15,13 @@ namespace TorannMagic.ClassProgression
         {
             if (stat==null) return 0f;
             var path = RangerCareer.ActivePath(pawn,out var owner);
-            if (path == null || path.RangerTrailLore || pawn.story?.traits?.HasTrait(TorannMagicDefOf.Ranger) == true) return 0f;
-            int rank=UnityEngine.Mathf.Clamp(Training(owner),0,3);
+            if (DisciplineTraitEffects.HasNativeSource(pawn,TorannMagicDefOf.Ranger)) return 0f;
+            if (path == null)
+            {
+                if (!PortableClassPassives.Has(pawn, TorannMagicDefOf.TM_RangerTraining)) return 0f;
+                owner = pawn;
+            }
+            int rank=DisciplineTraitEffects.TrainingDegree(owner,TorannMagicDefOf.Ranger,Training(owner));
             var degree = TorannMagicDefOf.Ranger?.degreeDatas?.Find(d => d.degree == rank);
             return degree?.statOffsets?.FirstOrDefault(s => s.stat == stat)?.value ?? 0f;
         }

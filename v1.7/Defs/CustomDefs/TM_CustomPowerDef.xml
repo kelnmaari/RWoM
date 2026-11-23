@@ -637,19 +637,19 @@
 			<skills>
 				<li>
 					<label>TM_SpiritDrain_pwr</label>
-					<description>TM_SpiritDrain_pwr_desc</description>
+					<description>TM_SpiritExhaustion_pwr_desc</description>
 					<levelMax>3</levelMax>
 					<costToLevel>1</costToLevel>
 				</li>
 				<li>
 					<label>TM_SpiritDrain_eff</label>
-					<description>TM_SpiritDrain_eff_desc</description>
+					<description>TM_SpiritExhaustion_eff_desc</description>
 					<levelMax>3</levelMax>
 					<costToLevel>1</costToLevel>
 				</li>
 				<li>
 					<label>TM_SpiritDrain_ver</label>
-					<description>TM_SpiritDrain_ver_desc</description>
+					<description>TM_SpiritExhaustion_ver_desc</description>
 					<levelMax>3</levelMax>
 					<costToLevel>1</costToLevel>
 				</li>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_SelfWritingTome</defName>
+    <label>self-writing tome</label>
+    <description>An enchanted book whose quill can copy, compare, and refine ideas. Install it in a copper lectern to assist with research.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>Items/SelfWritingTome/Tome</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>TM_SkillBooks</li></thingCategories>
+    <statBases>
+      <MarketValue>480</MarketValue>
+      <Mass>0.6</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <costList>
+      <Cloth>20</Cloth>
+      <WoodLog>15</WoodLog>
+      <RawMagicyte>40</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workAmount>2400</workAmount>
+      <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <recipeUsers><li>TableMagicPrinter</li></recipeUsers>
+      <researchPrerequisite>TM_MagicScribing</researchPrerequisite>
+    </recipeMaker>
+    <comps><li Class="CompProperties_Forbiddable" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_BuildingBase">
+    <defName>TM_SelfWritingLectern</defName>
+    <label>self-writing lectern</label>
+    <description>A copper lectern that holds a self-writing tome. Feed it raw magicyte and place it in a room with a research bench suitable for the colony's current project. Different books stored in bookcases in the same room speed up its work, up to five titles. One lectern can research at a time.</description>
+    <graphicData>
+      <texPath>Items/SelfWritingTome/ArcaneLectern</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <designationCategory>TM_RWoM</designationCategory>
+    <statBases>
+      <WorkToBuild>2800</WorkToBuild>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Steel>20</Steel>
+      <TM_SelfWritingTome>1</TM_SelfWritingTome>
+    </costList>
+    <researchPrerequisites><li>TM_MagicScribing</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>20</fuelCapacity>
+        <fuelConsumptionRate>6</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelFilter><thingDefs><li>RawMagicyte</li></thingDefs></fuelFilter>
+        <autoRefuelPercent>0.75</autoRefuelPercent>
+      </li>
+      <li Class="TorannMagic.Research.CompProperties_SelfWritingTome" />
+    </comps>
+  </ThingDef>
+</Defs>

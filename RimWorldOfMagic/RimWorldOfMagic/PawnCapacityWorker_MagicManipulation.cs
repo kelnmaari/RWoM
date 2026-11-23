@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,7 +14,8 @@ namespace TorannMagic
         {
             CompAbilityUserMagic comp = diffSet.pawn.GetCompAbilityUserMagic();
             float num = 0;
-            if(comp != null && comp.IsMagicUser && !comp.Pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
+            if(comp != null && (ClassProgression.SpiritRebirthEnergy.CanCast(comp.Pawn) ||
+                comp.IsMagicUser && !comp.Pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless)))
             {
                 num = 1;
             }

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritIdentity>Дух</TM_SpiritIdentity>
+  <TM_SpiritWorkTitle>Работы духа</TM_SpiritWorkTitle>
+  <TM_SpiritPoint>очко</TM_SpiritPoint>
+  <TM_SpiritProgressionDesc>Дух получает опыт за применение способностей и тратит очки магии на заклинания и пассивки. Контроль духа снижает пассивную потерю энергии; Манипуляция духом улучшает вселение и увеличивает запас энергии. Внутри тела, в том числе оживлённого трупа, дух восстанавливает 10 энергии в сутки без учёта бонусов.</TM_SpiritProgressionDesc>
+  <TM_SpiritWork0>Переноска и уборка</TM_SpiritWork0>
+  <TM_SpiritWork1>Растениеводство</TM_SpiritWork1>
+  <TM_SpiritWork2>Горное дело</TM_SpiritWork2>
+  <TM_SpiritWork3>Строительство</TM_SpiritWork3>
+  <TM_SpiritWork4>Медицина</TM_SpiritWork4>
+  <TM_SpiritWork5>Животноводство</TM_SpiritWork5>
+  <TM_SpiritWork6>Кулинария</TM_SpiritWork6>
+  <TM_SpiritWork7>Охота</TM_SpiritWork7>
+  <TM_SpiritWork8>Ремесло, кузнечное и портняжное дело</TM_SpiritWork8>
+  <TM_SpiritWork9>Искусство</TM_SpiritWork9>
+  <TM_SpiritWork10>Надзор и общение</TM_SpiritWork10>
+  <TM_SpiritWork11>Исследования</TM_SpiritWork11>
+  <TM_SpiritWork12>Магические работы</TM_SpiritWork12>
+  <TM_SpiritWork13>Простые работы, тушение и уход за собой</TM_SpiritWork13>
+  <TM_SpiritWork14>Прочие работы</TM_SpiritWork14>
+  <TM_SpiritWorkRules>Ранги действуют вне тела. Ранее доступные работы начинают без штрафа. Остальные начинают со штрафом −20 к эффективному навыку, с минимумом 0. Ограничения биографии и требования к навыкам сохраняются.</TM_SpiritWorkRules>
+  <TM_SpiritWorkLogisticsDetail>Эффективность работы: {0}%. Дополнительный расход энергии: {1} за сутки работы.</TM_SpiritWorkLogisticsDetail>
+  <TM_SpiritWorkEnergyDetail>Штраф к навыку: {0}. Дополнительный расход энергии: {1} за сутки работы.</TM_SpiritWorkEnergyDetail>
+  <TM_SpiritWorkSpeedDetail>Скорость работы: {0}%.</TM_SpiritWorkSpeedDetail>
+  <TM_SpiritWorkOtherDetail>Штраф к навыку: {0}. Скорость работ без навыка: {1}%.</TM_SpiritWorkOtherDetail>
+  <TM_SpiritWorkSkillDetail>Штраф к навыку: {0}.</TM_SpiritWorkSkillDetail>
+  <TM_SpiritWorkEffectiveSkills>Эффективный навык вне тела: {0}</TM_SpiritWorkEffectiveSkills>
+  <TM_SpiritManaCapacity>Запас маны</TM_SpiritManaCapacity>
+  <TM_SpiritEnergyCapacity>Запас духа</TM_SpiritEnergyCapacity>
+  <TM_SpiritEnergyCapacityDesc>Увеличивает максимальный запас энергии духа на 10 за ранг.</TM_SpiritEnergyCapacityDesc>
+</LanguageData>

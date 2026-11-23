@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>мановая турель гравикорабля</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>Автоматическая турель для защиты гравикорабля. Соедините её маяками маны с резервуаром в режиме передачи. Накопитель вмещает 30 маны. Каждый магический разряд расходует 3 маны. Отключённая от сети турель может стрелять, пока остаётся заряд.</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>фокусирующая линза</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>Линза превращает накопленную ману в магический разряд.</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>магический разряд турели</TM_GravshipManaBolt.label>
+</LanguageData>

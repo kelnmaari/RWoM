@@ -96,7 +96,7 @@ namespace TorannMagic.ClassProgression
             Odyssey.ManualTravelSafety.Settle(Ability);
             if (victim.Spawned && victim.Map == actor.Map && !victim.Dead && !victim.Downed &&
                 !victim.IsPrisoner && victim.HostileTo(actor) && actor.Position.AdjacentTo8WayOrInside(victim.Position) &&
-                victim.TakeDamage(damage).totalDamageDealt > 0)
+                InfiniteActionExperience.Strike(actor, Ability, victim, damage).totalDamageDealt > 0)
             {
                 var owner=Ability?.Pawn ?? actor;
                 BladeCareer.Pass(owner);

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BeginnerTomeLabel>Початковий том: {0}</TM_BeginnerTomeLabel>
+  <TM_AdeptTomeLabel>Том адепта: {0}</TM_AdeptTomeLabel>
+  <TM_BeginnerTomeDescription>Посібник для початківців із дисципліни «{0}». Обдарований персонаж може прочитати його й опанувати основи цієї школи.</TM_BeginnerTomeDescription>
+  <TM_AdeptTomeDescription>Посібник із дисципліни «{0}». Маг, який опанував основи та пройшов перше випробування, може прочитати його й стати адептом.</TM_AdeptTomeDescription>
+  <TM_MasterScribingRequiresAscended>Написати цей том може лише Вознесений маг, у школи якого є том майстра.</TM_MasterScribingRequiresAscended>
+</LanguageData>

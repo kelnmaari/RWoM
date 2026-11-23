@@ -240,7 +240,17 @@ namespace TorannMagic.ClassProgression
         // Existing standalone ownership survives; new grants require the learned parent.
         public static void RestoreBrightmageChildren(CompAbilityUserMagic comp)
         {
-            if (comp == null || !ClassIdentity.TryGetRole(comp.Pawn, Vocation.Mage, out bool mage) || !mage) return;
+            if (comp == null) return;
+            if (!ClassIdentity.TryGetRole(comp.Pawn, Vocation.Mage, out bool mage))
+            {
+                var skip = TorannMagicDefOf.TM_LightSkip;
+                if (!ClassIdentity.IsBrightmage(comp.Pawn) || TM_ClassState.PreferredMagicOwner(comp, skip)?.learned != true) return;
+                int rank = TM_Calc.GetSkillPowerLevel(comp.Pawn, skip);
+                if (rank >= 1) TM_ClassState.AddRuntimeAbility(comp, TorannMagicDefOf.TM_LightSkipMass);
+                if (rank >= 2) TM_ClassState.AddRuntimeAbility(comp, TorannMagicDefOf.TM_LightSkipGlobal);
+                return;
+            }
+            if (!mage) return;
             var data = comp.MagicData;
             bool native = ClassIdentity.IsBrightmage(comp.Pawn)
                 && ClassIdentity.Profile("rwom.brightmage")?.domain == DisciplineDomain.Magic;

@@ -20,6 +20,9 @@ namespace TorannMagic.ClassProgression
         public IReadOnlyList<string> NoviceSpells => noviceSpells.AsReadOnly();
         private List<DisciplineProgress> disciplines = new List<DisciplineProgress>();
         private Dictionary<string, string> spellMasteries;
+        internal void NotifyFinitePurchase() => revision++;
+        internal InfiniteProgressionState LegacyInfinite;
+        internal Dictionary<string, int> ConvertedSources;
         private bool legacyElementChoice;
         internal bool NeedsLegacyElementChoice => legacyElementChoice && ElementalPair && !disciplines.Exists(p=>p.Stage==InitiationStage.Ascended);
         public string Mastery(string spellId) => spellId != null && spellMasteries != null && spellMasteries.TryGetValue(spellId, out var choice) ? choice : null;
@@ -79,12 +82,16 @@ namespace TorannMagic.ClassProgression
             return true;
         }
 
-        internal bool ChooseWanderer(Vocation route)
+        internal bool ChooseWanderer(Vocation route) => ChooseWandererPath(route, false);
+
+        internal bool ChooseCorpseChild(Vocation route) => ChooseWandererPath(route, true);
+
+        private bool ChooseWandererPath(Vocation route, bool corpseChild)
         {
             if (version != CurrentVersion || vocation == Vocation.None || disciplines.Count != 0) return false;
             if (route == Vocation.None || (route & ~Vocation.WarriorMage) != 0) return false;
             vocation = route;
-            disciplines.Add(new DisciplineProgress("rwom.wanderer", (DisciplineDomain)route));
+            disciplines.Add(new DisciplineProgress("rwom.wanderer", (DisciplineDomain)route, corpseChild));
             revision++;
             return true;
         }
@@ -99,6 +106,14 @@ namespace TorannMagic.ClassProgression
             disciplines.Add(new DisciplineProgress(classId, domain));
             revision++;
             return true;
+        }
+
+        // Magic-stage and ascension editor grants only write these progression fields.
+        internal Action CaptureEditorMagicStage(DisciplineProgress path)
+        {
+            int previousRevision=revision;
+            var restorePath=path.CaptureEditorMagicStage();
+            return ()=>{restorePath();revision=previousRevision;};
         }
 
         public bool TryAdvanceAfterTrial(string classId, InitiationStage expected, string trialId)
@@ -149,6 +164,9 @@ namespace TorannMagic.ClassProgression
 
         public void ExposeData()
         {
+            if (Scribe.mode != LoadSaveMode.Saving) Scribe_Deep.Look(ref LegacyInfinite, "infiniteProgression");
+            if (Scribe.mode != LoadSaveMode.Saving || ConvertedSources != null)
+                Scribe_Collections.Look(ref ConvertedSources, "convertedClassicSources", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref legacyElementChoice,"legacyElementChoice");
             Scribe_Collections.Look(ref spellMasteries, "spellMasteries", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref noviceSpells, "noviceSpells", LookMode.Value);
@@ -181,6 +199,16 @@ namespace TorannMagic.ClassProgression
         private ServantControlProgress servantControl;
         private bool lichFormActive;
         private bool golemancerBrandsGranted;
+        internal Action CaptureEditorMagicStage()
+        {
+            var previousStage=stage;
+            var previousTrials=completedTrials.ToArray();
+            bool previousBrands=golemancerBrandsGranted;
+            return ()=>{
+                stage=previousStage;golemancerBrandsGranted=previousBrands;
+                completedTrials.Clear();completedTrials.AddRange(previousTrials);
+            };
+        }
         public bool GolemancerBrandsGranted => golemancerBrandsGranted;
         internal void MarkGolemancerBrandsGranted() { if (classId == "rwom.golemancer" && domain == DisciplineDomain.Magic && stage >= InitiationStage.Adept) golemancerBrandsGranted = true; }
         private float fireboltDamage;
@@ -294,6 +322,12 @@ namespace TorannMagic.ClassProgression
         private WandererLessons lessons;
         internal WandererLessons Lessons => lessons;
         internal WandererLessons EnsureLessons() => lessons ??= new WandererLessons();
+        private bool corpseChild;
+        internal bool IsCorpseChild => corpseChild;
+        internal int CorpseChildRank;
+        internal int CorpseChildMeals;
+        internal int CorpseChildGiftedMeals;
+        internal int CorpseChildClassMeals;
         private ChaosDisciplineState chaos;
         public ChaosDisciplineState Chaos => chaos;
         internal ChaosDisciplineState EnsureChaos() => chaos ??= new ChaosDisciplineState();
@@ -302,8 +336,12 @@ namespace TorannMagic.ClassProgression
         public InitiationStage Stage => stage;
         public IReadOnlyList<string> CompletedTrials => completedTrials.AsReadOnly();
         public DisciplineProgress() { }
-        internal DisciplineProgress(string classId, DisciplineDomain domain)
-        { this.classId = classId; this.domain = domain; }
+        internal DisciplineProgress(string classId, DisciplineDomain domain, bool corpseChild = false)
+        {
+            this.classId = classId;
+            this.domain = domain;
+            this.corpseChild = corpseChild;
+        }
 
         // Completion is local to one direction: an Ice trial cannot finish Fire.
         // Repeated notifications are idempotent; rewards belong to ritual transactions.
@@ -314,6 +352,8 @@ namespace TorannMagic.ClassProgression
             completedTrials.Add(trialId);
             return true;
         }
+
+        internal void RemoveEditorTrial(string trialId) => completedTrials.Remove(trialId);
 
         internal bool TryAdvanceAfterTrial(InitiationStage expected, string trialId)
         {
@@ -382,6 +422,11 @@ namespace TorannMagic.ClassProgression
             Scribe_Values.Look(ref SniperPatientAim,"sniperPatientAim");
             Scribe_Values.Look(ref GladiatorManeuver, "gladiatorManeuver");
             Scribe_Deep.Look(ref lessons, "wandererLessons");
+            Scribe_Values.Look(ref corpseChild, "corpseChild");
+            Scribe_Values.Look(ref CorpseChildRank, "corpseChildRank");
+            Scribe_Values.Look(ref CorpseChildMeals, "corpseChildMeals");
+            Scribe_Values.Look(ref CorpseChildGiftedMeals, "corpseChildGiftedMeals");
+            Scribe_Values.Look(ref CorpseChildClassMeals, "corpseChildClassMeals");
             Scribe_Deep.Look(ref chaos,"chaos");
             Scribe_Values.Look(ref classId, "classId");
             Scribe_Values.Look(ref domain, "domain");

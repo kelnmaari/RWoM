@@ -95,7 +95,7 @@ namespace TorannMagic
 
             foreach (Hediff_Injury injury in injuries)
             {
-                injury.Heal(Rand.Range(.2f, 1f));
+                injury.Heal(Rand.Range(.2f, 1f) * ClassProgression.FiniteSkillEffects.Factor(comp?.Pawn ?? Pawn, "TM_InnerHealing", 0, .05f));
             }                
         }
 
@@ -104,7 +104,7 @@ namespace TorannMagic
             Hediff_Injury injuryToHeal = Pawn.health.hediffSet.hediffs
                 .OfType<Hediff_Injury>()
                 .FirstOrDefault(injury => injury.IsPermanent());
-            injuryToHeal?.Heal(Rand.Range(.1f, .3f));
+            injuryToHeal?.Heal(Rand.Range(.1f, .3f) * ClassProgression.FiniteSkillEffects.Factor(comp?.Pawn ?? Pawn, "TM_InnerHealing", 0, .05f));
         }
     }
 }

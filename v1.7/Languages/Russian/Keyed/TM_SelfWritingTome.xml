@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTomeNoProject>Исследование не выбрано.</TM_SelfWritingTomeNoProject>
+  <TM_SelfWritingTomeProjectUnavailable>Требования выбранного исследования ещё не выполнены.</TM_SelfWritingTomeProjectUnavailable>
+  <TM_SelfWritingTomeSwitchedOff>Пюпитр выключен.</TM_SelfWritingTomeSwitchedOff>
+  <TM_SelfWritingTomeNoFuel>Пюпитру нужен необработанный магицит.</TM_SelfWritingTomeNoFuel>
+  <TM_SelfWritingTomeNeedsBench>Нужен подходящий исследовательский стол в том же закрытом помещении.</TM_SelfWritingTomeNeedsBench>
+  <TM_SelfWritingTomeAnotherActive>Исследование уже ведёт другой пюпитр.</TM_SelfWritingTomeAnotherActive>
+  <TM_SelfWritingTomeActive>Исследуется «{0}»\nРазных книг в библиотеке {1}/{2}. Скорость работы {3}.</TM_SelfWritingTomeActive>
+</LanguageData>

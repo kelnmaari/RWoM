@@ -104,6 +104,9 @@ namespace TorannMagic.ClassProgression
         internal static bool ChooseWanderer(Pawn pawn, Vocation route)
             => StartWanderer(pawn, route, false);
 
+        internal static bool ChooseCorpseChild(Pawn pawn, Vocation route)
+            => StartWanderer(pawn, route, false, true);
+
         internal static bool ChooseGeneratedWanderer(Pawn pawn, Vocation route)
             => StartWanderer(pawn, route, true);
 
@@ -112,7 +115,7 @@ namespace TorannMagic.ClassProgression
                 && pawn.story?.traits != null && pawn.needs != null && pawn.health != null && !pawn.Dead
                 && !HasChosenClass(pawn) && HasNoPriorOwnership(pawn);
 
-        private static bool StartWanderer(Pawn pawn, Vocation route, bool generated)
+        private static bool StartWanderer(Pawn pawn, Vocation route, bool generated, bool corpseChild = false)
         {
             bool Available() => generated ? EligibleGeneratedWanderer(pawn) : CanChooseWanderer(pawn);
             if (!Available() || route == Vocation.None || (route & ~Vocation.WarriorMage) != 0) return false;
@@ -131,7 +134,7 @@ namespace TorannMagic.ClassProgression
                 || existingMight != null && mightDefs.Any(d => existingMight.Count(p => p?.abilityDef == d) != 1)) return false;
             var progression = ClassIdentity.Component(pawn);
             if (progression.State == null && !progression.BeginNewProgression(route)) return false;
-            if (!progression.State.ChooseWanderer(route)) return false;
+            if (!(corpseChild ? progression.State.ChooseCorpseChild(route) : progression.State.ChooseWanderer(route))) return false;
             if ((route & Vocation.Mage) != 0) foreach (var power in magic.MagicData.MagicPowersW.Where(p => magicDefs.Contains(p.abilityDef))) power.learned = true;
             if ((route & Vocation.Warrior) != 0) foreach (var power in might.MightData.MightPowersW.Where(p => mightDefs.Contains(p.abilityDef))) power.learned = true;
             ConsumePotentials(pawn);

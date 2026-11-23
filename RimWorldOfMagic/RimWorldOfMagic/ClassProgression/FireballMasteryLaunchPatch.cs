@@ -11,6 +11,11 @@ namespace TorannMagic.ClassProgression
         static MethodBase TargetMethod() => AccessTools.DeclaredMethod(typeof(Projectile_AbilityBase), "Launch");
         static void Postfix(Projectile_AbilityBase __instance, Thing launcher, AbilityDef abilityDef, bool __runOriginal)
         {
+            if (__runOriginal && __instance is Projectile_SpiritBolt bolt)
+            {
+                bolt.CapturePower(launcher as Pawn, abilityDef);
+                bolt.RecordInfiniteSource(launcher as Pawn, abilityDef);
+            }
             if (__runOriginal && __instance is Projectile_Fireball fireball) fireball.RecordMastery(launcher as Pawn, abilityDef);
         }
     }

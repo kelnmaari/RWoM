@@ -2134,7 +2134,11 @@ namespace TorannMagic
                 mightDef.abilityClass == typeof(ClassProgression.RangerHuntAbility) ||
                 mightDef.abilityClass == typeof(ClassProgression.PsionicCrucibleAbility) ||
                 mightDef.abilityClass == typeof(ClassProgression.CommanderOperationAbility))
-                return mightDef.staminaCost * (Stamina?.MaxLevel ?? 1f);
+            {
+                float basePayment = mightDef.staminaCost * (Stamina?.MaxLevel ?? 1f);
+                float adjusted = basePayment * ClassProgression.FiniteSkillEffects.CastCost(Pawn, mightDef.defName);
+                return ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,false,adjusted,basePayment,0f);
+            }
             float adjustedStaminaCost = mightDef.staminaCost;
             if (mightDef.efficiencyReductionPercent != 0)
             {                
@@ -2424,7 +2428,9 @@ namespace TorannMagic
                 adjustedStaminaCost -= (adjustedStaminaCost * (global_seff * globalSkill.level));
             }
 
-            return Mathf.Max(adjustedStaminaCost, (.5f * mightDef.staminaCost));           
+            float floor = .5f * mightDef.staminaCost;
+            float cost = Mathf.Max(adjustedStaminaCost * ClassProgression.FiniteSkillEffects.CastCost(Pawn, mightDef.defName),floor);
+            return ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,false,cost,mightDef.staminaCost,floor);
 
         }
 
@@ -4329,8 +4335,8 @@ namespace TorannMagic
             float _arcalleumCooldown = 0f;
 
             //Determine trait adjustments
-            IEnumerable<TMDefs.DefModExtension_TraitEnchantments> traitEnum = this.Pawn.story.traits.allTraits
-                .Select((Trait t) => t.def.GetModExtension<TMDefs.DefModExtension_TraitEnchantments>());
+            IEnumerable<TMDefs.DefModExtension_TraitEnchantments> traitEnum = ClassProgression.ClassPassiveEffects.EnchantmentSources(this.Pawn)
+                .Select(trait => trait.GetModExtension<TMDefs.DefModExtension_TraitEnchantments>());
             foreach (TMDefs.DefModExtension_TraitEnchantments e in traitEnum)
             {
                 if (e != null)
@@ -4474,7 +4480,7 @@ namespace TorannMagic
                             level = skill.level;
                         }
 
-                        _maxSPUpkeep += (ability.upkeepEnergyCost * (1f - (ability.upkeepEfficiencyPercent * level)));
+                        _maxSPUpkeep += (ability.upkeepEnergyCost * (1f - (ability.upkeepEfficiencyPercent * level)) * ClassProgression.FiniteSkillEffects.Reserve(Pawn, ability.defName));
                         _spRegenRateUpkeep += (ability.upkeepRegenCost * (1f - (ability.upkeepEfficiencyPercent * level)));
                         
                     }                    
@@ -4685,11 +4691,22 @@ namespace TorannMagic
 
         internal void RestoreSavedCooldowns() => spiritRuntimeClock?.RestoreCooldowns(this);
 
+        private bool TracksAbilityCooldowns => Pawn?.story?.traits?.HasTrait(TorannMagicDefOf.TM_SuperSoldier) == true ||
+            ClassProgression.SpiritRuntimeClock.TracksCooldowns(Pawn);
+
+        internal void ClearCooldownsForEditor()
+        {
+            foreach(var ability in AbilityData.Powers)if(ability!=null)ability.CooldownTicksLeft=0;
+            foreach(var power in GrimoireEditing.GrimoireEditorSummary.ExistingPowers<MightPower>(ExistingMightData))power.ticksUntilNextCast=-1;
+            spiritRuntimeClock?.ClearCooldownsForEditor();
+        }
+
         public override void PostExposeData()
         {
-            if (Scribe.mode == LoadSaveMode.Saving && ClassProgression.SpiritRuntimeClock.TracksCooldowns(Pawn))
-                spiritRuntimeClock.CaptureCooldowns(this);
-            if (Scribe.mode != LoadSaveMode.Saving || ClassProgression.SpiritRuntimeClock.TracksCooldowns(Pawn))
+            bool saving = Scribe.mode == LoadSaveMode.Saving;
+            bool tracks = saving && TracksAbilityCooldowns;
+            if (tracks) spiritRuntimeClock.CaptureCooldowns(this);
+            if (!saving || tracks)
                 Scribe_Deep.Look(ref spiritRuntimeClock, "TM_spiritMightRuntimeClock");
             if (spiritRuntimeClock == null) spiritRuntimeClock = new ClassProgression.SpiritRuntimeClock();
             if (Scribe.mode != LoadSaveMode.Saving || ClassProgression.SpiritRebirthEnergy.Marked(Pawn))
@@ -5202,7 +5219,7 @@ namespace TorannMagic
                 }
                 this.UpdateAutocastDef();
                 this.InitializeSkill();
-                if (ClassProgression.SpiritRuntimeClock.TracksCooldowns(Pawn))
+                if (TracksAbilityCooldowns)
                     LongEventHandler.ExecuteWhenFinished(() => spiritRuntimeClock.RestoreCooldowns(this));
                 //base.UpdateAbilities();
             }            

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherFertilityCondition.label>Плодородный дождь</TM_WeatherFertilityCondition.label>
+  <TM_WeatherFertilityCondition.description>Во время магического дождя растения под открытым небом растут на 20% быстрее.</TM_WeatherFertilityCondition.description>
+  <TM_WeatherWarmCondition.label>Тёплый фронт</TM_WeatherWarmCondition.label>
+  <TM_WeatherWarmCondition.description>Магический фронт повышает температуру на улице на 8 °C.</TM_WeatherWarmCondition.description>
+  <TM_WeatherCoolCondition.label>Прохладный фронт</TM_WeatherCoolCondition.label>
+  <TM_WeatherCoolCondition.description>Магический фронт понижает температуру на улице на 8 °C.</TM_WeatherCoolCondition.description>
+</LanguageData>

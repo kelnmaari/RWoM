@@ -193,8 +193,12 @@ namespace TorannMagic
             if (def?.IsRangedWeapon != true || def.Verbs.FirstOrDefault()?.verbClass == null ||
                 def.HasComp(typeof(CompTechnoWeaponCopy))) return false;
             return ModOptions.Settings.Instance.unrestrictedWeaponCopy ||
-                (def.techLevel >= TechLevel.Industrial && def.Verbs[0].verbClass == typeof(Verb_Shoot));
+                (def.techLevel >= TechLevel.Industrial && (def.Verbs[0].verbClass == typeof(Verb_Shoot) ||
+                    Compatibility.NativeTechnoWeaponCopy.Provider?.Supports(def) == true));
         }
+
+        internal static bool CanCopyTechnoWeaponInstance(Thing weapon) => !Compatibility.NativeTechnoWeaponCopy.IsCopy(weapon) &&
+            CanCopyTechnoWeapon(weapon?.def);
 
         public static void DoAction_TechnoWeaponCopy(Pawn caster, Thing thing, ThingDef td = null, QualityCategory _qc = QualityCategory.Normal)
         {
@@ -215,14 +219,20 @@ namespace TorannMagic
         internal static bool TryCopyTechnoWeapon(Pawn body, Pawn owner, Thing source)
         {
             var magic = owner?.GetCompAbilityUserMagic();
-            if (body?.Spawned != true || body.equipment == null || magic == null || !CanCopyTechnoWeapon(source?.def)) return false;
-            var weapon = (ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("TM_TechnoWeapon_Base0"));
+            if (body?.Spawned != true || body.equipment == null || magic == null || !CanCopyTechnoWeaponInstance(source)) return false;
+            int rank = TechnoWeaponRank(magic);
+            var provider = Compatibility.NativeTechnoWeaponCopy.Provider;
+            bool useNativeCopy = provider?.Supports(source.def) == true;
+            var weapon = useNativeCopy
+                ? provider.Create(source, rank)
+                : (ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("TM_TechnoWeapon_Base0"));
+            if (weapon == null) return false;
             bool accepted = false;
             try
             {
                 var quality = source.TryGetComp<CompQuality>()?.Quality ?? QualityCategory.Normal;
                 weapon.TryGetComp<CompQuality>()?.SetQuality(quality, ArtGenerationContext.Colony);
-                weapon.TryGetComp<CompTechnoWeaponCopy>().Capture(source, TechnoWeaponRank(magic));
+                if (!useNativeCopy) weapon.TryGetComp<CompTechnoWeaponCopy>().Capture(source, rank);
                 if (!GenPlace.TryPlaceThing(weapon,body.Position,body.Map,ThingPlaceMode.Near) ||
                     !body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Equip,weapon), JobTag.ChangingApparel)) return false;
                 accepted = true;
@@ -1169,6 +1179,10 @@ namespace TorannMagic
                 p.SetFaction(null);
             }
             p.health.RemoveHediff(hd);
+            // Legacy exit: give the soul its castable abilities back. New-system
+            // spirits reach this helper through their own gated restore; unlearned
+            // rows and non-spirit pawns are never touched inside the helper.
+            ClassProgression.SpiritRebirthRuntime.RestoreOwnedAbilities(spirit);
             if (possessorHD.wasDead && !p.Dead && !hostKilled)
             {
                 p.Kill(null, null);

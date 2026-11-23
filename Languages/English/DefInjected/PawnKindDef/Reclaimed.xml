@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <TM_CovenAcolyte.label>coven acolyte</TM_CovenAcolyte.label>
+  <TM_CovenInvoker.label>coven invoker</TM_CovenInvoker.label>
+  <TM_CovenArchmage.label>coven archmage</TM_CovenArchmage.label>
+  <TM_OrderRecruit.label>order recruit</TM_OrderRecruit.label>
+  <TM_OrderKnight.label>order knight</TM_OrderKnight.label>
+  <TM_OrderChampion.label>order champion</TM_OrderChampion.label>
+  <TM_GuildStalker.label>guild stalker</TM_GuildStalker.label>
+  <TM_GuildShadowmage.label>guild arcanist</TM_GuildShadowmage.label>
+  <TM_GuildSpellblade.label>guild spellblade</TM_GuildSpellblade.label>
+</LanguageData>

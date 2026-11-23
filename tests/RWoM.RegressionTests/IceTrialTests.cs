@@ -19,7 +19,51 @@ internal static class IceTrialTests
         yield return new("IceTrial.NativeWorkerZeroAndCreationScope", Native);
         yield return new("IceTrial.NativeAuraApplication", Aura);
         yield return new("IceTrial.NativeWeatherTransition", Weather);
+        yield return new("WeatherMage.WeatherAndFalloutRespectLocalPolicy", WeatherMagePolicy);
+        yield return new("WeatherMage.TrialsRequireBothDistinctSpellsAtTheirStage", WeatherMageTrials);
         yield return new("IceTrial.NestedUnrelatedDamageExcluded", Nested);
+    }
+    private static void WeatherMagePolicy(RuntimeFixture fixture)
+    {
+        var assembly = typeof(CompClassProgression).Assembly;
+        var rules = assembly.GetType("TorannMagic.ClassProgression.WeatherMageRules", true)!;
+        var extensionType = assembly.GetType("TorannMagic.ClassProgression.WeatherMageCompatibility", true)!;
+        var clears = rules.GetMethod("CanDisperse", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var window = rules.GetMethod("FalloutRemainingAfter", BindingFlags.NonPublic | BindingFlags.Static)!;
+        bool Clears(WeatherDef weather, bool forced = false) => (bool)clears.Invoke(null, [weather, forced])!;
+        int Remaining(int ticks) => (int)window.Invoke(null, [ticks])!;
+        var storm = new WeatherDef { defName = "DryThunderstorm" };
+        var unknown = new WeatherDef { defName = "OtherModStorm" };
+        Check.Equal(true, Clears(storm), "standard dry thunderstorm can be cleared");
+        Check.Equal(false, Clears(storm, forced: true), "conditions forcing weather are respected");
+        Check.Equal(false, Clears(new WeatherDef { defName = "Underground" }), "underground ambient weather cannot be cleared");
+        Check.Equal(false, Clears(unknown), "mod weather requires an explicit compatibility rule");
+        var extension = (DefModExtension)Activator.CreateInstance(extensionType)!;
+        extensionType.GetField("canDisperse")!.SetValue(extension, true);
+        unknown.modExtensions = [extension];
+        Check.Equal(true, Clears(unknown), "compatible mod weather may be dispersed");
+        Check.Equal(30000, Remaining(60000), "fallout duration is halved");
+        Check.Equal(15000, Remaining(18000), "near-ended fallout keeps a six-hour floor");
+        Check.Equal(6000, Remaining(6000), "spell cannot extend fallout");
+    }
+    private static void WeatherMageTrials(RuntimeFixture fixture)
+    {
+        var progression = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.WeatherMageProgression", true)!;
+        var record = progression.GetMethod("RecordSuccess", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var state = new ClassProgressionState(Vocation.Mage);
+        state.TryAddFoundation("rwom.weather", DisciplineDomain.Magic);
+        var path = state.Find("rwom.weather")!;
+        void Cast(string spell) => record.Invoke(null, [path, "TM_Weather" + spell]);
+        Cast("WarmFront");
+        Cast("ClearSkies");
+        Cast("ClearSkies");
+        Check.Equal(false, state.TryAdvanceAfterTrial("rwom.weather", InitiationStage.Foundation, "rwom.weather.foundation"), "repeat casting cannot satisfy the trial");
+        Cast("FertileRain");
+        Check.Equal(true, state.TryAdvanceAfterTrial("rwom.weather", InitiationStage.Foundation, "rwom.weather.foundation"), "both apprentice spells satisfy the trial");
+        Cast("CoolFront");
+        Check.Equal(false, state.TryAdvanceAfterTrial("rwom.weather", InitiationStage.Adept, "rwom.weather.mastery"), "casting warm front before adept did not count");
+        Cast("WarmFront");
+        Check.Equal(true, state.TryAdvanceAfterTrial("rwom.weather", InitiationStage.Adept, "rwom.weather.mastery"), "both adept spells satisfy the trial");
     }
     sealed class Fixture : IDisposable
     {

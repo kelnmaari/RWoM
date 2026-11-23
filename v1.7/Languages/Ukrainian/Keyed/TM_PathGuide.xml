@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_PathGuide>Довідник класу</TM_PathGuide>
+  <TM_PathGuideStartTitle>Як обрати шлях</TM_PathGuideStartTitle>
+  <TM_PathGuideStart>Виберіть обдарованого колоніста, натисніть «Стати магом» і підтвердьте вибір. У гримуарі виберіть два базові заклинання. Виділіть мага й клацніть правою кнопкою миші на книзі основ, щоб вивчити її дисципліну. Колоніст із фізичним обдаруванням може розпочати вишкіл за бойовим посібником.</TM_PathGuideStart>
+  <TM_PathGuideTomeTitle>Як скористатися томом майстерності</TM_PathGuideTomeTitle>
+  <TM_PathGuideTomes>Маг має досягти ступеня адепта в дисципліні тому й пройти випробування майстерності. Виділіть мага й клацніть правою кнопкою на томі, щоб вивчити його. Після прочитання один примірник витрачається, а маг досягає ступеня майстра. Другий примірник не підвищить ступінь повторно. Після експедиції мандрівник може вивчити том майстерності будь-якої дисципліни.</TM_PathGuideTomes>
+  <TM_PathGuideOldTitle>Наявні збереження та класи</TM_PathGuideOldTitle>
+  <TM_PathGuideOld>Збережіть свій клас. Якщо ввімкнено нову прогресію, під час завантаження гри підтримувані класи переносяться, а початковий ступінь визначається за збереженими здібностями. Колоніст зберігає вивчені здібності та їхні ранги. Інші класи діють за класичними правилами. Якщо маг вогню й криги опанував обидві найвищі здібності, виберіть у гримуарі дисципліну для вознесіння.</TM_PathGuideOld>
+  <TM_PathGuideBook>Книга — {0}</TM_PathGuideBook>
+  <TM_PathGuideDone>✓ {0} · пройдено</TM_PathGuideDone>
+  <TM_PathGuideCurrent>▶ {0} · поточний ступінь</TM_PathGuideCurrent>
+  <TM_PathGuideLater>○ {0} · попереду</TM_PathGuideLater>
+  <TM_PathGuideNext>Ваші наступні кроки</TM_PathGuideNext>
+  <TM_PathGuideStudy>Вивчити {0}</TM_PathGuideStudy>
+  <TM_PathGuideRelief>Відпрацювати підміну</TM_PathGuideRelief>
+  <TM_PathGuideCover>Прикрити союзника</TM_PathGuideCover>
+  <TM_PathGuideHold>Відпрацювати утримання строю</TM_PathGuideHold>
+  <TM_PathGuideEvac>Відпрацювати евакуацію</TM_PathGuideEvac>
+  <TM_PathGuideCircle>Застосувати «Останнє коло»</TM_PathGuideCircle>
+</LanguageData>

@@ -23,7 +23,16 @@ namespace TorannMagic.ClassProgression
             // and abilities require a validated active original, never its host.
             if (job.def == JobDefOf.Wait || job.def == JobDefOf.Wait_MaintainPosture) return true;
             if (!SpiritRebirthFormPolicy.IsEthereal(pawn)) return false;
-            if (job.def == JobDefOf.Goto) return true;
+            if (job.def == JobDefOf.Goto || job.def == JobDefOf.Wait_Wander) return true;
+            if (job.def.joyKind != null && pawn.needs?.joy != null) return true;
+            if (job.def == JobDefOf.Equip && job.targetA.Thing?.def.IsRangedWeapon == true
+                && DefDatabase<WorkTypeDef>.GetNamedSilentFail("Hunting") is WorkTypeDef hunting)
+                return !pawn.WorkTypeIsDisabled(hunting);
+            if (SpiritProgression.AllowsWork(pawn, job)) return true;
+            if (job.def == TorannMagicDefOf.JobDriver_SpiritDrain)
+                return job.verbToUse is Verb_SpiritDrain drain && drain.CasterPawn == pawn
+                    && drain.Ability?.Pawn == pawn && drain.Ability.Def == TorannMagicDefOf.TM_SpiritDrain
+                    && SpiritRebirthEnergy.CanCast(pawn);
             if (job.def != TorannMagicDefOf.TMCastAbilityVerb && job.def != TorannMagicDefOf.TMCastAbilitySelf) return false;
             var verb = job.verbToUse as Verb_UseAbility;
             var ability = verb?.Ability;

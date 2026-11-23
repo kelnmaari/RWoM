@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using Verse;
 using AbilityUser;
 using UnityEngine;
@@ -46,10 +46,11 @@ namespace TorannMagic
             {                
                 Map map = this.CasterPawn.Map;
                 bool hostileAction = false;
-                List<IntVec3> cells = GenRadial.RadialCellsAround(this.currentTarget.Cell, this.verbProps.defaultProjectile.projectile.explosionRadius, true).ToList();
+                List<IntVec3> cells = ClassProgression.FiniteSkillEffects.Area(currentTarget.Cell, verbProps.defaultProjectile.projectile.explosionRadius, map, ClassProgression.FiniteSkillTrees.Rank(p, "TM_BriarPatch", 1), cell => cell.Walkable(map));
                 for(int i = 0; i < cells.Count; i++)
                 {
                     Thing briar = ThingMaker.MakeThing(TorannMagicDefOf.TM_Plant_Briar, null);
+                    briar.TryGetComp<CompPlantHazard>().thornDamageFactor = ClassProgression.FiniteSkillEffects.Factor(p, "TM_BriarPatch", 0, .03f);
                     GenPlace.TryPlaceThing(briar, cells[i], this.CasterPawn.Map, ThingPlaceMode.Near);
                     Pawn aPawn = cells[i].GetFirstPawn(p.Map);
                     if (aPawn != null && aPawn.Faction != null && aPawn.Faction != p.Faction && !aPawn.Faction.HostileTo(p.Faction))

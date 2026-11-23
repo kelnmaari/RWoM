@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Verse.AI;
 using RimWorld;
 using Verse;
@@ -95,6 +95,7 @@ namespace TorannMagic
                         stuff = ThingDefOf.WoodLog;
                     }
                     Thing thing = ThingMaker.MakeThing(def, stuff);
+                    if (thing is Building_LightningTrap created) created.lightningFactor = ClassProgression.FiniteSkillEffects.Factor(pawn, "TM_LightningTrap", 0, .03f);
                     thing.SetFaction(faction, null);
                     CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
                     GenPlace.TryPlaceThing(thing, position, map, ThingPlaceMode.Direct);

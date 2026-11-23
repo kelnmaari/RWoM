@@ -59,4 +59,6 @@
   <TM_Flesh_HealthHarden>Armadura cortante e contundente: +{0} pontos percentuais.</TM_Flesh_HealthHarden>
   <TM_Flesh_HealthFeast>O festim está ativo. Sede atual: {1}/{2}. A fúria continua até a Sede descer para 20% ou o dono a parar.</TM_Flesh_HealthFeast>
   <TM_Flesh_BiteRules>Fora do Festim, os ataques corpo a corpo dos mortos-vivos têm 10% de probabilidade de se tornarem mordidas críticas (+50% de dano). As mordidas bem-sucedidas acrescentam 1% de acumulação tóxica, reduzida pela resistência tóxica.</TM_Flesh_BiteRules>
+  <TM_Flesh_AutoDevour>Devorar cadáveres automaticamente</TM_Flesh_AutoDevour>
+  <TM_Flesh_AutoDevourDesc>Usa Devorar Carne automaticamente em cadáveres válidos próximos quando a sede atinge 50%. Ainda podes dar a ordem manualmente quando a habilidade estiver disponível.</TM_Flesh_AutoDevourDesc>
 </LanguageData>

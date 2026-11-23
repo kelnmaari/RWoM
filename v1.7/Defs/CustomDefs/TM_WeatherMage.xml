@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TorannMagic.ClassProgression.ClassDisciplineDef>
+    <defName>TM_PathWeatherMage</defName>
+    <label>weather mage</label>
+    <profileId>rwom.weather</profileId>
+    <domain>Magic</domain>
+    <legacyTrait>TM_WeatherMage</legacyTrait>
+    <magicPowerList>magicPowerWeather</magicPowerList>
+    <foundationBook>Torn_BookOfWeather</foundationBook>
+    <adeptBook>BookOfWeather</adeptBook>
+    <adeptTrialId>rwom.weather.foundation</adeptTrialId>
+    <masterBook>TM_MasterTomeWeather</masterBook>
+    <masterTrialId>rwom.weather.mastery</masterTrialId>
+    <spells>
+      <li><ability>TM_WeatherClearSkies</ability><stage>Foundation</stage></li>
+      <li><ability>TM_WeatherFertileRain</ability><stage>Foundation</stage></li>
+      <li><ability>TM_WeatherWarmFront</ability><stage>Adept</stage></li>
+      <li><ability>TM_WeatherCoolFront</ability><stage>Adept</stage></li>
+      <li><ability>TM_WeatherDisperseFallout</ability><stage>Master</stage></li>
+      <li><ability>TM_WeatherAurora</ability><stage>Master</stage></li>
+    </spells>
+  </TorannMagic.ClassProgression.ClassDisciplineDef>
+
+  <TraitDef>
+    <defName>TM_WeatherMage</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>weather mage</label>
+        <description>[PAWN_nameDef] can shape local weather.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThingDef ParentName="Partial_ArcaneScriptBase">
+    <defName>Torn_BookOfWeather</defName>
+    <label>torn script: weather mage</label>
+    <description>Teaches the first two weather spells to a mage who has yet to choose a discipline.</description>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Books/torn_arcane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>TorannMagic.ClassProgression.CompUseEffect_WeatherBook</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ArcaneScriptBase">
+    <defName>BookOfWeather</defName>
+    <label>arcane tome: weather mage</label>
+    <description>Teaches both magical fronts after the apprentice has completed the weather trial.</description>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Books/arcane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>TorannMagic.ClassProgression.CompUseEffect_WeatherBook</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ArcaneScriptBase">
+    <defName>TM_MasterTomeWeather</defName>
+    <label>master tome: weather mage</label>
+    <description>Teaches fallout dispersal and aurora after the adept has mastered both magical fronts. Reading consumes the tome. An Ascended weather mage can inscribe a copy.</description>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Books/arcane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <statBases><MarketValue>5000</MarketValue></statBases>
+    <stackLimit>1</stackLimit>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>TorannMagic.ClassProgression.CompUseEffect_WeatherBook</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+    <defName>TM_WeatherClearSkies</defName>
+    <label>Clear skies</label>
+    <description>Dispels local rain, fog, snow, or thunderstorms, including dry thunderstorms. Forced weather is protected.</description>
+    <uiIconPath>UI/whirlwind</uiIconPath>
+    <manaCost>0.15</manaCost>
+    <canCopy>false</canCopy>
+    <MainVerb Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <abilityDef>TM_WeatherClearSkies</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+      <warmupTime>3</warmupTime>
+      <SecondsToRecharge>60</SecondsToRecharge>
+      <range>0</range>
+      <isViolent>false</isViolent>
+    </MainVerb>
+  </TorannMagic.TMAbilityDef>
+
+  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+    <defName>TM_WeatherFertileRain</defName>
+    <label>Fertile rain</label>
+    <description>Calls eight hours of rain and boosts the growth rate of plants exposed to it by 20%. Requires suitable outdoor temperatures.</description>
+    <uiIconPath>UI/rain</uiIconPath>
+    <manaCost>0.25</manaCost>
+    <canCopy>false</canCopy>
+    <MainVerb Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <abilityDef>TM_WeatherFertileRain</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+      <warmupTime>3</warmupTime>
+      <SecondsToRecharge>120</SecondsToRecharge>
+      <range>0</range>
+      <isViolent>false</isViolent>
+    </MainVerb>
+  </TorannMagic.TMAbilityDef>
+
+  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+    <defName>TM_WeatherWarmFront</defName>
+    <label>Warm front</label>
+    <description>Raises the outdoor temperature on this map by 8 °C for eight hours. Replaces the current magical front.</description>
+    <uiIconPath>UI/sunfire</uiIconPath>
+    <manaCost>0.25</manaCost>
+    <canCopy>false</canCopy>
+    <MainVerb Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <abilityDef>TM_WeatherWarmFront</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+      <warmupTime>3</warmupTime>
+      <SecondsToRecharge>120</SecondsToRecharge>
+      <range>0</range>
+      <isViolent>false</isViolent>
+    </MainVerb>
+  </TorannMagic.TMAbilityDef>
+
+  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+    <defName>TM_WeatherCoolFront</defName>
+    <label>Cool front</label>
+    <description>Lowers the outdoor temperature on this map by 8 °C for eight hours. Replaces the current magical front.</description>
+    <uiIconPath>UI/blizzard</uiIconPath>
+    <manaCost>0.25</manaCost>
+    <canCopy>false</canCopy>
+    <MainVerb Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <abilityDef>TM_WeatherCoolFront</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+      <warmupTime>3</warmupTime>
+      <SecondsToRecharge>120</SecondsToRecharge>
+      <range>0</range>
+      <isViolent>false</isViolent>
+    </MainVerb>
+  </TorannMagic.TMAbilityDef>
+
+  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+    <defName>TM_WeatherDisperseFallout</defName>
+    <label>Disperse fallout</label>
+    <description>Halves the time remaining on local toxic fallout, leaving at least six hours. World and scripted conditions are protected.</description>
+    <uiIconPath>UI/purify</uiIconPath>
+    <manaCost>0.50</manaCost>
+    <canCopy>false</canCopy>
+    <MainVerb Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <abilityDef>TM_WeatherDisperseFallout</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+      <warmupTime>3</warmupTime>
+      <SecondsToRecharge>240</SecondsToRecharge>
+      <range>0</range>
+      <isViolent>false</isViolent>
+    </MainVerb>
+  </TorannMagic.TMAbilityDef>
+
+  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+    <defName>TM_WeatherAurora</defName>
+    <label>Aurora</label>
+    <description>Creates an aurora over this map at night for up to eight hours. Anyone who sees it receives the usual mood bonus.</description>
+    <uiIconPath>UI/rayoflight</uiIconPath>
+    <manaCost>0.35</manaCost>
+    <canCopy>false</canCopy>
+    <MainVerb Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <abilityDef>TM_WeatherAurora</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+      <warmupTime>3</warmupTime>
+      <SecondsToRecharge>180</SecondsToRecharge>
+      <range>0</range>
+      <isViolent>false</isViolent>
+    </MainVerb>
+  </TorannMagic.TMAbilityDef>
+
+  <GameConditionDef>
+    <defName>TM_WeatherFertilityCondition</defName>
+    <label>Fertile rain</label>
+    <description>Exposed plants grow 20% faster during this magical rain.</description>
+    <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherFertility</conditionClass>
+  </GameConditionDef>
+
+  <GameConditionDef>
+    <defName>TM_WeatherWarmCondition</defName>
+    <label>Warm front</label>
+    <description>A magical front raises the outdoor temperature by 8 °C.</description>
+    <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherFront</conditionClass>
+  </GameConditionDef>
+
+  <GameConditionDef>
+    <defName>TM_WeatherCoolCondition</defName>
+    <label>Cool front</label>
+    <description>A magical front lowers the outdoor temperature by 8 °C.</description>
+    <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherFront</conditionClass>
+  </GameConditionDef>
+</Defs>

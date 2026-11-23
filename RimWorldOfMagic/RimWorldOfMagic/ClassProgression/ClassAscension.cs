@@ -26,7 +26,7 @@ namespace TorannMagic.ClassProgression
             => scroll?.def == null ? null : Candidates(pawn).FirstOrDefault(id => OfferingDefName(id) == scroll.def.defName);
         internal static TMAbilityDef Ultimate(string classId)
             => classId == "rwom.empath" ? TorannMagicDefOf.TM_Symbiosis : classId == "rwom.golemancer" ? TorannMagicDefOf.TM_LivingWall : classId == "rwom.shaman" ? TorannMagicDefOf.TM_GuardianSpirit : classId == "rwom.brightmage" ? TorannMagicDefOf.TM_SpiritOfLight : classId == "rwom.chronomancer" ? TorannMagicDefOf.TM_Recall : classId == "rwom.enchanter" ? TorannMagicDefOf.TM_Shapeshift : classId == "rwom.bloodmage" ? TorannMagicDefOf.TM_BloodMoon : classId == "rwom.technomancer" ? TorannMagicDefOf.TM_OrbitalStrike : classId == "rwom.geomancer" ? TorannMagicDefOf.TM_Meteor : classId == "rwom.warlock" ? TorannMagicDefOf.TM_PsychicShock : classId == "rwom.succubus" ? TorannMagicDefOf.TM_Scorn : classId == "rwom.druid" ? TorannMagicDefOf.TM_RegrowLimb : classId == "rwom.bard" ? TorannMagicDefOf.TM_BattleHymn : classId == "rwom.paladin" ? TorannMagicDefOf.TM_HolyWrath : classId == "rwom.summoner" ? TorannMagicDefOf.TM_SummonPoppi : classId == "rwom.arcanist" ? TorannMagicDefOf.TM_FoldReality : classId == "rwom.lightning" ? TorannMagicDefOf.TM_EyeOfTheStorm : classId == "rwom.ice" ? TorannMagicDefOf.TM_Blizzard : classId == "rwom.fire" ? TorannMagicDefOf.TM_Firestorm : classId == "rwom.necromancer" ? TorannMagicDefOf.TM_LichForm : TorannMagicDefOf.TM_Resurrection;
-        private static string OfferingDefName(string classId)
+        internal static string OfferingDefName(string classId)
             => classId == "rwom.chaos" || classId == "rwom.empath" ? "GemstoneOfInsight_Magic" : classId == "rwom.golemancer" ? "SpellOf_LivingWall" : classId == "rwom.shaman" ? "SpellOf_GuardianSpirit" : classId == "rwom.brightmage" ? "SpellOf_SpiritOfLight" : classId == "rwom.chronomancer" ? "SpellOf_Recall" : classId == "rwom.enchanter" ? "SpellOf_Shapeshift" : classId == "rwom.bloodmage" ? "SpellOf_BloodMoon" : classId == "rwom.technomancer" ? "SpellOf_OrbitalStrike" : classId == "rwom.geomancer" ? "SpellOf_Meteor" : classId == "rwom.warlock" ? "SpellOf_PsychicShock" : classId == "rwom.succubus" ? "SpellOf_Scorn" : classId == "rwom.druid" ? "SpellOf_RegrowLimb" : classId == "rwom.bard" ? "SpellOf_BattleHymn" : classId == "rwom.paladin" ? "SpellOf_HolyWrath" : classId == "rwom.summoner" ? "SpellOf_SummonPoppi" : classId == "rwom.arcanist" ? "SpellOf_FoldReality" : classId == "rwom.lightning" ? "SpellOf_EyeOfTheStorm" : classId == "rwom.ice" ? "SpellOf_Blizzard" : classId == "rwom.fire" ? "SpellOf_Firestorm" : classId == "rwom.necromancer" ? "SpellOf_LichForm" : "SpellOf_Resurrection";
         private static List<MagicPower> Powers(MagicData data, string classId)
             => classId == "rwom.empath" ? EmpathOwners.Resolve(data) : classId == "rwom.golemancer" ? data.MagicPowersGolemancer : classId == "rwom.shaman" ? data.MagicPowersShaman : classId == "rwom.brightmage" ? data.MagicPowersBrightmage : classId == "rwom.chronomancer" ? data.MagicPowersC : classId == "rwom.enchanter" ? data.MagicPowersE : classId == "rwom.bloodmage" ? data.MagicPowersBM : classId == "rwom.technomancer" ? data.MagicPowersT : classId == "rwom.geomancer" ? data.MagicPowersG : classId == "rwom.warlock" ? data.MagicPowersWD : classId == "rwom.succubus" ? data.MagicPowersSD : classId == "rwom.druid" ? data.MagicPowersD : classId == "rwom.bard" ? data.MagicPowersB : classId == "rwom.paladin" ? data.MagicPowersP : classId == "rwom.summoner" ? data.MagicPowersS : classId == "rwom.arcanist" ? data.MagicPowersA : classId == "rwom.lightning" ? data.MagicPowersSB : classId == "rwom.ice" ? data.MagicPowersHoF : classId == "rwom.fire" ? data.MagicPowersIF : classId == "rwom.necromancer" ? data.MagicPowersN : data.MagicPowersPR;
@@ -89,6 +89,22 @@ namespace TorannMagic.ClassProgression
                 state.Find(classId).RecordCompletedTrial(trialId);
                 if (!state.TryAdvanceAfterTrial(classId, InitiationStage.Master, trialId))
                     throw new System.InvalidOperationException("Ascension state changed during offering payment.");
+                GrantUltimate(pawn, classId, owner);
+                return true;
+            }
+            finally { inFlight.Remove(pawn); }
+        }
+
+        internal static void GrantUltimate(Pawn pawn, string classId, MagicPower owner)
+        {
+            GrantUltimateAbilities(pawn, classId, owner);
+            ClassIdentity.Component(pawn).SynchronizeHealthDisplay();
+        }
+
+        // Kept separate so the editor can roll back an ability grant before health notifications.
+        internal static void GrantUltimateAbilities(Pawn pawn, string classId, MagicPower owner)
+        {
+                var magic = pawn.GetCompAbilityUserMagic();
                 if (owner != null) owner.learned = true;
                 if (classId == "rwom.necromancer") magic.spell_LichForm = true;
                 else if (classId == "rwom.fire") magic.spell_Firestorm = true;
@@ -108,10 +124,6 @@ namespace TorannMagic.ClassProgression
                 else if (classId == "rwom.chronomancer") magic.spell_Recall = true;
                 else if (classId != "rwom.chaos" && classId != "rwom.brightmage" && classId != "rwom.shaman" && classId != "rwom.golemancer" && classId != "rwom.empath") magic.spell_Resurrection = true;
                 ClassSpellAccess.RestoreLearned(magic);
-                ClassIdentity.Component(pawn).SynchronizeHealthDisplay();
-                return true;
-            }
-            finally { inFlight.Remove(pawn); }
         }
     }
 }

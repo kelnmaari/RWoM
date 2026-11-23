@@ -160,7 +160,9 @@ namespace TorannMagic
                             this.MightUser.Stamina.UseMightPower(this.MightUser.ActualStaminaCost(mightDef));
                         }
 
-                        this.MightUser.MightUserXP += Mathf.Clamp((int)((mightDef.staminaCost * 180) * this.MightUser.xpGain * ModOptions.Settings.Instance.xpMultiplier), 0, 9999);
+                        int castXp = Mathf.Clamp((int)((mightDef.staminaCost * 180) * this.MightUser.xpGain * ModOptions.Settings.Instance.xpMultiplier), 0, 9999);
+                        this.MightUser.MightUserXP += castXp;
+                        ClassProgression.InfiniteActionExperience.Cast(ClassProgression.SpiritRebirthState.TryGet(Pawn, out var spirit) && spirit.HasValidHost(Pawn) ? spirit.Host : Pawn, this, castXp, false);
 
                         TM_EventRecords er = new TM_EventRecords();
                         er.eventPower = this.mightDef.manaCost;
@@ -689,6 +691,15 @@ namespace TorannMagic
                         reason = "TM_IncompatibleWeapon".Translate();
                     }
                     return false;
+                }
+                if (this.mightDef == TorannMagicDefOf.TM_SuppressingFire || this.mightDef == TorannMagicDefOf.TM_Buckshot)
+                {
+                    var ammoRequirement = Compatibility.NativeSoldierFire.BlockReason?.Invoke(MightUser.Pawn.equipment?.Primary);
+                    if (ammoRequirement != null)
+                    {
+                        reason = ammoRequirement;
+                        return false;
+                    }
                 }
                 List<Apparel> wornApparel = base.Pawn.apparel.WornApparel;
                 for (int i = 0; i < wornApparel.Count; i++)

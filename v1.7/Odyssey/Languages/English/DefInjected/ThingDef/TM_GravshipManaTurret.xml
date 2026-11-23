@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>gravship mana turret</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>An automatic defense turret for a gravship. Connect it to a sending reservoir through mana beacons. Its 30-mana capacitor spends 3 mana per arcane bolt and can fire on stored charge while disconnected.</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>arcane focusing lens</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>The lens that forms a mana turret's stored charge into a bolt.</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>arcane turret bolt</TM_GravshipManaBolt.label>
+</LanguageData>

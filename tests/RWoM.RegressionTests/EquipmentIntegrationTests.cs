@@ -23,6 +23,50 @@ internal static class EquipmentIntegrationTests
             Check.Equal(true, TorannMagic.ModCheck.GiddyUp.GetMount(null) == null, "no integration mount fallback");
         });
         var ss = Environment.GetEnvironmentVariable("RWOM_TEST_SIDEARMS");
+        if (!string.IsNullOrEmpty(ss))
+            yield return new("IntegrationEquipment.SidearmsPreservesOrdinaryLoadout", f =>
+            {
+                using var game = new EmptyGame();
+                var vendor = Assembly.LoadFrom(ss).GetType("Dreadarm.SimpleSidearms.Rimworld.CompSidearmMemory", true)!;
+                var pawn = GrimoireProgressionTests.PawnWithComps(true, false).pawn;
+                pawn.mindState = new Pawn_MindState(pawn);
+                pawn.equipment = new Pawn_EquipmentTracker(pawn);
+                pawn.inventory = new Pawn_InventoryTracker(pawn);
+                var memory=(ThingComp)Activator.CreateInstance(vendor)!;memory.parent=pawn;pawn.AllComps.Add(memory);
+                var list=(IList)vendor.GetField("rememberedWeapons")!.GetValue(memory)!;
+                var pairType=list.GetType().GetGenericArguments()[0];
+                object Pair(string name)
+                {
+                    var def=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));def.defName=name;
+                    return Activator.CreateInstance(pairType,new object?[]{def,null})!;
+                }
+                var ordinary=Pair("RegressionOrdinaryRifle");var stale=Pair("TM_RifleSpec_Base90001");
+                list.Add(ordinary);list.Add(stale);
+                vendor.GetField("defaultRangedWeaponEx")!.SetValue(memory,ordinary);
+                using var hooks=new Hooks();
+                TorannMagic.ModCheck.SS.ClearWeaponMemory(pawn);
+                var after=(IList)vendor.GetField("rememberedWeapons")!.GetValue(memory)!;
+                Check.Equal(true,after.Contains(ordinary),"ordinary remembered weapon survives specialized rebuild even when not carried");
+                Check.Equal(false,after.Contains(stale),"obsolete specialized proxy forgotten");
+                Check.Equal(ordinary,vendor.GetField("defaultRangedWeaponEx")!.GetValue(memory),"player ranged preference preserved");
+                var carriedDef=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                carriedDef.defName="TM_ShotgunSpec_Base90003";carriedDef.category=ThingCategory.Item;carriedDef.stackLimit=1;
+                var carried=new ThingWithComps { def=carriedDef,stackCount=1 };
+                Check.Equal(true,pawn.inventory.innerContainer.TryAdd(carried),"proxy enters inventory");
+                var carriedPair=Activator.CreateInstance(pairType,new object?[]{carriedDef,null})!;
+                after.Add(carriedPair);
+                vendor.GetField("forcedWeaponWhileDraftedEx")!.SetValue(memory,carriedPair);
+                TorannMagic.ModCheck.SS.ClearWeaponMemory(pawn);
+                Check.Equal(true,after.Contains(carriedPair),"still carried proxy is retained");
+                Check.Equal(carriedPair,vendor.GetField("forcedWeaponWhileDraftedEx")!.GetValue(memory),"carried proxy preference retained");
+                Check.Equal(true,ReferenceEquals(carried.holdingOwner,pawn.inventory.innerContainer),"cleanup cannot transfer weapon ownership");
+                pawn.inventory.innerContainer.Remove(carried);
+                after.Add(carriedPair);
+                TorannMagic.ModCheck.SS.ClearWeaponMemory(pawn);
+                Check.Equal(false,after.Contains(carriedPair),"all vanished proxy memories removed, including repeated entries");
+                Check.Equal(true,vendor.GetField("forcedWeaponWhileDraftedEx")!.GetValue(memory)==null,"vanished proxy preference cleared without replacement");
+                Check.Equal(ordinary,vendor.GetField("defaultRangedWeaponEx")!.GetValue(memory),"ordinary preference survives repeated cleanup");
+            });
         if (giddy == null && string.IsNullOrEmpty(ss))
             yield return new("IntegrationEquipment.AbsentVendorsWithHooks", f =>
             {
@@ -54,7 +98,7 @@ internal static class EquipmentIntegrationTests
                 var memories = (IList)vendor.GetField("rememberedWeapons")!.GetValue(memory)!;
                 var pairType = memories.GetType().GetGenericArguments()[0];
                 var weaponDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
-                weaponDef.defName = "RegressionRememberedWeapon";
+                weaponDef.defName = "TM_PistolSpec_Base90002";
                 memories.Add(Activator.CreateInstance(pairType, [weaponDef, null]));
                 Check.Equal(1, ((IList)vendor.GetProperty("RememberedWeapons")!.GetValue(memory)!).Count, "native memory is valid before adapter runs");
                 using var hooks = new Hooks();
@@ -71,10 +115,12 @@ internal static class EquipmentIntegrationTests
                 pawn.equipment.AddEquipment(weapon);
                 memories = (IList)vendor.GetField("rememberedWeapons")!.GetValue(memory)!;
                 memories.Add(Activator.CreateInstance(pairType, [weaponDef, null]));
+                vendor.GetField("forcedWeaponEx")!.SetValue(memory,Activator.CreateInstance(pairType,[weaponDef,null]));
                 TorannMagic.ModCheck.SS.ClearWeaponMemory(pawn);
                 memories = (IList)vendor.GetField("rememberedWeapons")!.GetValue(memory)!;
                 Check.Equal(1, memories.Count, "equipped weapon rebuilt once");
                 Check.Equal(true, memories.Contains(Activator.CreateInstance(pairType, [equippedDef, null])), "equipped weapon replaces stale memory");
+                Check.Equal(Activator.CreateInstance(pairType,[equippedDef,null]),vendor.GetField("forcedWeaponEx")!.GetValue(memory),"obsolete proxy preference follows restored equipment");
                 Check.Equal(true, ReferenceEquals(weapon, pawn.equipment.Primary), "physical equipment remains owned");
                 TorannMagic.ModCheck.SS.ClearWeaponMemory(pawn);
                 Check.Equal(1, ((IList)vendor.GetField("rememberedWeapons")!.GetValue(memory)!).Count, "repeated clearing does not duplicate memory");

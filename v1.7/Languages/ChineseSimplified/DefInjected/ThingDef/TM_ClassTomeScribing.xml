@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_UnfinishedMasterTome.label>空白大师典籍</TM_UnfinishedMasterTome.label>
+  <TM_UnfinishedMasterTome.description>已飞升的法师可将这本空白书抄写为所属学派的大师典籍。</TM_UnfinishedMasterTome.description>
+  <TM_UnfinishedMasterTome.comps.0.useLabel>抄写{0_label}</TM_UnfinishedMasterTome.comps.0.useLabel>
+</LanguageData>

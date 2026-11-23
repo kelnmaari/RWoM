@@ -1,6 +1,7 @@
 using System.Reflection;
 using RimWorld;
 using TorannMagic;
+using TorannMagic.ClassProgression;
 using Verse;
 using Verse.AI;
 using static RWoM.RegressionTests.GrimoireProgressionTests;
@@ -20,6 +21,12 @@ internal static class ClassGeneTests
     private static bool Enabled(ref bool __result){__result=true;return false;}
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("ClassLineage.IndependentParentRolls", _ => TestLineageRolls());
+        yield return new("ClassLineage.DormantAndActiveEffects", r => Run(r, TestLineageEffects));
+        yield return new("ClassLineage.DevEditorEditsBranchesIndependently", r => Run(r, TestLineageEditor));
+        yield return new("CorpseChild.BodyYieldAndIndependentOdds", _ => TestCorpseChildYield());
+        yield return new("CorpseChild.DonorBranchesSurviveDeath", r => Run(r, TestCorpseChildDonor));
+        yield return new("ClassLineage.LegacySavePreservesGenesAndKnownZero", r => Run(r, p => TestLegacyLineage(r, p)));
         foreach(string name in new[]{"TM_ManaGene","TM_StaminaGene"}) {
             yield return new("ClassGenes.ActiveReactivate."+name,r=>Run(r,p=>{
                 var def=DefDatabase<GeneDef>.GetNamed(name);
@@ -476,6 +483,185 @@ internal static class ClassGeneTests
             Check.Equal(true,pawn.genes.GenesListForReading.Contains(gene),"blocked enchantment gene is retained, not deleted");
         } finally {TorannMagicDefOf.TM_ArcaneConduitTD=old;geneDef.forcedTraits=forced;}
     }
+    private static void TestLineageRolls()
+    {
+        (bool inherited, long generation) Roll(long father, long mother, int dormant, long dormantGeneration, params bool[] results)
+        {
+            var outcomes = new Queue<bool>(results);
+            var actual = ((bool, long))LineageCall("ClassLineages", "Roll",
+                father, mother, dormant, dormantGeneration, (Func<float, bool>)(_ => outcomes.Dequeue()));
+            Check.Equal(0, outcomes.Count, "only eligible parents are rolled");
+            return actual;
+        }
+        Check.Equal((true, 2L), Roll(1, 0, 0, 0, true), "trained founder passes generation two");
+        Check.Equal((false, 0L), Roll(2, 0, 0, 0, false), "single donor can fail");
+        Check.Equal((true, 3L), Roll(2, 10, 0, 0, true, false), "failed older line cannot raise generation");
+        Check.Equal((true, 11L), Roll(2, 10, 0, 0, true, true), "older successful line wins");
+        Check.Equal((true, 10L), Roll(0, 0, 1, 10, true), "dormant generation passes as-is");
+        Check.Equal((true, 51L), Roll(0, 50, 0, 0, true), "no gameplay generation cap");
+    }
+
+    private static void TestLineageEffects(Pawn pawn)
+    {
+        var progression = pawn.GetComp<CompClassProgression>();
+        var lineageType = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.ClassLineage")!;
+        var inherited = Activator.CreateInstance(lineageType)!;
+        Set(inherited, "Magic", 50L);
+        Set(inherited, "Might", 4L);
+        LineageCall("ClassLineageInheritance", "ApplyBirth", pawn, inherited);
+        var actual = typeof(CompClassProgression).GetField("Lineage", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(progression)!;
+        Check.Equal(inherited, actual, "both lines recorded on a classless child");
+        float Regen(bool magic, float value) => (float)LineageCall("InfiniteAttributeEffects", "Regeneration", pawn, magic, value);
+        long Generation(bool magic) => (long)LineageCall("ClassLineages", "Generation", pawn, magic);
+        float Damage(bool magic) => (float)LineageCall("ClassLineageCombat", "Damage", 100f,
+            LineageCall("ClassLineages", "Damage", pawn, magic));
+        Check.Equal(1f, Regen(true, 1), "dormant line grants nothing");
+        Check.Equal(true, progression.BeginNewProgression(Vocation.WarriorMage), "hybrid branch available");
+        progression.State.TryAddFoundation("rwom.fire", DisciplineDomain.Magic);
+        Check.Equal(50L, Generation(true), "magic line activated");
+        Check.Equal(0L, Generation(false), "martial line still dormant");
+        progression.State.TryAddFoundation("rwom.gladiator", DisciplineDomain.Might);
+        Check.Equal(4L, Generation(false), "martial line tracked separately");
+        Check.Equal(2.47f, Regen(true, 1), "G50 mana recovery plus 147 percent");
+        Check.Equal(1.09f, Regen(false, 1), "G4 stamina recovery plus 9 percent");
+        Check.Equal(-1f, Regen(true, -1), "upkeep does not receive recovery bonus");
+        Check.Equal(198f, Damage(true), "G50 magic +98 percent");
+        Check.Equal(106f, Damage(false), "G4 martial +6 percent");
+        Check.Equal(0f, (float)LineageCall("InfiniteCombat", "Power", pawn, false), "no bloodline bonus on ordinary physical attacks");
+    }
+
+    private static void TestLineageEditor(Pawn pawn)
+    {
+        var prefs = typeof(Prefs).GetField("data", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+        var devMode = prefs.GetType().GetField("devMode", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)!;
+        var previous = devMode.GetValue(prefs);
+        Set(pawn.health, "healthState", PawnHealthState.Mobile);
+        try
+        {
+            bool SetGeneration(bool magic, long expected, long value) =>
+                (bool)LineageCall("ClassLineages", "TrySetEditorGeneration", pawn, magic, expected, value);
+            long Stored(bool magic) => (long)LineageCall("ClassLineages", "DormantGeneration", pawn, magic);
+            long Preview(bool magic, long value) =>
+                (long)LineageCall("ClassLineages", "EditorPreviewGeneration", pawn, magic, value);
+
+            devMode.SetValue(prefs, false);
+            Check.Equal(false, SetGeneration(true, 0, 9), "editing requires developer mode");
+            devMode.SetValue(prefs, true);
+            Check.Equal(9L, Preview(true, 9), "classless pawn can preview dormant bonuses");
+            Check.Equal(0L, Stored(true), "preview does not change saved heritage");
+            Check.Equal(true, SetGeneration(true, 0, 9), "set dormant magic generation");
+            Check.Equal(true, SetGeneration(false, 0, long.MaxValue), "might supports the full save range");
+            Check.Equal(false, SetGeneration(true, 0, 4), "stale edit rejected");
+            Check.Equal(false, SetGeneration(false, long.MaxValue, -1), "negative generations rejected");
+            Check.Equal(9L, Stored(true), "might edits preserve magic");
+            Check.Equal(long.MaxValue, Stored(false), "invalid edits preserve might");
+
+            var progression = pawn.GetComp<CompClassProgression>();
+            Check.Equal(true, progression.BeginNewProgression(Vocation.WarriorMage), "hybrid branch available");
+            progression.State.TryAddFoundation("rwom.fire", DisciplineDomain.Magic);
+            Check.Equal(1L, Preview(true, 0), "clearing active heritage previews the founder generation");
+            Check.Equal(0L, Preview(false, 0), "clearing inactive heritage previews no lineage");
+            Check.Equal(true, SetGeneration(true, 9, 0), "clear magic without changing might");
+            Check.Equal(1L, (long)LineageCall("ClassLineages", "Generation", pawn, true), "live gameplay reads the cleared value");
+            Check.Equal(long.MaxValue, Stored(false), "magic reset preserves might");
+        }
+        finally
+        {
+            devMode.SetValue(prefs, previous);
+            Set(pawn.health, "healthState", PawnHealthState.Dead);
+        }
+    }
+
+    private static void TestCorpseChildYield()
+    {
+        (int xp, int picks, double activeChance, double passiveChance) Yield(
+            bool hasResource, bool hasClass, int level, int rank) =>
+            ((int, int, double, double))LineageCall("CorpseChildRules", "Calculate", hasResource, hasClass, level, rank);
+
+        Check.Equal((20, 0, 0d, 0d), Yield(false, false, 0, 10), "ordinary corpses grant XP only");
+        Check.Equal((80, 1, .25d, 0d), Yield(true, false, 0, 0), "latent donors offer one scroll skill, no class passive");
+        var trained = Yield(true, true, 30, 10);
+        Check.Equal(240, trained.xp, "class donor grants the most XP");
+        Check.Equal(2, trained.picks, "class donor offers two picks on success");
+        Check.Equal(.85d, trained.activeChance, "rank ten increases capped donor odds by 25 percentage points");
+        Check.Equal(.425d, trained.passiveChance, "the independent passive roll has half the active chance");
+        Check.Equal(trained, Yield(true, true, int.MaxValue, int.MaxValue), "the probabilities stay bounded");
+    }
+
+    private static void TestCorpseChildDonor(Pawn pawn)
+    {
+        (bool resource, bool trained, int level) Donor(bool magic) =>
+            ((bool, bool, int))LineageCall("CorpseChildRules", "Donor", pawn, magic);
+
+        var progression = pawn.GetComp<CompClassProgression>();
+        Check.Equal(true, pawn.Dead, "native corpse fixture");
+        Check.Equal(true, progression.BeginNewProgression(Vocation.WarriorMage), "both resources before specialization");
+        Check.Equal((true, false, 0), Donor(true), "untrained mage is a resource donor");
+        Check.Equal((true, false, 0), Donor(false), "untrained warrior is a resource donor");
+        progression.State.TryAddFoundation("rwom.fire", DisciplineDomain.Magic);
+        pawn.GetCompAbilityUserMagic().MagicData.MagicUserLevel = 13;
+        Check.Equal((true, true, 13), Donor(true), "magic class and level are read from the dead pawn");
+        Check.Equal((true, false, 0), Donor(false), "a magic class does not train the martial side");
+    }
+
+    private static object LineageCall(string type, string method, params object[] args)
+        => typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression." + type)!
+            .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, args)!;
+
+    private static void TestLegacyLineage(RuntimeFixture fixture, Pawn pawn)
+    {
+        var comp = pawn.GetComp<CompClassProgression>();
+        Check.Equal(true, comp.BeginNewProgression(Vocation.WarriorMage), "existing pawn can be read as founder");
+        comp.State.TryAddFoundation("rwom.fire", DisciplineDomain.Magic);
+        comp.State.TryAddFoundation("rwom.gladiator", DisciplineDomain.Might);
+        Check.Equal(1L, (long)LineageCall("ClassLineages", "Generation", pawn, true), "missing save fields mean founder");
+        Check.Equal(0d, (double)LineageCall("ClassLineages", "Damage", pawn, true), "existing founder gains no damage");
+        var magic = DefDatabase<GeneDef>.GetNamed("TM_HiddenMageGene");
+        var might = DefDatabase<GeneDef>.GetNamed("TM_SleepingWarriorGene");
+
+        (long magic, long might) Restore(List<GeneDef> genes)
+        {
+            var result = LineageCall("ClassLineageInheritance", "Restore", genes, pawn, null!);
+            return ((long)result.GetType().GetField("Magic", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(result)!,
+                (long)result.GetType().GetField("Might", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(result)!);
+        }
+
+        Check.Equal((2L, 0L), Restore([magic]), "only previously inherited genes gain a generation");
+        Check.Equal((2L, 2L), Restore([magic, might]), "legacy hybrid inheritance carries both lines");
+        Check.Equal((0L, 0L), Restore([]), "legacy outcome without gifts remains unchanged");
+        var known = new GeneSet();
+        known.AddGene(magic);
+        var receiptType = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.ClassLineage")!;
+        LineageCall("ClassLineageInheritance", "Record", known.GenesListForReading, Activator.CreateInstance(receiptType)!);
+        Check.Equal((0L, 0L), Restore(known.GenesListForReading), "a known zero can never be reinterpreted as a legacy roll");
+
+        var harmonyType = Assembly.Load("0Harmony").GetType("HarmonyLib.Harmony")!;
+        var id = "rwom.tests.lineage-save." + Guid.NewGuid();
+        var harmony = Activator.CreateInstance(harmonyType, id)!;
+        try
+        {
+            var patch = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.ClassLineageGeneSetSave")!;
+            var processor = harmonyType.GetMethod("CreateClassProcessor")!.Invoke(harmony, [patch])!;
+            processor.GetType().GetMethod("Patch")!.Invoke(processor, null);
+            var path = Path.Combine(fixture.WorkingDirectory, "lineage-zero.xml");
+            Scribe.saver.InitSaving(path, "regression");
+            Scribe_Deep.Look(ref known, "genes");
+            Scribe.saver.FinalizeSaving();
+            Check.Equal(true, File.ReadAllText(path).Contains("TM_lineageRecorded"), "zero written as an explicit result");
+            GeneSet loaded = null!;
+            Scribe.loader.InitLoading(path);
+            Scribe_Deep.Look(ref loaded, "genes");
+            Scribe.loader.FinalizeLoading();
+            Check.Equal(true, loaded.GenesListForReading.Contains(magic), "legacy gift remains present");
+            Check.Equal((0L, 0L), Restore(loaded.GenesListForReading), "reload preserves the explicit zero");
+        }
+        finally
+        {
+            Scribe.ForceStop();
+            harmonyType.GetMethod("UnpatchAll")!.Invoke(harmony, [id]);
+        }
+    }
+
     private static void Run(RuntimeFixture r,Action<Pawn> test)=>SpiritNativeResurrectionTests.WithPreparedCorpse(r,(pawn,corpse)=>{
         var priorDefs=DefDatabase<GeneDef>.AllDefsListForReading.ToArray();
         var geneProperties=priorDefs.ToDictionary(d=>d,d=>(d.forcedTraits,d.exclusionTags));

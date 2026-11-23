@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionStartupTitle>职业进阶</TM_ProgressionStartupTitle>
+  <TM_ProgressionStartupDescription>默认启用测试版职业进阶。角色通过训练、研读典籍和完成试炼学习职业能力。稍后可在模组设置中更改此选项。更改将在重启后生效。</TM_ProgressionStartupDescription>
+  <TM_ProgressionStartupKeep>保持启用</TM_ProgressionStartupKeep>
+  <TM_ProgressionStartupDisable>禁用并重启</TM_ProgressionStartupDisable>
+  <TM_ProgressionStartupSaveFailed>无法保存选项。请确认 RimWorld 可以写入设置文件夹后重试。</TM_ProgressionStartupSaveFailed>
+</LanguageData>

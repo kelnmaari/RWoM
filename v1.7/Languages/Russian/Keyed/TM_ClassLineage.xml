@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_LineageMagic>Магическая линия</TM_LineageMagic>
+  <TM_LineageMight>Воинская линия</TM_LineageMight>
+  <TM_LineageActive>{0}, поколение {1}\nУрон способностей: +{2}. Восстановление ресурса: +{3}.</TM_LineageActive>
+  <TM_LineageDormant>{0}, поколение {1} (спящий дар)</TM_LineageDormant>
+</LanguageData>

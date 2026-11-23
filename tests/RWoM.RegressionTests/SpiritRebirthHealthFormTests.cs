@@ -106,17 +106,19 @@ internal static class SpiritRebirthHealthFormTests
             Check.Equal(dlc, f.Original.GetInvisibilityComp() != null, "native filtered component follows available DLC");
             Check.Equal(dlc, f.Original.IsPsychologicallyInvisible(), "native psychological visibility only with optional DLC comp");
             Check.Equal(1f, InvisibilityUtility.GetAlpha(f.Original), "native visibleToPlayer retains full alpha");
-            Check.Same(TorannMagicDefOf.TM_SpiritPossessorHD.stages[0], effect.CurStage, "stage uses canonical read-only first stage");
-            Check.Equal(0f, f.Original.health.capacities.GetLevel(PawnCapacityDefOf.Manipulation), "native manipulation capacity suppressed");
+            Check.Equal(false, ReferenceEquals(TorannMagicDefOf.TM_SpiritPossessorHD.stages[0], effect.CurStage), "free form modifies a private copy of the native stage");
+            Check.Equal(true, TorannMagicDefOf.TM_SpiritPossessorHD.stages[0].capMods.Any(m => m.capacity == PawnCapacityDefOf.Manipulation),
+                "legacy stage keeps its original manipulation restriction");
+            Check.Equal(true, f.Original.health.capacities.GetLevel(PawnCapacityDefOf.Manipulation) > 0f, "free form can perform permitted basic work");
             Check.Equal(0f, f.Original.health.hediffSet.PainTotal, "native pain factor suppressed");
-            Check.Equal(0f, f.Original.GetStatValue(StatDefOf.CarryingCapacity, cacheStaleAfterTicks: 1000), "native stat factor suppresses cached carrying");
+            Check.Equal(35f, f.Original.GetStatValue(StatDefOf.CarryingCapacity, cacheStaleAfterTicks: 1000), "base carrying available to an untrained spirit");
             Check.Equal(1.4f, f.Original.GetStatValue(StatDefOf.PsychicSensitivity, cacheStaleAfterTicks: 1000), "canonical first-stage psychic offset clears baseline cache");
             Check.Equal(false, Reconcile(f.Original), "unchanged effect does no transition work");
             Check.Same(effect, f.Original.health.hediffSet.hediffs.Single(h => h.def == defs.Own), "singleton owner retained");
             power.level = 2;
             effect.PostTickInterval(60);
             Check.Equal(false, Reconcile(f.Original), "native interval already reconciled changed power");
-            Check.Same(TorannMagicDefOf.TM_SpiritPossessorHD.stages[2], effect.CurStage, "power level selects native stage III");
+            Check.Equal(TorannMagicDefOf.TM_SpiritPossessorHD.stages[2].minSeverity, effect.CurStage.minSeverity, "power level selects native stage III");
             Check.Equal(1.25f, f.Original.health.capacities.GetLevel(PawnCapacityDefOf.Consciousness), "native health capacity sees canonical stage offset");
             Check.Equal(1.85f, f.Original.GetStatValue(StatDefOf.PsychicSensitivity, cacheStaleAfterTicks: 1000), "power transition clears prior psychic stat cache");
             Check.Same(need, f.Original.needs.AllNeeds.Single(), "form updates retain existing need owner");

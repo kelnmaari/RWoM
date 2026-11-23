@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneStoveMealLimit>Simple meal target ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Set the number of simple meals the stove should keep on this map.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} simple meals</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveStock>Simple meals on this map: {0}/{1}</TM_ArcaneStoveStock>
+</LanguageData>

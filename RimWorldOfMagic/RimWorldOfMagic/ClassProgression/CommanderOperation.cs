@@ -34,6 +34,7 @@ namespace TorannMagic.ClassProgression
     {
         private bool begun,paid,finished;
         private int serial,mapId;
+        private int operationTicks = 1200;
         // Native pre-upgrade jobs have no targetC; their owner remains the actor.
         private Pawn Source => job.targetC.Pawn ?? pawn;
         internal bool Supports(int token) => paid && !finished && serial==token;
@@ -53,7 +54,7 @@ namespace TorannMagic.ClassProgression
         {
             if(CommanderMartialPath.Owner(pawn)!=Source || !pawn.Spawned || pawn.Dead || pawn.Downed || pawn.InMentalState || pawn.IsPrisoner || pawn.stances?.stunner?.Stunned==true || pawn.Position!=job.targetB.Cell ||
                 (begun && mapId!=pawn.Map.uniqueID) || !job.targetA.Cell.InBounds(pawn.Map) ||
-                !pawn.Position.InHorDistOf(job.targetA.Cell,14) || job.targetA.Cell.Fogged(pawn.Map)) return false;
+                !pawn.Position.InHorDistOf(job.targetA.Cell,CareerFiniteSkills.OperationRange(Source)) || job.targetA.Cell.Fogged(pawn.Map)) return false;
             return GenSight.LineOfSight(pawn.Position,job.targetA.Cell,pawn.Map);
         }
         public override bool TryMakePreToilReservations(bool errorOnFailed) => ReadyFrom(pawn,Source) && PositionValid();
@@ -63,6 +64,7 @@ namespace TorannMagic.ClassProgression
             Scribe_Values.Look(ref begun,"commanderBegun"); Scribe_Values.Look(ref paid,"commanderPaid");
             Scribe_Values.Look(ref finished,"commanderFinished"); Scribe_Values.Look(ref serial,"commanderToken");
             Scribe_Values.Look(ref mapId,"commanderMap");
+            Scribe_Values.Look(ref operationTicks, "operationTicks", 1200);
         }
         protected override IEnumerable<Toil> MakeNewToils()
         {
@@ -70,7 +72,7 @@ namespace TorannMagic.ClassProgression
             this.FailOn(()=>!PositionValid() || (!paid && !ReadyFrom(pawn,Source)) || CommanderMartialPath.Existing(CommanderMartialPath.Path(Source))?.Operation!=true);
             yield return Toils_General.Do(()=>{begun=true;mapId=pawn.Map.uniqueID;});
             yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300f*AbilityTiming.WarmupMultiplier)),TargetIndex.A)
-                .WithProgressBarToilDelay(TargetIndex.A);
+                .CareerPreparation(this, Source, job.count == 1 ? CommanderMartialPath.Evac : CommanderMartialPath.Aid).WithProgressBarToilDelay(TargetIndex.A);
             yield return Toils_General.Do(()=>
             {
                 if(paid) return;
@@ -79,9 +81,12 @@ namespace TorannMagic.ClassProgression
                 Pay(.6f,120000);
                 paid=true;
                 serial=++d.Serial;
+                operationTicks = CareerFiniteSkills.Duration(Source, CommanderMartialPath.Evac, 1200);
                 CommanderOrders.Issue(pawn,job.targetA.Cell,job.count==1?CommanderOrder.Evacuate:CommanderOrder.Emergency,serial);
             });
-            yield return Toils_General.Wait(1200,TargetIndex.A);
+            var operation = Toils_General.Wait(1200, TargetIndex.A);
+            operation.AddPreInitAction(() => ticksLeftThisToil = operationTicks);
+            yield return operation;
         }
         private void Finish()
         {

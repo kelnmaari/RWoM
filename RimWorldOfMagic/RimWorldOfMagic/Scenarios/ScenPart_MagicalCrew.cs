@@ -7,7 +7,7 @@ using Verse;
 
 namespace TorannMagic
 {
-    // Only this scenario opts into class assignment, after the player confirms the
+    // Scenarios opt into class assignment after the player confirms the
     // selected crew. Pawn-generation previews and discarded candidates stay intact.
     public class ScenPart_MagicalCrew : ScenPart
     {

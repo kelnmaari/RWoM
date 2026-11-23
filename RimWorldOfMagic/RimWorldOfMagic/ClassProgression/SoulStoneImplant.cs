@@ -17,7 +17,7 @@ namespace TorannMagic.ClassProgression
             if (reanimated ? host.Corpse?.Map != map : host.Map != map) return false;
             var hd=HediffMaker.MakeHediff(TorannMagicDefOf.TM_SpiritPossessionHD,host);
             var link=hd.TryGetComp<HediffComp_SpiritPossession>();
-            if (link == null || (reanimated && !ResurrectionUtility.TryResurrect(host))) return false;
+            if (link == null || (reanimated && !SpiritHostDecay.TryReanimate(host))) return false;
             var holder=link.PrepareSoulHolder();
             bool entered=false;
             try

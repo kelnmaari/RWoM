@@ -8,6 +8,11 @@ namespace TorannMagic.ClassProgression
     public sealed class CompClassProgression : ThingComp
     {
         private ClassProgressionState state;
+        internal ClassLineage Lineage;
+        internal InfiniteProgressionState Infinite;
+        private FiniteSkillLedger finiteSkills;
+        internal FiniteSkillLedger FiniteSkills => finiteSkills;
+        internal FiniteSkillLedger EnsureFiniteSkills() => finiteSkills ??= new FiniteSkillLedger();
         internal bool DebugKeepClassic;
         private SpiritRebirthState spiritRebirth;
         public SpiritRebirthState SpiritRebirth => spiritRebirth;
@@ -49,6 +54,8 @@ namespace TorannMagic.ClassProgression
         public void DelayNextTomeQuest(int now)
             => tomeQuestAvailableAtTick = System.Math.Max(tomeQuestAvailableAtTick, now + 60000);
         public ClassProgressionState State => state;
+        internal EditorExperience EditorCredit;
+        internal void AdoptImportedState(ClassProgressionState imported) => state = imported;
         public bool UsesClassicProgression => state == null;
 
         // Explicit entry point only. Existing saves, spawn and opening the grimoire
@@ -62,13 +69,46 @@ namespace TorannMagic.ClassProgression
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
-            if (!ClassProgressionFeature.Enabled) yield break;
             var pawn = parent as Pawn;
+            if(Prefs.DevMode && pawn?.RaceProps?.Humanlike==true && pawn.story?.traits!=null && !pawn.Dead)
+                yield return new Command_Action {
+                    defaultLabel="TM_EditorDev".Translate(),defaultDesc="TM_EditorOpenTip".Translate(),
+                    icon=ContentFinder<UnityEngine.Texture2D>.Get("Books/arcane",true),
+                    action=()=>GrimoireEditing.Window_GrimoireEditor.OpenFor(pawn),Order=66
+                };
+            if (!ClassProgressionFeature.Enabled) yield break;
             if (pawn?.IsColonistPlayerControlled != true) yield break;
+            if (CorpseChild.Path(pawn) is DisciplineProgress corpsePath && pawn.Spawned && !pawn.Dead)
+            {
+                var command = new Command_Action
+                {
+                    defaultLabel = "TM_CorpseChildConsume".Translate(),
+                    defaultDesc = "TM_CorpseChildDesc".Translate(),
+                    icon = TorannMagicDefOf.TM_ConsumeCorpse?.uiIcon ?? Verse.TexButton.IconBook,
+                    action = () => CorpseChild.SelectBody(pawn)
+                };
+                if (corpsePath.Lessons?.Remaining > 0) command.Disable("TM_CorpseChildPending".Translate());
+                else if (pawn.Downed || pawn.InMentalState) command.Disable("TM_CorpseChildUnavailable".Translate());
+                yield return command;
+            }
+            if (PlayerClassConversion.CanOffer(pawn))
+                yield return new Command_Action {
+                    defaultLabel = "TM_ConvertClassicClass".Translate(),
+                    defaultDesc = "TM_ConvertClassicClassConfirm".Translate(),
+                    icon = Verse.TexButton.IconBook,
+                    action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                        "TM_ConvertClassicClassConfirm".Translate(), () => PlayerClassConversion.Confirm(pawn)))
+                };
             // The existing purple-book gizmo opens both classic and new progression.
             // Keep only the separate enrollment action here.
             if (!ClassIdentity.TryGetState(pawn, out _) && ClassEnrollment.CanEnrollMage(pawn))
             {
+                yield return new Command_Action {
+                    defaultLabel = "TM_PathGuide".Translate(),
+                    defaultDesc = "TM_PathGuideStart".Translate(),
+                    icon = Verse.TexButton.IconBook,
+                    action = () => Window_TMGrimoire.OpenPathGuide(pawn)
+                };
                 yield return new Command_Action {
                     defaultLabel = "TM_ProgressionEnrollMage".Translate(),
                     defaultDesc = "TM_ProgressionEnrollMageDesc".Translate(),
@@ -89,6 +129,11 @@ namespace TorannMagic.ClassProgression
             if (Ward != null && !Ward.Active(pawn,Find.TickManager.TicksGame)) Ward=null;
             if (Cover != null && !Cover.Active(pawn, Find.TickManager.TicksGame)) Cover = null;
             if (!ClassProgressionFeature.Enabled) return;
+            if (state != null && pawn.IsHashIntervalTick(250))
+            {
+                InfiniteProgression.NotifyUnlock(pawn);
+                PortableClassPassives.Restore(pawn);
+            }
             if (spiritRebirth?.DepletionPending == true) SpiritRebirthEnergy.Retry(parent as Pawn);
             if (state?.Find("rwom.summoner")?.Stage == InitiationStage.Foundation && Find.TickManager.TicksGame % 30 == 0)
                 SummonerTrials.Observe(parent as Pawn, Find.TickManager.TicksGame);
@@ -113,6 +158,7 @@ namespace TorannMagic.ClassProgression
             if (summoner != null) summoner.SummonerTrials.LastActive = false;
             NecromancerControlTrial.PauseOwner(parent as Pawn);
             LichTransformation.RestoreHealth(parent as Pawn);
+            PortableClassPassives.Restore(parent as Pawn);
             SynchronizeHealthDisplay();
         }
 
@@ -148,6 +194,7 @@ namespace TorannMagic.ClassProgression
             if (stance != null) pawn.health.RemoveHediff(stance);
         }
         internal GladiatorCover Cover;
+        internal void EndEditorClassEffects() { EndCircle(); Ward = null; Cover = null; }
         public override void PostPreApplyDamage(ref DamageInfo hit, out bool absorbed)
         {
             absorbed = false;
@@ -171,9 +218,12 @@ namespace TorannMagic.ClassProgression
                 Ward.Absorb(ref hit);
                 if (hit.Amount <= 0) { absorbed=true; return; }
             }
-            if (Cover == null) return;
-            if (!Cover.Active((Pawn)parent, Find.TickManager.TicksGame)) { Cover = null; return; }
-            Cover.Intercept(ref hit, out absorbed);
+            if (Cover != null)
+            {
+                if (!Cover.Active(bearer, Find.TickManager.TicksGame)) Cover = null;
+                else Cover.Intercept(ref hit, out absorbed);
+            }
+            if (!absorbed) InfiniteCombat.Defend(bearer, ref hit);
         }
 
         internal int NecromancyConsentJob = -1;
@@ -181,6 +231,12 @@ namespace TorannMagic.ClassProgression
         public override void PostExposeData()
         {
             base.PostExposeData();
+            if (Scribe.mode != LoadSaveMode.Saving || Lineage.Any) Lineage.ExposeData();
+            if (Scribe.mode != LoadSaveMode.Saving || finiteSkills != null)
+                Scribe_Deep.Look(ref finiteSkills, "TM_finiteSkillLedger");
+            if (Scribe.mode != LoadSaveMode.Saving || Infinite != null)
+                Scribe_Deep.Look(ref Infinite, "TM_infiniteProgression");
+            Scribe_Deep.Look(ref EditorCredit, "TM_editorClassExperience");
             Scribe_Values.Look(ref NecromancyConsentJob, "TM_necromancyConsentJob", -1);
             if (Scribe.mode != LoadSaveMode.Saving || Circle != null) Scribe_Deep.Look(ref Circle,"TM_gladiatorCircle");
             if (Scribe.mode != LoadSaveMode.Saving || Ward != null) Scribe_Deep.Look(ref Ward,"TM_gladiatorWard");
@@ -188,6 +244,10 @@ namespace TorannMagic.ClassProgression
             if (Scribe.mode == LoadSaveMode.Saving && !DebugKeepClassic && state == null && spiritRebirth == null && spiritRitual == null && tomeQuestAvailableAtTick == 0) return;
             Scribe_Values.Look(ref DebugKeepClassic, "TM_debugKeepClassic");
             Scribe_Deep.Look(ref state, "TM_classProgression");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && state?.LegacyInfinite != null) {
+                Infinite ??= state.LegacyInfinite;
+                state.LegacyInfinite = null;
+            }
             Scribe_Deep.Look(ref spiritRebirth, "TM_spiritRebirth");
             Scribe_Deep.Look(ref spiritRitual, "TM_spiritRitual");
             Scribe_Values.Look(ref tomeQuestAvailableAtTick, "TM_tomeQuestAvailableAtTick", 0);
@@ -202,6 +262,7 @@ namespace TorannMagic.ClassProgression
             // The save carrier stays registered while gameplay is disabled.
             foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading) EnsureComp(def);
             EnsureRegenOrigin(DefDatabase<HediffDef>.GetNamedSilentFail("TM_EnergyRegenHD"));
+            ClassTomeLabels.Apply();
         }
 
         // Kure replaces this entire Def during XML patching. Its own timer, stages and limits still apply.

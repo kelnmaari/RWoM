@@ -44,7 +44,7 @@
 		<isViolent>false</isViolent>
         <defaultProjectile>Projectile_SpiritPossession</defaultProjectile>
         <warmupTime>3</warmupTime>
-        <SecondsToRecharge>600.0</SecondsToRecharge>
+        <SecondsToRecharge>83.333333</SecondsToRecharge>
         <range>8</range>
         <soundCast>TM_VibrationLow</soundCast>
         <muzzleFlashScale>0</muzzleFlashScale>
@@ -70,7 +70,7 @@
     <defName>TM_SpiritDrain</defName>
     <label>Spirit Drain</label>
     <uiIconPath>UI/spiritdrain</uiIconPath>
-    <description>Drains the spirit of a living being to restore spirit energy of the caster.</description>
+    <description>Fully restores spirit energy after a successful channel. The target moves and thinks 30% less effectively for one day. Draining the target again before it recovers puts it in a coma for 30 days.</description>
     <manaCost>0.0</manaCost>		
 	<learnChance>1</learnChance>
 	<relationsAdjustment>-20</relationsAdjustment>

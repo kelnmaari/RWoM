@@ -59,4 +59,6 @@
   <TM_Flesh_HealthHarden>Armadura cortante y contundente: +{0} puntos porcentuales.</TM_Flesh_HealthHarden>
   <TM_Flesh_HealthFeast>El festín está activo. Sed actual: {1}/{2}. La furia continúa hasta que la Sed baje al 20% o el amo la detenga.</TM_Flesh_HealthFeast>
   <TM_Flesh_BiteRules>Fuera del Festín, los ataques cuerpo a cuerpo de los no muertos tienen un 10% de probabilidad de convertirse en mordiscos críticos (+50% de daño). Los mordiscos acertados añaden un 1% de acumulación tóxica, reducida por la resistencia tóxica.</TM_Flesh_BiteRules>
+  <TM_Flesh_AutoDevour>Devorar cadáveres automáticamente</TM_Flesh_AutoDevour>
+  <TM_Flesh_AutoDevourDesc>Usa Devorar carne automáticamente en cadáveres aptos cercanos al alcanzar el 50 % de sed. También puedes usarlo manualmente cuando esté disponible.</TM_Flesh_AutoDevourDesc>
 </LanguageData>

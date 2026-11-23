@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -13,9 +13,11 @@ namespace TorannMagic
         private int searchTick = 10;
         private int growthTick = 1;
 
+        internal float thornDamageFactor = 1f;
         public override void PostExposeData()
         {
             base.PostExposeData();
+            Scribe_Values.Look(ref thornDamageFactor, "thornDamageFactor", 1f);
             Scribe_Values.Look<int>(ref this.lifeSpan, "lifeSpan", 150, false);
         }
 
@@ -48,11 +50,11 @@ namespace TorannMagic
                         bpr.AddRange(touchingPawn.RaceProps.body.GetPartsWithTag(BodyPartTagDefOf.MovingLimbSegment).ToList());
                         if (bpr != null && bpr.Count > 0)
                         {
-                            TM_Action.DamageEntities(touchingPawn, bpr.RandomElement(), Rand.Range(2, 3), DamageDefOf.Scratch, this.parent);
+                            TM_Action.DamageEntities(touchingPawn, bpr.RandomElement(), Rand.Range(2, 3) * thornDamageFactor, DamageDefOf.Scratch, this.parent);
                         }
                         else
                         {
-                            TM_Action.DamageEntities(touchingPawn, null, Rand.Range(2, 3), DamageDefOf.Scratch, this.parent);
+                            TM_Action.DamageEntities(touchingPawn, null, Rand.Range(2, 3) * thornDamageFactor, DamageDefOf.Scratch, this.parent);
                         }
                     }
                 }

@@ -123,23 +123,28 @@ namespace TorannMagic.ClassProgression
     {
         protected abstract bool OwnsTechnique(DisciplineProgress path);
         protected abstract string RoundName { get; }
-        private Verb_Shoot Weapon => CasterPawn?.equipment?.Primary?.TryGetComp<CompEquippable>()?.PrimaryVerb as Verb_Shoot;
+        private Verb Weapon => CasterPawn?.equipment?.Primary?.TryGetComp<CompEquippable>()?.PrimaryVerb;
         internal bool HasCompatibleWeapon
         {
             get
             {
-                var gun = Weapon;
+                var weapon = Weapon;
+                var native = Compatibility.NativeBallisticTechniques.Weapon?.Invoke(weapon);
+                if (native.HasValue) return native.Value.Compatible;
+                var gun = weapon as Verb_Shoot;
                 var round = gun?.Projectile;
                 return gun?.GetType() == typeof(Verb_Shoot) && round?.thingClass == typeof(Bullet) && round.projectile?.explosionRadius <= 0;
             }
         }
-        public override float EffectiveRange => Weapon?.EffectiveRange ?? 0f;
+        public override float EffectiveRange => Weapon is Verb_Shoot gun ? gun.EffectiveRange :
+            HasCompatibleWeapon ? Weapon.EffectiveRange : 0f;
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo target)
         {
             var pawn = CasterPawn;
             var gun = Weapon;
+            var native = Compatibility.NativeBallisticTechniques.Weapon?.Invoke(gun);
             return pawn?.Spawned == true && !pawn.Downed && OwnsTechnique(SniperSurvey.Path(Ability?.Pawn ?? pawn))
-                && HasCompatibleWeapon
+                && (native?.Ready ?? HasCompatibleWeapon)
                 && target.Pawn is Pawn victim && victim.Spawned && victim.Map == pawn.Map && !victim.Dead && !victim.Downed
                 && !victim.IsPrisoner && victim.HostileTo(pawn) && gun.CanHitTargetFrom(root,target);
         }
@@ -162,7 +167,11 @@ namespace TorannMagic.ClassProgression
         {
             if (CasterPawn == null || !CanHitTargetFrom(CasterPawn.Position, target)) return false;
             var gun = Weapon;
-            return new AimedWeaponVerb { roundName=RoundName, caster=CasterPawn, verbProps=gun.verbProps, verbTracker=gun.verbTracker }.Fire(target, gun.Projectile, Ability?.Pawn);
+            var native = Compatibility.NativeBallisticTechniques.Weapon?.Invoke(gun);
+            if (native.HasValue)
+                return native.Value.Ready && Compatibility.NativeBallisticTechniques.Fire(this, gun, target, RoundName, Ability?.Pawn ?? CasterPawn);
+            return new AimedWeaponVerb { roundName=RoundName, caster=CasterPawn, verbProps=gun.verbProps, verbTracker=gun.verbTracker }
+                .Fire(target, ((Verb_Shoot)gun).Projectile, Ability?.Pawn);
         }
         internal static Verb_SniperBallisticShot FromHost(Pawn body, MightAbility power)
         {
@@ -205,6 +214,7 @@ namespace TorannMagic.ClassProgression
         [System.ThreadStatic] internal static ThingDef Source;
         [System.ThreadStatic] internal static Pawn SourceOwner;
         private Pawn projectedOwner;
+        internal Pawn InfiniteOwner(Pawn shooter) => TechniqueOwner(shooter);
         protected Pawn TechniqueOwner(Thing shooter) => projectedOwner ?? shooter as Pawn;
         public override void ExposeData()
         {
@@ -228,7 +238,7 @@ namespace TorannMagic.ClassProgression
             ProjectileHitFlags hitFlags,bool preventFriendlyFire=false,Thing equipment=null,ThingDef targetCoverDef=null)
         {
             var percent = SniperTraining.DamagePercent(SniperTraining.Rank(TechniqueOwner(launcher), breach: false));
-            shotDamage = Mathf.Max(1, Mathf.RoundToInt(def.projectile.GetDamageAmount(equipment) * percent / 100f));
+            shotDamage = Mathf.Max(1, Mathf.RoundToInt(def.projectile.GetDamageAmount(equipment) * percent / 100f * FiniteSkillEffects.Factor(TechniqueOwner(launcher), "TM_SniperAimedShot", 0, .03f)));
             base.Launch(launcher,origin,usedTarget,intendedTarget,hitFlags,preventFriendlyFire,equipment,targetCoverDef);
         }
         public override void ExposeData()

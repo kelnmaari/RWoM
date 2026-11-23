@@ -10,6 +10,8 @@ internal static class ClassIdentityTests
 {
     public static IEnumerable<TestCase> Cases()
     {
+        foreach (var test in InfiniteCombatTests.Cases()) yield return test;
+        foreach (var test in CareerFiniteTests.Cases()) yield return test;
         yield return new("ClassIdentity.RegistryLoadRefreshesTraitLists", RegistryLoadRefreshesTraitLists);
         yield return new("ClassIdentity.ManualReportExplainsRejectedDegreeWithoutRepair", ManualReport);
     }

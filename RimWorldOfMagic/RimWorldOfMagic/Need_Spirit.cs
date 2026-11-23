@@ -86,16 +86,25 @@ namespace TorannMagic
             }
         }
 
+        private Need_Spirit HostedOwnerNeed => ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(pawn, out var original)
+            ? ClassProgression.SpiritRebirthEnergy.Need(original) : null;
+
         public override float CurLevel
         {
-            get => base.CurLevel;
-            set => base.CurLevel = Mathf.Clamp(value, 0f, MaxLevel);
+            get => HostedOwnerNeed?.CurLevel ?? base.CurLevel;
+            set
+            {
+                var owner = HostedOwnerNeed;
+                if (owner != null) owner.CurLevel = value;
+                else base.CurLevel = Mathf.Clamp(value, 0f, MaxLevel);
+            }
         }
 
         public override float MaxLevel
         {
             get
             {
+                if (HostedOwnerNeed is Need_Spirit owner) return owner.MaxLevel;
                 if (ClassProgression.SpiritRebirthHealthForm.TryCapacity(pawn, out float capacity)) return capacity;
                 float maxBase = 100f;
                 if(this.pawn.story != null && this.pawn.story.Adulthood != null && this.pawn.story.Adulthood.identifier == "tm_ancient_spirit")
@@ -120,6 +129,8 @@ namespace TorannMagic
         {
             get
             {
+                if (HostedOwnerNeed != null || (ClassProgression.SpiritRebirthState.TryGet(pawn, out var state) && state.HasValidHost(pawn)))
+                    return CurLevel < MaxLevel ? 1 : 0;
                 return this.GainingNeed ? 1 : -1;
             }
         }
@@ -199,11 +210,13 @@ namespace TorannMagic
 
         public override void SetInitialLevel()
         {
+            if (HostedOwnerNeed != null) return; // A newly-created display must not refill its saved owner.
             this.CurLevel = InitSpiritLevel;           
         }
 
         public void GainNeed(float amount)
         {
+            if (HostedOwnerNeed is Need_Spirit owner) { owner.GainNeed(amount); return; }
             if (ClassProgression.SpiritRebirthEnergy.Marked(this.pawn))
             {
                 ChangeMarkedEnergy(amount);
@@ -284,6 +297,7 @@ namespace TorannMagic
 
         public void UseMightPower(float amount)
         {
+            if (HostedOwnerNeed is Need_Spirit owner) { owner.SpendSpirit(amount); return; }
             if (ClassProgression.SpiritRebirthEnergy.Marked(this.pawn))
             {
                 SpendSpirit(amount);
@@ -294,6 +308,7 @@ namespace TorannMagic
 
         internal void SpendSpirit(float amount, bool deferCollapse = false)
         {
+            if (HostedOwnerNeed is Need_Spirit owner) { owner.SpendSpirit(amount, deferCollapse); return; }
             if (amount < 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
             ChangeMarkedEnergy(-amount, deferCollapse);
         }
@@ -319,9 +334,23 @@ namespace TorannMagic
 
         public override void NeedInterval()
         {
+            // Both native need dispatch and the held owner can observe an
+            // interval. The original's saved receipt prevents duplicate gains.
+            if (ClassProgression.SpiritHostLoss.IsMarkedHost(pawn))
+            {
+                if (ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(pawn, out var original))
+                    ClassProgression.SpiritRebirthEnergy.RecoverHosted(original);
+                return;
+            }
             if (ClassProgression.SpiritRebirthEnergy.Marked(this.pawn))
             {
-                ChangeMarkedEnergy(Rand.Range(-0.015f, -0.04f) * 2f);
+                if (ClassProgression.SpiritRebirthState.TryGet(pawn, out var state) && state.HasValidHost(pawn))
+                {
+                    ClassProgression.SpiritRebirthEnergy.RecoverHosted(pawn);
+                    return;
+                }
+                float loss = Rand.Range(-0.015f, -0.04f) * 2f * ClassProgression.SpiritProgression.PassiveLossFactor(pawn);
+                ChangeMarkedEnergy(RoyaltyResourceRecovery.EtherealLoss(pawn, loss));
                 return;
             }
             float lossModifier = 1f;

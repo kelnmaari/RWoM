@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using HarmonyLib;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -16,6 +17,16 @@ namespace TorannMagic
             => new Vector2(Mathf.Min(1500f, Mathf.Max(1f, width - 30f)),
                 Mathf.Min(900f, Mathf.Max(1f, height - 30f)));
 
+        private static Vector2 FitGrimoireDialog(float width, float height)
+            => new Vector2(Mathf.Min(width, UI.screenWidth - 24f), Mathf.Min(height, UI.screenHeight - 24f));
+
+        [HarmonyPatch(typeof(LearningReadout), nameof(LearningReadout.LearningReadoutOnGUI))]
+        private static class GrimoireLearningReadoutPatch
+        {
+            private static bool Prefix() => Find.WindowStack?.Windows.Any(window =>
+                window is Window_TMGrimoire or PathGuide or ClassEffectsWindow or DevelopmentWindow or SkillDevelopmentWindow) != true;
+        }
+
         private static Rect[] Columns(Rect rect)
         {
             float side = Mathf.Clamp(rect.width * .22f, 220f, 290f);
@@ -28,7 +39,8 @@ namespace TorannMagic
 
         public override void DoWindowContents(Rect inRect)
         {
-            if (pawn == null || pawn.Destroyed) { Close(); return; }
+            if (pawn == null || pawn.Destroyed ||
+                (possessionHost != null && SpiritHostActivities.GrimoireOwner(possessionHost) != pawn)) { Close(); return; }
             EnsureFilters();
             compactLayout = inRect.width < 1040f;
             try
@@ -42,7 +54,7 @@ namespace TorannMagic
                 try
                 {
                     float y = 0f;
-                    if (magic != null && magic.IsMagicUser) y = DrawMagicSection(center, y);
+                    if (HasMagicPage) y = DrawMagicSection(center, y);
                     if (might != null && might.IsMightUser) y = DrawMightSection(center, y);
                     DrawSleepingSection(center, y);
                 }
@@ -68,7 +80,7 @@ namespace TorannMagic
             Text.Font = GameFont.Tiny;
             float descriptionHeight = Text.CalcHeight(description, width) + 16f;
             float modeHeight = Text.CalcHeight(mode, width) + 16f;
-            int owners = (magic != null && magic.IsMagicUser ? 1 : 0) + (might != null && might.IsMightUser ? 1 : 0);
+            int owners = (HasMagicPage ? 1 : 0) + (might != null && might.IsMightUser ? 1 : 0);
             // Community idea #46: the pawn's full-height portrait sits at the very
             // top of the class column, between the window title and the name card.
             float portraitHeight = Mathf.Clamp(width * 1.35f, 130f, 280f);
@@ -89,7 +101,7 @@ namespace TorannMagic
                 Text.Font = GameFont.Small;
                 Label(new Rect(0f, y, width, titleHeight), title, TextAnchor.UpperLeft, Utils.TMIsekaiUI.LabelGold);
                 y += titleHeight;
-                if (magic != null && magic.IsMagicUser) y = DrawClassProgress(view, y, true);
+                if (HasMagicPage) y = DrawClassProgress(view, y, true);
                 if (might != null && might.IsMightUser) y = DrawClassProgress(view, y, false);
                 Text.Font = GameFont.Tiny;
                 Label(new Rect(0f, y, width, descriptionHeight), description, TextAnchor.UpperLeft, TextGray);
@@ -123,7 +135,7 @@ namespace TorannMagic
             {
                 if (Widgets.ButtonText(new Rect(10f, y + 110f, 45f, 22f), "+1"))
                 { if (mage) magic.LevelUp(true); else might.LevelUp(true); }
-                if (!ClassProgression.ClassIdentity.TryGetState(pawn, out _)
+                if (!ClassProgression.SpiritProgression.HasGrimoire(pawn) && !ClassProgression.ClassIdentity.TryGetState(pawn, out _)
                     && Widgets.ButtonText(new Rect(60f, y + 110f, view.width - 70f, 22f), "Reset Class"))
                 { if (mage) magic.ResetSkills(); else might.ResetSkills(); }
             }

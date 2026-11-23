@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherClearSkies.label>Чистое небо</TM_WeatherClearSkies.label>
+  <TM_WeatherClearSkies.description>Рассеивает местный дождь, туман, снег или грозу, в том числе сухую. Принудительная погода сохраняется.</TM_WeatherClearSkies.description>
+  <TM_WeatherFertileRain.label>Плодородный дождь</TM_WeatherFertileRain.label>
+  <TM_WeatherFertileRain.description>Вызывает дождь на восемь часов. Рост растений под открытым небом ускоряется на 20%. Нужна подходящая температура на улице.</TM_WeatherFertileRain.description>
+  <TM_WeatherWarmFront.label>Тёплый фронт</TM_WeatherWarmFront.label>
+  <TM_WeatherWarmFront.description>Повышает температуру на улице на 8 °C на восемь часов. Заменяет действующий магический фронт.</TM_WeatherWarmFront.description>
+  <TM_WeatherCoolFront.label>Прохладный фронт</TM_WeatherCoolFront.label>
+  <TM_WeatherCoolFront.description>Понижает температуру на улице на 8 °C на восемь часов. Заменяет действующий магический фронт.</TM_WeatherCoolFront.description>
+  <TM_WeatherDisperseFallout.label>Рассеивание осадков</TM_WeatherDisperseFallout.label>
+  <TM_WeatherDisperseFallout.description>Вдвое сокращает остаток местных токсичных осадков, до минимума в шесть часов. Глобальные и принудительные условия сохраняются.</TM_WeatherDisperseFallout.description>
+  <TM_WeatherAurora.label>Полярное сияние</TM_WeatherAurora.label>
+  <TM_WeatherAurora.description>Ночью вызывает полярное сияние на срок до восьми часов. Те, кто его увидят, получают обычный бонус к настроению.</TM_WeatherAurora.description>
+</LanguageData>

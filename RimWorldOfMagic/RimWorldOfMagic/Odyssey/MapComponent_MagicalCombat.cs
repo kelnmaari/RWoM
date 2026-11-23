@@ -258,21 +258,35 @@ namespace TorannMagic.Odyssey
 
         // Adapter API: origin and hit must be coordinates on this map, including remote-map entry points.
         public bool TryInterceptIncoming(Thing launcher, Vector3 origin, Vector3 hit, float damage, object receiptKey = null)
+            => TryInterceptIncomingSegment(launcher, origin, origin, hit, damage, receiptKey, out _, out _);
+
+        public bool HasShieldReceipts => groups.Count != 0;
+
+        public bool TryInterceptIncomingSegment(Thing launcher, Vector3 origin, Vector3 from, Vector3 to,
+            float damage, object receiptKey, out Vector3 crossing, out Thing interceptor)
         {
+            crossing = from;
+            interceptor = null;
             if (Receipt(receiptKey))
                 return true;
-            if (groups.Count == 0 || !Valid())
+            if (launcher == null || groups.Count == 0 || !Valid())
                 return false;
-            var hits = new List<Tuple<Group, float>>();
+            List<(Group group, float fraction)> hits = null;
             foreach (var g in groups)
-                if (Ready(g) && launcher != null && launcher.HostileTo(g.Main.parent.Faction) && Entry(g, origin, origin, hit, out var t))
-                    hits.Add(Tuple.Create(g, t));
-            foreach (var item in hits.OrderBy(x => x.Item2).ThenBy(x => x.Item1.Main.parent.thingIDNumber))
-                if (TryAbsorb(item.Item1.Main, damage, origin + (hit - origin) * item.Item2))
+                if (Ready(g) && launcher.HostileTo(g.Main.parent.Faction) && Entry(g, origin, from, to, out var t))
+                    (hits ??= new List<(Group, float)>()).Add((g, t));
+            if (hits == null) return false;
+            foreach (var (group, fraction) in hits.OrderBy(x => x.fraction).ThenBy(x => x.group.Main.parent.thingIDNumber))
+            {
+                var hit = from + (to - from) * fraction;
+                if (TryAbsorb(group.Main, damage, hit))
                 {
+                    crossing = hit;
+                    interceptor = group.Main.parent;
                     Remember(receiptKey);
                     return true;
                 }
+            }
 
             return false;
         }

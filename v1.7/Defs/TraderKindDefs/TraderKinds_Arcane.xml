@@ -1,15 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
- 	<TraderKindDef>
-		<defName>Caravan_Arcane_Basic</defName>
-		<label>arcane items collector</label>
-		<commonality>0.8</commonality>
+	<TraderKindDef Name="TM_ArcaneCaravanStock" Abstract="True">
 		<stockGenerators>
-			<li Class="StockGenerator_SingleDef">
-				<thingDef>Silver</thingDef>
-				<countRange>5000~8000</countRange>
-			</li>
 			<li Class="StockGenerator_SingleDef">
 				<thingDef>Plasteel</thingDef>
 				<countRange>50~150</countRange>
@@ -110,14 +103,21 @@
 			<li Class="StockGenerator_BuyExpensiveSimple" />
 		</stockGenerators>
 	</TraderKindDef>
+
+	<TraderKindDef ParentName="TM_ArcaneCaravanStock">
+		<defName>Caravan_Arcane_Basic</defName>
+		<label>arcane items collector</label>
+		<commonality>0.8</commonality>
+		<stockGenerators>
+			<li Class="StockGenerator_SingleDef">
+				<thingDef>Silver</thingDef>
+				<countRange>5000~8000</countRange>
+			</li>
+		</stockGenerators>
+	</TraderKindDef>
 	
-	<TraderKindDef>
-    <defName>Base_Arcane_Standard</defName>
+	<TraderKindDef Name="TM_ArcaneSettlementStock" Abstract="True">
     <stockGenerators>
-      <li Class="StockGenerator_SingleDef">
-        <thingDef>Silver</thingDef>
-        <countRange>6400~12800</countRange>
-      </li>
       <li Class="StockGenerator_SingleDef">
         <thingDef>ComponentIndustrial</thingDef>
         <countRange>20~70</countRange>
@@ -323,6 +323,16 @@
 		<li Class="StockGenerator_BuyTradeTag"><tag>Art</tag></li>
 		<li Class="StockGenerator_BuyTradeTag"><tag>ImplantEmpireCommon</tag></li>
 		<li Class="StockGenerator_BuyExpensiveSimple" />
+    </stockGenerators>
+  </TraderKindDef>
+
+  <TraderKindDef ParentName="TM_ArcaneSettlementStock">
+    <defName>Base_Arcane_Standard</defName>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>6400~12800</countRange>
+      </li>
     </stockGenerators>
   </TraderKindDef>
 

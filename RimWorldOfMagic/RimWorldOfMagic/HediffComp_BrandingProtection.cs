@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -16,7 +16,7 @@ namespace TorannMagic
 
         public void TakeHit()
         {
-            this.parent.Severity = Mathf.Clamp(this.parent.Severity - Rand.Range(.2f, .6f), .015f, 1f);
+            this.parent.Severity = Mathf.Clamp(this.parent.Severity - Rand.Range(.2f, .6f) / ClassProgression.FiniteSkillEffects.Factor(BranderPawn, "TM_ProtectionBrand", 0, .03f), .015f, 1f);
         }
     }
 }

@@ -25,11 +25,11 @@ namespace TorannMagic.ClassProgression
         {
             if (!Target(actor,enemy)) return false;
             var warmup=enemy.stances?.curStance as Stance_Warmup;
-            var info=new DamageInfo(TMDamageDefOf.DamageDefOf.TM_ChiBurn,10+6*MonkMartialPath.Rank(MonkMartialPath.Owner(actor)),instigator:actor);
+            var info=new DamageInfo(TMDamageDefOf.DamageDefOf.TM_ChiBurn,(10+6*MonkMartialPath.Rank(MonkMartialPath.Owner(actor))) * FiniteSkillEffects.Factor(MonkMartialPath.Owner(actor), MonkMartialPath.SealName, 0, .03f),instigator:actor);
             var result=enemy.TakeDamage(info);
             if(result.totalDamageDealt>0 && !enemy.Dead && enemy.Spawned && enemy.stances?.stunner!=null)
             {
-                enemy.stances.stunner.StunFor(60,actor);
+                enemy.stances.stunner.StunFor(InfiniteCombat.Disruption(enemy, 60),actor);
                 if (warmup != null)
                 {
                     if (enemy.stances.curStance == warmup) enemy.stances.CancelBusyStanceSoft();
@@ -112,7 +112,7 @@ namespace TorannMagic.ClassProgression
             AddFinishAction(_=>Finish());
             this.FailOn(()=>!Valid() || (!paid && !Ready(pawn)));
             yield return Toils_General.Do(()=>{begun=true;mapId=pawn.Map.uniqueID;});
-            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300*AbilityTiming.WarmupMultiplier))).WithProgressBarToilDelay(TargetIndex.A);
+            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300 * AbilityTiming.WarmupMultiplier * FiniteSkillEffects.Factor(SkillOwner, MonkMartialPath.MeridianName, 1, -.05f)))).CareerPreparation(this, SkillOwner, MonkMartialPath.MeridianName).WithProgressBarToilDelay(TargetIndex.A);
             for(int i=0;i<3;i++)
             {
                 int expected=i;
@@ -136,7 +136,7 @@ namespace TorannMagic.ClassProgression
                 var result=enemy.TakeDamage(new DamageInfo(TMDamageDefOf.DamageDefOf.TM_ChiBurn,12f,instigator:pawn));
                 if(expected!=0 || enemy.Dead || result.totalDamageDealt<=0) continue;
                 enemy.stances?.CancelBusyStanceSoft();
-                enemy.stances?.stunner?.StunFor(120,pawn);
+                enemy.stances?.stunner?.StunFor(InfiniteCombat.Disruption(enemy, 120),pawn);
                 // A hybrid loses only its first available resource.
                 Need energy=enemy.needs?.TryGetNeed<Need_Mana>() ?? (Need)enemy.needs?.TryGetNeed<Need_Stamina>();
                 if (energy?.MaxLevel>0f) energy.CurLevel=Mathf.Max(0,energy.CurLevel-.15f*energy.MaxLevel);
@@ -155,6 +155,7 @@ namespace TorannMagic.ClassProgression
             if(d==null || chi==null) return;
             paid=true;
             chi.Severity=Mathf.Max(chi.def.minSeverity,chi.Severity-fraction*MonkMartialPath.Capacity(chi));
+            if (fraction >= .60f) cooldown = Mathf.RoundToInt(cooldown * FiniteSkillEffects.Factor(SkillOwner, MonkMartialPath.MeridianName, 0, -.05f));
             int duration=AbilityTiming.Cooldown(cooldown);
             d.MeridianReadyAt=Find.TickManager.TicksGame+duration;
             var ability=SkillOwner.GetCompAbilityUserMight()?.AbilityData.Powers.OfType<MonkMeridianAbility>().FirstOrDefault();

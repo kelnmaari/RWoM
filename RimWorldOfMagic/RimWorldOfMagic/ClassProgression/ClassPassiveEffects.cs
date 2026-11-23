@@ -9,6 +9,19 @@ namespace TorannMagic.ClassProgression
 {
     public static class ClassPassiveEffects
     {
+        internal static IEnumerable<TraitDef> EnchantmentSources(Pawn pawn)
+        {
+            foreach (var trait in pawn.story.traits.allTraits)
+                if (!trait.Suppressed) yield return trait.def;
+            if (SpiritRebirthTraitEffects.HostEnchantment(pawn) is TraitDef possessed) yield return possessed;
+            if (SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn)) yield break;
+            foreach (var source in DisciplineTraitEffects.AdditionalSources(pawn)) yield return source;
+            var empath = Empath(pawn);
+            if (empath != null) yield return empath;
+            var golemancer = Golemancer(pawn);
+            if (golemancer != null) yield return golemancer;
+        }
+
         private static TraitDef Priest(Pawn pawn)
         {
             if (!ClassIdentity.TryGetState(pawn, out var state)
@@ -24,8 +37,8 @@ namespace TorannMagic.ClassProgression
         }
 
         public static float StatOffset(Pawn pawn, StatDef stat)
-            => SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn) ? 0f
-                : RangerFoundation.Offset(pawn,stat) + BladeFoundation.Offset(pawn,stat) + SniperFoundation.Offset(pawn,stat) + Offset(Demon(pawn), stat) + Offset(Priest(pawn), stat) + Offset(Necromancer(pawn), stat) + Offset(Lich(pawn), stat) + Offset(Fire(pawn), stat) + Offset(Ice(pawn), stat) + Offset(Lightning(pawn), stat) + Offset(Arcanist(pawn), stat) + Offset(Paladin(pawn), stat) + Offset(Summoner(pawn), stat) + Offset(Druid(pawn), stat) + Offset(Technomancer(pawn), stat) + Offset(Geomancer(pawn), stat) + Offset(BloodMage(pawn), stat) + Offset(Enchanter(pawn), stat) + Offset(Chronomancer(pawn), stat) + Offset(Brightmage(pawn), stat) + Offset(Chaos(pawn), stat) + Offset(Golemancer(pawn), stat) + Offset(Empath(pawn), stat) + Offset(Shaman(pawn), stat) + (Bard(pawn)?.DataAtDegree(BardDegree(pawn))?.statOffsets?.Where(x => x.stat == stat).Sum(x => x.value) ?? 0f);
+            => SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn) ? SpiritRebirthTraitEffects.FreeSpiritOffset(pawn, stat)
+                : DisciplineTraitEffects.AdditionalSources(pawn).Sum(trait => Offset(trait, stat)) + RangerFoundation.Offset(pawn,stat) + BladeFoundation.Offset(pawn,stat) + SniperFoundation.Offset(pawn,stat) + Offset(Demon(pawn), stat) + Offset(Priest(pawn), stat) + Offset(Necromancer(pawn), stat) + Offset(Lich(pawn), stat) + Offset(Fire(pawn), stat) + Offset(Ice(pawn), stat) + Offset(Lightning(pawn), stat) + Offset(Arcanist(pawn), stat) + Offset(Paladin(pawn), stat) + Offset(Summoner(pawn), stat) + Offset(Druid(pawn), stat) + Offset(Technomancer(pawn), stat) + Offset(Geomancer(pawn), stat) + Offset(BloodMage(pawn), stat) + Offset(Enchanter(pawn), stat) + Offset(Chronomancer(pawn), stat) + Offset(Brightmage(pawn), stat) + Offset(Chaos(pawn), stat) + Offset(Golemancer(pawn), stat) + Offset(Empath(pawn), stat) + Offset(Shaman(pawn), stat) + (Bard(pawn)?.DataAtDegree(BardDegree(pawn))?.statOffsets?.Where(x => x.stat == stat).Sum(x => x.value) ?? 0f);
 
         private static TraitDef Fire(Pawn pawn)
         {
@@ -234,7 +247,8 @@ namespace TorannMagic.ClassProgression
         }
 
         public static int BardDegree(Pawn pawn)
-            => System.Math.Max(0, System.Math.Min(3, pawn?.GetCompAbilityUserMagic()?.MagicData?.MagicPowerSkill_BardTraining?.FirstOrDefault(x => x.label == "TM_BardTraining_pwr")?.level ?? 0));
+            => DisciplineTraitEffects.TrainingDegree(pawn,TorannMagicDefOf.TM_Bard,
+                pawn?.GetCompAbilityUserMagic()?.ExistingMagicData?.MagicPowerSkill_BardTraining?.FirstOrDefault(x => x.label == "TM_BardTraining_pwr")?.level ?? 0);
 
         private static float Offset(TraitDef trait, StatDef stat)
             => trait?.DataAtDegree(0)?.statOffsets?.Where(s => s.stat == stat).Sum(s => s.value) ?? 0f;
@@ -253,7 +267,7 @@ namespace TorannMagic.ClassProgression
 
         public static WorkTags DisabledWork(Pawn pawn)
             => SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn) ? WorkTags.None
-                : (Priest(pawn)?.disabledWorkTags ?? WorkTags.None) | (Lich(pawn)?.disabledWorkTags ?? WorkTags.None) | (Bard(pawn)?.disabledWorkTags ?? WorkTags.None);
+                : DisciplineTraitEffects.AdditionalSources(pawn).Aggregate(WorkTags.None, (tags, trait) => tags | trait.disabledWorkTags) | (Priest(pawn)?.disabledWorkTags ?? WorkTags.None) | (Lich(pawn)?.disabledWorkTags ?? WorkTags.None) | (Bard(pawn)?.disabledWorkTags ?? WorkTags.None);
 
         public static TraitDef Lich(Pawn pawn)
         {

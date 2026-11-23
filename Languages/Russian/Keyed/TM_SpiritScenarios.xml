@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+<TM_SpiritStartTitle>Новая жизнь духов</TM_SpiritStartTitle>
+<TM_SpiritStartRequirement>Этот сценарий начинается с бесплотных духов и требует beta-прогрессию классов RWoM. Включите её в настройках мода перед запуском. Сценарий не переключает настройку автоматически. Выбранные пешки сохраняют личности и назначенные вами классы; полная прокачка не выдаётся.</TM_SpiritStartRequirement>
+<TM_SpiritStartReady>Beta-прогрессия включена. Можно продолжить.</TM_SpiritStartReady>
+<TM_SpiritStartDisabled>Для этого сценария включите beta-прогрессию в настройках RWoM.</TM_SpiritStartDisabled>
+<TM_LoneSpiritStart>У вас нет тела и подготовленного носителя. Используйте способности духа, берегите энергию и найдите тело среди живых или мёртвых.</TM_LoneSpiritStart>
+<TM_GraveyardSpiritsStart>Три души пробудились. Рядом находятся три вскрытые могилы и доступные тела. Выберите носителей с помощью вселения. Мёртвое тело оживает на время присутствия духа и снова умирает после его выхода.</TM_GraveyardSpiritsStart>
+</LanguageData>

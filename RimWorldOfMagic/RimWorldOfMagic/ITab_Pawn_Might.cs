@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using UnityEngine;
 using Verse;
 using System.Linq;
@@ -37,7 +37,7 @@ namespace TorannMagic
                 // Faceless registers Might; ordinary hybrids use Magic. Both open the same window.
                 CompAbilityUserMagic cm = pawn.GetCompAbilityUserMagic();
                 bool faceless = pawn.story?.traits?.HasTrait(TorannMagicDefOf.Faceless) == true;
-                return faceless || cm == null || !cm.IsMagicUser;
+                return faceless || (cm == null || !cm.IsMagicUser) && !ClassProgression.SpiritProgression.HasGrimoire(pawn);
             }
         }
 

@@ -4,7 +4,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomePriest</defName>
     <label>master tome: priest</label>
-    <description>A rare tome for a priest who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a priest who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -49,7 +49,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeNecromancer</defName>
     <label>master tome: necromancer</label>
-    <description>A rare tome for a necromancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a necromancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -94,7 +94,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeFire</defName>
     <label>master tome: fire mage</label>
-    <description>A rare tome for a fire mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a fire mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -139,7 +139,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeIce</defName>
     <label>master tome: ice mage</label>
-    <description>A rare tome for an ice mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for an ice mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -184,7 +184,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeLightning</defName>
     <label>master tome: lightning mage</label>
-    <description>A rare tome for a lightning mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a lightning mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -229,7 +229,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeArcanist</defName>
     <label>master tome: arcanist</label>
-    <description>A rare tome for an arcanist who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for an arcanist who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -274,7 +274,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomePaladin</defName>
     <label>master tome: paladin</label>
-    <description>A rare tome for a paladin who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a paladin who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -319,7 +319,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeSummoner</defName>
     <label>master tome: summoner</label>
-    <description>A rare tome for a summoner who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a summoner who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -364,7 +364,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeDruid</defName>
     <label>master tome: druid</label>
-    <description>A rare tome for a druid who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a druid who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -409,7 +409,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeGeomancer</defName>
     <label>master tome: geomancer</label>
-    <description>A rare tome for a geomancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a geomancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -454,7 +454,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeBard</defName>
     <label>master tome: bard</label>
-    <description>A rare tome for a bard who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a bard who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -499,7 +499,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeWarlock</defName>
     <label>master tome: warlock</label>
-    <description>A rare tome for a warlock who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a warlock who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -544,7 +544,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeSuccubus</defName>
     <label>master tome: succubus</label>
-    <description>A rare tome for a succubus who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a succubus who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -589,7 +589,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeTechnomancer</defName>
     <label>master tome: technomancer</label>
-    <description>A rare tome for a technomancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a technomancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -634,7 +634,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeBloodMage</defName>
     <label>master tome: bloodmage</label>
-    <description>A rare tome for a bloodmage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a bloodmage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -679,7 +679,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeEnchanter</defName>
     <label>master tome: enchanter</label>
-    <description>A rare tome for a enchanter who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a enchanter who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -724,7 +724,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeChronomancer</defName>
     <label>master tome: chronomancer</label>
-    <description>A rare tome for a chronomancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a chronomancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -769,7 +769,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeBrightmage</defName>
     <label>master tome: brightmage</label>
-    <description>A rare tome for a brightmage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a brightmage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -814,7 +814,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeShaman</defName>
     <label>master tome: shaman</label>
-    <description>A rare tome for a shaman who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a shaman who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -859,7 +859,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeGolemancer</defName>
     <label>master tome: golemancer</label>
-    <description>A rare tome for a golemancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a golemancer who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>
@@ -904,7 +904,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_MasterTomeChaos</defName>
     <label>master tome: chaos mage</label>
-    <description>A rare tome for a chaos mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards; it cannot be crafted.</description>
+    <description>A rare tome for a chaos mage who has met the requirements for mastery. Reading it completes the corresponding initiation and consumes the tome. Available from traders and quest rewards. An Ascended mage of the same discipline can inscribe a copy.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>

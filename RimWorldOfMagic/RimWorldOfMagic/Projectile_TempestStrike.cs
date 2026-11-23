@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Verse;
 using AbilityUser;
 using UnityEngine;
@@ -31,7 +31,7 @@ namespace TorannMagic
 
                     if (victim != null && comp != null)
                     {
-                        TM_Action.DamageEntities(victim, null, GetWeaponDmg(pawn), this.def.projectile.damageDef, pawn);
+                        TM_Action.DamageEntities(victim, null, GetWeaponDmg(pawn) * ClassProgression.FiniteSkillEffects.Factor(pawn, "TM_TempestStrike", 0, .03f), this.def.projectile.damageDef, pawn);
                         TM_MoteMaker.ThrowBloodSquirt(victim.DrawPos, victim.Map, .8f);
                     }
                 }

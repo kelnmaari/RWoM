@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EditorTitle>Редактор гримуара</TM_EditorTitle>
+  <TM_EditorOpen>Открыть редактор гримуара</TM_EditorOpen>
+  <TM_EditorOpenTip>Изменить класс и прогрессию RWoM выбранной пешки. Редактор остаётся привязан к пешке, указанной в заголовке.</TM_EditorOpenTip>
+  <TM_EditorDev>DEV: редактор гримуара</TM_EditorDev>
+  <TM_EditorNoClass>Без класса</TM_EditorNoClass>
+  <TM_EditorClassTab>Класс и прогрессия</TM_EditorClassTab>
+  <TM_EditorProgressTab>Уровни и очки</TM_EditorProgressTab>
+  <TM_EditorSkillsTab>Заклинания и приёмы</TM_EditorSkillsTab>
+  <TM_EditorMagicLevel>Уровень магии</TM_EditorMagicLevel>
+  <TM_EditorMightLevel>Уровень силы</TM_EditorMightLevel>
+  <TM_EditorLearnedCount>Изучено навыков: {0}</TM_EditorLearnedCount>
+  <TM_EditorCountTip>Количество изученных заклинаний и приёмов, включая пассивные навыки. Старшие уровни и повторные записи одного навыка не считаются отдельными навыками.</TM_EditorCountTip>
+  <TM_EditorClassTip>Текущий класс RWoM, базовая ветка и ранг прогрессии. Маг, Воин и Воин-Маг задают базовую ветку, но не выдают специализацию или уровни.</TM_EditorClassTip>
+  <TM_EditorBeta>Бета-прогрессия классов</TM_EditorBeta>
+  <TM_EditorModeTip>Система прогрессии для следующего назначения класса. Бета-прогрессия должна быть включена в настройках RWoM. Само переключение флажка не меняет пешку.</TM_EditorModeTip>
+  <TM_EditorSearchClassTip>Поиск класса по названию или внутреннему имени. Выберите строку, затем примените смену класса.</TM_EditorSearchClassTip>
+  <TM_EditorSearchSkillTip>Поиск заклинаний и приёмов по названию. Наведите курсор на карточку, чтобы прочесть описание способности.</TM_EditorSearchSkillTip>
+  <TM_EditorClassResetHint>Смена класса сбрасывает вложения в навыки. Перед применением ознакомьтесь с правилами сброса.</TM_EditorClassResetHint>
+  <TM_EditorClassResetTip>В классической системе смена класса сбрасывает опыт, уровни и улучшения. В бета-прогрессии опыт и уровни сохраняются только в общих ветках магии/силы; улучшения сбрасываются, свободные очки пересчитываются. Новая ветка начинается с нуля. Отдельно изученные свитками заклинания сохраняются. Превращения Духа и классы от генов требуют собственных поддерживаемых действий. Смена класса отменяет неприменённые черновики во всех разделах редактора.</TM_EditorClassResetTip>
+  <TM_EditorApplyClass>Применить смену класса</TM_EditorApplyClass>
+  <TM_EditorXP>Всего опыта</TM_EditorXP>
+  <TM_EditorPoints>Свободные очки</TM_EditorPoints>
+  <TM_EditorLevelTip>Уровень в пределах ограничения этого класса. При необходимости общий опыт приводится к диапазону выбранного уровня. Свободные очки редактируются отдельно.</TM_EditorLevelTip>
+  <TM_EditorXPTip>Общий накопленный опыт. При применении ограничивается диапазоном выбранного уровня, чтобы игра не изменила уровень на следующем такте. Обучающие предметы и ресурсы не расходуются.</TM_EditorXPTip>
+  <TM_EditorPointsTip>Свободные очки улучшений. Изменение этого поля не покупает и не удаляет улучшения навыков.</TM_EditorPointsTip>
+  <TM_EditorApply>Применить изменения</TM_EditorApply>
+  <TM_EditorDiscard>Отменить и перечитать</TM_EditorDiscard>
+  <TM_EditorApplied>Изменения применены.</TM_EditorApplied>
+  <TM_EditorDraftHint>Правки остаются в черновике до применения. Закрытие отменяет неприменённые изменения.</TM_EditorDraftHint>
+  <TM_EditorDiscardSwitch>Открыт редактор другой пешки. Отменить её неприменённые изменения и открыть выбранную пешку?</TM_EditorDiscardSwitch>
+  <TM_EditorUnavailable>Сейчас эту пешку нельзя редактировать. Сначала завершите активное превращение или вселение.</TM_EditorUnavailable>
+  <TM_EditorStale>Прогрессия пешки изменилась, пока был открыт черновик. Перечитайте текущие значения перед применением.</TM_EditorStale>
+  <TM_EditorRange>Значение выходит за допустимые пределы. Уровни и очки не могут быть отрицательными.</TM_EditorRange>
+  <TM_EditorMissingBranch>Сначала назначьте соответствующий магический или воинский класс.</TM_EditorMissingBranch>
+  <TM_EditorBetaDisabled>Перед назначением бета-класса включите бета-прогрессию в настройках RWoM.</TM_EditorBetaDisabled>
+  <TM_EditorUnsupportedClass>Этот класс или превращение пока не поддерживает назначение через редактор.</TM_EditorUnsupportedClass>
+  <TM_EditorSkillLearned>Изучено</TM_EditorSkillLearned>
+  <TM_EditorSkillLearnedTip>Изучить или забыть навык при применении изменений. Забывание сбрасывает уровень навыка и его улучшения.</TM_EditorSkillLearnedTip>
+  <TM_EditorAdvanced>Расширенное редактирование</TM_EditorAdvanced>
+  <TM_EditorAdvancedTip>Обойти требования ступени класса для изучения. Соответствующая магическая или воинская ветка всё равно нужна. Режим разработчика не включается.</TM_EditorAdvancedTip>
+  <TM_EditorSkillTier>Уровень навыка</TM_EditorSkillTier>
+  <TM_EditorSkillTierTip>Вариант способности в семействе навыка. Ноль — первый уровень. Текущая перезарядка сохраняется.</TM_EditorSkillTierTip>
+  <TM_EditorSkillPower>Сила</TM_EditorSkillPower>
+  <TM_EditorSkillEfficiency>Эффективность</TM_EditorSkillEfficiency>
+  <TM_EditorSkillVersatility>Универсальность</TM_EditorSkillVersatility>
+  <TM_EditorSkillRankTip>Ранг улучшения в поддерживаемом навыком диапазоне. Максимум ноль означает отсутствие этого улучшения. Редактор не тратит и не возвращает очки навыков.</TM_EditorSkillRankTip>
+  <TM_EditorSkillAutocast>Предпочтение автоприменения</TM_EditorSkillAutocast>
+  <TM_EditorSkillAutocastTip>Сохранить настройку автоприменения. Она действует только у способностей, которые поддерживают автоприменение.</TM_EditorSkillAutocastTip>
+  <TM_EditorSkillApplyTip>Применить изменения этого навыка к пешке, гримуару и кнопкам способностей.</TM_EditorSkillApplyTip>
+  <TM_EditorSkillBack>К списку навыков</TM_EditorSkillBack>
+  <TM_EditorSkillBackTip>Вернуться к списку и отменить неприменённые изменения этого навыка.</TM_EditorSkillBackTip>
+  <TM_EditorSkillLocked>Навык закрыт текущей ступенью прогрессии класса.</TM_EditorSkillLocked>
+  <TM_EditorGlobalTab>Общие улучшения</TM_EditorGlobalTab>
+  <TM_EditorGlobalApplyTip>Применить все изменения общих улучшений. Очки навыков не тратятся и не возвращаются. Текущие мана и выносливость не пополняются.</TM_EditorGlobalApplyTip>
+  <TM_EditorGlobalDiscardTip>Отменить неприменённые изменения общих улучшений и загрузить текущие значения пешки.</TM_EditorGlobalDiscardTip>
+  <TM_EditorResourceTab>Ресурсы</TM_EditorResourceTab>
+  <TM_EditorMana>Мана</TM_EditorMana>
+  <TM_EditorStamina>Выносливость</TM_EditorStamina>
+  <TM_EditorFill>Макс.</TM_EditorFill>
+  <TM_EditorResourceTip>Текущий запас в единицах гримуара (100 — один базовый запас). «Макс.» подставляет обычный текущий максимум в черновик; для изменения пешки нажмите «Применить». Избыточный запас маны сохраняется, если поле не менять. Максимум и восстановление не изменяются.</TM_EditorResourceTip>
+  <TM_EditorResourceDiscardTip>Отменить изменения ресурсов и заново прочитать текущие запасы пешки.</TM_EditorResourceDiscardTip>
+  <TM_EditorMissingResources>У пешки пока нет потребности в мане или выносливости. Сначала назначьте класс и дождитесь создания его ресурсов RWoM.</TM_EditorMissingResources>
+  <TM_EditorResetCooldowns>Сбросить перезарядки RWoM при применении</TM_EditorResetCooldowns>
+  <TM_EditorResetCooldownsTip>Очистить текущие и сохранённые перезарядки магических и воинских способностей RWoM. Изученные навыки и улучшения сохраняются. Действует только после нажатия «Применить».</TM_EditorResetCooldownsTip>
+  <TM_EditorStageSeparateAction>Для этой ступени требуется отдельное действие повышения или превращения.</TM_EditorStageSeparateAction>
+  <TM_EditorTrialRequired>Сначала завершите испытание ступени или явно обойдите его в расширенном режиме редактора.</TM_EditorTrialRequired>
+  <TM_EditorStages>Ступени класса</TM_EditorStages>
+  <TM_EditorStagesTip>Бета-дисциплины, их текущие ступени и отмеченные испытания.</TM_EditorStagesTip>
+  <TM_EditorNoDiscipline>Бета-дисциплина ещё не выбрана. Сначала назначьте класс.</TM_EditorNoDiscipline>
+  <TM_EditorAdvanceStage>Повысить на одну ступень</TM_EditorAdvanceStage>
+  <TM_EditorStageAdvanceTip>Повысить магическую дисциплину до адепта или мастера и выдать навыки ступени без расхода книги, опыта и очков. Обычный режим требует завершённого испытания; расширенный также отмечает его пройденным. Действие применяется сразу после подтверждения.</TM_EditorStageAdvanceTip>
+  <TM_EditorStageFoundation>Основа</TM_EditorStageFoundation>
+  <TM_EditorStageAdept>Адепт</TM_EditorStageAdept>
+  <TM_EditorStageMaster>Мастер</TM_EditorStageMaster>
+  <TM_EditorStageAscended>Вознесение</TM_EditorStageAscended>
+  <TM_EditorAscend>Выдать вознесение</TM_EditorAscend>
+  <TM_EditorAscendTip>Выдать ступень вознесения и высшую способность этой дисциплины без расхода ритуального подношения. Расширенный режим также отмечает испытание вознесения. Вознестись может только одна подходящая магическая дисциплина. Способность выдаётся, но не применяется: пешка не превращается в лича. Действие применяется после подтверждения.</TM_EditorAscendTip>
+  <TM_EditorMartialChoose>Выбрать повышение</TM_EditorMartialChoose>
+  <TM_EditorMartialTip>Выбрать следующую воинскую ступень и её специализацию через штатную логику класса. Расширенный режим может завершить испытание. Для вознесения всё равно нужен 30-й воинский уровень; при необходимости измените его отдельно. Опыт и очки навыков сохраняются. Действие применяется после подтверждения.</TM_EditorMartialTip>
+  <TM_EditorMartialLevelRequired>Для повышения нужен 30-й воинский уровень. При необходимости измените его в разделе уровней и очков.</TM_EditorMartialLevelRequired>
+  <TM_EditorMartialChoiceRefused>Класс отклонил выбор: нужная способность отсутствует либо выбор несовместим с сохранённой прогрессией. Редактор не завершил испытание.</TM_EditorMartialChoiceRefused>
+  <TM_EditorLastCircle>Последний круг</TM_EditorLastCircle>
+  <TM_EditorCoverAlly>Прикрытие союзника</TM_EditorCoverAlly>
+  <TM_EditorSchoolTip>Выберите оружейную школу суперсолдата. Её специализация изучается без изменения уровня, опыта и ступени прогрессии. Школа выбирается один раз для этой дисциплины.</TM_EditorSchoolTip>
+  <TM_EditorSkillUnlearned>Не изучено</TM_EditorSkillUnlearned>
+  <TM_EditorRecallForgetTip>Забывание этого заклинания также отменяет текущую временную метку и удаляет сохранённые для возврата координаты, здоровье и потребности. Текущее здоровье и потребности пешки не меняются.</TM_EditorRecallForgetTip>
+  <TM_EditorSkillFailed>Не удалось обновить способность. Редактор восстановил прежние данные навыков и кнопки способностей; черновик остаётся открытым.</TM_EditorSkillFailed>
+  <TM_EditorStageFailed>Не удалось выдать способности новой ступени. Прежняя ступень, испытания и данные навыков восстановлены. Можно повторить попытку.</TM_EditorStageFailed>
+  <TM_EditorProgressApplyTip>Применить уровни, опыт и свободные очки этого раздела. Черновики на остальных вкладках сохраняются.</TM_EditorProgressApplyTip>
+  <TM_EditorProgressDiscardTip>Отменить неприменённые изменения уровней, опыта и очков этого раздела и загрузить текущие значения пешки. Черновики на остальных вкладках сохраняются.</TM_EditorProgressDiscardTip>
+  <TM_EditorCloseTip>Закрыть редактор и отменить все неприменённые изменения. Уже применённые изменения у пешки сохранятся.</TM_EditorCloseTip>
+  <TM_EditorLineage>Наследие</TM_EditorLineage>
+  <TM_EditorLineageMagic>Поколение магии</TM_EditorLineageMagic>
+  <TM_EditorLineageMight>Поколение силы</TM_EditorLineageMight>
+  <TM_EditorLineageBack>К уровням</TM_EditorLineageBack>
+  <TM_EditorLineageHint>Задайте поколение отдельно для каждой ветки. Чтобы сбросить наследие, введите 0 и нажмите «Применить».</TM_EditorLineageHint>
+  <TM_EditorLineageClear>Сбросить</TM_EditorLineageClear>
+  <TM_EditorLineageInvalid>Введите целое неотрицательное число.</TM_EditorLineageInvalid>
+  <TM_EditorLineageNone>Унаследованного поколения нет.</TM_EditorLineageNone>
+  <TM_EditorLineageActivePreview>Поколение {0}. Урон способностей +{1}. Восстановление ресурса +{2}.</TM_EditorLineageActivePreview>
+  <TM_EditorLineageDormantPreview>Поколение {0} (спящее). После активации урон способностей +{1}, восстановление ресурса +{2}.</TM_EditorLineageDormantPreview>
+</LanguageData>

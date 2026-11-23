@@ -17,6 +17,8 @@ namespace TorannMagic
             if (caster?.Spawned != true || caster.Dead || comp == null) return false;
             int effVal = TM_Calc.GetSkillEfficiencyLevel(source, TorannMagicDefOf.TM_TechnoWeapon, false);
             HealthUtility.AdjustSeverity(caster, HediffDef.Named("TM_NanoStimulantHD"), (effVal + .01f)*comp.arcaneDmg);
+            var stimulant = caster.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_NanoStimulantHD"))?.TryGetComp<HediffComp_NanoStimulant>();
+            if (stimulant != null) stimulant.durationRank = ClassProgression.FiniteSkillTrees.Rank(source, "TM_NanoStimulant", 0);
             SoundInfo info = SoundInfo.InMap(new TargetInfo(caster.Position, caster.Map, false), MaintenanceType.None);
             info.pitchFactor = 1.0f;
             info.volumeFactor = 1.0f;

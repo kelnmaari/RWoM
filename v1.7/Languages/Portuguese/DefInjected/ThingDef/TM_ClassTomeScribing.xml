@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_UnfinishedMasterTome.label>tomo de mestre em branco</TM_UnfinishedMasterTome.label>
+  <TM_UnfinishedMasterTome.description>Um mago ascendido pode transformar este livro num tomo de mestre da sua disciplina.</TM_UnfinishedMasterTome.description>
+  <TM_UnfinishedMasterTome.comps.0.useLabel>Escrever {0_label}</TM_UnfinishedMasterTome.comps.0.useLabel>
+</LanguageData>

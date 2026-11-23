@@ -72,6 +72,19 @@ namespace TorannMagic.ClassProgression
             => TryGetState(pawn, out var state) ? state.Find("rwom.chaos")?.Domain == DisciplineDomain.Magic
                 : pawn?.story?.traits?.HasTrait(TorannMagicDefOf.ChaosMage) == true;
 
+        internal static bool HasShadowWritingDiscipline(Pawn pawn, DisciplineDomain domain)
+        {
+            if (!TryGetState(pawn, out var state)) return false;
+            return domain switch
+            {
+                DisciplineDomain.Magic => (state.Vocation & Vocation.Mage) != 0
+                    && state.Find("rwom.shadow")?.Domain == DisciplineDomain.Magic,
+                DisciplineDomain.Might => (state.Vocation & Vocation.Warrior) != 0
+                    && state.Find(ShadowWalkerMartialPath.ClassId)?.Domain == DisciplineDomain.Might,
+                _ => false
+            };
+        }
+
         public static bool IsFireMage(Pawn pawn)
         {
             if (TryGetState(pawn, out var state))
@@ -339,8 +352,9 @@ namespace TorannMagic.ClassProgression
                 state.Disciplines.Where(p => p != null).Select(p => DisplayLabel(p)
                     + " (" + ("TM_ProgressionStage_" + p.Stage).Translate() + ")"));
 
-        private static string DisplayLabel(DisciplineProgress path)
-            => path.ClassId == "rwom.necromancer" && path.Domain == DisciplineDomain.Magic
+        internal static string DisplayLabel(DisciplineProgress path)
+            => path.IsCorpseChild ? "TM_CorpseChild".Translate().ToString()
+            : path.ClassId == "rwom.necromancer" && path.Domain == DisciplineDomain.Magic
                 && path.Stage == InitiationStage.Ascended && path.LichFormActive
                 ? TorannMagicDefOf.Lich?.DataAtDegree(0)?.label ?? DisciplineLabel(path.ClassId)
                 : DisciplineLabel(path.ClassId);

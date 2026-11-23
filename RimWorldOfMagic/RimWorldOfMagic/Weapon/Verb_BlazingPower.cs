@@ -6,23 +6,13 @@ namespace TorannMagic.Weapon
 {
     public class Verb_BlazingPower : Verb_Shoot
     {
+        public static bool CanProject(Pawn pawn) => pawn is TMHollowGolem || pawn?.GetCompAbilityUserMagic()?.IsMagicUser == true;
+
         protected override bool TryCastShot()
         {
-            CompAbilityUserMagic comp = this.CasterPawn.GetCompAbilityUserMagic();
-            if (comp != null && comp.IsMagicUser)
-            {
-                return base.TryCastShot();
-            }
-            else if (this.CasterPawn is TMHollowGolem)
-            {
-                return base.TryCastShot();
-            }
-            else
-            {                
-                MoteMaker.ThrowText(this.CasterPawn.DrawPos, this.CasterPawn.Map, "Failed", -1);                
-                return false;
-            }          
-            
+            if (CanProject(CasterPawn)) return base.TryCastShot();
+            MoteMaker.ThrowText(CasterPawn.DrawPos, CasterPawn.Map, "Failed", -1);
+            return false;
         }
     }
 }

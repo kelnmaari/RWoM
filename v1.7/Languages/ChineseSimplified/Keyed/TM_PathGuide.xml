@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_PathGuide>职业指南</TM_PathGuide>
+  <TM_PathGuideStartTitle>如何踏上职业之路</TM_PathGuideStartTitle>
+  <TM_PathGuideStart>选中有魔法天赋的殖民者，选择成为法师并确认。在魔典中选取两个基础法术。选中法师，右键点击一本基础教材即可学习该学派。有武学天赋的殖民者可以通过战斗手册开始训练。</TM_PathGuideStart>
+  <TM_PathGuideTomeTitle>如何使用精通典籍</TM_PathGuideTomeTitle>
+  <TM_PathGuideTomes>法师必须在典籍对应的学派达到进阶阶段，并完成精通试炼。选中法师，右键点击典籍开始研读。读完会消耗一本典籍，法师晋升为大师。再次阅读相同典籍无法让该学派再次晋升。漫游者完成远征后，可以研读任意学派的精通典籍。</TM_PathGuideTomes>
+  <TM_PathGuideOldTitle>已有存档与职业</TM_PathGuideOldTitle>
+  <TM_PathGuideOld>你可以保留现有职业。启用新版职业成长后，加载存档时会导入支持的职业，并根据已保存的能力确定起始阶段。殖民者会保留已学会的能力及其等级。其他职业仍按经典规则成长。如果冰火法师已学会两项终极能力，请在魔典中选择要升华的学派。</TM_PathGuideOld>
+  <TM_PathGuideBook>书籍：{0}</TM_PathGuideBook>
+  <TM_PathGuideDone>✓ {0} · 已完成</TM_PathGuideDone>
+  <TM_PathGuideCurrent>▶ {0} · 当前阶段</TM_PathGuideCurrent>
+  <TM_PathGuideLater>○ {0} · 尚未达到</TM_PathGuideLater>
+  <TM_PathGuideNext>接下来该做什么</TM_PathGuideNext>
+  <TM_PathGuideStudy>研读{0}</TM_PathGuideStudy>
+  <TM_PathGuideRelief>开始换防演练</TM_PathGuideRelief>
+  <TM_PathGuideCover>掩护队友</TM_PathGuideCover>
+  <TM_PathGuideHold>练习保持阵形</TM_PathGuideHold>
+  <TM_PathGuideEvac>开始撤离演练</TM_PathGuideEvac>
+  <TM_PathGuideCircle>施放最终之环</TM_PathGuideCircle>
+</LanguageData>

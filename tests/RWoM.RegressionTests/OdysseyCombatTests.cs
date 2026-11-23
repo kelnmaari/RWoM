@@ -10,6 +10,7 @@ internal static partial class OdysseyCombatTests
 {
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("Odyssey.ManaTurret.NetworkChargeAndShotPayment", _ => Run(ManaTurretPayment));
         yield return new("Odyssey.Combat.NativeInterceptorPaymentAndBypass", f => Run(Native));
         yield return new("Odyssey.FuelReserve.CombatDeniedEvenAtHighPriority", f => Run(() => Network(true)));
         yield return new("Odyssey.Combat.NetworkAutomaticFuel", f => Run(Network));

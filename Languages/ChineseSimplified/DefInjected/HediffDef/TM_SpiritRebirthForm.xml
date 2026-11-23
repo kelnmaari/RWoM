@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <TM_SpiritRebirthForm.label>灵体形态</TM_SpiritRebirthForm.label>
-  <TM_SpiritRebirthForm.description>无形的灵魂形态，无法操作或搬运实体物品。</TM_SpiritRebirthForm.description>
+  <TM_SpiritRebirthForm.description>无形灵魂可以在体外工作。某些工作会降低有效技能等级，训练相应的工作组即可减轻惩罚。有效等级可在魔典的灵魂工作一栏查看。</TM_SpiritRebirthForm.description>
 </LanguageData>

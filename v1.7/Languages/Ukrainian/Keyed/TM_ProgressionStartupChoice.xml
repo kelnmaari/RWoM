@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionStartupTitle>Розвиток класів</TM_ProgressionStartupTitle>
+  <TM_ProgressionStartupDescription>Бета-розвиток увімкнено за замовчуванням. Персонажі опановують здібності класу через навчання, томи та випробування. Вибір можна змінити в налаштуваннях мода. Зміни діють після перезапуску.</TM_ProgressionStartupDescription>
+  <TM_ProgressionStartupKeep>Залишити увімкненим</TM_ProgressionStartupKeep>
+  <TM_ProgressionStartupDisable>Вимкнути й перезапустити</TM_ProgressionStartupDisable>
+  <TM_ProgressionStartupSaveFailed>Не вдалося зберегти вибір. Перевірте доступ до папки налаштувань RimWorld і спробуйте знову.</TM_ProgressionStartupSaveFailed>
+</LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>Guia do grimório</TM_WikiTitle>
+  <TM_WikiBestiary>Bestiário</TM_WikiBestiary>
+  <TM_WikiSpells>Feitiços</TM_WikiSpells>
+  <TM_WikiSearch>Pesquisar por nome</TM_WikiSearch>
+  <TM_WikiEmpty>Sem resultados.</TM_WikiEmpty>
+  <TM_WikiConversionHelp>Com a progressão beta ativa, seleciona um colono com uma classe clássica compatível e usa o comando de conversão. O nível e a experiência mantêm-se e o traço de classe dá lugar ao de vocação. Ao carregar o jogo, o traço clássico mantém-se. Desativar a beta depois de confirmar a conversão não o repõe.</TM_WikiConversionHelp>
+</LanguageData>

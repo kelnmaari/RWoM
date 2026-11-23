@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTome.label>самопишущийся том</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>Зачарованная книга, чьё перо сопоставляет и записывает идеи. Установите том в медный пюпитр, чтобы он помогал с исследованиями.</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>пюпитр самопишущегося тома</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>Медный пюпитр с самопишущимся томом. Заправьте его необработанным магицитом и поставьте в комнате с исследовательским столом, подходящим для текущего проекта. Разные книги на книжных полках в той же комнате ускоряют работу. Учитывается до пяти разных названий. Одновременно исследование ведёт один пюпитр.</TM_SelfWritingLectern.description>
+</LanguageData>

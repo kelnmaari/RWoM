@@ -37,6 +37,7 @@ namespace TorannMagic.ClassProgression
             var data = pawn.GetCompAbilityUserMagic()?.ExistingMagicData;
             if (data == null) return false;
             return KnowsLearned(data.magicPowerCustom, ability)
+                || KnowsLearned(data.magicPowerWeather, ability)
                 || KnowsLearned(data.magicPowerCustomStandalone, ability)
                 || KnowsLearned(data.MagicPowers, ability)
                 || KnowsLearned(data.MagicPowersStandalone, ability)

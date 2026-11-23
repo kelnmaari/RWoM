@@ -655,7 +655,7 @@
     <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
     <comps>
       <li Class="CompProperties_Power">
-        <compClass>CompPowerPlant</compClass>
+        <compClass>TorannMagic.ClassProgression.CompPowerPlant_FiniteNode</compClass>
         <basePowerConsumption>-600</basePowerConsumption>
         <transmitsPower>true</transmitsPower>
 		<shortCircuitInRain>false</shortCircuitInRain>

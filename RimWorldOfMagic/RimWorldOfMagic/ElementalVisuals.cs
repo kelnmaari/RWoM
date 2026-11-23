@@ -253,7 +253,7 @@ namespace TorannMagic
                 {
                     float side = j % 2 == 0 ? -1 : 1;
                     float ex = profile ? (j == 2 ? 0 : j == 0 ? dir * 23 : -dir * 23) : j < 2 ? side * 94 : j == 2 ? -5 : 9;
-                    float ey = profile ? (j == 0 ? 257 : j == 1 ? 248 : 316) : j < 2 ? 254 : j == 2 ? 309 : 319;
+                    float ey = profile ? (j == 0 ? 257 : j == 1 ? 248 : 316) : j < 2 ? 254 : j == 2 ? 286 : 290;
                     if (profile) side = j == 0 ? dir : -dir;
                     bool front = profile ? j != 1 : j != 2;
                     for (int i = 0; i < 5; i++)

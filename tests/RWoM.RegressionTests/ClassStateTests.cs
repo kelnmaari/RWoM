@@ -16,6 +16,8 @@ internal static class ClassStateTests
         foreach (bool addonClass in new[] { false, true })
             yield return new("ClassState.ScrollCantripWithSkillsAfterSave." + (addonClass ? "Addon" : "Builtin"), f => ScrollCantripAfterSave(f, addonClass));
         yield return new("ClassState.StockStormBornToHeartOfFrost", StockTransition);
+        foreach (int rank in new[] { 0, 1, 2, 3 })
+            yield return new($"ClassState.LearnedDeathBoltRankRestoredAfterSave.{rank}", f => DeathBoltAfterSave(f, rank));
         yield return new("ClassState.CustomToStockClearsStaleClass", CustomToStock);
         yield return new("ClassState.CustomToCustomPreservesOverlapAndStandalone", CustomToCustom);
         yield return new("ClassState.UnrelatedTraitsPreserveSavedInvestments", UnrelatedTraits);
@@ -100,6 +102,42 @@ internal static class ClassStateTests
         Check.Equal(2, loaded.GetSkill_Power(ability).level, "saved upgrade retained");
         Check.Equal(7, loaded.MagicAbilityPoints, "no refund or extra payment");
         Check.Equal(14, loaded.MagicUserLevel, "level retained");
+    }
+
+    static void DeathBoltAfterSave(RuntimeFixture f, int rank)
+    {
+        Prepare(f);
+        var p = PawnWithComps(true, false);
+        p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Lich));
+        var data = p.magic.MagicData;
+        var owner = data.MagicPowersN.Single(power => power.GetAbilityDef(0) == TorannMagicDefOf.TM_DeathBolt);
+        foreach (var ranked in owner.TMabilityDefs.Skip(1).Cast<TMAbilityDef>()) ranked.shouldInitialize = false;
+        owner.learned = true;
+        owner.level = rank;
+        owner.autocast = true;
+        data.MagicAbilityPoints = 4;
+        Set(data, "magicPawn", null!);
+        var restored = f.Load(f.Save(data));
+        Set(p.magic, "magicData", restored);
+        Set(restored, "magicPawn", p.pawn);
+
+        var family = owner.TMabilityDefs;
+        TM_ClassState.RestoreCurrentMagicRuntime(p.magic);
+        var runtime = p.magic.AbilityData.Powers.SingleOrDefault(ability => family.Contains(ability.Def));
+        Check.Same(family[rank], runtime?.Def, "learned rank is restored to the runtime ability list");
+        runtime!.CooldownTicksLeft = 109;
+        TM_ClassState.RestoreCurrentMagicRuntime(p.magic);
+        Check.Same(runtime, p.magic.AbilityData.Powers.Single(ability => family.Contains(ability.Def)), "repair keeps the existing command");
+        Check.Equal(109, runtime.CooldownTicksLeft, "repair preserves its cooldown");
+        var restoredOwner = restored.MagicPowersN.Single(power => power.GetAbilityDef(0) == TorannMagicDefOf.TM_DeathBolt);
+        Check.Equal(true, restoredOwner.learned && restoredOwner.autocast, "learning and autocast settings remain intact");
+        Check.Equal(rank, restoredOwner.level, "no rank change");
+        Check.Equal(4, restored.MagicAbilityPoints, "no points spent or refunded");
+
+        var ordinary = PawnWithComps(true, false);
+        ordinary.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Necromancer));
+        TM_ClassState.RestoreCurrentMagicRuntime(ordinary.magic);
+        Check.Equal(false, ordinary.magic.AbilityData.Powers.Any(ability => family.Contains(ability.Def)), "no Death Bolt granted to an untrained necromancer");
     }
 
     static TM_CustomClass Custom(string name, bool mage = true, bool fighter = false, params TMAbilityDef[] abilities)

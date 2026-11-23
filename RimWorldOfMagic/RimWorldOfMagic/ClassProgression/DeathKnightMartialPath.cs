@@ -34,15 +34,19 @@ namespace TorannMagic.ClassProgression
         internal static bool IsKnight(Pawn p) => p?.story?.traits?.HasTrait(TorannMagicDefOf.DeathKnight) == true || Path(p) != null;
         internal static Pawn PassiveOwner(Pawn body)
         {
-            if (IsKnight(body)) return body;
+            if (IsKnight(body) || PortableClassPassives.Has(body, TorannMagicDefOf.TM_Shroud)) return body;
             if (!SpiritRebirthState.TryGetPossessingSpirit(body,out var soul) ||
                 !SpiritRebirthState.TryGet(soul,out var state) || state.DepletionPending) return null;
-            return IsKnight(soul) ? soul : null;
+            return IsKnight(soul) || PortableClassPassives.Has(soul, TorannMagicDefOf.TM_Shroud) ? soul : null;
         }
         internal static bool HasLifeSteal(Pawn p) => Path(p)?.Stage >= InitiationStage.Master;
         // Classic knights retain native retaliation. Only an active enemy can fuel a staged knight or feed its passive.
-        internal static bool CanFuelHate(Pawn knight, Thing instigator) => Path(PassiveOwner(knight)) == null ||
-            instigator is Pawn enemy && enemy != knight && !enemy.Downed && !enemy.Dead && !enemy.IsPrisoner && enemy.HostileTo(knight);
+        internal static bool CanFuelHate(Pawn knight, Thing instigator)
+        {
+            var owner = PassiveOwner(knight);
+            return Path(owner) == null && !PortableClassPassives.Has(owner, TorannMagicDefOf.TM_Shroud) ||
+                instigator is Pawn enemy && enemy != knight && !enemy.Downed && !enemy.Dead && !enemy.IsPrisoner && enemy.HostileTo(knight);
+        }
         internal static bool CanDrain(Pawn knight, Pawn victim) => HasLifeSteal(PassiveOwner(knight)) && victim != null && !victim.Downed &&
             !victim.Dead && !victim.IsPrisoner && victim.HostileTo(knight);
         private static DeathKnightDisciplineData Data(DisciplineProgress path) => (DeathKnightDisciplineData)(path.MartialData ??= new DeathKnightDisciplineData());

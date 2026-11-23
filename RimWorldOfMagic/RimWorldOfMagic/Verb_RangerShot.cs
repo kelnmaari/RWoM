@@ -92,7 +92,7 @@ namespace TorannMagic
                 var power=Power;
                 if (!CanFire(power) || !SpiritHostedMartial.Ready(pawn,power,Verb_RangerShot.Order)) { EndJobWith(JobCondition.Incompletable); return; }
                 rank=power.mightDef; origin=pawn.Position; mapId=pawn.Map.uniqueID;
-                ticksLeftThisToil=Mathf.Max(1,GenTicks.SecondsToTicks(rank.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier));
+                ticksLeftThisToil=TorannMagic.ClassProgression.InfiniteCombat.BeginPreparation(power, Mathf.Max(1,GenTicks.SecondsToTicks(rank.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier)));
             };
             yield return aim.WithProgressBarToilDelay(TargetIndex.B);
             var volley=new Toil { defaultCompleteMode=ToilCompleteMode.Never, initAction=ShootWhenDue, tickAction=ShootWhenDue };

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_GravshipManaTurret</defName>
+    <label>gravship mana turret</label>
+    <description>An automatic defense turret for a gravship. Connect it to a sending reservoir through mana beacons. Its 30-mana capacitor spends 3 mana per arcane bolt and can fire on stored charge while disconnected.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Other/DefensePylon_Base_Level2</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <uiIconPath>Other/DefensePylon_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsSecurity</li></thingCategories>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <WorkToBuild>5000</WorkToBuild>
+      <Mass>25</Mass>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <costList><Steel>100</Steel><ComponentIndustrial>3</ComponentIndustrial><RawMagicyte>75</RawMagicyte></costList>
+    <researchPrerequisites><li>TM_MagofuelRefining</li><li>OrbitalTech</li></researchPrerequisites>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+      <li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li>
+    </placeWorkers>
+    <building>
+      <combatPower>50</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>TM_GravshipManaGun</turretGunDef>
+      <turretBurstWarmupTime>1.2</turretBurstWarmupTime>
+      <turretBurstCooldownTime>2.5</turretBurstCooldownTime>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Stunnable"><affectedDamageDefs><li>Stun</li><li>EMP</li></affectedDamageDefs></li>
+      <li Class="TorannMagic.Odyssey.CompProperties_ShieldManaBuffer"><manaCapacity>30</manaCapacity></li>
+      <li Class="TorannMagic.Odyssey.CompProperties_ManaNetworkEndpoint">
+        <supportsFuel>false</supportsFuel><defaultFuelMode>Off</defaultFuelMode><defaultManaMode>Receive</defaultManaMode>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>TM_GravshipManaGun</defName>
+    <label>arcane focusing lens</label>
+    <description>The lens that forms a mana turret's stored charge into a bolt.</description>
+    <graphicData><texPath>Other/DefensePylon_Top</texPath></graphicData>
+    <statBases>
+      <AccuracyTouch>0.80</AccuracyTouch><AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.60</AccuracyMedium><AccuracyLong>0.40</AccuracyLong>
+      <RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown><Mass>4</Mass>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>TorannMagic.Odyssey.Verb_ManaTurret</verbClass>
+        <defaultProjectile>TM_GravshipManaBolt</defaultProjectile>
+        <warmupTime>0</warmupTime><range>29</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>TM_Shot_DefensePylon</soundCast><muzzleFlashScale>3</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_GravshipManaBolt</defName>
+    <label>arcane turret bolt</label>
+    <graphicData><texPath>Spells/arcanebolt1</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile><damageDef>TM_Arcane</damageDef><damageAmountBase>16</damageAmountBase><speed>55</speed></projectile>
+  </ThingDef>
+</Defs>

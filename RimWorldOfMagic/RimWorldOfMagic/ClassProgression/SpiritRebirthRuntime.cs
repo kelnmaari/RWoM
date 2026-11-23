@@ -70,6 +70,13 @@ namespace TorannMagic.ClassProgression
             }
         }
 
+        internal void ClearCooldownsForEditor()
+        {
+            remaining=null;
+            pending=null;
+            // Retained martial ownership is unrelated to cooldowns.
+        }
+
         internal void RestoreCooldowns(CompAbilityUser owner)
         {
             // Restore only abilities actually present at save time and still backed by an exact learned native row.
@@ -154,9 +161,32 @@ namespace TorannMagic.ClassProgression
                     }
             return null;
         }
-        internal static bool TickMagic(CompAbilityUserMagic comp, SpiritRuntimeClock clock)
+        // Leaving a body must give the soul its castable abilities back. The load-time
+        // rebuild only covers base mage classes, which spirit-progression souls do not
+        // carry, so a spirit that exits (legacy or new flow) keeps its learned rows but
+        // loses every runtime ability — the possession gizmo disappears entirely while
+        // AbilityAI still sees the learned spell. Restores from the soul's learned
+        // MagicData rows only; unlearned rows and ordinary pawns are never touched.
+        internal static void RestoreOwnedAbilities(Pawn soul)
         {
-            var pawn = comp.Pawn;
+            var comp = soul?.GetCompAbilityUserMagic();
+            if (comp == null || comp.MagicData?.AllMagicPowers == null) return;
+            // Marker gate uses the stored component: classic spirits (feature off)
+            // are exactly the users who need this restore.
+            if (ClassIdentity.StoredComponent(soul)?.SpiritRebirth == null) return;
+            foreach (var power in comp.MagicData.AllMagicPowers)
+            {
+                if (power?.learned != true || power.abilityDef is not TMAbilityDef ability || !ability.shouldInitialize) continue;
+                if (comp.AbilityData.Powers.Any(p => p?.Def == ability)) continue;
+                TM_ClassState.AddRuntimeAbility(comp, ability);
+                if (ability.childAbilities == null) continue;
+                foreach (var child in ability.childAbilities)
+                    if (child?.shouldInitialize == true) TM_ClassState.AddRuntimeAbility(comp, child);
+            }
+        }
+
+        internal static bool TickMagic(CompAbilityUserMagic comp, SpiritRuntimeClock clock)
+        {            var pawn = comp.Pawn;
             if (!SpiritRebirthEnergy.Marked(pawn)) return false;
             if (comp.sigilSurging || comp.sigilDraining)
             {
@@ -171,6 +201,10 @@ namespace TorannMagic.ClassProgression
             }
             int now = Find.TickManager.TicksGame;
             if (!SpiritRebirthBody.RetainsNeeds(pawn) || !clock.Observe(now)) return true;
+            if (!pawn.Spawned && pawn.IsHashIntervalTick(250)) InfiniteProgression.NotifyUnlock(pawn);
+            if (now % 150 == 0) SpiritRebirthEnergy.RecoverHosted(pawn);
+            SpiritProgression.TickWork(pawn);
+            if (now % 30 == 0) SpiritProgression.AdvanceExperience(comp);
             if (!pawn.Spawned && now % 30 == 0 && ClassIdentity.TryGetState(pawn, out var progression) &&
                 progression.Find("rwom.summoner")?.Stage == InitiationStage.Foundation)
                 SummonerTrials.Observe(pawn, now);

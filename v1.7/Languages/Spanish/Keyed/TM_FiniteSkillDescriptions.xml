@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_FiniteName_TM_AlterStorm>Alterar tormenta</TM_FiniteName_TM_AlterStorm>
+  <TM_Finite_TM_AlterStorm_A>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_AlterStorm_A>
+  <TM_Finite_TM_AlterStorm_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_AlterStorm_B>
+  <TM_FiniteName_TM_ArcaneBarrier>Barrera arcana</TM_FiniteName_TM_ArcaneBarrier>
+  <TM_Finite_TM_ArcaneBarrier_A>Puntos de vida por segmento de barrera +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_A>
+  <TM_Finite_TM_ArcaneBarrier_B>Tiempo hasta que se disipa la barrera +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_B>
+  <TM_FiniteName_TM_AwarenessBrand>Marca: Percepción</TM_FiniteName_TM_AwarenessBrand>
+  <TM_Finite_TM_AwarenessBrand_A>Bonificaciones de la marca a las capacidades físicas +3% / +6% / +9%</TM_Finite_TM_AwarenessBrand_A>
+  <TM_Finite_TM_AwarenessBrand_B>Tiempo de preparación −3% / −6% / −9%</TM_Finite_TM_AwarenessBrand_B>
+  <TM_FiniteName_TM_BlankMind>Mente en blanco</TM_FiniteName_TM_BlankMind>
+  <TM_Finite_TM_BlankMind_A>Duración de la confusión en aliados −5% / −10% / −15%</TM_Finite_TM_BlankMind_A>
+  <TM_Finite_TM_BlankMind_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_BlankMind_B>
+  <TM_FiniteName_TM_Blur>Difuminar</TM_FiniteName_TM_Blur>
+  <TM_Finite_TM_Blur_A>Bonificación de esquiva +1 / +2 / +3 puntos porcentuales</TM_Finite_TM_Blur_A>
+  <TM_Finite_TM_Blur_B>Maná reservado por el efecto −5% / −10% / −15%</TM_Finite_TM_Blur_B>
+  <TM_FiniteName_TM_BreachingCharge>Carga de brecha</TM_FiniteName_TM_BreachingCharge>
+  <TM_Finite_TM_BreachingCharge_A>Daño a edificios destructibles +5% / +10% / +15%</TM_Finite_TM_BreachingCharge_A>
+  <TM_Finite_TM_BreachingCharge_B>Alcance de colocación +0,5 / +1 / +1,5 casillas</TM_Finite_TM_BreachingCharge_B>
+  <TM_FiniteName_TM_BriarPatch>Zarzal</TM_FiniteName_TM_BriarPatch>
+  <TM_Finite_TM_BriarPatch_A>Daño de las espinas +3% / +6% / +9%</TM_Finite_TM_BriarPatch_A>
+  <TM_Finite_TM_BriarPatch_B>Casillas válidas adicionales afectadas +1 / +2 / +3 casillas</TM_Finite_TM_BriarPatch_B>
+  <TM_FiniteName_TM_Buckshot>Perdigonada</TM_FiniteName_TM_Buckshot>
+  <TM_Finite_TM_Buckshot_A>Daño por perdigón +3% / +6% / +9%</TM_Finite_TM_Buckshot_A>
+  <TM_Finite_TM_Buckshot_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_Buckshot_B>
+  <TM_FiniteName_TM_BurningFury>Furia ardiente</TM_FiniteName_TM_BurningFury>
+  <TM_Finite_TM_BurningFury_A>Daño periódico de fuego a enemigos +3% / +6% / +9%</TM_Finite_TM_BurningFury_A>
+  <TM_FiniteName_TM_CauterizeWound>Cauterizar heridas</TM_FiniteName_TM_CauterizeWound>
+  <TM_Finite_TM_CauterizeWound_A>Daño de la quemadura por cauterización −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_A>
+  <TM_Finite_TM_CauterizeWound_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_B>
+  <TM_FiniteName_TM_ChargeBattery>Cargar batería</TM_FiniteName_TM_ChargeBattery>
+  <TM_Finite_TM_ChargeBattery_A>Energía transferida a la batería +5% / +10% / +15%</TM_Finite_TM_ChargeBattery_A>
+  <TM_Finite_TM_ChargeBattery_B>Alcance +1 / +2 / +3 casillas</TM_Finite_TM_ChargeBattery_B>
+  <TM_FiniteName_TM_DirtDevil>Torbellino de polvo</TM_FiniteName_TM_DirtDevil>
+  <TM_Finite_TM_DirtDevil_A>Velocidad de movimiento del remolino de limpieza +5% / +10% / +15%</TM_Finite_TM_DirtDevil_A>
+  <TM_Finite_TM_DirtDevil_B>Duración del efecto +5% / +10% / +15%</TM_Finite_TM_DirtDevil_B>
+  <TM_FiniteName_TM_DryGround>Secar terreno</TM_FiniteName_TM_DryGround>
+  <TM_Finite_TM_DryGround_A>Casillas válidas adicionales afectadas +1 / +2 / +3 casillas</TM_Finite_TM_DryGround_A>
+  <TM_Finite_TM_DryGround_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_DryGround_B>
+  <TM_FiniteName_TM_EMP>PEM</TM_FiniteName_TM_EMP>
+  <TM_Finite_TM_EMP_A>Daño de PEM +3% / +6% / +9%</TM_Finite_TM_EMP_A>
+  <TM_Finite_TM_EMP_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_EMP_B>
+  <TM_FiniteName_TM_EmotionBrand>Marca: Emociones</TM_FiniteName_TM_EmotionBrand>
+  <TM_Finite_TM_EmotionBrand_A>Bonificación de ánimo de la marca +3% / +6% / +9%</TM_Finite_TM_EmotionBrand_A>
+  <TM_Finite_TM_EmotionBrand_B>Tiempo de preparación −3% / −6% / −9%</TM_Finite_TM_EmotionBrand_B>
+  <TM_FiniteName_TM_EnchantedAura>Aura encantada</TM_FiniteName_TM_EnchantedAura>
+  <TM_Finite_TM_EnchantedAura_A>Bonificaciones a influencia social, comercio y negociación +3% / +6% / +9%</TM_Finite_TM_EnchantedAura_A>
+  <TM_Finite_TM_EnchantedAura_B>Maná reservado por el efecto −5% / −10% / −15%</TM_Finite_TM_EnchantedAura_B>
+  <TM_FiniteName_TM_FadeEmotions>Desvanecer emoción</TM_FiniteName_TM_FadeEmotions>
+  <TM_Finite_TM_FadeEmotions_A>Ánimo consumido al borrar un recuerdo 29 / 28 / 27</TM_Finite_TM_FadeEmotions_A>
+  <TM_Finite_TM_FadeEmotions_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_FadeEmotions_B>
+  <TM_FiniteName_TM_FertileLands>Tierras fértiles</TM_FiniteName_TM_FertileLands>
+  <TM_Finite_TM_FertileLands_A>Casillas válidas adicionales afectadas +1 / +2 / +3 casillas</TM_Finite_TM_FertileLands_A>
+  <TM_Finite_TM_FertileLands_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_FertileLands_B>
+  <TM_FiniteName_TM_FightersFocus>Concentración del luchador</TM_FiniteName_TM_FightersFocus>
+  <TM_Finite_TM_FightersFocus_A>Bonificación al umbral de colapso por dolor +1 / +2 / +3 puntos porcentuales</TM_Finite_TM_FightersFocus_A>
+  <TM_Finite_TM_FightersFocus_B>Aguante reservado por el efecto −5% / −10% / −15%</TM_Finite_TM_FightersFocus_B>
+  <TM_FiniteName_TM_FitnessBrand>Marca: Condición física</TM_FiniteName_TM_FitnessBrand>
+  <TM_Finite_TM_FitnessBrand_A>Bonificaciones de la marca a las capacidades físicas +3% / +6% / +9%</TM_Finite_TM_FitnessBrand_A>
+  <TM_Finite_TM_FitnessBrand_B>Tiempo de preparación −3% / −6% / −9%</TM_Finite_TM_FitnessBrand_B>
+  <TM_FiniteName_TM_Flight>Vuelo</TM_FiniteName_TM_Flight>
+  <TM_Finite_TM_Flight_A>Alcance +1 / +2 / +3 casillas</TM_Finite_TM_Flight_A>
+  <TM_Finite_TM_Flight_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_Flight_B>
+  <TM_FiniteName_TM_GearRepair>Reparación de equipo</TM_FiniteName_TM_GearRepair>
+  <TM_Finite_TM_GearRepair_A>Puntos de vida reparados por intervalo +5% / +10% / +15%</TM_Finite_TM_GearRepair_A>
+  <TM_Finite_TM_GearRepair_B>Aguante reservado por el efecto −5% / −10% / −15%</TM_Finite_TM_GearRepair_B>
+  <TM_FiniteName_TM_HeatShield>Escudo térmico</TM_FiniteName_TM_HeatShield>
+  <TM_Finite_TM_HeatShield_A>Duración de la protección +5% / +10% / +15%</TM_Finite_TM_HeatShield_A>
+  <TM_Finite_TM_HeatShield_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_HeatShield_B>
+  <TM_FiniteName_TM_HeavyBlow>Golpe contundente</TM_FiniteName_TM_HeavyBlow>
+  <TM_Finite_TM_HeavyBlow_A>Bonificación al daño cuerpo a cuerpo +1 / +2 / +3 puntos porcentuales</TM_Finite_TM_HeavyBlow_A>
+  <TM_Finite_TM_HeavyBlow_B>Aguante reservado por el efecto −5% / −10% / −15%</TM_Finite_TM_HeavyBlow_B>
+  <TM_FiniteName_TM_HerbalBliss>Éxtasis</TM_FiniteName_TM_HerbalBliss>
+  <TM_Finite_TM_HerbalBliss_A>Duración del efecto de las hierbas +5% / +10% / +15%</TM_Finite_TM_HerbalBliss_A>
+  <TM_Finite_TM_HerbalBliss_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_HerbalBliss_B>
+  <TM_FiniteName_TM_HerbalClarity>Claridad</TM_FiniteName_TM_HerbalClarity>
+  <TM_Finite_TM_HerbalClarity_A>Duración del efecto de las hierbas +5% / +10% / +15%</TM_Finite_TM_HerbalClarity_A>
+  <TM_Finite_TM_HerbalClarity_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_HerbalClarity_B>
+  <TM_FiniteName_TM_Ignite>Prender</TM_FiniteName_TM_Ignite>
+  <TM_Finite_TM_Ignite_A>Calor generado +3% / +6% / +9%</TM_Finite_TM_Ignite_A>
+  <TM_Finite_TM_Ignite_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_Ignite_B>
+  <TM_FiniteName_TM_InnerHealing>Curación interior</TM_FiniteName_TM_InnerHealing>
+  <TM_Finite_TM_InnerHealing_A>Bonificación de esta postura a la velocidad de curación +5% / +10% / +15%</TM_Finite_TM_InnerHealing_A>
+  <TM_Finite_TM_InnerHealing_B>Aguante reservado por el efecto −5% / −10% / −15%</TM_Finite_TM_InnerHealing_B>
+  <TM_FiniteName_TM_Invisibility>Invisibilidad</TM_FiniteName_TM_Invisibility>
+  <TM_Finite_TM_Invisibility_A>Duración del efecto +5% / +10% / +15%</TM_Finite_TM_Invisibility_A>
+  <TM_Finite_TM_Invisibility_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_Invisibility_B>
+  <TM_FiniteName_TM_Legion>Legión</TM_FiniteName_TM_Legion>
+  <TM_Finite_TM_Legion_A>Alcance para copiar una técnica +1 / +2 / +3 casillas</TM_Finite_TM_Legion_A>
+  <TM_Finite_TM_Legion_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_Legion_B>
+  <TM_FiniteName_TM_LightSkipGlobal>Salto de luz global</TM_FiniteName_TM_LightSkipGlobal>
+  <TM_Finite_TM_LightSkipGlobal_A>Radio de reunión de aliados +0,25 / +0,5 / +0,75 casillas</TM_Finite_TM_LightSkipGlobal_A>
+  <TM_Finite_TM_LightSkipGlobal_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_LightSkipGlobal_B>
+  <TM_FiniteName_TM_LightSkipMass>Salto de luz masivo</TM_FiniteName_TM_LightSkipMass>
+  <TM_Finite_TM_LightSkipMass_A>Radio de reunión de aliados +0,25 / +0,5 / +0,75 casillas</TM_Finite_TM_LightSkipMass_A>
+  <TM_Finite_TM_LightSkipMass_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_LightSkipMass_B>
+  <TM_FiniteName_TM_LightningTrap>Trampa de rayos</TM_FiniteName_TM_LightningTrap>
+  <TM_Finite_TM_LightningTrap_A>Daño al activarse la trampa +3% / +6% / +9%</TM_Finite_TM_LightningTrap_A>
+  <TM_Finite_TM_LightningTrap_B>Alcance de colocación +1 / +2 / +3 casillas</TM_Finite_TM_LightningTrap_B>
+  <TM_FiniteName_TM_MagicWardrobe>Armario mágico</TM_FiniteName_TM_MagicWardrobe>
+  <TM_Finite_TM_MagicWardrobe_A>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_MagicWardrobe_A>
+  <TM_Finite_TM_MagicWardrobe_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_MagicWardrobe_B>
+  <TM_FiniteName_TM_ManaShield>Escudo de maná</TM_FiniteName_TM_ManaShield>
+  <TM_Finite_TM_ManaShield_A>Maná gastado por punto de daño absorbido −3% / −6% / −9%</TM_Finite_TM_ManaShield_A>
+  <TM_Finite_TM_ManaShield_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_ManaShield_B>
+  <TM_FiniteName_TM_MechaniteReprogramming>Reprogramar mecanitas</TM_FiniteName_TM_MechaniteReprogramming>
+  <TM_Finite_TM_MechaniteReprogramming_A>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_MechaniteReprogramming_A>
+  <TM_Finite_TM_MechaniteReprogramming_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_MechaniteReprogramming_B>
+  <TM_FiniteName_TM_Mk203GL>Lanzagranadas Mk203</TM_FiniteName_TM_Mk203GL>
+  <TM_Finite_TM_Mk203GL_A>Daño de la explosión principal +3% / +6% / +9%</TM_Finite_TM_Mk203GL_A>
+  <TM_Finite_TM_Mk203GL_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_Mk203GL_B>
+  <TM_FiniteName_TM_NanoStimulant>Nanoestimulante</TM_FiniteName_TM_NanoStimulant>
+  <TM_Finite_TM_NanoStimulant_A>Duración del efecto +5% / +10% / +15%</TM_Finite_TM_NanoStimulant_A>
+  <TM_Finite_TM_NanoStimulant_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_NanoStimulant_B>
+  <TM_FiniteName_TM_PistolWhip>Golpe con pistola</TM_FiniteName_TM_PistolWhip>
+  <TM_Finite_TM_PistolWhip_A>Daño de un impacto directo +3% / +6% / +9%</TM_Finite_TM_PistolWhip_A>
+  <TM_Finite_TM_PistolWhip_B>Coste de aguante por uso −4% / −8% / −12%</TM_Finite_TM_PistolWhip_B>
+  <TM_FiniteName_TM_PommelStrike>Golpe de pomo</TM_FiniteName_TM_PommelStrike>
+  <TM_Finite_TM_PommelStrike_A>Daño de un impacto directo +3% / +6% / +9%</TM_Finite_TM_PommelStrike_A>
+  <TM_Finite_TM_PommelStrike_B>Coste de aguante por uso −4% / −8% / −12%</TM_Finite_TM_PommelStrike_B>
+  <TM_FiniteName_TM_PowerNode>Nodo de energía arcana</TM_FiniteName_TM_PowerNode>
+  <TM_Finite_TM_PowerNode_A>Potencia eléctrica suministrada +5% / +10% / +15%</TM_Finite_TM_PowerNode_A>
+  <TM_Finite_TM_PowerNode_B>Alcance de colocación +1 / +2 / +3 casillas</TM_Finite_TM_PowerNode_B>
+  <TM_FiniteName_TM_ProtectionBrand>Marca: Protección</TM_FiniteName_TM_ProtectionBrand>
+  <TM_Finite_TM_ProtectionBrand_A>Bloqueos por unidad de intensidad de la marca +3% / +6% / +9%</TM_Finite_TM_ProtectionBrand_A>
+  <TM_Finite_TM_ProtectionBrand_B>Tiempo de preparación −3% / −6% / −9%</TM_Finite_TM_ProtectionBrand_B>
+  <TM_FiniteName_TM_ShapeshiftDW>Cambioforma: lobo terrible</TM_FiniteName_TM_ShapeshiftDW>
+  <TM_Finite_TM_ShapeshiftDW_A>Duración del efecto +5% / +10% / +15%</TM_Finite_TM_ShapeshiftDW_A>
+  <TM_Finite_TM_ShapeshiftDW_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_ShapeshiftDW_B>
+  <TM_FiniteName_TM_SiphonBrand>Marca: Drenaje</TM_FiniteName_TM_SiphonBrand>
+  <TM_Finite_TM_SiphonBrand_A>Cantidad drenada y transferida por la marca +3% / +6% / +9%</TM_Finite_TM_SiphonBrand_A>
+  <TM_Finite_TM_SiphonBrand_B>Tiempo de preparación −3% / −6% / −9%</TM_Finite_TM_SiphonBrand_B>
+  <TM_FiniteName_TM_SiphonMana>Absorber maná</TM_FiniteName_TM_SiphonMana>
+  <TM_Finite_TM_SiphonMana_A>Pérdidas al transferir maná −5% / −10% / −15%</TM_Finite_TM_SiphonMana_A>
+  <TM_Finite_TM_SiphonMana_B>Alcance +1 / +2 / +3 casillas</TM_Finite_TM_SiphonMana_B>
+  <TM_FiniteName_TM_SnapFreeze>Congelación instantánea</TM_FiniteName_TM_SnapFreeze>
+  <TM_Finite_TM_SnapFreeze_A>Daño de frío +3% / +6% / +9%</TM_Finite_TM_SnapFreeze_A>
+  <TM_Finite_TM_SnapFreeze_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_SnapFreeze_B>
+  <TM_FiniteName_TM_SpellMending>Reparación mágica</TM_FiniteName_TM_SpellMending>
+  <TM_Finite_TM_SpellMending_A>Puntos de vida restaurados al objetivo +5% / +10% / +15%</TM_Finite_TM_SpellMending_A>
+  <TM_Finite_TM_SpellMending_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_SpellMending_B>
+  <TM_FiniteName_TM_StrongBack>Espalda fuerte</TM_FiniteName_TM_StrongBack>
+  <TM_Finite_TM_StrongBack_A>Bonificación a la capacidad de carga +2 / +4 / +6 kg</TM_Finite_TM_StrongBack_A>
+  <TM_Finite_TM_StrongBack_B>Fatiga adicional causada por la postura −5% / −10% / −15%</TM_Finite_TM_StrongBack_B>
+  <TM_FiniteName_TM_Sunlight>Luz solar</TM_FiniteName_TM_Sunlight>
+  <TM_Finite_TM_Sunlight_A>Alcance de colocación +1 / +2 / +3 casillas</TM_Finite_TM_Sunlight_A>
+  <TM_Finite_TM_Sunlight_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_Sunlight_B>
+  <TM_FiniteName_TM_SuppressingFire>Fuego de supresión</TM_FiniteName_TM_SuppressingFire>
+  <TM_Finite_TM_SuppressingFire_A>Daño por disparo +3% / +6% / +9%</TM_Finite_TM_SuppressingFire_A>
+  <TM_Finite_TM_SuppressingFire_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_SuppressingFire_B>
+  <TM_FiniteName_TM_TeachMagic>Instruir en magia</TM_FiniteName_TM_TeachMagic>
+  <TM_Finite_TM_TeachMagic_A>Tiempo para completar una lección −5% / −10% / −15%</TM_Finite_TM_TeachMagic_A>
+  <TM_Finite_TM_TeachMagic_B>Distancia para iniciar una lección +1 / +2 / +3 casillas</TM_Finite_TM_TeachMagic_B>
+  <TM_FiniteName_TM_TeachMight>Entrenamiento de combate</TM_FiniteName_TM_TeachMight>
+  <TM_Finite_TM_TeachMight_A>Tiempo para completar una lección −5% / −10% / −15%</TM_Finite_TM_TeachMight_A>
+  <TM_Finite_TM_TeachMight_B>Distancia para iniciar una lección +1 / +2 / +3 casillas</TM_Finite_TM_TeachMight_B>
+  <TM_FiniteName_TM_TempestStrike>Golpe tempestuoso</TM_FiniteName_TM_TempestStrike>
+  <TM_Finite_TM_TempestStrike_A>Daño de un impacto directo +3% / +6% / +9%</TM_Finite_TM_TempestStrike_A>
+  <TM_Finite_TM_TempestStrike_B>Coste de aguante por uso −4% / −8% / −12%</TM_Finite_TM_TempestStrike_B>
+  <TM_FiniteName_TM_ThickSkin>Piel gruesa</TM_FiniteName_TM_ThickSkin>
+  <TM_Finite_TM_ThickSkin_A>Bonificaciones de armadura contra daño contundente, cortante y térmico +1 / +2 / +3 puntos porcentuales</TM_Finite_TM_ThickSkin_A>
+  <TM_Finite_TM_ThickSkin_B>Ampliación del margen térmico cómodo en cada extremo +1 / +2 / +3 °C</TM_Finite_TM_ThickSkin_B>
+  <TM_FiniteName_TM_ThrowingKnife>Cuchillo arrojadizo</TM_FiniteName_TM_ThrowingKnife>
+  <TM_Finite_TM_ThrowingKnife_A>Daño de un impacto directo +3% / +6% / +9%</TM_Finite_TM_ThrowingKnife_A>
+  <TM_Finite_TM_ThrowingKnife_B>Alcance +1 / +2 / +3 casillas</TM_Finite_TM_ThrowingKnife_B>
+  <TM_FiniteName_TM_TimeMark>Marca temporal</TM_FiniteName_TM_TimeMark>
+  <TM_Finite_TM_TimeMark_A>Duración de la marca colocada +5% / +10% / +15%</TM_Finite_TM_TimeMark_A>
+  <TM_Finite_TM_TimeMark_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_TimeMark_B>
+  <TM_FiniteName_TM_TransferMana>Transferir maná</TM_FiniteName_TM_TransferMana>
+  <TM_Finite_TM_TransferMana_A>Pérdidas al transferir maná −5% / −10% / −15%</TM_Finite_TM_TransferMana_A>
+  <TM_Finite_TM_TransferMana_B>Alcance +1 / +2 / +3 casillas</TM_Finite_TM_TransferMana_B>
+  <TM_FiniteName_TM_VitalityBrand>Marca: Vitalidad</TM_FiniteName_TM_VitalityBrand>
+  <TM_Finite_TM_VitalityBrand_A>Bonificaciones positivas a atributos de la marca +3% / +6% / +9%</TM_Finite_TM_VitalityBrand_A>
+  <TM_Finite_TM_VitalityBrand_B>Tiempo de preparación −3% / −6% / −9%</TM_Finite_TM_VitalityBrand_B>
+  <TM_FiniteName_TM_WetGround>Humedecer terreno</TM_FiniteName_TM_WetGround>
+  <TM_Finite_TM_WetGround_A>Casillas válidas adicionales afectadas +1 / +2 / +3 casillas</TM_Finite_TM_WetGround_A>
+  <TM_Finite_TM_WetGround_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_WetGround_B>
+  <TM_FiniteName_TM_ApothecaryAntitoxin>Antídoto</TM_FiniteName_TM_ApothecaryAntitoxin>
+  <TM_Finite_TM_ApothecaryAntitoxin_A>Gravedad actual de intoxicación alimentaria neutralizada 21% / 22% / 23%</TM_Finite_TM_ApothecaryAntitoxin_A>
+  <TM_Finite_TM_ApothecaryAntitoxin_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_ApothecaryAntitoxin_B>
+  <TM_FiniteName_TM_ApothecaryGoldenHour>Botiquín de la hora dorada</TM_FiniteName_TM_ApothecaryGoldenHour>
+  <TM_Finite_TM_ApothecaryGoldenHour_A>Protección adicional contra el sangrado tras el vendaje +60 / +120 / +180 tics</TM_Finite_TM_ApothecaryGoldenHour_A>
+  <TM_Finite_TM_ApothecaryGoldenHour_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_ApothecaryGoldenHour_B>
+  <TM_FiniteName_TM_BladePassage>paso de la hoja</TM_FiniteName_TM_BladePassage>
+  <TM_Finite_TM_BladePassage_A>Alcance +1 / +2 / +3 casillas</TM_Finite_TM_BladePassage_A>
+  <TM_Finite_TM_BladePassage_B>Coste de aguante por uso −4% / −8% / −12%</TM_Finite_TM_BladePassage_B>
+  <TM_FiniteName_TM_BladeSevenSteps>Forma de los siete pasos</TM_FiniteName_TM_BladeSevenSteps>
+  <TM_Finite_TM_BladeSevenSteps_A>Duración del agotamiento al terminar la forma 342 / 324 / 306 tics</TM_Finite_TM_BladeSevenSteps_A>
+  <TM_Finite_TM_BladeSevenSteps_B>Coste de activación sobre el aguante máximo 57,6% / 55,2% / 52,8%</TM_Finite_TM_BladeSevenSteps_B>
+  <TM_FiniteName_TM_CommanderWorkCrew>Cuadrilla de trabajo</TM_FiniteName_TM_CommanderWorkCrew>
+  <TM_Finite_TM_CommanderWorkCrew_A>Duración de la orden de trabajo 1890 / 1980 / 2070 tics</TM_Finite_TM_CommanderWorkCrew_A>
+  <TM_Finite_TM_CommanderWorkCrew_B>Radio de selección de trabajadores 7 / 7 / 8 casillas</TM_Finite_TM_CommanderWorkCrew_B>
+  <TM_FiniteName_TM_CommanderRally>Punto de reunión</TM_FiniteName_TM_CommanderRally>
+  <TM_Finite_TM_CommanderRally_A>Alcance de colocación +1 / +2 / +3 casillas</TM_Finite_TM_CommanderRally_A>
+  <TM_Finite_TM_CommanderRally_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_CommanderRally_B>
+  <TM_FiniteName_TM_CommanderOperationEvac>Todos a casa: evacuación</TM_FiniteName_TM_CommanderOperationEvac>
+  <TM_Finite_TM_CommanderOperationEvac_A>Plazo para completar la operación 1260 / 1320 / 1380 tics</TM_Finite_TM_CommanderOperationEvac_A>
+  <TM_Finite_TM_CommanderOperationEvac_B>Alcance de colocación 15 / 15 / 16 casillas</TM_Finite_TM_CommanderOperationEvac_B>
+  <TM_FiniteName_TM_CommanderOperationAid>Todos a casa: trabajo urgente</TM_FiniteName_TM_CommanderOperationAid>
+  <TM_Finite_TM_CommanderOperationAid_A>Plazo para completar la operación 1260 / 1320 / 1380 tics</TM_Finite_TM_CommanderOperationAid_A>
+  <TM_Finite_TM_CommanderOperationAid_B>Alcance de colocación 15 / 15 / 16 casillas</TM_Finite_TM_CommanderOperationAid_B>
+  <TM_FiniteName_TM_FacelessEcho>Técnica prestada</TM_FiniteName_TM_FacelessEcho>
+  <TM_Finite_TM_FacelessEcho_A>Daño o curación del eco +3% / +6% / +9%</TM_Finite_TM_FacelessEcho_A>
+  <TM_Finite_TM_FacelessEcho_B>Tiempo de preparación al estudiar una técnica −5% / −10% / −15%</TM_Finite_TM_FacelessEcho_B>
+  <TM_FiniteName_TM_GladiatorManeuver>maniobra</TM_FiniteName_TM_GladiatorManeuver>
+  <TM_Finite_TM_GladiatorManeuver_A>Coste de aguante por uso −4% / −8% / −12%</TM_Finite_TM_GladiatorManeuver_A>
+  <TM_Finite_TM_GladiatorManeuver_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_GladiatorManeuver_B>
+  <TM_FiniteName_TM_GladiatorSweep>barrido</TM_FiniteName_TM_GladiatorSweep>
+  <TM_Finite_TM_GladiatorSweep_A>Daño de un impacto directo +3% / +6% / +9%</TM_Finite_TM_GladiatorSweep_A>
+  <TM_Finite_TM_GladiatorSweep_B>Coste de aguante por uso −4% / −8% / −12%</TM_Finite_TM_GladiatorSweep_B>
+  <TM_FiniteName_TM_MonkPalmSeal>Sello de la palma</TM_FiniteName_TM_MonkPalmSeal>
+  <TM_Finite_TM_MonkPalmSeal_A>Daño de un impacto directo +3% / +6% / +9%</TM_Finite_TM_MonkPalmSeal_A>
+  <TM_Finite_TM_MonkPalmSeal_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_MonkPalmSeal_B>
+  <TM_FiniteName_TM_MonkSilentMeridian>Meridiano silencioso</TM_FiniteName_TM_MonkSilentMeridian>
+  <TM_Finite_TM_MonkSilentMeridian_A>Recarga personal tras un uso exitoso −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_A>
+  <TM_Finite_TM_MonkSilentMeridian_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_B>
+  <TM_FiniteName_TM_PsionicKineticCrucible>crisol cinético</TM_FiniteName_TM_PsionicKineticCrucible>
+  <TM_Finite_TM_PsionicKineticCrucible_A>Daño directo por pulso psiónico +5% / +10% / +15%</TM_Finite_TM_PsionicKineticCrucible_A>
+  <TM_Finite_TM_PsionicKineticCrucible_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_PsionicKineticCrucible_B>
+  <TM_FiniteName_TM_RangerBreakthrough>Caza de ruptura</TM_FiniteName_TM_RangerBreakthrough>
+  <TM_Finite_TM_RangerBreakthrough_A>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_RangerBreakthrough_A>
+  <TM_Finite_TM_RangerBreakthrough_B>Coste de activación sobre el aguante máximo 57,6% / 55,2% / 52,8%</TM_Finite_TM_RangerBreakthrough_B>
+  <TM_FiniteName_TM_RangerSafeTrail>Senda segura</TM_FiniteName_TM_RangerSafeTrail>
+  <TM_Finite_TM_RangerSafeTrail_A>Duración de la senda 504 / 528 / 552 tics</TM_Finite_TM_RangerSafeTrail_A>
+  <TM_Finite_TM_RangerSafeTrail_B>Longitud máxima de la senda sobre los ejes de la cuadrícula 9 / 10 / 11 casillas</TM_Finite_TM_RangerSafeTrail_B>
+  <TM_FiniteName_TM_SniperArmorFracture>fractura de armadura</TM_FiniteName_TM_SniperArmorFracture>
+  <TM_Finite_TM_SniperArmorFracture_A>Daño por disparo +3% / +6% / +9%</TM_Finite_TM_SniperArmorFracture_A>
+  <TM_Finite_TM_SniperArmorFracture_B>Coste de aguante por uso −4% / −8% / −12%</TM_Finite_TM_SniperArmorFracture_B>
+  <TM_FiniteName_TM_SniperAimedShot>disparo apuntado</TM_FiniteName_TM_SniperAimedShot>
+  <TM_Finite_TM_SniperAimedShot_A>Daño por disparo +3% / +6% / +9%</TM_Finite_TM_SniperAimedShot_A>
+  <TM_Finite_TM_SniperAimedShot_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_SniperAimedShot_B>
+  <TM_FiniteName_TM_SniperSingleOpening>única oportunidad</TM_FiniteName_TM_SniperSingleOpening>
+  <TM_Finite_TM_SniperSingleOpening_A>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_SniperSingleOpening_A>
+  <TM_Finite_TM_SniperSingleOpening_B>Coste de activación sobre el aguante máximo 57,6% / 55,2% / 52,8%</TM_Finite_TM_SniperSingleOpening_B>
+  <TM_FiniteName_TM_SuperSoldierFieldDressing>vendaje de campaña</TM_FiniteName_TM_SuperSoldierFieldDressing>
+  <TM_Finite_TM_SuperSoldierFieldDressing_A>Calidad de autovendaje (máximo del 50%) +5% / +10% / +15%</TM_Finite_TM_SuperSoldierFieldDressing_A>
+  <TM_Finite_TM_SuperSoldierFieldDressing_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_SuperSoldierFieldDressing_B>
+  <TM_FiniteName_TM_Rainmaker>Hacedor de lluvia</TM_FiniteName_TM_Rainmaker>
+  <TM_Finite_TM_Rainmaker_A>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_Rainmaker_A>
+  <TM_Finite_TM_Rainmaker_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_Rainmaker_B>
+  <TM_FiniteName_TM_Branding>Marcas mágicas</TM_FiniteName_TM_Branding>
+  <TM_Finite_TM_Branding_A>Potencia del efecto de la marca elegida +3% / +6% / +9%</TM_Finite_TM_Branding_A>
+  <TM_Finite_TM_Branding_B>Tiempo de preparación −3% / −6% / −9%</TM_Finite_TM_Branding_B>
+  <TM_FiniteName_TM_Herbalist>Herbolario</TM_FiniteName_TM_Herbalist>
+  <TM_Finite_TM_Herbalist_A>Duración del efecto de las hierbas +5% / +10% / +15%</TM_Finite_TM_Herbalist_A>
+  <TM_Finite_TM_Herbalist_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_Herbalist_B>
+  <TM_FiniteName_TM_LightSkip>Salto de luz</TM_FiniteName_TM_LightSkip>
+  <TM_Finite_TM_LightSkip_A>Radio de reunión de aliados +0,25 / +0,5 / +0,75 casillas</TM_Finite_TM_LightSkip_A>
+  <TM_Finite_TM_LightSkip_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_LightSkip_B>
+  <TM_FiniteName_TM_Shapeshift>Cambioforma</TM_FiniteName_TM_Shapeshift>
+  <TM_Finite_TM_Shapeshift_A>Duración del efecto +5% / +10% / +15%</TM_Finite_TM_Shapeshift_A>
+  <TM_Finite_TM_Shapeshift_B>Coste de maná por uso −4% / −8% / −12%</TM_Finite_TM_Shapeshift_B>
+  <TM_FiniteName_TM_SoldierWeaponTechniques>Técnicas con armas</TM_FiniteName_TM_SoldierWeaponTechniques>
+  <TM_Finite_TM_SoldierWeaponTechniques_A>Daño de los perdigones o de la explosión principal de la granada +3% / +6% / +9%</TM_Finite_TM_SoldierWeaponTechniques_A>
+  <TM_Finite_TM_SoldierWeaponTechniques_B>Tiempo de preparación −5% / −10% / −15%</TM_Finite_TM_SoldierWeaponTechniques_B>
+</LanguageData>

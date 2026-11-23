@@ -85,9 +85,14 @@ namespace TorannMagic
 
                 float healAmount = caster.IsColonist ? (8.0f + pwrVal * 2f) * comp.arcaneDmg : 20.0f + pwrVal * 3f;
                 if (mastery == "depth") healAmount *= 1.25f;
+                healAmount *= 1 + Mathf.Min(.25f, ClassProgression.InfiniteCombat.SpellPower(Ability));
                 foreach (Hediff_Injury injury in injuries)
                 {
+                    float before = injury.Severity;
                     injury.Heal(healAmount);
+                    if (pawn != caster && pawn != CasterPawn && pawn.Faction == CasterPawn.Faction && !pawn.IsPrisoner &&
+                        injury.Severity < before && ClassProgression.InfiniteWounds.Eligible(injury))
+                        ClassProgression.InfiniteActionExperience.Cast(CasterPawn, Ability, 0, true);
                     TM_MoteMaker.ThrowRegenMote(pawn.Position.ToVector3Shifted(), pawn.Map, .6f);
                     TM_MoteMaker.ThrowRegenMote(pawn.Position.ToVector3Shifted(), pawn.Map, .4f);
                 }

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_FiniteName_TM_AlterStorm>Перемічний Шторм</TM_FiniteName_TM_AlterStorm>
+  <TM_Finite_TM_AlterStorm_A>Час підготовки −5% / −10% / −15%</TM_Finite_TM_AlterStorm_A>
+  <TM_Finite_TM_AlterStorm_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_AlterStorm_B>
+  <TM_FiniteName_TM_ArcaneBarrier>Таємний бар'єр</TM_FiniteName_TM_ArcaneBarrier>
+  <TM_Finite_TM_ArcaneBarrier_A>Міцність кожного сегмента бар’єра +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_A>
+  <TM_Finite_TM_ArcaneBarrier_B>Час до розпаду бар’єра +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_B>
+  <TM_FiniteName_TM_AwarenessBrand>Бренд: Впізнаваність</TM_FiniteName_TM_AwarenessBrand>
+  <TM_Finite_TM_AwarenessBrand_A>Додатні бонуси мітки до функцій організму +3% / +6% / +9%</TM_Finite_TM_AwarenessBrand_A>
+  <TM_Finite_TM_AwarenessBrand_B>Час підготовки −3% / −6% / −9%</TM_Finite_TM_AwarenessBrand_B>
+  <TM_FiniteName_TM_BlankMind>Чистий Розум</TM_FiniteName_TM_BlankMind>
+  <TM_Finite_TM_BlankMind_A>Тривалість замішання союзника −5% / −10% / −15%</TM_Finite_TM_BlankMind_A>
+  <TM_Finite_TM_BlankMind_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_BlankMind_B>
+  <TM_FiniteName_TM_Blur>Розмиття</TM_FiniteName_TM_Blur>
+  <TM_Finite_TM_Blur_A>Бонус ухилення +1 / +2 / +3 відс. п.</TM_Finite_TM_Blur_A>
+  <TM_Finite_TM_Blur_B>Мана, зарезервована для підтримання −5% / −10% / −15%</TM_Finite_TM_Blur_B>
+  <TM_FiniteName_TM_BreachingCharge>Пробійний заряд</TM_FiniteName_TM_BreachingCharge>
+  <TM_Finite_TM_BreachingCharge_A>Шкода руйнівним спорудам +5% / +10% / +15%</TM_Finite_TM_BreachingCharge_A>
+  <TM_Finite_TM_BreachingCharge_B>Дальність розміщення +0,5 / +1 / +1,5 клітини</TM_Finite_TM_BreachingCharge_B>
+  <TM_FiniteName_TM_BriarPatch>Колючий Чагарник</TM_FiniteName_TM_BriarPatch>
+  <TM_Finite_TM_BriarPatch_A>Шкода від шипів +3% / +6% / +9%</TM_Finite_TM_BriarPatch_A>
+  <TM_Finite_TM_BriarPatch_B>Додаткові придатні клітини +1 / +2 / +3 клітини</TM_Finite_TM_BriarPatch_B>
+  <TM_FiniteName_TM_Buckshot>Картечка</TM_FiniteName_TM_Buckshot>
+  <TM_Finite_TM_Buckshot_A>Шкода від кожної дробини +3% / +6% / +9%</TM_Finite_TM_Buckshot_A>
+  <TM_Finite_TM_Buckshot_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_Buckshot_B>
+  <TM_FiniteName_TM_BurningFury>Пекуча Лють</TM_FiniteName_TM_BurningFury>
+  <TM_Finite_TM_BurningFury_A>Періодична вогняна шкода ворогам +3% / +6% / +9%</TM_Finite_TM_BurningFury_A>
+  <TM_FiniteName_TM_CauterizeWound>Розпалювання рани</TM_FiniteName_TM_CauterizeWound>
+  <TM_Finite_TM_CauterizeWound_A>Шкода від опіку під час припікання −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_A>
+  <TM_Finite_TM_CauterizeWound_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_B>
+  <TM_FiniteName_TM_ChargeBattery>Зарядка батареї</TM_FiniteName_TM_ChargeBattery>
+  <TM_Finite_TM_ChargeBattery_A>Заряд, переданий акумулятору +5% / +10% / +15%</TM_Finite_TM_ChargeBattery_A>
+  <TM_Finite_TM_ChargeBattery_B>Дальність +1 / +2 / +3 клітини</TM_Finite_TM_ChargeBattery_B>
+  <TM_FiniteName_TM_DirtDevil>Земляний Диявол</TM_FiniteName_TM_DirtDevil>
+  <TM_Finite_TM_DirtDevil_A>Швидкість руху прибирального вихору +5% / +10% / +15%</TM_Finite_TM_DirtDevil_A>
+  <TM_Finite_TM_DirtDevil_B>Тривалість ефекту +5% / +10% / +15%</TM_Finite_TM_DirtDevil_B>
+  <TM_FiniteName_TM_DryGround>Висушити землю</TM_FiniteName_TM_DryGround>
+  <TM_Finite_TM_DryGround_A>Додаткові придатні клітини +1 / +2 / +3 клітини</TM_Finite_TM_DryGround_A>
+  <TM_Finite_TM_DryGround_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_DryGround_B>
+  <TM_FiniteName_TM_EMP>ЕМІ</TM_FiniteName_TM_EMP>
+  <TM_Finite_TM_EMP_A>Шкода від ЕМІ +3% / +6% / +9%</TM_Finite_TM_EMP_A>
+  <TM_Finite_TM_EMP_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_EMP_B>
+  <TM_FiniteName_TM_EmotionBrand>Бренд: емоції</TM_FiniteName_TM_EmotionBrand>
+  <TM_Finite_TM_EmotionBrand_A>Бонус настрою від мітки +3% / +6% / +9%</TM_Finite_TM_EmotionBrand_A>
+  <TM_Finite_TM_EmotionBrand_B>Час підготовки −3% / −6% / −9%</TM_Finite_TM_EmotionBrand_B>
+  <TM_FiniteName_TM_EnchantedAura>Зачарована Аура</TM_FiniteName_TM_EnchantedAura>
+  <TM_Finite_TM_EnchantedAura_A>Бонуси до соціального впливу, торгівлі й переговорів +3% / +6% / +9%</TM_Finite_TM_EnchantedAura_A>
+  <TM_Finite_TM_EnchantedAura_B>Мана, зарезервована для підтримання −5% / −10% / −15%</TM_Finite_TM_EnchantedAura_B>
+  <TM_FiniteName_TM_FadeEmotions>Зникають Емоції</TM_FiniteName_TM_FadeEmotions>
+  <TM_Finite_TM_FadeEmotions_A>Витрати настрою за вилучений спогад 29 / 28 / 27</TM_Finite_TM_FadeEmotions_A>
+  <TM_Finite_TM_FadeEmotions_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_FadeEmotions_B>
+  <TM_FiniteName_TM_FertileLands>Родючі Землі</TM_FiniteName_TM_FertileLands>
+  <TM_Finite_TM_FertileLands_A>Додаткові придатні клітини +1 / +2 / +3 клітини</TM_Finite_TM_FertileLands_A>
+  <TM_Finite_TM_FertileLands_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_FertileLands_B>
+  <TM_FiniteName_TM_FightersFocus>Фокусування бійця</TM_FiniteName_TM_FightersFocus>
+  <TM_Finite_TM_FightersFocus_A>Бонус до порогу больового шоку +1 / +2 / +3 відс. п.</TM_Finite_TM_FightersFocus_A>
+  <TM_Finite_TM_FightersFocus_B>Витривалість, зарезервована для підтримання −5% / −10% / −15%</TM_Finite_TM_FightersFocus_B>
+  <TM_FiniteName_TM_FitnessBrand>Бренд: Фітнес</TM_FiniteName_TM_FitnessBrand>
+  <TM_Finite_TM_FitnessBrand_A>Додатні бонуси мітки до функцій організму +3% / +6% / +9%</TM_Finite_TM_FitnessBrand_A>
+  <TM_Finite_TM_FitnessBrand_B>Час підготовки −3% / −6% / −9%</TM_Finite_TM_FitnessBrand_B>
+  <TM_FiniteName_TM_Flight>Політ</TM_FiniteName_TM_Flight>
+  <TM_Finite_TM_Flight_A>Дальність +1 / +2 / +3 клітини</TM_Finite_TM_Flight_A>
+  <TM_Finite_TM_Flight_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_Flight_B>
+  <TM_FiniteName_TM_GearRepair>Зубчастий ремонт</TM_FiniteName_TM_GearRepair>
+  <TM_Finite_TM_GearRepair_A>Відновлена міцність за цикл ремонту +5% / +10% / +15%</TM_Finite_TM_GearRepair_A>
+  <TM_Finite_TM_GearRepair_B>Витривалість, зарезервована для підтримання −5% / −10% / −15%</TM_Finite_TM_GearRepair_B>
+  <TM_FiniteName_TM_HeatShield>Тепловий екран</TM_FiniteName_TM_HeatShield>
+  <TM_Finite_TM_HeatShield_A>Тривалість захисту +5% / +10% / +15%</TM_Finite_TM_HeatShield_A>
+  <TM_Finite_TM_HeatShield_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_HeatShield_B>
+  <TM_FiniteName_TM_HeavyBlow>важкий удар</TM_FiniteName_TM_HeavyBlow>
+  <TM_Finite_TM_HeavyBlow_A>Бонус до шкоди в ближньому бою +1 / +2 / +3 відс. п.</TM_Finite_TM_HeavyBlow_A>
+  <TM_Finite_TM_HeavyBlow_B>Витривалість, зарезервована для підтримання −5% / −10% / −15%</TM_Finite_TM_HeavyBlow_B>
+  <TM_FiniteName_TM_HerbalBliss>Блаженство</TM_FiniteName_TM_HerbalBliss>
+  <TM_Finite_TM_HerbalBliss_A>Тривалість дії трав +5% / +10% / +15%</TM_Finite_TM_HerbalBliss_A>
+  <TM_Finite_TM_HerbalBliss_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_HerbalBliss_B>
+  <TM_FiniteName_TM_HerbalClarity>Ясність</TM_FiniteName_TM_HerbalClarity>
+  <TM_Finite_TM_HerbalClarity_A>Тривалість дії трав +5% / +10% / +15%</TM_Finite_TM_HerbalClarity_A>
+  <TM_Finite_TM_HerbalClarity_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_HerbalClarity_B>
+  <TM_FiniteName_TM_Ignite>Підпалювання</TM_FiniteName_TM_Ignite>
+  <TM_Finite_TM_Ignite_A>Кількість виділеного тепла +3% / +6% / +9%</TM_Finite_TM_Ignite_A>
+  <TM_Finite_TM_Ignite_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_Ignite_B>
+  <TM_FiniteName_TM_InnerHealing>внутрішнє зцілення</TM_FiniteName_TM_InnerHealing>
+  <TM_Finite_TM_InnerHealing_A>Бонус стійки до швидкості загоєння +5% / +10% / +15%</TM_Finite_TM_InnerHealing_A>
+  <TM_Finite_TM_InnerHealing_B>Витривалість, зарезервована для підтримання −5% / −10% / −15%</TM_Finite_TM_InnerHealing_B>
+  <TM_FiniteName_TM_Invisibility>Невидимість</TM_FiniteName_TM_Invisibility>
+  <TM_Finite_TM_Invisibility_A>Тривалість ефекту +5% / +10% / +15%</TM_Finite_TM_Invisibility_A>
+  <TM_Finite_TM_Invisibility_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_Invisibility_B>
+  <TM_FiniteName_TM_Legion>Позичити</TM_FiniteName_TM_Legion>
+  <TM_Finite_TM_Legion_A>Дальність копіювання прийому +1 / +2 / +3 клітини</TM_Finite_TM_Legion_A>
+  <TM_Finite_TM_Legion_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_Legion_B>
+  <TM_FiniteName_TM_LightSkipGlobal>Глобальний Світловий стрибок</TM_FiniteName_TM_LightSkipGlobal>
+  <TM_Finite_TM_LightSkipGlobal_A>Радіус збору союзників +0,25 / +0,5 / +0,75 клітини</TM_Finite_TM_LightSkipGlobal_A>
+  <TM_Finite_TM_LightSkipGlobal_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_LightSkipGlobal_B>
+  <TM_FiniteName_TM_LightSkipMass>Масовий Світловий Стрибок</TM_FiniteName_TM_LightSkipMass>
+  <TM_Finite_TM_LightSkipMass_A>Радіус збору союзників +0,25 / +0,5 / +0,75 клітини</TM_Finite_TM_LightSkipMass_A>
+  <TM_Finite_TM_LightSkipMass_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_LightSkipMass_B>
+  <TM_FiniteName_TM_LightningTrap>Пастка з блискавкою</TM_FiniteName_TM_LightningTrap>
+  <TM_Finite_TM_LightningTrap_A>Шкода під час спрацювання пастки +3% / +6% / +9%</TM_Finite_TM_LightningTrap_A>
+  <TM_Finite_TM_LightningTrap_B>Дальність розміщення +1 / +2 / +3 клітини</TM_Finite_TM_LightningTrap_B>
+  <TM_FiniteName_TM_MagicWardrobe>Чарівна шафа</TM_FiniteName_TM_MagicWardrobe>
+  <TM_Finite_TM_MagicWardrobe_A>Час підготовки −5% / −10% / −15%</TM_Finite_TM_MagicWardrobe_A>
+  <TM_Finite_TM_MagicWardrobe_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_MagicWardrobe_B>
+  <TM_FiniteName_TM_ManaShield>Щит мани</TM_FiniteName_TM_ManaShield>
+  <TM_Finite_TM_ManaShield_A>Витрати мани за одиницю поглинутої шкоди −3% / −6% / −9%</TM_Finite_TM_ManaShield_A>
+  <TM_Finite_TM_ManaShield_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_ManaShield_B>
+  <TM_FiniteName_TM_MechaniteReprogramming>Перепрограмування механітів</TM_FiniteName_TM_MechaniteReprogramming>
+  <TM_Finite_TM_MechaniteReprogramming_A>Час підготовки −5% / −10% / −15%</TM_Finite_TM_MechaniteReprogramming_A>
+  <TM_Finite_TM_MechaniteReprogramming_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_MechaniteReprogramming_B>
+  <TM_FiniteName_TM_Mk203GL>Mk203_GL</TM_FiniteName_TM_Mk203GL>
+  <TM_Finite_TM_Mk203GL_A>Шкода первинного вибуху +3% / +6% / +9%</TM_Finite_TM_Mk203GL_A>
+  <TM_Finite_TM_Mk203GL_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_Mk203GL_B>
+  <TM_FiniteName_TM_NanoStimulant>Стимулятор Нано</TM_FiniteName_TM_NanoStimulant>
+  <TM_Finite_TM_NanoStimulant_A>Тривалість ефекту +5% / +10% / +15%</TM_Finite_TM_NanoStimulant_A>
+  <TM_Finite_TM_NanoStimulant_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_NanoStimulant_B>
+  <TM_FiniteName_TM_PistolWhip>Пістолетний хлист</TM_FiniteName_TM_PistolWhip>
+  <TM_Finite_TM_PistolWhip_A>Шкода прямого влучання +3% / +6% / +9%</TM_Finite_TM_PistolWhip_A>
+  <TM_Finite_TM_PistolWhip_B>Витрати витривалості за застосування −4% / −8% / −12%</TM_Finite_TM_PistolWhip_B>
+  <TM_FiniteName_TM_PommelStrike>Удар Навершием</TM_FiniteName_TM_PommelStrike>
+  <TM_Finite_TM_PommelStrike_A>Шкода прямого влучання +3% / +6% / +9%</TM_Finite_TM_PommelStrike_A>
+  <TM_Finite_TM_PommelStrike_B>Витрати витривалості за застосування −4% / −8% / −12%</TM_Finite_TM_PommelStrike_B>
+  <TM_FiniteName_TM_PowerNode>Містична енергетична нода</TM_FiniteName_TM_PowerNode>
+  <TM_Finite_TM_PowerNode_A>Корисна вихідна потужність +5% / +10% / +15%</TM_Finite_TM_PowerNode_A>
+  <TM_Finite_TM_PowerNode_B>Дальність розміщення +1 / +2 / +3 клітини</TM_Finite_TM_PowerNode_B>
+  <TM_FiniteName_TM_ProtectionBrand>Бренд: Захист</TM_FiniteName_TM_ProtectionBrand>
+  <TM_Finite_TM_ProtectionBrand_A>Кількість блоків на одиницю сили мітки +3% / +6% / +9%</TM_Finite_TM_ProtectionBrand_A>
+  <TM_Finite_TM_ProtectionBrand_B>Час підготовки −3% / −6% / −9%</TM_Finite_TM_ProtectionBrand_B>
+  <TM_FiniteName_TM_ShapeshiftDW>Зміна вигляду: Жахливий Вовк</TM_FiniteName_TM_ShapeshiftDW>
+  <TM_Finite_TM_ShapeshiftDW_A>Тривалість ефекту +5% / +10% / +15%</TM_Finite_TM_ShapeshiftDW_A>
+  <TM_Finite_TM_ShapeshiftDW_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_ShapeshiftDW_B>
+  <TM_FiniteName_TM_SiphonBrand>Марка: Сифон</TM_FiniteName_TM_SiphonBrand>
+  <TM_Finite_TM_SiphonBrand_A>Обсяг вилучення й передачі міткою +3% / +6% / +9%</TM_Finite_TM_SiphonBrand_A>
+  <TM_Finite_TM_SiphonBrand_B>Час підготовки −3% / −6% / −9%</TM_Finite_TM_SiphonBrand_B>
+  <TM_FiniteName_TM_SiphonMana>Сифон мани</TM_FiniteName_TM_SiphonMana>
+  <TM_Finite_TM_SiphonMana_A>Втрати під час передачі мани −5% / −10% / −15%</TM_Finite_TM_SiphonMana_A>
+  <TM_Finite_TM_SiphonMana_B>Дальність +1 / +2 / +3 клітини</TM_Finite_TM_SiphonMana_B>
+  <TM_FiniteName_TM_SnapFreeze>Заморожує клацання</TM_FiniteName_TM_SnapFreeze>
+  <TM_Finite_TM_SnapFreeze_A>Шкода від холоду +3% / +6% / +9%</TM_Finite_TM_SnapFreeze_A>
+  <TM_Finite_TM_SnapFreeze_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_SnapFreeze_B>
+  <TM_FiniteName_TM_SpellMending>Заклинання лагодження</TM_FiniteName_TM_SpellMending>
+  <TM_Finite_TM_SpellMending_A>Міцність, відновлена цілі +5% / +10% / +15%</TM_Finite_TM_SpellMending_A>
+  <TM_Finite_TM_SpellMending_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_SpellMending_B>
+  <TM_FiniteName_TM_StrongBack>міцна спина</TM_FiniteName_TM_StrongBack>
+  <TM_Finite_TM_StrongBack_A>Бонус вантажності +2 / +4 / +6 кг</TM_Finite_TM_StrongBack_A>
+  <TM_Finite_TM_StrongBack_B>Додаткова втома від стійки −5% / −10% / −15%</TM_Finite_TM_StrongBack_B>
+  <TM_FiniteName_TM_Sunlight>Сонячне світло</TM_FiniteName_TM_Sunlight>
+  <TM_Finite_TM_Sunlight_A>Дальність розміщення +1 / +2 / +3 клітини</TM_Finite_TM_Sunlight_A>
+  <TM_Finite_TM_Sunlight_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_Sunlight_B>
+  <TM_FiniteName_TM_SuppressingFire>Переважний вогонь</TM_FiniteName_TM_SuppressingFire>
+  <TM_Finite_TM_SuppressingFire_A>Шкода від одного пострілу +3% / +6% / +9%</TM_Finite_TM_SuppressingFire_A>
+  <TM_Finite_TM_SuppressingFire_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_SuppressingFire_B>
+  <TM_FiniteName_TM_TeachMagic>Наставник Магії</TM_FiniteName_TM_TeachMagic>
+  <TM_Finite_TM_TeachMagic_A>Час проведення уроку −5% / −10% / −15%</TM_Finite_TM_TeachMagic_A>
+  <TM_Finite_TM_TeachMagic_B>Дальність початку уроку +1 / +2 / +3 клітини</TM_Finite_TM_TeachMagic_B>
+  <TM_FiniteName_TM_TeachMight>Бойове тренування</TM_FiniteName_TM_TeachMight>
+  <TM_Finite_TM_TeachMight_A>Час проведення уроку −5% / −10% / −15%</TM_Finite_TM_TeachMight_A>
+  <TM_Finite_TM_TeachMight_B>Дальність початку уроку +1 / +2 / +3 клітини</TM_Finite_TM_TeachMight_B>
+  <TM_FiniteName_TM_TempestStrike>Штормовий удар</TM_FiniteName_TM_TempestStrike>
+  <TM_Finite_TM_TempestStrike_A>Шкода прямого влучання +3% / +6% / +9%</TM_Finite_TM_TempestStrike_A>
+  <TM_Finite_TM_TempestStrike_B>Витрати витривалості за застосування −4% / −8% / −12%</TM_Finite_TM_TempestStrike_B>
+  <TM_FiniteName_TM_ThickSkin>товста шкіра</TM_FiniteName_TM_ThickSkin>
+  <TM_Finite_TM_ThickSkin_A>Бонуси броні від тупої, гострої й теплової шкоди +1 / +2 / +3 відс. п.</TM_Finite_TM_ThickSkin_A>
+  <TM_Finite_TM_ThickSkin_B>Розширення комфортного діапазону в обидва боки +1 / +2 / +3 °C</TM_Finite_TM_ThickSkin_B>
+  <TM_FiniteName_TM_ThrowingKnife>Метання ножа</TM_FiniteName_TM_ThrowingKnife>
+  <TM_Finite_TM_ThrowingKnife_A>Шкода прямого влучання +3% / +6% / +9%</TM_Finite_TM_ThrowingKnife_A>
+  <TM_Finite_TM_ThrowingKnife_B>Дальність +1 / +2 / +3 клітини</TM_Finite_TM_ThrowingKnife_B>
+  <TM_FiniteName_TM_TimeMark>Мітка часу</TM_FiniteName_TM_TimeMark>
+  <TM_Finite_TM_TimeMark_A>Тривалість дії встановленої мітки +5% / +10% / +15%</TM_Finite_TM_TimeMark_A>
+  <TM_Finite_TM_TimeMark_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_TimeMark_B>
+  <TM_FiniteName_TM_TransferMana>Передача Мани</TM_FiniteName_TM_TransferMana>
+  <TM_Finite_TM_TransferMana_A>Втрати під час передачі мани −5% / −10% / −15%</TM_Finite_TM_TransferMana_A>
+  <TM_Finite_TM_TransferMana_B>Дальність +1 / +2 / +3 клітини</TM_Finite_TM_TransferMana_B>
+  <TM_FiniteName_TM_VitalityBrand>Бренд: живучість</TM_FiniteName_TM_VitalityBrand>
+  <TM_Finite_TM_VitalityBrand_A>Додатні бонуси мітки до характеристик +3% / +6% / +9%</TM_Finite_TM_VitalityBrand_A>
+  <TM_Finite_TM_VitalityBrand_B>Час підготовки −3% / −6% / −9%</TM_Finite_TM_VitalityBrand_B>
+  <TM_FiniteName_TM_WetGround>Зволоження землі</TM_FiniteName_TM_WetGround>
+  <TM_Finite_TM_WetGround_A>Додаткові придатні клітини +1 / +2 / +3 клітини</TM_Finite_TM_WetGround_A>
+  <TM_Finite_TM_WetGround_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_WetGround_B>
+  <TM_FiniteName_TM_ApothecaryAntitoxin>Антидот</TM_FiniteName_TM_ApothecaryAntitoxin>
+  <TM_Finite_TM_ApothecaryAntitoxin_A>Частка поточної тяжкості харчового отруєння, що знімається 21% / 22% / 23%</TM_Finite_TM_ApothecaryAntitoxin_A>
+  <TM_Finite_TM_ApothecaryAntitoxin_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_ApothecaryAntitoxin_B>
+  <TM_FiniteName_TM_ApothecaryGoldenHour>Набір золотої години</TM_FiniteName_TM_ApothecaryGoldenHour>
+  <TM_Finite_TM_ApothecaryGoldenHour_A>Додатковий час захисту від кровотечі після перев’язки +60 / +120 / +180 тиків</TM_Finite_TM_ApothecaryGoldenHour_A>
+  <TM_Finite_TM_ApothecaryGoldenHour_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_ApothecaryGoldenHour_B>
+  <TM_FiniteName_TM_BladePassage>Прохід клинка</TM_FiniteName_TM_BladePassage>
+  <TM_Finite_TM_BladePassage_A>Дальність +1 / +2 / +3 клітини</TM_Finite_TM_BladePassage_A>
+  <TM_Finite_TM_BladePassage_B>Витрати витривалості за застосування −4% / −8% / −12%</TM_Finite_TM_BladePassage_B>
+  <TM_FiniteName_TM_BladeSevenSteps>Форма семи кроків</TM_FiniteName_TM_BladeSevenSteps>
+  <TM_Finite_TM_BladeSevenSteps_A>Тривалість виснаження після форми 342 / 324 / 306 тиків</TM_Finite_TM_BladeSevenSteps_A>
+  <TM_Finite_TM_BladeSevenSteps_B>Витрати під час запуску від максимальної витривалості 57,6% / 55,2% / 52,8%</TM_Finite_TM_BladeSevenSteps_B>
+  <TM_FiniteName_TM_CommanderWorkCrew>Робоча команда</TM_FiniteName_TM_CommanderWorkCrew>
+  <TM_Finite_TM_CommanderWorkCrew_A>Тривалість робочого наказу 1890 / 1980 / 2070 тиків</TM_Finite_TM_CommanderWorkCrew_A>
+  <TM_Finite_TM_CommanderWorkCrew_B>Радіус набору працівників 7 / 7 / 8 клітини</TM_Finite_TM_CommanderWorkCrew_B>
+  <TM_FiniteName_TM_CommanderRally>Точка збору</TM_FiniteName_TM_CommanderRally>
+  <TM_Finite_TM_CommanderRally_A>Дальність розміщення +1 / +2 / +3 клітини</TM_Finite_TM_CommanderRally_A>
+  <TM_Finite_TM_CommanderRally_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_CommanderRally_B>
+  <TM_FiniteName_TM_CommanderOperationEvac>Усі додому: евакуація</TM_FiniteName_TM_CommanderOperationEvac>
+  <TM_Finite_TM_CommanderOperationEvac_A>Час на виконання операції 1260 / 1320 / 1380 тиків</TM_Finite_TM_CommanderOperationEvac_A>
+  <TM_Finite_TM_CommanderOperationEvac_B>Дальність розміщення 15 / 15 / 16 клітини</TM_Finite_TM_CommanderOperationEvac_B>
+  <TM_FiniteName_TM_CommanderOperationAid>Усі додому: аварійні роботи</TM_FiniteName_TM_CommanderOperationAid>
+  <TM_Finite_TM_CommanderOperationAid_A>Час на виконання операції 1260 / 1320 / 1380 тиків</TM_Finite_TM_CommanderOperationAid_A>
+  <TM_Finite_TM_CommanderOperationAid_B>Дальність розміщення 15 / 15 / 16 клітини</TM_Finite_TM_CommanderOperationAid_B>
+  <TM_FiniteName_TM_FacelessEcho>Запозичений прийом</TM_FiniteName_TM_FacelessEcho>
+  <TM_Finite_TM_FacelessEcho_A>Шкода або лікування від відлуння +3% / +6% / +9%</TM_Finite_TM_FacelessEcho_A>
+  <TM_Finite_TM_FacelessEcho_B>Час підготовки під час вивчення зразка −5% / −10% / −15%</TM_Finite_TM_FacelessEcho_B>
+  <TM_FiniteName_TM_GladiatorManeuver>маневр</TM_FiniteName_TM_GladiatorManeuver>
+  <TM_Finite_TM_GladiatorManeuver_A>Витрати витривалості за застосування −4% / −8% / −12%</TM_Finite_TM_GladiatorManeuver_A>
+  <TM_Finite_TM_GladiatorManeuver_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_GladiatorManeuver_B>
+  <TM_FiniteName_TM_GladiatorSweep>помах</TM_FiniteName_TM_GladiatorSweep>
+  <TM_Finite_TM_GladiatorSweep_A>Шкода прямого влучання +3% / +6% / +9%</TM_Finite_TM_GladiatorSweep_A>
+  <TM_Finite_TM_GladiatorSweep_B>Витрати витривалості за застосування −4% / −8% / −12%</TM_Finite_TM_GladiatorSweep_B>
+  <TM_FiniteName_TM_MonkPalmSeal>Печатка долоні</TM_FiniteName_TM_MonkPalmSeal>
+  <TM_Finite_TM_MonkPalmSeal_A>Шкода прямого влучання +3% / +6% / +9%</TM_Finite_TM_MonkPalmSeal_A>
+  <TM_Finite_TM_MonkPalmSeal_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_MonkPalmSeal_B>
+  <TM_FiniteName_TM_MonkSilentMeridian>Безмовний меридіан</TM_FiniteName_TM_MonkSilentMeridian>
+  <TM_Finite_TM_MonkSilentMeridian_A>Особистий час відновлення після успішного застосування −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_A>
+  <TM_Finite_TM_MonkSilentMeridian_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_B>
+  <TM_FiniteName_TM_PsionicKineticCrucible>кінетичне горнило</TM_FiniteName_TM_PsionicKineticCrucible>
+  <TM_Finite_TM_PsionicKineticCrucible_A>Пряма шкода псіонічного імпульсу +5% / +10% / +15%</TM_Finite_TM_PsionicKineticCrucible_A>
+  <TM_Finite_TM_PsionicKineticCrucible_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_PsionicKineticCrucible_B>
+  <TM_FiniteName_TM_RangerBreakthrough>Полювання на прорив</TM_FiniteName_TM_RangerBreakthrough>
+  <TM_Finite_TM_RangerBreakthrough_A>Час підготовки −5% / −10% / −15%</TM_Finite_TM_RangerBreakthrough_A>
+  <TM_Finite_TM_RangerBreakthrough_B>Витрати під час запуску від максимальної витривалості 57,6% / 55,2% / 52,8%</TM_Finite_TM_RangerBreakthrough_B>
+  <TM_FiniteName_TM_RangerSafeTrail>Безпечна стежка</TM_FiniteName_TM_RangerSafeTrail>
+  <TM_Finite_TM_RangerSafeTrail_A>Тривалість дії маршруту 504 / 528 / 552 тиків</TM_Finite_TM_RangerSafeTrail_A>
+  <TM_Finite_TM_RangerSafeTrail_B>Максимальна довжина маршруту вздовж осей сітки 9 / 10 / 11 клітини</TM_Finite_TM_RangerSafeTrail_B>
+  <TM_FiniteName_TM_SniperArmorFracture>Розкол броні</TM_FiniteName_TM_SniperArmorFracture>
+  <TM_Finite_TM_SniperArmorFracture_A>Шкода від одного пострілу +3% / +6% / +9%</TM_Finite_TM_SniperArmorFracture_A>
+  <TM_Finite_TM_SniperArmorFracture_B>Витрати витривалості за застосування −4% / −8% / −12%</TM_Finite_TM_SniperArmorFracture_B>
+  <TM_FiniteName_TM_SniperAimedShot>Прицільний постріл</TM_FiniteName_TM_SniperAimedShot>
+  <TM_Finite_TM_SniperAimedShot_A>Шкода від одного пострілу +3% / +6% / +9%</TM_Finite_TM_SniperAimedShot_A>
+  <TM_Finite_TM_SniperAimedShot_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_SniperAimedShot_B>
+  <TM_FiniteName_TM_SniperSingleOpening>Єдиний просвіт</TM_FiniteName_TM_SniperSingleOpening>
+  <TM_Finite_TM_SniperSingleOpening_A>Час підготовки −5% / −10% / −15%</TM_Finite_TM_SniperSingleOpening_A>
+  <TM_Finite_TM_SniperSingleOpening_B>Витрати під час запуску від максимальної витривалості 57,6% / 55,2% / 52,8%</TM_Finite_TM_SniperSingleOpening_B>
+  <TM_FiniteName_TM_SuperSoldierFieldDressing>польова перев’язка</TM_FiniteName_TM_SuperSoldierFieldDressing>
+  <TM_Finite_TM_SuperSoldierFieldDressing_A>Якість самостійної перев’язки (межа якості 50%) +5% / +10% / +15%</TM_Finite_TM_SuperSoldierFieldDressing_A>
+  <TM_Finite_TM_SuperSoldierFieldDressing_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_SuperSoldierFieldDressing_B>
+  <TM_FiniteName_TM_Rainmaker>Творець дощу</TM_FiniteName_TM_Rainmaker>
+  <TM_Finite_TM_Rainmaker_A>Час підготовки −5% / −10% / −15%</TM_Finite_TM_Rainmaker_A>
+  <TM_Finite_TM_Rainmaker_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_Rainmaker_B>
+  <TM_FiniteName_TM_Branding>Маркування</TM_FiniteName_TM_Branding>
+  <TM_Finite_TM_Branding_A>Сила ефекту вибраної мітки +3% / +6% / +9%</TM_Finite_TM_Branding_A>
+  <TM_Finite_TM_Branding_B>Час підготовки −3% / −6% / −9%</TM_Finite_TM_Branding_B>
+  <TM_FiniteName_TM_Herbalist>Травник</TM_FiniteName_TM_Herbalist>
+  <TM_Finite_TM_Herbalist_A>Тривалість дії трав +5% / +10% / +15%</TM_Finite_TM_Herbalist_A>
+  <TM_Finite_TM_Herbalist_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_Herbalist_B>
+  <TM_FiniteName_TM_LightSkip>Світловий стрибок</TM_FiniteName_TM_LightSkip>
+  <TM_Finite_TM_LightSkip_A>Радіус збору союзників +0,25 / +0,5 / +0,75 клітини</TM_Finite_TM_LightSkip_A>
+  <TM_Finite_TM_LightSkip_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_LightSkip_B>
+  <TM_FiniteName_TM_Shapeshift>Зміна вигляду</TM_FiniteName_TM_Shapeshift>
+  <TM_Finite_TM_Shapeshift_A>Тривалість ефекту +5% / +10% / +15%</TM_Finite_TM_Shapeshift_A>
+  <TM_Finite_TM_Shapeshift_B>Витрати мани за застосування −4% / −8% / −12%</TM_Finite_TM_Shapeshift_B>
+  <TM_FiniteName_TM_SoldierWeaponTechniques>Збройові прийоми</TM_FiniteName_TM_SoldierWeaponTechniques>
+  <TM_Finite_TM_SoldierWeaponTechniques_A>Шкода дробин або первинного вибуху гранати +3% / +6% / +9%</TM_Finite_TM_SoldierWeaponTechniques_A>
+  <TM_Finite_TM_SoldierWeaponTechniques_B>Час підготовки −5% / −10% / −15%</TM_Finite_TM_SoldierWeaponTechniques_B>
+</LanguageData>

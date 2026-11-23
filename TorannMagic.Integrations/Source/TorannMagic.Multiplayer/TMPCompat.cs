@@ -394,6 +394,12 @@ namespace TorannMagic
 
             MP.RegisterSyncMethod(typeof(TM_Action), nameof(TM_Action.RemoveSymbiosisCommand));
             MP.RegisterSyncMethod(typeof(TM_Action), nameof(TM_Action.PromoteWanderer));
+            MP.RegisterSyncMethod(typeof(ClassProgression.PlayerClassConversion), nameof(ClassProgression.PlayerClassConversion.Confirm));
+            MP.RegisterSyncMethod(typeof(ClassProgression.ProgressionCommands), nameof(ClassProgression.ProgressionCommands.BuyAttribute));
+            MP.RegisterSyncMethod(typeof(ClassProgression.ProgressionCommands), nameof(ClassProgression.ProgressionCommands.BuySkill));
+            MP.RegisterSyncMethod(typeof(ClassProgression.ProgressionCommands), nameof(ClassProgression.ProgressionCommands.RequestRespec));
+            MP.RegisterSyncMethod(typeof(ClassProgression.ProgressionCommands), nameof(ClassProgression.ProgressionCommands.CancelRespec));
+            MP.RegisterSyncMethod(typeof(ClassProgression.SpiritPsyfocusRecovery), nameof(ClassProgression.SpiritPsyfocusRecovery.TryUse));
         }
 
         #endregion

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPsyfocusRecovery>Psychic sustenance</TM_SpiritPsyfocusRecovery>
+  <TM_SpiritPsyfocusRecoveryDesc>Spend 30 percentage points of the spirit's psyfocus to restore 25% of its maximum spirit energy. This action takes six hours to recharge.</TM_SpiritPsyfocusRecoveryDesc>
+  <TM_SpiritPsyfocusRecoveryDepleted>The spirit is too depleted to draw on its psyfocus.</TM_SpiritPsyfocusRecoveryDepleted>
+  <TM_SpiritPsyfocusRecoveryCooldown>Available in {0}.</TM_SpiritPsyfocusRecoveryCooldown>
+  <TM_SpiritPsyfocusRecoveryFull>Spirit energy is already full.</TM_SpiritPsyfocusRecoveryFull>
+  <TM_SpiritPsyfocusRecoveryLowFocus>The spirit needs at least 30% psyfocus.</TM_SpiritPsyfocusRecoveryLowFocus>
+</LanguageData>

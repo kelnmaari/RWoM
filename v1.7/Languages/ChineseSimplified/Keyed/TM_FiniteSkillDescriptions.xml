@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_FiniteName_TM_AlterStorm>调整风暴</TM_FiniteName_TM_AlterStorm>
+  <TM_Finite_TM_AlterStorm_A>准备时间 −5% / −10% / −15%</TM_Finite_TM_AlterStorm_A>
+  <TM_Finite_TM_AlterStorm_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_AlterStorm_B>
+  <TM_FiniteName_TM_ArcaneBarrier>奥术障碍</TM_FiniteName_TM_ArcaneBarrier>
+  <TM_Finite_TM_ArcaneBarrier_A>每段屏障的耐久度 +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_A>
+  <TM_Finite_TM_ArcaneBarrier_B>屏障消散前的持续时间 +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_B>
+  <TM_FiniteName_TM_AwarenessBrand>感知印记</TM_FiniteName_TM_AwarenessBrand>
+  <TM_Finite_TM_AwarenessBrand_A>印记对身体能力的正向加成 +3% / +6% / +9%</TM_Finite_TM_AwarenessBrand_A>
+  <TM_Finite_TM_AwarenessBrand_B>准备时间 −3% / −6% / −9%</TM_Finite_TM_AwarenessBrand_B>
+  <TM_FiniteName_TM_BlankMind>心灵清空</TM_FiniteName_TM_BlankMind>
+  <TM_Finite_TM_BlankMind_A>友方目标的混乱持续时间 −5% / −10% / −15%</TM_Finite_TM_BlankMind_A>
+  <TM_Finite_TM_BlankMind_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_BlankMind_B>
+  <TM_FiniteName_TM_Blur>模糊身影</TM_FiniteName_TM_Blur>
+  <TM_Finite_TM_Blur_A>闪避加成 +1 / +2 / +3 个百分点</TM_Finite_TM_Blur_A>
+  <TM_Finite_TM_Blur_B>维持效果所占的法力 −5% / −10% / −15%</TM_Finite_TM_Blur_B>
+  <TM_FiniteName_TM_BreachingCharge>破门炸药</TM_FiniteName_TM_BreachingCharge>
+  <TM_Finite_TM_BreachingCharge_A>对可破坏建筑的伤害 +5% / +10% / +15%</TM_Finite_TM_BreachingCharge_A>
+  <TM_Finite_TM_BreachingCharge_B>放置距离 +0.5 / +1 / +1.5 格</TM_Finite_TM_BreachingCharge_B>
+  <TM_FiniteName_TM_BriarPatch>荆棘丛</TM_FiniteName_TM_BriarPatch>
+  <TM_Finite_TM_BriarPatch_A>荆棘伤害 +3% / +6% / +9%</TM_Finite_TM_BriarPatch_A>
+  <TM_Finite_TM_BriarPatch_B>额外生效的合规地块 +1 / +2 / +3 格</TM_Finite_TM_BriarPatch_B>
+  <TM_FiniteName_TM_Buckshot>霰弹射击</TM_FiniteName_TM_Buckshot>
+  <TM_Finite_TM_Buckshot_A>每颗霰弹的伤害 +3% / +6% / +9%</TM_Finite_TM_Buckshot_A>
+  <TM_Finite_TM_Buckshot_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_Buckshot_B>
+  <TM_FiniteName_TM_BurningFury>燃烧之怒</TM_FiniteName_TM_BurningFury>
+  <TM_Finite_TM_BurningFury_A>对敌人的周期性火焰伤害 +3% / +6% / +9%</TM_Finite_TM_BurningFury_A>
+  <TM_FiniteName_TM_CauterizeWound>烧灼伤口</TM_FiniteName_TM_CauterizeWound>
+  <TM_Finite_TM_CauterizeWound_A>烧灼伤口造成的灼伤伤害 −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_A>
+  <TM_Finite_TM_CauterizeWound_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_B>
+  <TM_FiniteName_TM_ChargeBattery>电池充能</TM_FiniteName_TM_ChargeBattery>
+  <TM_Finite_TM_ChargeBattery_A>传入电池的电量 +5% / +10% / +15%</TM_Finite_TM_ChargeBattery_A>
+  <TM_Finite_TM_ChargeBattery_B>距离 +1 / +2 / +3 格</TM_Finite_TM_ChargeBattery_B>
+  <TM_FiniteName_TM_DirtDevil>清洁旋风</TM_FiniteName_TM_DirtDevil>
+  <TM_Finite_TM_DirtDevil_A>清洁旋风的移动速度 +5% / +10% / +15%</TM_Finite_TM_DirtDevil_A>
+  <TM_Finite_TM_DirtDevil_B>效果持续时间 +5% / +10% / +15%</TM_Finite_TM_DirtDevil_B>
+  <TM_FiniteName_TM_DryGround>魔力蒸腾</TM_FiniteName_TM_DryGround>
+  <TM_Finite_TM_DryGround_A>额外生效的合规地块 +1 / +2 / +3 格</TM_Finite_TM_DryGround_A>
+  <TM_Finite_TM_DryGround_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_DryGround_B>
+  <TM_FiniteName_TM_EMP>电磁脉冲</TM_FiniteName_TM_EMP>
+  <TM_Finite_TM_EMP_A>电磁脉冲伤害 +3% / +6% / +9%</TM_Finite_TM_EMP_A>
+  <TM_Finite_TM_EMP_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_EMP_B>
+  <TM_FiniteName_TM_EmotionBrand>情绪印记</TM_FiniteName_TM_EmotionBrand>
+  <TM_Finite_TM_EmotionBrand_A>印记带来的心情加成 +3% / +6% / +9%</TM_Finite_TM_EmotionBrand_A>
+  <TM_Finite_TM_EmotionBrand_B>准备时间 −3% / −6% / −9%</TM_Finite_TM_EmotionBrand_B>
+  <TM_FiniteName_TM_EnchantedAura>魅惑光环</TM_FiniteName_TM_EnchantedAura>
+  <TM_Finite_TM_EnchantedAura_A>社交影响、交易和谈判的加成 +3% / +6% / +9%</TM_Finite_TM_EnchantedAura_A>
+  <TM_Finite_TM_EnchantedAura_B>维持效果所占的法力 −5% / −10% / −15%</TM_Finite_TM_EnchantedAura_B>
+  <TM_FiniteName_TM_FadeEmotions>淡化情绪</TM_FiniteName_TM_FadeEmotions>
+  <TM_Finite_TM_FadeEmotions_A>移除每段记忆消耗的心情值 29 / 28 / 27</TM_Finite_TM_FadeEmotions_A>
+  <TM_Finite_TM_FadeEmotions_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_FadeEmotions_B>
+  <TM_FiniteName_TM_FertileLands>大地祝福</TM_FiniteName_TM_FertileLands>
+  <TM_Finite_TM_FertileLands_A>额外生效的合规地块 +1 / +2 / +3 格</TM_Finite_TM_FertileLands_A>
+  <TM_Finite_TM_FertileLands_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_FertileLands_B>
+  <TM_FiniteName_TM_FightersFocus>战斗专注</TM_FiniteName_TM_FightersFocus>
+  <TM_Finite_TM_FightersFocus_A>疼痛休克阈值加成 +1 / +2 / +3 个百分点</TM_Finite_TM_FightersFocus_A>
+  <TM_Finite_TM_FightersFocus_B>维持效果所占的耐力 −5% / −10% / −15%</TM_Finite_TM_FightersFocus_B>
+  <TM_FiniteName_TM_FitnessBrand>体能印记</TM_FiniteName_TM_FitnessBrand>
+  <TM_Finite_TM_FitnessBrand_A>印记对身体能力的正向加成 +3% / +6% / +9%</TM_Finite_TM_FitnessBrand_A>
+  <TM_Finite_TM_FitnessBrand_B>准备时间 −3% / −6% / −9%</TM_Finite_TM_FitnessBrand_B>
+  <TM_FiniteName_TM_Flight>飞行</TM_FiniteName_TM_Flight>
+  <TM_Finite_TM_Flight_A>距离 +1 / +2 / +3 格</TM_Finite_TM_Flight_A>
+  <TM_Finite_TM_Flight_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_Flight_B>
+  <TM_FiniteName_TM_GearRepair>装备维护</TM_FiniteName_TM_GearRepair>
+  <TM_Finite_TM_GearRepair_A>每个维修周期恢复的耐久度 +5% / +10% / +15%</TM_Finite_TM_GearRepair_A>
+  <TM_Finite_TM_GearRepair_B>维持效果所占的耐力 −5% / −10% / −15%</TM_Finite_TM_GearRepair_B>
+  <TM_FiniteName_TM_HeatShield>隔热护盾</TM_FiniteName_TM_HeatShield>
+  <TM_Finite_TM_HeatShield_A>防护持续时间 +5% / +10% / +15%</TM_Finite_TM_HeatShield_A>
+  <TM_Finite_TM_HeatShield_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_HeatShield_B>
+  <TM_FiniteName_TM_HeavyBlow>强力打击</TM_FiniteName_TM_HeavyBlow>
+  <TM_Finite_TM_HeavyBlow_A>近战伤害加成 +1 / +2 / +3 个百分点</TM_Finite_TM_HeavyBlow_A>
+  <TM_Finite_TM_HeavyBlow_B>维持效果所占的耐力 −5% / −10% / −15%</TM_Finite_TM_HeavyBlow_B>
+  <TM_FiniteName_TM_HerbalBliss>草药欣快</TM_FiniteName_TM_HerbalBliss>
+  <TM_Finite_TM_HerbalBliss_A>草药效果的持续时间 +5% / +10% / +15%</TM_Finite_TM_HerbalBliss_A>
+  <TM_Finite_TM_HerbalBliss_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_HerbalBliss_B>
+  <TM_FiniteName_TM_HerbalClarity>草药清心</TM_FiniteName_TM_HerbalClarity>
+  <TM_Finite_TM_HerbalClarity_A>草药效果的持续时间 +5% / +10% / +15%</TM_Finite_TM_HerbalClarity_A>
+  <TM_Finite_TM_HerbalClarity_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_HerbalClarity_B>
+  <TM_FiniteName_TM_Ignite>引燃</TM_FiniteName_TM_Ignite>
+  <TM_Finite_TM_Ignite_A>产生的热量 +3% / +6% / +9%</TM_Finite_TM_Ignite_A>
+  <TM_Finite_TM_Ignite_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_Ignite_B>
+  <TM_FiniteName_TM_InnerHealing>内在治疗</TM_FiniteName_TM_InnerHealing>
+  <TM_Finite_TM_InnerHealing_A>此姿态带来的愈合速度加成 +5% / +10% / +15%</TM_Finite_TM_InnerHealing_A>
+  <TM_Finite_TM_InnerHealing_B>维持效果所占的耐力 −5% / −10% / −15%</TM_Finite_TM_InnerHealing_B>
+  <TM_FiniteName_TM_Invisibility>隐身术</TM_FiniteName_TM_Invisibility>
+  <TM_Finite_TM_Invisibility_A>效果持续时间 +5% / +10% / +15%</TM_Finite_TM_Invisibility_A>
+  <TM_Finite_TM_Invisibility_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_Invisibility_B>
+  <TM_FiniteName_TM_Legion>军团模仿</TM_FiniteName_TM_Legion>
+  <TM_Finite_TM_Legion_A>复制招式的距离 +1 / +2 / +3 格</TM_Finite_TM_Legion_A>
+  <TM_Finite_TM_Legion_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_Legion_B>
+  <TM_FiniteName_TM_LightSkipGlobal>远程光跃</TM_FiniteName_TM_LightSkipGlobal>
+  <TM_Finite_TM_LightSkipGlobal_A>聚集友军的半径 +0.25 / +0.5 / +0.75 格</TM_Finite_TM_LightSkipGlobal_A>
+  <TM_Finite_TM_LightSkipGlobal_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_LightSkipGlobal_B>
+  <TM_FiniteName_TM_LightSkipMass>群体光跃</TM_FiniteName_TM_LightSkipMass>
+  <TM_Finite_TM_LightSkipMass_A>聚集友军的半径 +0.25 / +0.5 / +0.75 格</TM_Finite_TM_LightSkipMass_A>
+  <TM_Finite_TM_LightSkipMass_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_LightSkipMass_B>
+  <TM_FiniteName_TM_LightningTrap>闪电陷阱</TM_FiniteName_TM_LightningTrap>
+  <TM_Finite_TM_LightningTrap_A>陷阱触发时的伤害 +3% / +6% / +9%</TM_Finite_TM_LightningTrap_A>
+  <TM_Finite_TM_LightningTrap_B>放置距离 +1 / +2 / +3 格</TM_Finite_TM_LightningTrap_B>
+  <TM_FiniteName_TM_MagicWardrobe>魔法衣橱</TM_FiniteName_TM_MagicWardrobe>
+  <TM_Finite_TM_MagicWardrobe_A>准备时间 −5% / −10% / −15%</TM_Finite_TM_MagicWardrobe_A>
+  <TM_Finite_TM_MagicWardrobe_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_MagicWardrobe_B>
+  <TM_FiniteName_TM_ManaShield>法力护盾</TM_FiniteName_TM_ManaShield>
+  <TM_Finite_TM_ManaShield_A>吸收每点伤害消耗的法力 −3% / −6% / −9%</TM_Finite_TM_ManaShield_A>
+  <TM_Finite_TM_ManaShield_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_ManaShield_B>
+  <TM_FiniteName_TM_MechaniteReprogramming>机械微粒重编程</TM_FiniteName_TM_MechaniteReprogramming>
+  <TM_Finite_TM_MechaniteReprogramming_A>准备时间 −5% / −10% / −15%</TM_Finite_TM_MechaniteReprogramming_A>
+  <TM_Finite_TM_MechaniteReprogramming_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_MechaniteReprogramming_B>
+  <TM_FiniteName_TM_Mk203GL>MK203榴弹发射器</TM_FiniteName_TM_Mk203GL>
+  <TM_Finite_TM_Mk203GL_A>主爆炸的伤害 +3% / +6% / +9%</TM_Finite_TM_Mk203GL_A>
+  <TM_Finite_TM_Mk203GL_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_Mk203GL_B>
+  <TM_FiniteName_TM_NanoStimulant>纳米兴奋剂</TM_FiniteName_TM_NanoStimulant>
+  <TM_Finite_TM_NanoStimulant_A>效果持续时间 +5% / +10% / +15%</TM_Finite_TM_NanoStimulant_A>
+  <TM_Finite_TM_NanoStimulant_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_NanoStimulant_B>
+  <TM_FiniteName_TM_PistolWhip>枪柄打击</TM_FiniteName_TM_PistolWhip>
+  <TM_Finite_TM_PistolWhip_A>直接命中的伤害 +3% / +6% / +9%</TM_Finite_TM_PistolWhip_A>
+  <TM_Finite_TM_PistolWhip_B>每次使用的耐力消耗 −4% / −8% / −12%</TM_Finite_TM_PistolWhip_B>
+  <TM_FiniteName_TM_PommelStrike>剑柄打击</TM_FiniteName_TM_PommelStrike>
+  <TM_Finite_TM_PommelStrike_A>直接命中的伤害 +3% / +6% / +9%</TM_Finite_TM_PommelStrike_A>
+  <TM_Finite_TM_PommelStrike_B>每次使用的耐力消耗 −4% / −8% / −12%</TM_Finite_TM_PommelStrike_B>
+  <TM_FiniteName_TM_PowerNode>奥术电源节点</TM_FiniteName_TM_PowerNode>
+  <TM_Finite_TM_PowerNode_A>供电功率 +5% / +10% / +15%</TM_Finite_TM_PowerNode_A>
+  <TM_Finite_TM_PowerNode_B>放置距离 +1 / +2 / +3 格</TM_Finite_TM_PowerNode_B>
+  <TM_FiniteName_TM_ProtectionBrand>防护印记</TM_FiniteName_TM_ProtectionBrand>
+  <TM_Finite_TM_ProtectionBrand_A>每单位印记强度可承受的格挡次数 +3% / +6% / +9%</TM_Finite_TM_ProtectionBrand_A>
+  <TM_Finite_TM_ProtectionBrand_B>准备时间 −3% / −6% / −9%</TM_Finite_TM_ProtectionBrand_B>
+  <TM_FiniteName_TM_ShapeshiftDW>恐狼变形</TM_FiniteName_TM_ShapeshiftDW>
+  <TM_Finite_TM_ShapeshiftDW_A>效果持续时间 +5% / +10% / +15%</TM_Finite_TM_ShapeshiftDW_A>
+  <TM_Finite_TM_ShapeshiftDW_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_ShapeshiftDW_B>
+  <TM_FiniteName_TM_SiphonBrand>汲取印记</TM_FiniteName_TM_SiphonBrand>
+  <TM_Finite_TM_SiphonBrand_A>印记汲取并转移的资源量 +3% / +6% / +9%</TM_Finite_TM_SiphonBrand_A>
+  <TM_Finite_TM_SiphonBrand_B>准备时间 −3% / −6% / −9%</TM_Finite_TM_SiphonBrand_B>
+  <TM_FiniteName_TM_SiphonMana>法力虹吸</TM_FiniteName_TM_SiphonMana>
+  <TM_Finite_TM_SiphonMana_A>法力转移时的损耗 −5% / −10% / −15%</TM_Finite_TM_SiphonMana_A>
+  <TM_Finite_TM_SiphonMana_B>距离 +1 / +2 / +3 格</TM_Finite_TM_SiphonMana_B>
+  <TM_FiniteName_TM_SnapFreeze>急速冻结</TM_FiniteName_TM_SnapFreeze>
+  <TM_Finite_TM_SnapFreeze_A>寒冷伤害 +3% / +6% / +9%</TM_Finite_TM_SnapFreeze_A>
+  <TM_Finite_TM_SnapFreeze_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_SnapFreeze_B>
+  <TM_FiniteName_TM_SpellMending>拼补</TM_FiniteName_TM_SpellMending>
+  <TM_Finite_TM_SpellMending_A>目标恢复的耐久度 +5% / +10% / +15%</TM_Finite_TM_SpellMending_A>
+  <TM_Finite_TM_SpellMending_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_SpellMending_B>
+  <TM_FiniteName_TM_StrongBack>强壮后背</TM_FiniteName_TM_StrongBack>
+  <TM_Finite_TM_StrongBack_A>负重能力加成 +2 / +4 / +6 千克</TM_Finite_TM_StrongBack_A>
+  <TM_Finite_TM_StrongBack_B>此姿态额外造成的疲劳 −5% / −10% / −15%</TM_Finite_TM_StrongBack_B>
+  <TM_FiniteName_TM_Sunlight>日光术</TM_FiniteName_TM_Sunlight>
+  <TM_Finite_TM_Sunlight_A>放置距离 +1 / +2 / +3 格</TM_Finite_TM_Sunlight_A>
+  <TM_Finite_TM_Sunlight_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_Sunlight_B>
+  <TM_FiniteName_TM_SuppressingFire>火力压制</TM_FiniteName_TM_SuppressingFire>
+  <TM_Finite_TM_SuppressingFire_A>每次射击的伤害 +3% / +6% / +9%</TM_Finite_TM_SuppressingFire_A>
+  <TM_Finite_TM_SuppressingFire_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_SuppressingFire_B>
+  <TM_FiniteName_TM_TeachMagic>魔法授课</TM_FiniteName_TM_TeachMagic>
+  <TM_Finite_TM_TeachMagic_A>完成课程所需的时间 −5% / −10% / −15%</TM_Finite_TM_TeachMagic_A>
+  <TM_Finite_TM_TeachMagic_B>开始授课的距离 +1 / +2 / +3 格</TM_Finite_TM_TeachMagic_B>
+  <TM_FiniteName_TM_TeachMight>武技授课</TM_FiniteName_TM_TeachMight>
+  <TM_Finite_TM_TeachMight_A>完成课程所需的时间 −5% / −10% / −15%</TM_Finite_TM_TeachMight_A>
+  <TM_Finite_TM_TeachMight_B>开始授课的距离 +1 / +2 / +3 格</TM_Finite_TM_TeachMight_B>
+  <TM_FiniteName_TM_TempestStrike>风暴打击</TM_FiniteName_TM_TempestStrike>
+  <TM_Finite_TM_TempestStrike_A>直接命中的伤害 +3% / +6% / +9%</TM_Finite_TM_TempestStrike_A>
+  <TM_Finite_TM_TempestStrike_B>每次使用的耐力消耗 −4% / −8% / −12%</TM_Finite_TM_TempestStrike_B>
+  <TM_FiniteName_TM_ThickSkin>石化皮肤</TM_FiniteName_TM_ThickSkin>
+  <TM_Finite_TM_ThickSkin_A>钝击、利器及热量护甲加成 +1 / +2 / +3 个百分点</TM_Finite_TM_ThickSkin_A>
+  <TM_Finite_TM_ThickSkin_B>舒适温度上下限各自扩展 +1 / +2 / +3 °C</TM_Finite_TM_ThickSkin_B>
+  <TM_FiniteName_TM_ThrowingKnife>飞刀</TM_FiniteName_TM_ThrowingKnife>
+  <TM_Finite_TM_ThrowingKnife_A>直接命中的伤害 +3% / +6% / +9%</TM_Finite_TM_ThrowingKnife_A>
+  <TM_Finite_TM_ThrowingKnife_B>距离 +1 / +2 / +3 格</TM_Finite_TM_ThrowingKnife_B>
+  <TM_FiniteName_TM_TimeMark>时间标记</TM_FiniteName_TM_TimeMark>
+  <TM_Finite_TM_TimeMark_A>放置的标记持续时间 +5% / +10% / +15%</TM_Finite_TM_TimeMark_A>
+  <TM_Finite_TM_TimeMark_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_TimeMark_B>
+  <TM_FiniteName_TM_TransferMana>法力转移</TM_FiniteName_TM_TransferMana>
+  <TM_Finite_TM_TransferMana_A>法力转移时的损耗 −5% / −10% / −15%</TM_Finite_TM_TransferMana_A>
+  <TM_Finite_TM_TransferMana_B>距离 +1 / +2 / +3 格</TM_Finite_TM_TransferMana_B>
+  <TM_FiniteName_TM_VitalityBrand>活力印记</TM_FiniteName_TM_VitalityBrand>
+  <TM_Finite_TM_VitalityBrand_A>印记对属性的正向加成 +3% / +6% / +9%</TM_Finite_TM_VitalityBrand_A>
+  <TM_Finite_TM_VitalityBrand_B>准备时间 −3% / −6% / −9%</TM_Finite_TM_VitalityBrand_B>
+  <TM_FiniteName_TM_WetGround>滋润大地</TM_FiniteName_TM_WetGround>
+  <TM_Finite_TM_WetGround_A>额外生效的合规地块 +1 / +2 / +3 格</TM_Finite_TM_WetGround_A>
+  <TM_Finite_TM_WetGround_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_WetGround_B>
+  <TM_FiniteName_TM_ApothecaryAntitoxin>解毒剂</TM_FiniteName_TM_ApothecaryAntitoxin>
+  <TM_Finite_TM_ApothecaryAntitoxin_A>消除的当前食物中毒严重度 21% / 22% / 23%</TM_Finite_TM_ApothecaryAntitoxin_A>
+  <TM_Finite_TM_ApothecaryAntitoxin_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_ApothecaryAntitoxin_B>
+  <TM_FiniteName_TM_ApothecaryGoldenHour>黄金急救包</TM_FiniteName_TM_ApothecaryGoldenHour>
+  <TM_Finite_TM_ApothecaryGoldenHour_A>包扎后额外防止出血的时间 +60 / +120 / +180 刻</TM_Finite_TM_ApothecaryGoldenHour_A>
+  <TM_Finite_TM_ApothecaryGoldenHour_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_ApothecaryGoldenHour_B>
+  <TM_FiniteName_TM_BladePassage>穿刃步</TM_FiniteName_TM_BladePassage>
+  <TM_Finite_TM_BladePassage_A>距离 +1 / +2 / +3 格</TM_Finite_TM_BladePassage_A>
+  <TM_Finite_TM_BladePassage_B>每次使用的耐力消耗 −4% / −8% / −12%</TM_Finite_TM_BladePassage_B>
+  <TM_FiniteName_TM_BladeSevenSteps>七步式</TM_FiniteName_TM_BladeSevenSteps>
+  <TM_Finite_TM_BladeSevenSteps_A>架势结束后的力竭时间 342 / 324 / 306 刻</TM_Finite_TM_BladeSevenSteps_A>
+  <TM_Finite_TM_BladeSevenSteps_B>启动时消耗的耐力占耐力上限的比例 57.6% / 55.2% / 52.8%</TM_Finite_TM_BladeSevenSteps_B>
+  <TM_FiniteName_TM_CommanderWorkCrew>工作队</TM_FiniteName_TM_CommanderWorkCrew>
+  <TM_Finite_TM_CommanderWorkCrew_A>工作指令的持续时间 1890 / 1980 / 2070 刻</TM_Finite_TM_CommanderWorkCrew_A>
+  <TM_Finite_TM_CommanderWorkCrew_B>召集工人的半径 7 / 7 / 8 格</TM_Finite_TM_CommanderWorkCrew_B>
+  <TM_FiniteName_TM_CommanderRally>集合点</TM_FiniteName_TM_CommanderRally>
+  <TM_Finite_TM_CommanderRally_A>放置距离 +1 / +2 / +3 格</TM_Finite_TM_CommanderRally_A>
+  <TM_Finite_TM_CommanderRally_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_CommanderRally_B>
+  <TM_FiniteName_TM_CommanderOperationEvac>全员归队：撤离</TM_FiniteName_TM_CommanderOperationEvac>
+  <TM_Finite_TM_CommanderOperationEvac_A>完成行动的时限 1260 / 1320 / 1380 刻</TM_Finite_TM_CommanderOperationEvac_A>
+  <TM_Finite_TM_CommanderOperationEvac_B>放置距离 15 / 15 / 16 格</TM_Finite_TM_CommanderOperationEvac_B>
+  <TM_FiniteName_TM_CommanderOperationAid>全员归队：紧急工作</TM_FiniteName_TM_CommanderOperationAid>
+  <TM_Finite_TM_CommanderOperationAid_A>完成行动的时限 1260 / 1320 / 1380 刻</TM_Finite_TM_CommanderOperationAid_A>
+  <TM_Finite_TM_CommanderOperationAid_B>放置距离 15 / 15 / 16 格</TM_Finite_TM_CommanderOperationAid_B>
+  <TM_FiniteName_TM_FacelessEcho>借来的招式</TM_FiniteName_TM_FacelessEcho>
+  <TM_Finite_TM_FacelessEcho_A>回响造成的伤害或治疗量 +3% / +6% / +9%</TM_Finite_TM_FacelessEcho_A>
+  <TM_Finite_TM_FacelessEcho_B>模仿学习招式的准备时间 −5% / −10% / −15%</TM_Finite_TM_FacelessEcho_B>
+  <TM_FiniteName_TM_GladiatorManeuver>机动</TM_FiniteName_TM_GladiatorManeuver>
+  <TM_Finite_TM_GladiatorManeuver_A>每次使用的耐力消耗 −4% / −8% / −12%</TM_Finite_TM_GladiatorManeuver_A>
+  <TM_Finite_TM_GladiatorManeuver_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_GladiatorManeuver_B>
+  <TM_FiniteName_TM_GladiatorSweep>横扫</TM_FiniteName_TM_GladiatorSweep>
+  <TM_Finite_TM_GladiatorSweep_A>直接命中的伤害 +3% / +6% / +9%</TM_Finite_TM_GladiatorSweep_A>
+  <TM_Finite_TM_GladiatorSweep_B>每次使用的耐力消耗 −4% / −8% / −12%</TM_Finite_TM_GladiatorSweep_B>
+  <TM_FiniteName_TM_MonkPalmSeal>掌印</TM_FiniteName_TM_MonkPalmSeal>
+  <TM_Finite_TM_MonkPalmSeal_A>直接命中的伤害 +3% / +6% / +9%</TM_Finite_TM_MonkPalmSeal_A>
+  <TM_Finite_TM_MonkPalmSeal_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_MonkPalmSeal_B>
+  <TM_FiniteName_TM_MonkSilentMeridian>寂静经脉</TM_FiniteName_TM_MonkSilentMeridian>
+  <TM_Finite_TM_MonkSilentMeridian_A>成功施放后的个人冷却时间 −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_A>
+  <TM_Finite_TM_MonkSilentMeridian_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_B>
+  <TM_FiniteName_TM_PsionicKineticCrucible>动能熔炉</TM_FiniteName_TM_PsionicKineticCrucible>
+  <TM_Finite_TM_PsionicKineticCrucible_A>每次灵能脉冲的直接伤害 +5% / +10% / +15%</TM_Finite_TM_PsionicKineticCrucible_A>
+  <TM_Finite_TM_PsionicKineticCrucible_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_PsionicKineticCrucible_B>
+  <TM_FiniteName_TM_RangerBreakthrough>协同突猎</TM_FiniteName_TM_RangerBreakthrough>
+  <TM_Finite_TM_RangerBreakthrough_A>准备时间 −5% / −10% / −15%</TM_Finite_TM_RangerBreakthrough_A>
+  <TM_Finite_TM_RangerBreakthrough_B>启动时消耗的耐力占耐力上限的比例 57.6% / 55.2% / 52.8%</TM_Finite_TM_RangerBreakthrough_B>
+  <TM_FiniteName_TM_RangerSafeTrail>安全小径</TM_FiniteName_TM_RangerSafeTrail>
+  <TM_Finite_TM_RangerSafeTrail_A>路径的持续时间 504 / 528 / 552 刻</TM_Finite_TM_RangerSafeTrail_A>
+  <TM_Finite_TM_RangerSafeTrail_B>沿网格横纵轴计算的路径最大长度 9 / 10 / 11 格</TM_Finite_TM_RangerSafeTrail_B>
+  <TM_FiniteName_TM_SniperArmorFracture>破甲射击</TM_FiniteName_TM_SniperArmorFracture>
+  <TM_Finite_TM_SniperArmorFracture_A>每次射击的伤害 +3% / +6% / +9%</TM_Finite_TM_SniperArmorFracture_A>
+  <TM_Finite_TM_SniperArmorFracture_B>每次使用的耐力消耗 −4% / −8% / −12%</TM_Finite_TM_SniperArmorFracture_B>
+  <TM_FiniteName_TM_SniperAimedShot>瞄准射击</TM_FiniteName_TM_SniperAimedShot>
+  <TM_Finite_TM_SniperAimedShot_A>每次射击的伤害 +3% / +6% / +9%</TM_Finite_TM_SniperAimedShot_A>
+  <TM_Finite_TM_SniperAimedShot_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_SniperAimedShot_B>
+  <TM_FiniteName_TM_SniperSingleOpening>一线战机</TM_FiniteName_TM_SniperSingleOpening>
+  <TM_Finite_TM_SniperSingleOpening_A>准备时间 −5% / −10% / −15%</TM_Finite_TM_SniperSingleOpening_A>
+  <TM_Finite_TM_SniperSingleOpening_B>启动时消耗的耐力占耐力上限的比例 57.6% / 55.2% / 52.8%</TM_Finite_TM_SniperSingleOpening_B>
+  <TM_FiniteName_TM_SuperSoldierFieldDressing>战地包扎</TM_FiniteName_TM_SuperSoldierFieldDressing>
+  <TM_Finite_TM_SuperSoldierFieldDressing_A>自行包扎的质量（质量上限为50%） +5% / +10% / +15%</TM_Finite_TM_SuperSoldierFieldDressing_A>
+  <TM_Finite_TM_SuperSoldierFieldDressing_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_SuperSoldierFieldDressing_B>
+  <TM_FiniteName_TM_Rainmaker>唤雨者</TM_FiniteName_TM_Rainmaker>
+  <TM_Finite_TM_Rainmaker_A>准备时间 −5% / −10% / −15%</TM_Finite_TM_Rainmaker_A>
+  <TM_Finite_TM_Rainmaker_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_Rainmaker_B>
+  <TM_FiniteName_TM_Branding>铭刻印记</TM_FiniteName_TM_Branding>
+  <TM_Finite_TM_Branding_A>所选印记的效果强度 +3% / +6% / +9%</TM_Finite_TM_Branding_A>
+  <TM_Finite_TM_Branding_B>准备时间 −3% / −6% / −9%</TM_Finite_TM_Branding_B>
+  <TM_FiniteName_TM_Herbalist>草药调配</TM_FiniteName_TM_Herbalist>
+  <TM_Finite_TM_Herbalist_A>草药效果的持续时间 +5% / +10% / +15%</TM_Finite_TM_Herbalist_A>
+  <TM_Finite_TM_Herbalist_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_Herbalist_B>
+  <TM_FiniteName_TM_LightSkip>光跃</TM_FiniteName_TM_LightSkip>
+  <TM_Finite_TM_LightSkip_A>聚集友军的半径 +0.25 / +0.5 / +0.75 格</TM_Finite_TM_LightSkip_A>
+  <TM_Finite_TM_LightSkip_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_LightSkip_B>
+  <TM_FiniteName_TM_Shapeshift>变形术</TM_FiniteName_TM_Shapeshift>
+  <TM_Finite_TM_Shapeshift_A>效果持续时间 +5% / +10% / +15%</TM_Finite_TM_Shapeshift_A>
+  <TM_Finite_TM_Shapeshift_B>每次施放的法力消耗 −4% / −8% / −12%</TM_Finite_TM_Shapeshift_B>
+  <TM_FiniteName_TM_SoldierWeaponTechniques>武器招式</TM_FiniteName_TM_SoldierWeaponTechniques>
+  <TM_Finite_TM_SoldierWeaponTechniques_A>霰弹弹丸或榴弹主爆炸的伤害 +3% / +6% / +9%</TM_Finite_TM_SoldierWeaponTechniques_A>
+  <TM_Finite_TM_SoldierWeaponTechniques_B>准备时间 −5% / −10% / −15%</TM_Finite_TM_SoldierWeaponTechniques_B>
+</LanguageData>

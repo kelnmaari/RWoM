@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>重力飞船法力炮塔</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>用于保卫重力飞船的自动炮塔。通过法力信标将其连接至设为发送模式的储罐。电容器可储存30点法力，每发奥术弹消耗3点。断开连接后仍可凭储存的法力开火。</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>奥术聚焦透镜</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>这枚透镜能将炮塔储存的法力凝聚成奥术弹。</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>炮塔奥术弹</TM_GravshipManaBolt.label>
+</LanguageData>

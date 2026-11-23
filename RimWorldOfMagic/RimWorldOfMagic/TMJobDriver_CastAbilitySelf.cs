@@ -119,6 +119,7 @@ namespace TorannMagic
                     if (target.IsValid && !validCastFlag)
                     {
                         castStarted = verb.TryStartCastOn(target, false, true);
+                        if (castStarted) duration = ClassProgression.InfiniteAbilityPreparation.Duration(pawn, verb, duration);
                     }
                     if (!castStarted)
                     {

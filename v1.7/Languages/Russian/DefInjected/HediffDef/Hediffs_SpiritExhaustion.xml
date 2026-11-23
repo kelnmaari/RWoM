@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion.label>Истощение Духом</TM_SpiritExhaustion.label>
+  <TM_SpiritExhaustion.description>Дух вытянул из цели энергию. На сутки снижаются подвижность и сознание. Повторное истощение до восстановления вызовет кому.</TM_SpiritExhaustion.description>
+  <TM_SpiritExhaustionComa.label>Истощение Духом</TM_SpiritExhaustionComa.label>
+  <TM_SpiritExhaustionComa.description>Дух снова вытянул энергию прежде, чем цель успела восстановиться. Цель впала в кому на 30 дней.</TM_SpiritExhaustionComa.description>
+</LanguageData>

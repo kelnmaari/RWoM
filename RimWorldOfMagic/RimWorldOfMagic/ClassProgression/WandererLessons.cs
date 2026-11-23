@@ -29,7 +29,7 @@ namespace TorannMagic.ClassProgression
 
         // Only actively castable base families designed to work across classes. Do not deal passive
         // identity records, higher ranks, or summons which require a different class's private lifecycle.
-        private static IEnumerable<string> Candidates(Pawn pawn, DisciplineProgress path)
+        internal static IEnumerable<string> Candidates(Pawn pawn, DisciplineProgress path, bool includeScrolls = false)
         {
             var known = new HashSet<string>(path.Lessons?.Learned ?? System.Array.Empty<string>());
             var pool = new HashSet<string>();
@@ -41,7 +41,7 @@ namespace TorannMagic.ClassProgression
                     if (!(p?.TMabilityDefs?.FirstOrDefault() is TMAbilityDef d)) continue;
                     var id = "M/" + d.defName;
                     if (p.learned) known.Add(id);
-                    else if (d.shouldInitialize && d.canCopy) pool.Add(id);
+                    else if (d.shouldInitialize && (d.canCopy || includeScrolls && CorpseChild.HasGenericScroll(d, true))) pool.Add(id);
                 }
                 foreach (var a in comp.AbilityData.Powers)
                     if (a?.Def != null) known.Add("M/" + a.Def.defName);
@@ -54,7 +54,7 @@ namespace TorannMagic.ClassProgression
                     if (!(p?.TMabilityDefs?.FirstOrDefault() is TMAbilityDef d)) continue;
                     var id = "W/" + d.defName;
                     if (p.learned) known.Add(id);
-                    else if (d.shouldInitialize && d.canCopy) pool.Add(id);
+                    else if (d.shouldInitialize && (d.canCopy || includeScrolls && CorpseChild.HasGenericScroll(d, false))) pool.Add(id);
                 }
                 foreach (var a in comp.AbilityData.Powers)
                     if (a?.Def != null) known.Add("W/" + a.Def.defName);
@@ -65,8 +65,9 @@ namespace TorannMagic.ClassProgression
         internal static bool Accepts(Pawn pawn, Thing book)
         {
             var path = Path(pawn);
-            if (path == null || !pawn.Spawned || pawn.Dead || pawn.Downed || book?.def == null || book.Destroyed
-                || book.stackCount < 1 || !book.def.destroyable || path.Lessons?.Remaining > 0) return false;
+            if (path == null || path.IsCorpseChild || !pawn.Spawned || pawn.Dead || pawn.Downed || book?.def == null || book.Destroyed
+                || book.def == TorannMagicDefOf.BookOfSuperSoldier || book.stackCount < 1 || !book.def.destroyable
+                || path.Lessons?.Remaining > 0) return false;
             var profiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading;
             if (path.Stage == InitiationStage.Foundation)
                 return path.CompletedTrials.Contains("rwom.wanderer.survey") &&
@@ -102,6 +103,7 @@ namespace TorannMagic.ClassProgression
                 pool.RemoveAt(i);
             }
             var holder = book.holdingOwner;
+            var bookDef = book.def;
             var payment = book.SplitOff(1);
             try { payment.Destroy(DestroyMode.Vanish); }
             catch { if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; } }
@@ -109,10 +111,30 @@ namespace TorannMagic.ClassProgression
             var trial = path.Stage == InitiationStage.Foundation ? "rwom.wanderer.survey" : "rwom.wanderer.expedition";
             var state = ClassIdentity.Component(pawn).State;
             if (!state.TryAdvanceAfterTrial(path.ClassId, path.Stage, trial)) throw new System.InvalidOperationException("Wanderer stage changed during payment.");
-            var lessons = path.EnsureLessons();
-            lessons.offer = next;
-            lessons.remaining = System.Math.Min(2, next.Count);
+            path.EnsureLessons().TryOpenOffer(next, 2);
+            PortableClassPassives.ReadMatchingBook(pawn, bookDef);
             return true;
+        }
+
+        internal bool TryOpenOffer(IEnumerable<string> choices, int picks)
+        {
+            if (remaining > 0 || picks <= 0) return false;
+            var eligible = choices.Distinct().Where(id => !learned.Contains(id)).ToList();
+            if (eligible.Count == 0) return false;
+            offer = eligible;
+            remaining = System.Math.Min(picks, offer.Count);
+            return true;
+        }
+
+        internal void DiscardOffer()
+        {
+            offer.Clear();
+            remaining = 0;
+        }
+
+        internal void RecordPassive(string id)
+        {
+            if (!learned.Contains(id)) learned.Add(id);
         }
 
         internal static IEnumerable<MightPower> MartialPicks(CompAbilityUserMight comp, DisciplineProgress path)
@@ -136,6 +158,33 @@ namespace TorannMagic.ClassProgression
                 var id = "W/" + root.defName;
                 if (!learned.Contains(id)) learned.Add(id);
             }
+        }
+
+        private static bool UsesChi(TMAbilityDef def) => def?.chiCost > 0f;
+
+        private static bool UsesPsi(TMAbilityDef def) => def != null &&
+            (def == TorannMagicDefOf.TM_PsionicBlast || def == TorannMagicDefOf.TM_PsionicDash ||
+             def == TorannMagicDefOf.TM_PsionicBarrier || def == TorannMagicDefOf.TM_PsionicStorm ||
+             def.requiredHediff != null && def.requiredHediff == TorannMagicDefOf.TM_PsionicHD);
+
+        private static bool UsesLessonResource(Pawn pawn, System.Func<TMAbilityDef, bool> matches)
+            => Path(pawn)?.Lessons?.Learned.Any(id => id.StartsWith("W/", System.StringComparison.Ordinal) &&
+                matches(DefDatabase<TMAbilityDef>.GetNamedSilentFail(id.Substring(2)))) == true;
+
+        internal static bool UsesLessonChi(Pawn pawn) => UsesLessonResource(pawn, UsesChi);
+        internal static bool UsesLessonPsi(Pawn pawn) => UsesLessonResource(pawn, UsesPsi);
+
+        internal static void RestoreMartialResource(CompAbilityUserMight might, TMAbilityDef ability)
+        {
+            var pawn = might.Pawn;
+            if (UsesChi(ability))
+            {
+                if (MonkMartialPath.Chi(pawn) == null && TorannMagicDefOf.TM_ChiHD != null)
+                    pawn.health.AddHediff(TorannMagicDefOf.TM_ChiHD);
+                TM_ClassState.AddRuntimeAbility(might, TorannMagicDefOf.TM_Meditate);
+            }
+            if (UsesPsi(ability) && PsionicMartialPath.Energy(pawn) == null && TorannMagicDefOf.TM_PsionicHD != null)
+                pawn.health.AddHediff(TorannMagicDefOf.TM_PsionicHD);
         }
 
         internal static bool Pick(Pawn pawn, string id)
@@ -162,6 +211,7 @@ namespace TorannMagic.ClassProgression
             lessons.offer.Remove(id);
             if (--lessons.remaining == 0) lessons.offer.Clear();
             TM_ClassState.AddRuntimeAbility(id.StartsWith("M/") ? (AbilityUser.CompAbilityUser)magic : might, def);
+            if (id.StartsWith("W/")) RestoreMartialResource(might, def);
             GrimoireKnowledge.SyncEntry(pawn, def, 0, true);
             return true;
         }

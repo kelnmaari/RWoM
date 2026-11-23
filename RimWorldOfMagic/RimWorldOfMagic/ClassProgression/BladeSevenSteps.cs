@@ -103,7 +103,7 @@ namespace TorannMagic.ClassProgression
                 pawn.WorkTagIsDisabled(WorkTags.Violent) || Verb_BladePassage.Strike(pawn) == null) return false;
             var stamina = source.GetCompAbilityUserMight()?.Stamina;
             return BladeCareer.Path(source).BladeFormReadyAt <= Find.TickManager.TicksGame && stamina?.MaxLevel > 0 &&
-                stamina.CurLevel >= .6f * stamina.MaxLevel;
+                stamina.CurLevel >= stamina.MaxLevel * CareerFiniteSkills.LaunchCost(source, "TM_BladeSevenSteps");
         }
 
         private bool Equipped() => pawn.Spawned && !pawn.Dead && !pawn.Downed && pawn.stances?.stunner?.Stunned != true &&
@@ -139,12 +139,12 @@ namespace TorannMagic.ClassProgression
                 mapId = pawn.Map.uniqueID;
             });
             yield return Toils_General.Wait(Mathf.Max(1, Mathf.RoundToInt(300f * AbilityTiming.WarmupMultiplier)))
-                .WithProgressBarToilDelay(TargetIndex.A).FailOn(()=>pawn.Position != start);
+                .CareerPreparation(this, Source, "TM_BladeSevenSteps").WithProgressBarToilDelay(TargetIndex.A).FailOn(()=>pawn.Position != start);
             yield return Toils_General.Do(() =>
             {
                 if (paid) return;
                 if (!ValidStart()) { EndJobWith(JobCondition.Incompletable); return; }
-                Pay(.6f,120000);
+                Pay(CareerFiniteSkills.LaunchCost(Source, "TM_BladeSevenSteps"), 120000);
                 paid = true;
                 preparing = false;
                 expires = Find.TickManager.TicksGame + 840;
@@ -191,6 +191,8 @@ namespace TorannMagic.ClassProgression
                 Mathf.Max(1f,.55f * strike.verbProps.AdjustedMeleeDamageAmount(strike,pawn)),
                 strike.verbProps.AdjustedArmorPenetration(strike,pawn),instigator:pawn,weapon:pawn.equipment.Primary.def);
             hitIds.Add(victim.thingIDNumber);
+            var power = Source?.GetCompAbilityUserMight()?.AbilityData.Powers.OfType<BladeFormAbility>().FirstOrDefault();
+            InfiniteCombat.Technique(power, ref damage);
             victim.TakeDamage(damage);
         }
 
@@ -212,7 +214,7 @@ namespace TorannMagic.ClassProgression
             finished = true;
             if (preparing && !paid) Pay(.06f,6000);
             if (paid && BladeCareer.Path(Source) is DisciplineProgress path)
-                path.BladeExhaustedUntil = Find.TickManager.TicksGame + 360;
+                path.BladeExhaustedUntil = Find.TickManager.TicksGame + Mathf.RoundToInt(360 * FiniteSkillEffects.Factor(Source, "TM_BladeSevenSteps", 0, -.05f));
         }
     }
 }

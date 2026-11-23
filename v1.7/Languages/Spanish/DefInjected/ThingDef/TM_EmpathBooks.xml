@@ -7,6 +7,6 @@
   <BookOfEmpathy.description>Enseña Aura supresora a un émpata que haya superado la prueba básica. Su lectura completa la iniciación como adepto y consume el tomo.</BookOfEmpathy.description>
   <BookOfEmpathy.comps.1.useLabel>Leer {0_label}</BookOfEmpathy.comps.1.useLabel>
   <TM_MasterTomeEmpath.label>tomo de maestro: émpata</TM_MasterTomeEmpath.label>
-  <TM_MasterTomeEmpath.description>Enseña Cosechar pasión y su habilidad asociada Incitar pasión a un émpata que haya superado la prueba de maestría. Su lectura completa la iniciación como maestro y consume el tomo. Se obtiene de comerciantes y como recompensa de misiones; no se puede fabricar.</TM_MasterTomeEmpath.description>
+  <TM_MasterTomeEmpath.description>Enseña Cosechar pasión y su habilidad asociada Incitar pasión a un émpata que haya superado la prueba de maestría. Su lectura completa la iniciación como maestro y consume el tomo. Se obtiene de comerciantes y como recompensa de misiones. Un mago ascendido de la misma disciplina puede escribir un ejemplar.</TM_MasterTomeEmpath.description>
   <TM_MasterTomeEmpath.comps.1.useLabel>Leer {0_label}</TM_MasterTomeEmpath.comps.1.useLabel>
 </LanguageData>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -41,6 +41,8 @@ namespace TorannMagic
         public void ApplyHeatShield(Pawn pawn)
         {
             HealthUtility.AdjustSeverity(pawn, TorannMagicDefOf.TM_HeatShieldHD, 1f);
+            var timer = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_HeatShieldHD)?.TryGetComp<HediffComp_Disappears>();
+            if (timer != null) timer.ticksToDisappear = UnityEngine.Mathf.RoundToInt(timer.ticksToDisappear * ClassProgression.FiniteSkillEffects.Factor(CasterPawn, "TM_HeatShield", 0, .05f));
             SoundInfo info = SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None);
             info.pitchFactor = 1.3f;
             info.volumeFactor = .5f;

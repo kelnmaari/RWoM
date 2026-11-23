@@ -96,22 +96,50 @@ internal static class SuperSoldierCareerTests
             }
             finally{Set(Current.Game,"worldInt",oldWorld);p.jobs=actorJobs;p.records=actorRecords;ThingDefOf.MedicineIndustrial=industrial;}
             if(disciplineOwner!=null && disciplineOwner!=p) return;
-            Prefix(typeof(HediffSet).GetMethod("DirtyCache")!,nameof(Skip));
-            Prefix(typeof(Pawn_HealthTracker).GetMethod("CheckForStateChange",BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public)!,nameof(Skip));
+            VerifySerum(p);
+        }
+        finally {ht.GetMethod("UnpatchAll")!.Invoke(harmony,[id]);p.health.hediffSet.hediffs.Remove(wound);p.inventory.innerContainer.Remove(med);}
+    }
+
+    internal static void VerifySerum(Pawn p, DisciplineProgress? wanderer = null)
+    {
+        var lib=Assembly.Load("0Harmony");
+        var ht=lib.GetType("HarmonyLib.Harmony")!;
+        var id="rwom.test.serum."+Guid.NewGuid();
+        var harmony=Activator.CreateInstance(ht,id)!;
+        var hook=Activator.CreateInstance(lib.GetType("HarmonyLib.HarmonyMethod")!,typeof(SuperSoldierCareerTests).GetMethod(nameof(Skip))!)!;
+        void Prefix(MethodInfo method) => ht.GetMethod("Patch")!.Invoke(harmony,[method,hook,null,null,null]);
+        try
+        {
+            Prefix(typeof(HediffSet).GetMethod("DirtyCache")!);
+            Prefix(typeof(Pawn_HealthTracker).GetMethod("CheckForStateChange",BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public)!);
             var originalThing=TorannMagicDefOf.BookOfSuperSoldier;
             var originalHediff=TorannMagicDefOf.TM_SS_SerumHD;
             var doseDef=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));doseDef.defName="BookOfSuperSoldier";doseDef.category=ThingCategory.Item;
-            doseDef.stackLimit=20;doseDef.thingClass=typeof(ThingWithComps);doseDef.comps=[];doseDef.destroyable=true;
+            doseDef.stackLimit=20;doseDef.thingClass=typeof(ThingWithComps);doseDef.comps=[new CompProperties_UseEffect { compClass=typeof(CompUseEffect_LearnMight) }];doseDef.destroyable=true;
             var serumDef=new HediffDef{defName="TM_SS_SerumHD",hediffClass=typeof(Hediff),initialSeverity=.1f,maxSeverity=10};
             var doses=new ThingWithComps{def=doseDef,stackCount=3,thingIDNumber=62320};
             try
             {
                 TorannMagicDefOf.BookOfSuperSoldier=doseDef;TorannMagicDefOf.TM_SS_SerumHD=serumDef;
                 var use=new CompUseEffect_LearnMight{parent=doses};
-                use.DoEffect(p);
-                Check.Equal(3,doses.stackCount,"cannot pay from an unowned serum");
+                if (wanderer == null)
+                {
+                    use.DoEffect(p);
+                    Check.Equal(3,doses.stackCount,"cannot pay from an unowned serum");
+                }
                 Check.Equal(true,p.inventory.innerContainer.TryAdd(doses),"real carried serum");
-                use.DoEffect(p);use.DoEffect(p);
+                var stage = wanderer?.Stage;
+                if (wanderer != null)
+                {
+                    Check.Equal(false,ClassInitiation.CompleteBook(p,doses),"the book action cannot consume serum");
+                    Check.Equal(3,doses.stackCount,"reading leaves the dose stack intact");
+                }
+                Check.Equal(true,use.CanBeUsedBy(p).Accepted,"first injection is available");
+                use.DoEffect(p);
+                Check.Equal(false,use.CanBeUsedBy(p).Accepted,"repeat injection is unavailable");
+                use.DoEffect(p);
+                Check.Equal(stage,wanderer?.Stage,"the dose does not advance Wanderer progression");
                 Check.Equal(2,doses.stackCount,"one physically administered dose");
                 Check.Equal(1,p.health.hediffSet.hediffs.Count(h=>h.def==serumDef),"one medical hediff");
                 Check.Equal(.1f,p.health.hediffSet.hediffs.Single(h=>h.def==serumDef).Severity,"initial severity independent of school");
@@ -123,8 +151,9 @@ internal static class SuperSoldierCareerTests
                 TorannMagicDefOf.BookOfSuperSoldier=originalThing;TorannMagicDefOf.TM_SS_SerumHD=originalHediff;
             }
         }
-        finally {ht.GetMethod("UnpatchAll")!.Invoke(harmony,[id]);p.health.hediffSet.hediffs.Remove(wound);p.inventory.innerContainer.Remove(med);}
+        finally { ht.GetMethod("UnpatchAll")!.Invoke(harmony,[id]); }
     }
+
     internal static void Verify(RuntimeFixture f,Pawn pawn,CompAbilityUserMight might,CompClassProgression comp,bool alternate)
     {
         var type=typeof(ClassIdentity).Assembly.GetType("TorannMagic.ClassProgression.SuperSoldierMartialPath",true)!;

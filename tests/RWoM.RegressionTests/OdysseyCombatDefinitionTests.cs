@@ -11,8 +11,48 @@ internal static class OdysseyCombatDefinitionTests
 {
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("Odyssey.ManaTurret.DefinitionsAndLocalization", ManaTurret);
         yield return new("Odyssey.Combat.Definitions.NativeComponentsAndInheritance", Native);
         yield return new("Odyssey.Combat.Definitions.SevenLanguagesAndSingleGraphics", Content);
+    }
+    private static void ManaTurret(RuntimeFixture f)
+    {
+        var root = Path.Combine(f.Repository, "v1.7/Odyssey");
+        var doc = new XmlDocument();
+        doc.Load(Path.Combine(root, "Defs/Buildings_ManaTurret.xml"));
+        var turret = doc.SelectSingleNode("Defs/ThingDef[defName='TM_GravshipManaTurret']")!;
+        var gun = doc.SelectSingleNode("Defs/ThingDef[defName='" + turret["building"]!["turretGunDef"]!.InnerText + "']")!;
+        var shot = gun.SelectSingleNode("verbs/li")!;
+        var projectile = doc.SelectSingleNode("Defs/ThingDef[defName='" + shot["defaultProjectile"]!.InnerText + "']")!;
+        Check.Equal("Building_TurretGun", turret["thingClass"]!.InnerText, "native automated turret");
+        Check.Equal("MinifiedThing", turret["minifiedDef"]!.InnerText, "movable intact");
+        Check.Equal("BaseWeaponTurret", gun.Attributes!["ParentName"]!.Value, "native built-in turret armament");
+        Check.Equal("BaseBullet", projectile.Attributes!["ParentName"]!.Value, "native projectile independent of mage skills");
+        Check.Equal("TM_Arcane", projectile["projectile"]!["damageDef"]!.InnerText, "arcane damage");
+        Check.Equal(typeof(TorannMagic.Odyssey.Verb_ManaTurret).FullName, shot["verbClass"]!.InnerText, "paid firing entry point");
+        Check.Equal(true, turret.SelectNodes("researchPrerequisites/li")!.Cast<XmlNode>().Select(n => n.InnerText)
+            .ToHashSet().SetEquals(["OrbitalTech", "TM_MagofuelRefining"]), "ship and mana research gates");
+        DirectXmlCrossRefLoader.Clear();
+        try
+        {
+            var comps = turret.SelectNodes("comps/li")!.Cast<XmlNode>().Select(n => DirectXmlToObject.ObjectFromXml<CompProperties>(n, false)).ToList();
+            var bank = comps.OfType<TorannMagic.Odyssey.CompProperties_ShieldManaBuffer>().Single();
+            var link = comps.OfType<TorannMagic.Odyssey.CompProperties_ManaNetworkEndpoint>().Single();
+            Check.Equal(30f, bank.manaCapacity, "ten-shot buffer");
+            Check.Equal(TorannMagic.Odyssey.ManaNetworkMode.Receive, link.defaultManaMode, "starts ready to charge");
+            Check.Equal(false, link.supportsFuel, "no physical ammunition channel");
+            Check.Equal(false, comps.Any(c => c is CompProperties_Power or CompProperties_Refuelable), "mana-only turret");
+        }
+        finally { DirectXmlCrossRefLoader.Clear(); }
+        foreach (XmlNode node in doc.SelectNodes("//texPath | //uiIconPath")!)
+            Check.Equal(true, File.Exists(Path.Combine(f.Repository, "Textures", node.InnerText + ".png")), "existing game art " + node.InnerText);
+        foreach (var lang in Directory.GetDirectories(Path.Combine(root, "Languages")))
+        {
+            var entries = XDocument.Load(Path.Combine(lang, "DefInjected/ThingDef/TM_GravshipManaTurret.xml")).Root!;
+            foreach (XmlNode def in doc.SelectNodes("Defs/ThingDef")!)
+                foreach (XmlNode local in def.SelectNodes("label | description")!)
+                    Check.Equal(false, string.IsNullOrWhiteSpace(entries.Element(def["defName"]!.InnerText + "." + local.Name)?.Value), "localized " + local.Name);
+        }
     }
     static string FilePath(RuntimeFixture f) => Path.Combine(f.Repository,"v1.7/Odyssey/Defs/Buildings_Combat.xml");
     static void Native(RuntimeFixture f)

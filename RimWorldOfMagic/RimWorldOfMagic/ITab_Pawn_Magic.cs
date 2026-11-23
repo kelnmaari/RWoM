@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using UnityEngine;
 using Verse;
 using System.Linq;
@@ -31,7 +31,7 @@ namespace TorannMagic
                 }
                 CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
                 bool faceless = pawn.story?.traits?.HasTrait(TorannMagicDefOf.Faceless) == true;
-                return comp != null && comp.IsMagicUser && !faceless;
+                return comp != null && (comp.IsMagicUser || ClassProgression.SpiritProgression.HasGrimoire(pawn)) && !faceless;
             }
         }
 
@@ -67,7 +67,7 @@ namespace TorannMagic
             // the Grimoire window opens on tab click; nothing to draw in the pane
         }
 
-        private void OpenGrimoire()
+        protected virtual void OpenGrimoire()
         {
             Pawn pawn = base.SelPawn;
             if (pawn == null)

@@ -10,6 +10,7 @@ namespace TorannMagic
     [StaticConstructorOnStartup]
     public class MightData : IExposable
     {
+        public bool EditorSkillsConfigured;
         private Pawn mightPawn;        
         private int mightUserLevel = 0;
         private int mightAbilityPoints = 0;
@@ -2417,6 +2418,7 @@ namespace TorannMagic
 
         public void ExposeData()
         {
+            Scribe_Values.Look(ref EditorSkillsConfigured, "editorSkillsConfigured", false);
             //Scribe_Deep.Look(ref this.equipmentContainer, "equipmentContainer", new object[] { this });
             Scribe_References.Look<Pawn>(ref this.mightPawn, "mightPawn", false);
             Scribe_Values.Look<int>(ref this.mightUserLevel, "mightUserLevel", 0, false);

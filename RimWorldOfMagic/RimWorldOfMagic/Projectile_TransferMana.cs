@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using AbilityUser;
 using System.Linq;
 
@@ -7,6 +7,29 @@ namespace TorannMagic
 {
     public class Projectile_TransferMana : Projectile_AbilityBase
     {
+        private float manaPaid;
+        private int lossRank;
+        private bool paid;
+        internal void PayAtLaunch(Pawn owner)
+        {
+            if (paid) return;
+            paid = true;
+            var magic = owner?.GetCompAbilityUserMagic();
+            if (magic?.Mana == null) return;
+            float price = magic.ActualManaCost(TorannMagicDefOf.TM_TransferMana);
+            if (!owner.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting) price *= .5f;
+            float before = magic.Mana.CurLevel;
+            magic.Mana.UseMagicPower(price);
+            manaPaid = System.Math.Max(0f, before - magic.Mana.CurLevel);
+            lossRank = ClassProgression.FiniteSkillTrees.Rank(owner, "TM_TransferMana", 0);
+        }
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref manaPaid, "transferManaPaid");
+            Scribe_Values.Look(ref lossRank, "transferLossRank");
+            Scribe_Values.Look(ref paid, "transferPaid");
+        }
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
             Map map = base.Map;
@@ -25,7 +48,9 @@ namespace TorannMagic
                 {
                     float arcaneDmg = compCaster?.arcaneDmg ?? 1f;
                     MagicPowerSkill regen = compHitPawn.MagicData.MagicPowerSkill_global_regen.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_regen_pwr");
-                    compHitPawn.Mana.CurLevel += (.2f + (.01f * (regen?.level ?? 0))) * arcaneDmg;
+                    float baseline = (.2f + .01f * (regen?.level ?? 0)) * arcaneDmg;
+                    compHitPawn.Mana.CurLevel += ClassProgression.FiniteSkillEffects.Transfer(manaPaid, baseline, lossRank);
+                    manaPaid = 0f;
                     TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
                     TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
                     if(compCaster?.MagicData != null && (compCaster.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_pwr")?.level ?? 0) >= 6)

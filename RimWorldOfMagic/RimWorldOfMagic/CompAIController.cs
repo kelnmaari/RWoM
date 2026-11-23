@@ -58,7 +58,7 @@ namespace TorannMagic
             this.nextRangedAttack = this.Props.rangedCooldownTicks + Find.TickManager.TicksGame;
             this.rangedBurstShots = this.Props.rangedBurstCount;
             this.rangedNextBurst = Find.TickManager.TicksGame + this.Props.rangedTicksBetweenBursts;
-            this.nextChargeAttack = Find.TickManager.TicksGame + 150;
+            this.nextChargeAttack = Math.Max(this.nextChargeAttack, Find.TickManager.TicksGame + 150);
         }
 
         private void DoRangedAttack(LocalTargetInfo target)
@@ -278,9 +278,10 @@ namespace TorannMagic
             }
         }
 
-        public override void Initialize(CompProperties props)
+        public override void PostExposeData()
         {
-            base.Initialize(props);
+            base.PostExposeData();
+            Scribe_Values.Look(ref nextChargeAttack, "TM_nextDemonChargeTick", 0);
         }
 
         public override void CompTick()

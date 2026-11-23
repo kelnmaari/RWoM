@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneStoveMealLimit>Запас простих страв ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Задайте кількість простих страв, яку піч підтримуватиме на цій мапі.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>Простих страв: {0}</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveStock>Простих страв на мапі: {0}/{1}</TM_ArcaneStoveStock>
+</LanguageData>

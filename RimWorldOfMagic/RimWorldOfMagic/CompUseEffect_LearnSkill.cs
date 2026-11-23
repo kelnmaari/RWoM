@@ -13,11 +13,16 @@ namespace TorannMagic
                 && pawn.GetCompAbilityUserMight()?.MightData?.MightPowersG.Any(p =>
                     p.learned && p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)) == true;
 
-        public override AcceptanceReport CanBeUsedBy(Pawn pawn) => AlreadyKnowsGladiatorSprint(pawn)
-            ? (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate() : base.CanBeUsedBy(pawn);
+        public override AcceptanceReport CanBeUsedBy(Pawn pawn)
+        {
+            if (ClassProgression.CorpseChild.Path(pawn) != null) return "TM_CorpseChildOnlyBodies".Translate();
+            return AlreadyKnowsGladiatorSprint(pawn)
+                ? (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate() : base.CanBeUsedBy(pawn);
+        }
 
         public override void DoEffect(Pawn user)
         {
+            if (ClassProgression.CorpseChild.Path(user) != null) return;
             if (parent.def?.defName == "SkillOf_Sprint" && ClassProgression.ClassIdentity.TryGetState(user, out var state)
                 && state.Find(ClassProgression.JobDriver_GladiatorInitiation.ClassId) != null)
             {

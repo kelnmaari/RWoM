@@ -1,0 +1,28 @@
+[h2]RWoM Integrations — 1.7.2.11[/h2]
+Cumulative changes since the Character Editor update (1.7.2.1–1.7.2.11).
+[list]
+[*]Character Editor: adding, replacing or removing a class trait now immediately synchronizes RWoM, including before landing. Removed the old floating class picker.
+[*]Classic class changes reset XP, levels and upgrades. In beta progression, switching within the same magic/might branch retains XP and level but resets upgrades; switching branches starts from zero. Independently learned scroll spells remain learned, with their upgrades reset.
+[*]Distinct Need Bars / Animated: added styles for RWoM resources and potion dependencies, including support for the custom mana, stamina and spirit bars.
+[*]Jewelry: diamonds, rubies and sapphires can replace jade 1:1 in 44 RWoM recipes and provide the existing jade bonus when used for magic circles. Existing bills preserve their material restrictions.
+[*]Vanilla Achievements Expanded: added six milestones for class dedication, mastery, ascension, Warrior-Mage mastery, Spirit rebirth and magical gravship departure, with English and Russian text. Existing classes and editor grants do not award achievements retroactively.
+[*]Simple Sidearms — Reworked: fixed lost remembered weapons and preferences during RWoM equipment changes. Improved handling of temporary technomancer weapons and Faceless possession.
+[*]Colony Manager Redux: corrected magicyte yield estimates and mining-order ownership after loading. Verified magofuel production planning through refinery bills.
+[*]No Job Authors: fixed resuming shared unfinished Arcane Forge work. Respects the mod's quality-item author restrictions and normal worker, mana and reservation requirements.
+[*]Smithing Framework: enabled native refinement for craftable RWoM weapons and apparel while preserving their spell components and enchantments. Charged-staff creation checks spell knowledge; refitting does not refill charges. Temporary technomancer copies are excluded. Tested with Framework 0.2.0 on RimWorld 1.7; the provider's Workshop package is labelled 1.6.
+[*]Discord Presence: included optional English/Russian research-based status text. Live Discord profile verification remains deferred.
+[*]Updated the mod description and installation information. Version 1.7.2.11 is a metadata update; gameplay binaries are unchanged from 1.7.2.9.
+[/list]
+Use together with RWoM Content 1.7.2.5 and Core 1.7.2.0. Integration targets are optional and are not bundled.
+
+[h2]A RimWorld of Magic (Continued) — 1.7.2.5[/h2]
+Cumulative Content changes accompanying the integration updates (1.7.2.1–1.7.2.5).
+[list]
+[*]Fixed Character Editor removing the Mage, Warrior and Warrior-Mage traits. With beta progression enabled, these choices now create the corresponding base progression branch before landing and survive save/load.
+[*]Added class synchronization and progression reset/transfer support for Character Editor through RWoM Integrations.
+[*]Added support for Jewelry gems to receive the existing jade bonus in magic circles through the integration.
+[*]Fixed magicyte mining-order ownership after loading for Colony Manager compatibility.
+[*]Corrected magofuel recipe names and descriptions in English and six translations: 100 chemfuel + 50 magicyte produces 100 magofuel at a biofuel refinery, requiring Intellectual 4 and no mana. Recipe balance is unchanged.
+[*]Improved shared unfinished Arcane Forge work for No Job Authors, preserving recipe-specific exclusions, reservations and required ritual participants. Requires the matching RWoM Integrations update.
+[/list]
+RWoM Core remains at 1.7.2.0; there are no Core changes in this update range.

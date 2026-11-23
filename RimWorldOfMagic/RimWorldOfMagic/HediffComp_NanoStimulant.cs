@@ -13,6 +13,7 @@ namespace TorannMagic
     {
 
         private bool initialized = false;
+        internal int durationRank;
         private int age = 0;
         private int duration = 1500;
         private int hediffPwr = 0;
@@ -40,7 +41,7 @@ namespace TorannMagic
             if (spawned)
             {
                 this.hediffPwr = Mathf.RoundToInt(this.parent.Severity);
-                this.duration = 1500 + (60 * this.hediffPwr);
+                this.duration = Mathf.RoundToInt((1500 + 60 * hediffPwr) * (1f + .05f * durationRank));
             }
         }
 
@@ -101,6 +102,7 @@ namespace TorannMagic
         public override void CompExposeData()
         {
             base.CompExposeData();
+            Scribe_Values.Look(ref durationRank, "durationRank");
             Scribe_Values.Look<bool>(ref this.initialized, "initialized", false, false);
             Scribe_Values.Look<int>(ref this.age, "age", 0, false);
             Scribe_Values.Look<int>(ref this.duration, "duration", 1500, false);

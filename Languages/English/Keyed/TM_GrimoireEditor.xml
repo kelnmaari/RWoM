@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EditorTitle>Grimoire editor</TM_EditorTitle>
+  <TM_EditorOpen>Open grimoire editor</TM_EditorOpen>
+  <TM_EditorOpenTip>Edit this pawn's RWoM class and progression. The editor stays bound to the pawn named in its header.</TM_EditorOpenTip>
+  <TM_EditorDev>DEV: Grimoire editor</TM_EditorDev>
+  <TM_EditorNoClass>No class</TM_EditorNoClass>
+  <TM_EditorClassTab>Class and progression</TM_EditorClassTab>
+  <TM_EditorProgressTab>Levels and points</TM_EditorProgressTab>
+  <TM_EditorSkillsTab>Spells and techniques</TM_EditorSkillsTab>
+  <TM_EditorMagicLevel>Magic level</TM_EditorMagicLevel>
+  <TM_EditorMightLevel>Might level</TM_EditorMightLevel>
+  <TM_EditorLearnedCount>Learned skills: {0}</TM_EditorLearnedCount>
+  <TM_EditorCountTip>Counts distinct learned spell and technique families, including passives. Higher tiers and repeated entries do not count as extra skills.</TM_EditorCountTip>
+  <TM_EditorClassTip>The current RWoM class, base vocation and progression rank. Mage, Warrior and Warrior-Mage are base branches; they do not grant a specialization or free levels.</TM_EditorClassTip>
+  <TM_EditorBeta>Beta class progression</TM_EditorBeta>
+  <TM_EditorModeTip>Choose the progression system for the next class assignment. Beta must be enabled in RWoM settings. Changing this checkbox alone does not alter the pawn.</TM_EditorModeTip>
+  <TM_EditorSearchClassTip>Filter classes by name or internal identifier. Select an entry, then apply the class change.</TM_EditorSearchClassTip>
+  <TM_EditorSearchSkillTip>Search spells and techniques by name. Hover over a card to read the ability description.</TM_EditorSearchSkillTip>
+  <TM_EditorClassResetHint>Changing class resets skill investments. Review the reset rules before applying.</TM_EditorClassResetHint>
+  <TM_EditorClassResetTip>Classic class changes reset experience, levels and upgrades. Beta changes retain experience and levels only in shared magic/might branches, resetting upgrades and recalculating free points. A new branch starts at zero. Independently learned scroll spells are retained. Spirit transformations and gene-owned classes require their own supported actions. Changing class discards unapplied drafts in all editor sections.</TM_EditorClassResetTip>
+  <TM_EditorApplyClass>Apply class change</TM_EditorApplyClass>
+  <TM_EditorXP>Total experience</TM_EditorXP>
+  <TM_EditorPoints>Unspent points</TM_EditorPoints>
+  <TM_EditorLevelTip>Set the level within this class's supported limit. Total experience is adjusted to the selected level's interval when necessary. Free points are edited separately.</TM_EditorLevelTip>
+  <TM_EditorXPTip>Total accumulated experience. On application it is limited to the selected level's interval so the next game tick does not undo the chosen level. No learning items or resources are consumed.</TM_EditorXPTip>
+  <TM_EditorPointsTip>Unspent upgrade points. Changing this value does not buy or remove any skill upgrades.</TM_EditorPointsTip>
+  <TM_EditorApply>Apply changes</TM_EditorApply>
+  <TM_EditorDiscard>Discard and reload</TM_EditorDiscard>
+  <TM_EditorApplied>Changes applied.</TM_EditorApplied>
+  <TM_EditorDraftHint>Edits stay in the draft until applied. Closing discards unapplied changes.</TM_EditorDraftHint>
+  <TM_EditorDiscardSwitch>Another pawn's grimoire editor is open. Discard its unapplied changes and open the selected pawn?</TM_EditorDiscardSwitch>
+  <TM_EditorUnavailable>This pawn cannot be edited now. Finish any active transformation or possession first.</TM_EditorUnavailable>
+  <TM_EditorStale>The pawn's progression changed while this draft was open. Reload its current values before applying.</TM_EditorStale>
+  <TM_EditorRange>A value is outside its supported range. Levels and points cannot be negative.</TM_EditorRange>
+  <TM_EditorMissingBranch>Assign a matching magic or might class before editing this progression branch.</TM_EditorMissingBranch>
+  <TM_EditorBetaDisabled>Enable beta progression in RWoM settings before assigning a beta class.</TM_EditorBetaDisabled>
+  <TM_EditorUnsupportedClass>This class or transformation has no supported editor assignment.</TM_EditorUnsupportedClass>
+  <TM_EditorSkillLearned>Learned</TM_EditorSkillLearned>
+  <TM_EditorSkillLearnedTip>Grant or forget this skill when you apply. Forgetting resets its tier and upgrades.</TM_EditorSkillLearnedTip>
+  <TM_EditorAdvanced>Advanced editing</TM_EditorAdvanced>
+  <TM_EditorAdvancedTip>Bypass class learning-stage requirements. A matching magic or might branch is still required. This does not enable developer mode.</TM_EditorAdvancedTip>
+  <TM_EditorSkillTier>Skill tier</TM_EditorSkillTier>
+  <TM_EditorSkillTierTip>Select the ability variant within this skill family. Zero is the first tier; the existing cooldown is preserved.</TM_EditorSkillTierTip>
+  <TM_EditorSkillPower>Power</TM_EditorSkillPower>
+  <TM_EditorSkillEfficiency>Efficiency</TM_EditorSkillEfficiency>
+  <TM_EditorSkillVersatility>Versatility</TM_EditorSkillVersatility>
+  <TM_EditorSkillRankTip>Set the upgrade rank within the skill's supported range. A maximum of zero means this upgrade is unavailable. Editor changes do not spend or refund skill points.</TM_EditorSkillRankTip>
+  <TM_EditorSkillAutocast>Autocast preference</TM_EditorSkillAutocast>
+  <TM_EditorSkillAutocastTip>Save the autocast preference for this skill. Only abilities with autocast support can use it.</TM_EditorSkillAutocastTip>
+  <TM_EditorSkillApplyTip>Apply this skill's pending edits to the pawn, grimoire and ability buttons.</TM_EditorSkillApplyTip>
+  <TM_EditorSkillBack>Back to skills</TM_EditorSkillBack>
+  <TM_EditorSkillBackTip>Return to the list and discard unapplied changes to this skill.</TM_EditorSkillBackTip>
+  <TM_EditorSkillLocked>This skill is locked by the current class progression.</TM_EditorSkillLocked>
+  <TM_EditorGlobalTab>Global upgrades</TM_EditorGlobalTab>
+  <TM_EditorGlobalApplyTip>Apply all pending global upgrades. Skill points are not spent or refunded. Current mana and stamina are not refilled.</TM_EditorGlobalApplyTip>
+  <TM_EditorGlobalDiscardTip>Discard pending global upgrades and reload the pawn's current values.</TM_EditorGlobalDiscardTip>
+  <TM_EditorResourceTab>Resources</TM_EditorResourceTab>
+  <TM_EditorMana>Mana</TM_EditorMana>
+  <TM_EditorStamina>Stamina</TM_EditorStamina>
+  <TM_EditorFill>Fill</TM_EditorFill>
+  <TM_EditorResourceTip>Edit the current resource amount in the same units as the grimoire (100 = one base pool). Fill stages the current normal maximum; press Apply to commit. Existing overcharged mana is preserved if left unchanged. This does not change the maximum or regeneration.</TM_EditorResourceTip>
+  <TM_EditorResourceDiscardTip>Discard pending resource edits and read the pawn's current amounts.</TM_EditorResourceDiscardTip>
+  <TM_EditorMissingResources>This pawn has no mana or stamina need yet. Assign a class and let RWoM initialize its resources first.</TM_EditorMissingResources>
+  <TM_EditorResetCooldowns>Reset RWoM ability cooldowns on Apply</TM_EditorResetCooldowns>
+  <TM_EditorResetCooldownsTip>Clear current and saved RWoM magic and might cooldowns. Learned skills and their upgrades remain unchanged. Takes effect only when you press Apply.</TM_EditorResetCooldownsTip>
+  <TM_EditorStageSeparateAction>This stage requires a dedicated advancement or transformation action.</TM_EditorStageSeparateAction>
+  <TM_EditorTrialRequired>Complete this stage's trial first, or explicitly use advanced editing to bypass it.</TM_EditorTrialRequired>
+  <TM_EditorStages>Class stages</TM_EditorStages>
+  <TM_EditorStagesTip>Inspect beta disciplines, their current stage and recorded trials.</TM_EditorStagesTip>
+  <TM_EditorNoDiscipline>No beta discipline has been chosen. Select a class first.</TM_EditorNoDiscipline>
+  <TM_EditorAdvanceStage>Advance one stage</TM_EditorAdvanceStage>
+  <TM_EditorStageAdvanceTip>Advance this magic discipline to Adept or Master and grant its stage skills without consuming a book, XP or points. Normal editing requires the trial; advanced editing also marks it complete. This action applies immediately after confirmation.</TM_EditorStageAdvanceTip>
+  <TM_EditorStageFoundation>Foundation</TM_EditorStageFoundation>
+  <TM_EditorStageAdept>Adept</TM_EditorStageAdept>
+  <TM_EditorStageMaster>Master</TM_EditorStageMaster>
+  <TM_EditorStageAscended>Ascended</TM_EditorStageAscended>
+  <TM_EditorAscend>Grant ascension</TM_EditorAscend>
+  <TM_EditorAscendTip>Grant this discipline's ascended stage and ultimate ability without consuming a ritual offering. Advanced mode also records the ascension trial. Only one eligible magic discipline may ascend. This grants the ability; it does not cast it or transform the pawn into a lich. Applies after confirmation.</TM_EditorAscendTip>
+  <TM_EditorMartialChoose>Choose advancement</TM_EditorMartialChoose>
+  <TM_EditorMartialTip>Choose the next warrior stage and its specialization through the class's normal grant logic. Advanced mode can complete the trial. Level 30 is still required for ascension; edit the level separately if needed. XP and skill points are preserved. Applies after confirmation.</TM_EditorMartialTip>
+  <TM_EditorMartialLevelRequired>Warrior level 30 is required for this advancement. Change it in Levels and points if desired.</TM_EditorMartialLevelRequired>
+  <TM_EditorMartialChoiceRefused>The class refused this choice. Its required ability may be missing, or the choice conflicts with retained progression. The editor did not complete the trial.</TM_EditorMartialChoiceRefused>
+  <TM_EditorLastCircle>Last Circle</TM_EditorLastCircle>
+  <TM_EditorCoverAlly>Cover ally</TM_EditorCoverAlly>
+  <TM_EditorSchoolTip>Choose the super soldier's weapon school. This grants its specialization without changing level, experience or progression stage. The school is chosen once for this discipline.</TM_EditorSchoolTip>
+  <TM_EditorSkillUnlearned>Not learned</TM_EditorSkillUnlearned>
+  <TM_EditorRecallForgetTip>Forgetting this spell also cancels the current time mark and discards its saved destination, health and needs snapshot. Your pawn's current health and needs are not changed.</TM_EditorRecallForgetTip>
+  <TM_EditorSkillFailed>The ability could not be updated. The editor restored the previous skill data and ability commands; your draft remains open.</TM_EditorSkillFailed>
+  <TM_EditorStageFailed>The stage abilities could not be granted. The previous stage, trials and skill data have been restored. You can try again.</TM_EditorStageFailed>
+  <TM_EditorProgressApplyTip>Apply the levels, experience and available points in this section. Pending edits in other tabs are kept.</TM_EditorProgressApplyTip>
+  <TM_EditorProgressDiscardTip>Discard pending levels, experience and points in this section and reload the pawn's current values. Pending edits in other tabs are kept.</TM_EditorProgressDiscardTip>
+  <TM_EditorCloseTip>Close the editor and discard all unapplied changes. Changes already applied remain on the pawn.</TM_EditorCloseTip>
+  <TM_EditorLineage>Lineage</TM_EditorLineage>
+  <TM_EditorLineageMagic>Magic generation</TM_EditorLineageMagic>
+  <TM_EditorLineageMight>Martial generation</TM_EditorLineageMight>
+  <TM_EditorLineageBack>Back to levels</TM_EditorLineageBack>
+  <TM_EditorLineageHint>Enter each generation separately. Use 0 to clear inherited lineage, then click Apply.</TM_EditorLineageHint>
+  <TM_EditorLineageClear>Clear</TM_EditorLineageClear>
+  <TM_EditorLineageInvalid>Enter a non-negative whole number.</TM_EditorLineageInvalid>
+  <TM_EditorLineageNone>No inherited lineage.</TM_EditorLineageNone>
+  <TM_EditorLineageActivePreview>Generation {0}. Ability damage +{1}. Resource recovery +{2}.</TM_EditorLineageActivePreview>
+  <TM_EditorLineageDormantPreview>Generation {0} (dormant). When active, ability damage +{1} and resource recovery +{2}.</TM_EditorLineageDormantPreview>
+</LanguageData>

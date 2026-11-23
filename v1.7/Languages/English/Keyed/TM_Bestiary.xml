@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestiaryAttacks>Natural attacks: {0}.</TM_BestiaryAttacks>
+  <TM_BestiaryRelated>Related forms: {0}.</TM_BestiaryRelated>
+  <TM_BestiaryGolem>A golem is awakened at its workstation. Its frame determines the available upgrades and what work it can perform.</TM_BestiaryGolem>
+  <TM_BestiaryElemental>A mage can summon an elemental as an ally. Elemental rifts also release hostile elementals. Each element has lesser, ordinary and greater forms.</TM_BestiaryElemental>
+  <TM_BestiaryDemon>Appears during a demonic assault. Both demons can close the distance and attack from range. The larger demon fires bursts.</TM_BestiaryDemon>
+  <TM_BestiaryMinion>A mage can summon a minion to help around the colony. The spell can also produce a greater minion.</TM_BestiaryMinion>
+  <TM_BestiarySentinel>A sentinel emerges from its stone when a threat approaches. The power of the spell determines which of the three sentinels appears.</TM_BestiarySentinel>
+  <TM_BestiarySkeleton>During the wandering lich event the lich can send skeletons and giant skeletons against the colony.</TM_BestiarySkeleton>
+  <TM_BestiarySpiritAnimal>These three animals can appear through mass spirit animal summoning or as a bonded guardian spirit.</TM_BestiarySpiritAnimal>
+  <TM_BestiarySpiritWolf>Spirit wolves can be called into battle with the spirit wolf summoning spell or Spirit Rally.</TM_BestiarySpiritWolf>
+  <TM_BestiaryDireWolf>A shapeshifter can take this wolf form.</TM_BestiaryDireWolf>
+  <TM_BestiarySpirit>The possessor spirit ritual at a magic circle summons a wandering spirit. Possession allows the spirit to act through a host.</TM_BestiarySpirit>
+  <TM_BestiaryPoppi>A summoned Poppi leaps towards a target. When it dies, the explosion inflicts burns on nearby targets.</TM_BestiaryPoppi>
+  <TM_BestiaryTower>A guardian preserved for older mage tower saves. No standard encounter is available in a new game.</TM_BestiaryTower>
+  <TM_BestiaryEther>Odyssey. An ether gate spends 100 magofuel to summon this friendly worker for one day.</TM_BestiaryEther>
+  <TM_BestiaryStation>Workstation: {0}.</TM_BestiaryStation>
+  <TM_BestiaryUpgrades>Available upgrades: {0}.</TM_BestiaryUpgrades>
+</LanguageData>

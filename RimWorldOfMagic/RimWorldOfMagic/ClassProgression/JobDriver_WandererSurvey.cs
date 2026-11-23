@@ -14,7 +14,8 @@ namespace TorannMagic.ClassProgression
         internal static bool Eligible(Pawn pawn)
             => pawn?.Spawned == true && !pawn.Dead && !pawn.Downed && pawn.IsColonistPlayerControlled
                 && ClassIdentity.TryGetState(pawn, out var state)
-                && state.Find("rwom.wanderer") is DisciplineProgress path && (path.Stage == InitiationStage.Foundation || path.Stage == InitiationStage.Adept)
+                && state.Find("rwom.wanderer") is DisciplineProgress path && !path.IsCorpseChild
+                && (path.Stage == InitiationStage.Foundation || path.Stage == InitiationStage.Adept)
                 && !(path.Lessons?.Remaining > 0) && !path.CompletedTrials.Contains(Trial(path));
 
         private static bool Route(Pawn pawn, IntVec3 origin, IntVec3 goal)

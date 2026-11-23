@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestiaryAttacks>Ataques naturales: {0}.</TM_BestiaryAttacks>
+  <TM_BestiaryRelated>Formas emparentadas: {0}.</TM_BestiaryRelated>
+  <TM_BestiaryGolem>El gólem despierta en su estación de trabajo. Su armazón determina las mejoras disponibles y las tareas que puede realizar.</TM_BestiaryGolem>
+  <TM_BestiaryElemental>Un mago puede invocar a un elemental aliado. Las grietas elementales también liberan elementales hostiles. Cada elemento tiene una forma menor, una común y una mayor.</TM_BestiaryElemental>
+  <TM_BestiaryDemon>Aparece durante un asalto demoníaco. Ambos demonios pueden acortar distancias y atacar desde lejos. El más grande dispara ráfagas.</TM_BestiaryDemon>
+  <TM_BestiaryMinion>Un mago puede invocar a un esbirro para ayudar en la colonia. El mismo hechizo puede invocar a un esbirro mayor.</TM_BestiaryMinion>
+  <TM_BestiarySentinel>Un centinela emerge de la piedra cuando se acerca una amenaza. La potencia del hechizo determina su forma.</TM_BestiarySentinel>
+  <TM_BestiarySkeleton>Durante el suceso del liche errante, el liche puede enviar esqueletos y esqueletos gigantes contra la colonia.</TM_BestiarySkeleton>
+  <TM_BestiarySpiritAnimal>Estos tres animales pueden aparecer al invocar espíritus animales en grupo o como espíritu guardián vinculado a un mago.</TM_BestiarySpiritAnimal>
+  <TM_BestiarySpiritWolf>Se puede llamar a los lobos espirituales al combate mediante la invocación de lobos o la llamada de los espíritus.</TM_BestiarySpiritWolf>
+  <TM_BestiaryDireWolf>Un cambiaformas puede adoptar el aspecto de este lobo.</TM_BestiaryDireWolf>
+  <TM_BestiarySpirit>El ritual de invocación del círculo mágico llama a un espíritu errante capaz de actuar a través de un huésped al poseerlo.</TM_BestiarySpirit>
+  <TM_BestiaryPoppi>El poppi invocado salta hacia su objetivo. Al morir explota y causa quemaduras a quienes se encuentran cerca.</TM_BestiaryPoppi>
+  <TM_BestiaryTower>Guardián de partidas antiguas con la torre del mago. No hay encuentros normales con él en una partida nueva.</TM_BestiaryTower>
+  <TM_BestiaryEther>Odyssey. La puerta etérea consume 100 unidades de combustible mágico para invocar a este trabajador aliado durante un día.</TM_BestiaryEther>
+  <TM_BestiaryStation>Estación de trabajo: {0}.</TM_BestiaryStation>
+  <TM_BestiaryUpgrades>Mejoras disponibles: {0}.</TM_BestiaryUpgrades>
+</LanguageData>

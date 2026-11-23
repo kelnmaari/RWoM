@@ -30,7 +30,8 @@ namespace TorannMagic.ClassProgression
         public static bool TryLearn(Pawn pawn, string id)
         {
             if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Downed || !ids.Contains(id)
-                || !ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0) return false;
+                || CorpseChild.Path(pawn) != null || !ClassIdentity.TryGetState(pawn, out var state)
+                || (state.Vocation & Vocation.Mage) == 0) return false;
             var ability = DefDatabase<TMAbilityDef>.GetNamedSilentFail(id);
             var magic = pawn.GetCompAbilityUserMagic();
             if (ability == null || magic?.MagicData == null || state.NoviceSpells.Contains(id) || state.NoviceSpells.Count >= 2) return false;

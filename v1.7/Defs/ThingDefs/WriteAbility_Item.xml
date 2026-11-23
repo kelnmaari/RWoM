@@ -134,6 +134,47 @@ Gifted pawns can journal their theories and experiments in this book and learn t
 	</ThingDef>
 	
 	<ThingDef ParentName="WritableScriptBase">
+		<defName>TM_UnfinishedMasterTome</defName>
+		<label>unfinished master tome</label>
+		<description>A prepared book that an Ascended mage can inscribe as a Master Tome for their own discipline. Right-click it with the mage selected.</description>
+		<category>Item</category>
+		<selectable>true</selectable>
+		<alwaysHaulable>true</alwaysHaulable>
+		<useHitPoints>true</useHitPoints>
+		<tradeability>None</tradeability>
+		<statBases><MarketValue>2635</MarketValue></statBases>
+		<comps Inherit="False">
+			<li Class="CompProperties_Usable">
+				<useJob>UseArtifact</useJob>
+				<useLabel>Inscribe {0_label}</useLabel>
+				<useDuration>600</useDuration>
+			</li>
+			<li Class="CompProperties_Forbiddable" />
+			<li Class="CompProperties_UseEffect">
+				<compClass>TorannMagic.ClassProgression.CompUseEffect_WriteMasterTome</compClass>
+			</li>
+		</comps>
+		<costList>
+			<RawMagicyte>400</RawMagicyte>
+			<DevilstrandCloth>100</DevilstrandCloth>
+		</costList>
+		<recipeMaker>
+			<workAmount>3500</workAmount>
+			<workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+			<workSkill>Intellectual</workSkill>
+			<recipeUsers><li>TableMagicPrinter</li></recipeUsers>
+			<effectWorking>Smelt</effectWorking>
+			<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+			<skillRequirements><Crafting>6</Crafting><Intellectual>8</Intellectual></skillRequirements>
+			<researchPrerequisite><li>TM_AdvancedScribing</li></researchPrerequisite>
+		</recipeMaker>
+		<graphicData>
+			<texPath>Books/blanktome_magic</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+	</ThingDef>
+
+	<ThingDef ParentName="WritableScriptBase">
 		<defName>UnfinishedMartial</defName>
 		<label>Unfinished Martial Book</label>
 		<thingClass>ThingWithComps</thingClass>

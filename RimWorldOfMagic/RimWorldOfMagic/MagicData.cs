@@ -10,6 +10,8 @@ namespace TorannMagic
 {
     public class MagicData : IExposable
     {
+        // Explicit editor choices may intentionally leave a class with no skills.
+        public bool EditorSkillsConfigured;
         private Pawn magicPawn;
         private int magicUserLevel = 0;
         private int magicAbilityPoints = 0;
@@ -212,6 +214,14 @@ namespace TorannMagic
                     continue;
                 }
                 skill.label = TM_CustomSkillLabels.Canonical(skill.label);
+                if (Verb_SpiritDrain.UsesTimedExhaustion)
+                    skill.desc = skill.label switch
+                    {
+                        "TM_SpiritDrain_pwr" => "TM_SpiritExhaustion_pwr_desc",
+                        "TM_SpiritDrain_eff" => "TM_SpiritExhaustion_eff_desc",
+                        "TM_SpiritDrain_ver" => "TM_SpiritExhaustion_ver_desc",
+                        _ => skill.desc
+                    };
                 // Three translated custom definitions share built-in saved trees.
                 // Move the invested owner into that tree instead of leaving a second,
                 // lower-priority owner in the custom list.
@@ -316,6 +326,14 @@ namespace TorannMagic
         public List<MagicPower> magicPowerCM;
         public List<MagicPower> magicPowerShadow;
         public List<MagicPower> magicPowerBrightmage;
+        internal List<MagicPower> magicPowerWeather;
+
+        public List<MagicPower> MagicPowersWeather => magicPowerWeather ?? (magicPowerWeather =
+            ClassProgression.WeatherMageProgression.AbilityIds
+                .Select(DefDatabase<TMAbilityDef>.GetNamedSilentFail)
+                .Where(def => def != null)
+                .Select(def => new MagicPower(new List<AbilityUser.AbilityDef> { def }))
+                .ToList());
         public List<MagicPower> magicPowerShaman;
         public List<MagicPower> magicPowerGolemancer;
 
@@ -514,6 +532,13 @@ namespace TorannMagic
                 return this.magicPowerSkill_global_spirit;
             }
         }
+
+        private const int SpiritCapacityMaxRank = 20;
+        private MagicPowerSkill spiritEnergyCapacity;
+        internal MagicPowerSkill SpiritEnergyCapacity => spiritEnergyCapacity ??=
+            new MagicPowerSkill("TM_SpiritEnergyCapacity", "TM_SpiritEnergyCapacityDesc")
+            { levelMax = SpiritCapacityMaxRank };
+        internal int SpiritEnergyCapacityRank => Math.Clamp(spiritEnergyCapacity?.level ?? 0, 0, SpiritCapacityMaxRank);
 
         private List<MagicPower> magicPower;
         public List<MagicPower> MagicPowers
@@ -4076,6 +4101,7 @@ namespace TorannMagic
                     allMagicPowersWithSkillsList.AddRange(this.MagicPowersT);
                     allMagicPowersWithSkillsList.AddRange(this.MagicPowersShadow);
                     allMagicPowersWithSkillsList.AddRange(this.MagicPowersBrightmage);
+                    allMagicPowersWithSkillsList.AddRange(this.MagicPowersWeather);
                     allMagicPowersWithSkillsList.AddRange(this.MagicPowersShaman);
                     allMagicPowersWithSkillsList.AddRange(this.MagicPowersGolemancer);
                     // Standalone (scroll/book/novice) powers are full citizens: they are
@@ -4296,6 +4322,8 @@ namespace TorannMagic
             this.magicPowerCM.Clear();
             this.magicPowerShadow.Clear();
             this.magicPowerBrightmage.Clear();
+            this.magicPowerWeather?.Clear();
+            this.magicPowerWeather = null;
             this.magicPowerShaman.Clear();
             this.magicPowerGolemancer.Clear();
             this.magicPowerCustom.Clear();
@@ -4313,6 +4341,7 @@ namespace TorannMagic
 
         public void ExposeData()
         {
+            Scribe_Values.Look(ref EditorSkillsConfigured, "editorSkillsConfigured", false);
             if (Scribe.mode == LoadSaveMode.Saving)
             {
                 // Persistence must canonicalize the current contents even when no
@@ -4331,6 +4360,7 @@ namespace TorannMagic
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_global_eff, "magicPowerSkill_global_eff", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_global_regen, "magicPowerSkill_global_regen", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_global_spirit, "magicPowerSkill_global_spirit", LookMode.Deep, new object[0]);
+            Scribe_Deep.Look(ref spiritEnergyCapacity, "spiritEnergyCapacity");
             Scribe_Collections.Look<MagicPower>(ref this.magicPowerStandalone, "magicPowerStandalone", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPower>(ref this.magicPowerCustom, "magicPowerCustom", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPower>(ref this.magicPowerCustomStandalone, "magicPowerCustomStandalone", LookMode.Deep, new object[0]);
@@ -4459,6 +4489,7 @@ namespace TorannMagic
             Scribe_Collections.Look<MagicPower>(ref this.magicPowerShadow, "magicPowerShadow", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_ShadowWalk, "magicPowerSkill_ShadowWalk", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPower>(ref this.magicPowerBrightmage, "magicPowerBrightmage", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look(ref this.magicPowerWeather, "magicPowerWeather", LookMode.Deep);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_LightLance, "magicPowerSkill_LightLance", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_Sunfire, "magicPowerSkill_Sunfire", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_LightBurst, "magicPowerSkill_LightBurst", LookMode.Deep, new object[0]);

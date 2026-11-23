@@ -93,7 +93,7 @@ namespace TorannMagic.ClassProgression
             var wound=Injury(p);
             var med=p.inventory.innerContainer.OfType<Medicine>().OrderBy(m=>m.GetStatValue(StatDefOf.MedicalPotency)).FirstOrDefault();
             if(wound==null || med==null) return false;
-            float quality=UnityEngine.Mathf.Clamp(med.GetStatValue(StatDefOf.MedicalPotency)*.4f,.1f,.5f);
+            float quality=UnityEngine.Mathf.Clamp(med.GetStatValue(StatDefOf.MedicalPotency)*.4f * FiniteSkillEffects.Factor(SuperSoldierMartialPath.Owner(p), SuperSoldierMartialPath.Dressing, 0, .05f),.1f,.5f);
             med.SplitOff(1).Destroy();
             wound.Tended(quality,1f);
             return true;

@@ -25,6 +25,11 @@ namespace TorannMagic.SihvRMagicScrollScribe
                     ), MessageTypeDefOf.RejectInput);
                 tempPod = null;
             }
+            else if (parent.def != null && comp != null && ClassProgression.ClassIdentity.HasShadowWritingDiscipline(user, ClassProgression.DisciplineDomain.Might))
+            {
+                tempPod = TorannMagicDefOf.BookOfShadow;
+                this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+            }
             else if(parent.def != null && comp != null && comp.customClass != null)
             {
                 tempPod = comp.customClass.fullScript;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -18,7 +18,7 @@ namespace TorannMagic
                 CompAbilityUserMagic branderComp = BranderPawn.GetCompAbilityUserMagic();
                 if(comp != null && comp.Mana != null && branderComp != null && branderComp.Mana != null)
                 {
-                    float pwrAmt = .005f * this.parent.Severity;
+                    float pwrAmt = .005f * this.parent.Severity * ClassProgression.FiniteSkillEffects.Factor(BranderPawn, "TM_SiphonBrand", 0, .03f);
                     float transferredMana = comp.Mana.CurLevel > pwrAmt ? pwrAmt : comp.Mana.CurLevel;
                     comp.Mana.CurLevel -= transferredMana;
                     branderComp.Mana.CurLevel += transferredMana;

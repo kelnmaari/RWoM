@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef Name="TM_SpiritExhaustionBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>spirit exhaustion</label>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+  </HediffDef>
+  <HediffDef ParentName="TM_SpiritExhaustionBase">
+    <defName>TM_SpiritExhaustion</defName>
+    <description>A spirit drained this creature's energy. Moving and consciousness are reduced by 30% for one day. Another drain before recovery will cause a prolonged coma.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><postFactor>0.7</postFactor></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef ParentName="TM_SpiritExhaustionBase">
+    <defName>TM_SpiritExhaustionComa</defName>
+    <description>A spirit drained this creature again before it could recover. It will remain in a coma for 30 days.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1800000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><setMax>0.1</setMax></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

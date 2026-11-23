@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using AbilityUser;
 using UnityEngine;
 using System.Linq;
@@ -16,6 +16,11 @@ namespace TorannMagic
         {
             Pawn pawn = this.CasterPawn;
             shotcount = GetShotCount(pawn);
+            var weapon = pawn.equipment?.Primary;
+            var owner = ClassProgression.SuperSoldierMartialPath.Owner(pawn) ?? pawn;
+            int rank = ClassProgression.FiniteSkillTrees.Rank(owner, "TM_Buckshot", 0);
+            bool? nativeResult = Compatibility.NativeSoldierFire.Fire?.Invoke(this, weapon, currentTarget, rank, shotcount / 5f);
+            if (nativeResult.HasValue) return nativeResult.Value;
 
             Vector3 drawPos = pawn.DrawPos + (TM_Calc.GetVector(pawn.Position, this.currentTarget.Cell) * .5f);
             FleckMaker.ThrowSmoke(drawPos, pawn.Map, Rand.Range(.6f, .8f));
@@ -24,7 +29,7 @@ namespace TorannMagic
                 IntVec3 targetVariation = this.currentTarget.Cell;
                 targetVariation.x += Mathf.RoundToInt(Rand.Range(-.1f, .1f) * Vector3.Distance(pawn.DrawPos, this.currentTarget.CenterVector3));
                 targetVariation.z += Mathf.RoundToInt(Rand.Range(-.1f, .1f) * Vector3.Distance(pawn.DrawPos, this.currentTarget.CenterVector3));
-                TM_CopyAndLaunchProjectile.CopyAndLaunchThing(this.verbProps.defaultProjectile, pawn, targetVariation, targetVariation, ProjectileHitFlags.All, pawn.equipment.Primary);
+                TM_CopyAndLaunchProjectile.LaunchSoldierRound("TM_Buckshot", this.verbProps.defaultProjectile, pawn, targetVariation, targetVariation, ProjectileHitFlags.All, weapon);
             }
             return this.burstShotsLeft >= 0;
         }

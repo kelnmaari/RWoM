@@ -12,6 +12,7 @@ internal static class DemonOwnershipTests
 {
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("DemonFlight.RangedAttackAndSavePreserveRecharge", FlightRecharge);
         yield return new("DemonOwnership.DominateEffectRanksAndRefresh", DominateEffects);
         yield return new("DemonOwnership.NativeSoulBondSelectedFamilyAndToggle", NativeBond);
         yield return new("DemonOwnership.RestoreCanonicalRuntimeAndExactUltimateFlags", Restore);
@@ -19,6 +20,37 @@ internal static class DemonOwnershipTests
         yield return new("DemonOwnership.SelectedOwnerAndOppositeLearningGate", SelectedOwners);
         yield return new("DemonOwnership.ExplicitIdentityOverridesGenderOnlyForNewProfiles", Identity);
         yield return new("DemonOwnership.LegacyOwnerPredicatesRemainNative", LegacyOwners);
+    }
+
+    static void FlightRecharge(RuntimeFixture f)
+    {
+        var previous = Current.Game;
+        try
+        {
+            Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Set(Current.Game, "tickManager", new TickManager());
+            VerifyFlightRecharge(f);
+        }
+        finally { Current.Game = previous; }
+    }
+
+    static void VerifyFlightRecharge(RuntimeFixture f)
+    {
+        var demon = new CompAIController { props = new CompProperties_AIController() };
+        int now = Find.TickManager.TicksGame;
+        var burst = typeof(CompAIController).GetMethod("StartRangedAttack", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        burst.Invoke(demon, null);
+        Check.Equal(now + 150, demon.nextChargeAttack, "a burst briefly delays a ready flight");
+        demon.nextChargeAttack = now + 1800;
+        burst.Invoke(demon, null);
+        Check.Equal(now + 1800, demon.nextChargeAttack, "a burst preserves the longer flight cooldown");
+        string path = Path.Combine(f.WorkingDirectory, "demon-flight.xml");
+        try { Scribe.saver.InitSaving(path, "test"); demon.PostExposeData(); Scribe.saver.FinalizeSaving(); }
+        finally { Scribe.ForceStop(); }
+        var loaded = new CompAIController();
+        try { Scribe.loader.InitLoading(path); loaded.PostExposeData(); Scribe.loader.FinalizeLoading(); }
+        finally { Scribe.ForceStop(); }
+        Check.Equal(demon.nextChargeAttack, loaded.nextChargeAttack, "reloading preserves the flight deadline");
     }
 
     static void DominateEffects(RuntimeFixture f)

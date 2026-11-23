@@ -29,6 +29,19 @@ namespace TorannMagic.FleshDevelopment
                     string rejection = FleshActions.Rejection(pawn, skill);
                     if (rejection != null) command.Disable(rejection.Translate());
                     yield return command;
+                    if (skill == FleshSkill.Devour)
+                    {
+                        var progress = FleshRepository.TryGet(pawn);
+                        yield return new Command_Toggle
+                        {
+                            defaultLabel = "TM_Flesh_AutoDevour".Translate(),
+                            defaultDesc = "TM_Flesh_AutoDevourDesc".Translate(),
+                            icon = command.icon,
+                            isActive = () => progress.AutoDevour,
+                            toggleAction = () => progress.AutoDevour = !progress.AutoDevour,
+                            activateIfAmbiguous = false
+                        };
+                    }
                 }
             }
             if (FleshPresentation.ShowOnBar(pawn))

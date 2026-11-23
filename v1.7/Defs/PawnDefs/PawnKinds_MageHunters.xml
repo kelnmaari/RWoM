@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_MageHunterTracker</defName>
+    <label>mage hunter tracker</label>
+    <defaultFactionDef>TM_MageHunters</defaultFactionDef>
+    <combatPower>85</combatPower>
+    <weaponMoney>240~420</weaponMoney>
+    <weaponTags><li>MedievalMeleeDecent</li></weaponTags>
+    <apparelRequired><li>Apparel_Duster</li></apparelRequired>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_MageHunterVanguard</defName>
+    <label>mage hunter vanguard</label>
+    <defaultFactionDef>TM_MageHunters</defaultFactionDef>
+    <combatPower>140</combatPower>
+    <weaponMoney>350~570</weaponMoney>
+    <weaponTags><li>MedievalMeleeDecent</li></weaponTags>
+    <apparelMoney>650~900</apparelMoney>
+    <apparelRequired>
+      <li>Apparel_PlateArmor</li>
+      <li>Apparel_SimpleHelmet</li>
+    </apparelRequired>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_MageHunterSuppressor</defName>
+    <label>mage hunter suppression specialist</label>
+    <defaultFactionDef>TM_MageHunters</defaultFactionDef>
+    <combatPower>185</combatPower>
+    <factionLeader>true</factionLeader>
+    <weaponMoney>500~900</weaponMoney>
+    <weaponTags><li>IndustrialGunAdvanced</li></weaponTags>
+    <apparelMoney>550~850</apparelMoney>
+    <apparelRequired><li>Apparel_FlakVest</li></apparelRequired>
+  </PawnKindDef>
+</Defs>

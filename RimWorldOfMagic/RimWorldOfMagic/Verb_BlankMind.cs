@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -57,7 +57,9 @@ namespace TorannMagic
                     if (Rand.Chance(TM_Calc.GetSpellSuccessChance(this.CasterPawn, pawn, true)))
                     {
                         List<Thought_Memory> thoughts = pawn.needs.mood.thoughts.memories.Memories;
-                        pawn.mindState.mentalStateHandler.TryStartMentalState(TorannMagicDefOf.WanderConfused, null, false, false, false, null, false);
+                        var handler = pawn.mindState.mentalStateHandler;
+                        if (handler.TryStartMentalState(TorannMagicDefOf.WanderConfused, null, false, false, false, null, false))
+                            ClassProgression.FiniteConfusion.Set(handler.CurState, ClassProgression.FiniteSkillTrees.Rank(CasterPawn, "TM_BlankMind", 0));
                         for(int i =0; i< thoughts.Count; i++)
                         {
                             pawn.needs.mood.thoughts.memories.RemoveMemory(thoughts[i]);                            

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>torreta de mana da gravinave</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>Uma torreta automática que defende a gravinave. Ligue-a através de balizas de mana a um reservatório em modo de envio. Armazena 30 de mana e consome 3 por projétil arcano. Pode continuar a disparar com a carga armazenada quando desligada da rede.</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>lente de focagem arcana</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>A lente transforma a mana armazenada num projétil arcano.</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>projétil arcano de torreta</TM_GravshipManaBolt.label>
+</LanguageData>

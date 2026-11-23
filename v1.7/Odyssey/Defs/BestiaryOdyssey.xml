@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TorannMagic.BestiaryFamilyDef>
+    <defName>TM_BestiaryEther</defName>
+    <encounterKey>TM_BestiaryEther</encounterKey>
+    <creatures>
+      <li>TM_EtherServant</li>
+    </creatures>
+  </TorannMagic.BestiaryFamilyDef>
+</Defs>

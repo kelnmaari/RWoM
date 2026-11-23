@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <PawnKindDef Name="TM_ReclaimedCombatantBase" Abstract="True">
+    <race>Human</race>
+    <isFighter>true</isFighter>
+    <minGenerationAge>22</minGenerationAge>
+    <maxGenerationAge>60</maxGenerationAge>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <invNutrition>2.55</invNutrition>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.8~1</gearHealthRange>
+    <apparelMoney>350~600</apparelMoney>
+    <apparelAllowHeadgearChance>0.25</apparelAllowHeadgearChance>
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>12~22</initialResistanceRange>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_CovenAcolyte</defName>
+    <label>coven acolyte</label>
+    <defaultFactionDef>TM_DarkCoven</defaultFactionDef>
+    <combatPower>100</combatPower>
+    <weaponMoney>300~600</weaponMoney>
+    <weaponTags>
+      <li>MageAttack</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>DarkRobe</li>
+    </apparelRequired>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.fire</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_CovenInvoker</defName>
+    <label>coven invoker</label>
+    <defaultFactionDef>TM_DarkCoven</defaultFactionDef>
+    <combatPower>180</combatPower>
+    <weaponMoney>300~600</weaponMoney>
+    <weaponTags>
+      <li>MageAttack</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>DarkRobe</li>
+      <li>TM_Necromancer_Hood</li>
+    </apparelRequired>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.necromancer</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_CovenArchmage</defName>
+    <label>coven archmage</label>
+    <defaultFactionDef>TM_DarkCoven</defaultFactionDef>
+    <combatPower>300</combatPower>
+    <weaponMoney>300~600</weaponMoney>
+    <weaponTags>
+      <li>MageAttack</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>ArchMageRobe</li>
+      <li>ArcaneHood</li>
+    </apparelRequired>
+    <factionLeader>true</factionLeader>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.warlock</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_OrderRecruit</defName>
+    <label>order recruit</label>
+    <defaultFactionDef>TM_WarriorOrder</defaultFactionDef>
+    <combatPower>100</combatPower>
+    <weaponMoney>250~400</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeDecent</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>Apparel_FlakVest</li>
+    </apparelRequired>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.gladiator</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_OrderKnight</defName>
+    <label>order knight</label>
+    <defaultFactionDef>TM_WarriorOrder</defaultFactionDef>
+    <combatPower>170</combatPower>
+    <weaponMoney>350~600</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>Apparel_PlateArmor</li>
+    </apparelRequired>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.bladedancer</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_OrderChampion</defName>
+    <label>order champion</label>
+    <defaultFactionDef>TM_WarriorOrder</defaultFactionDef>
+    <combatPower>280</combatPower>
+    <weaponMoney>350~600</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>AncientMail</li>
+      <li>Apparel_SimpleHelmet</li>
+    </apparelRequired>
+    <factionLeader>true</factionLeader>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.commander</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_GuildStalker</defName>
+    <label>guild stalker</label>
+    <defaultFactionDef>TM_AssassinGuild</defaultFactionDef>
+    <combatPower>110</combatPower>
+    <weaponMoney>600~800</weaponMoney>
+    <weaponTags>
+      <li>SniperRifle</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>Apparel_Duster</li>
+    </apparelRequired>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.sniper</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_GuildShadowmage</defName>
+    <label>guild arcanist</label>
+    <defaultFactionDef>TM_AssassinGuild</defaultFactionDef>
+    <combatPower>190</combatPower>
+    <weaponMoney>300~600</weaponMoney>
+    <weaponTags>
+      <li>MageAttack</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>DarkRobe</li>
+      <li>TM_HoodOfProtection</li>
+    </apparelRequired>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.arcanist</profileId>
+        <hybrid>false</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TM_ReclaimedCombatantBase">
+    <defName>TM_GuildSpellblade</defName>
+    <label>guild spellblade</label>
+    <defaultFactionDef>TM_AssassinGuild</defaultFactionDef>
+    <combatPower>300</combatPower>
+    <weaponMoney>350~600</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>TM_DiscipleRobe</li>
+      <li>TM_DiscipleHood</li>
+    </apparelRequired>
+    <factionLeader>true</factionLeader>
+    <modExtensions>
+      <li Class="TorannMagic.Factions.FactionClassRole">
+        <profileId>rwom.shadow</profileId>
+        <hybrid>true</hybrid>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+</Defs>

@@ -1,4 +1,4 @@
-﻿using AbilityUser;
+using AbilityUser;
 using RimWorld;
 using Verse;
 using System.Collections.Generic;
@@ -19,13 +19,11 @@ namespace TorannMagic
             IntVec3 c = cellRect.CenterCell;
             TerrainDef terrain;
             float radius = this.def.projectile.explosionRadius;
-            IntVec3 curCell;
             if(map.Biome != BiomeDefOf.SeaIce)
             { 
-                IEnumerable<IntVec3> cells = GenRadial.RadialCellsAround(c, radius, true);
-                for (int i = 0; i < cells.Count(); i++)
+                IEnumerable<IntVec3> cells = ClassProgression.FiniteSkillEffects.Area(c, radius, map, ClassProgression.FiniteSkillTrees.Rank(launcher as Pawn, "TM_DryGround", 0), cell => cell.GetTerrain(map).driesTo != null && (cell.GetTerrain(map).defName is "MarshyTerrain" or "Mud" or "Marsh" or "WaterShallow" or "Ice"));
+                foreach (IntVec3 curCell in cells)
                 {
-                    curCell = cells.ToArray<IntVec3>()[i];
                     terrain = curCell.GetTerrain(map);
                     if (curCell.InBoundsWithNullCheck(map) && curCell.IsValid && terrain.driesTo != null)
                     {

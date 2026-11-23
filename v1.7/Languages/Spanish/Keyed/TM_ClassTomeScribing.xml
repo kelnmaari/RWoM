@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BeginnerTomeLabel>Tomo de iniciación: {0}</TM_BeginnerTomeLabel>
+  <TM_AdeptTomeLabel>Tomo de adepto: {0}</TM_AdeptTomeLabel>
+  <TM_BeginnerTomeDescription>Una introducción a {0}. Una persona con don mágico puede leerla para aprender los fundamentos de esta disciplina.</TM_BeginnerTomeDescription>
+  <TM_AdeptTomeDescription>Un manual de {0}. Tras superar la primera prueba de la disciplina, un mago que conozca sus fundamentos puede leerlo para convertirse en adepto.</TM_AdeptTomeDescription>
+  <TM_MasterScribingRequiresAscended>Solo un mago ascendido cuya disciplina tenga un tomo de maestro puede escribirlo.</TM_MasterScribingRequiresAscended>
+</LanguageData>

@@ -79,7 +79,7 @@ namespace TorannMagic.Odyssey
             if (parent?.GetComp<CompMagicalOxygen>() != null || parent?.GetComp<CompMagicalThermal>() != null
                 || parent?.GetComp<CompGrandAtmosphereDome>() != null || name == "TM_MagicalOxygen"
                 || name == "TM_ThermalShieldGenerator" || name == "TM_GrandAtmosphereDome") return 3;
-            if (parent?.GetComp<CompMagicalCombat>() != null || name == "TM_CombatShieldGenerator") return 2;
+            if (parent?.GetComp<CompMagicalCombat>() != null || name == "TM_CombatShieldGenerator" || name == "TM_GravshipManaTurret") return 2;
             return 1;
         }
         public bool AutomaticManaReceiver => !Props.directConsumer && ManaMode == ManaNetworkMode.Receive

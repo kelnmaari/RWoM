@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -16,12 +16,13 @@ namespace TorannMagic
         {
             if(parent.Severity >= .1f)
             {
-                float healAmt = .8f * this.parent.Severity;
+                float magnitude = this.parent.Severity * ClassProgression.FiniteSkillEffects.Factor(BranderPawn, "TM_VitalityBrand", 0, .03f);
+                float healAmt = .8f * magnitude;
                 int healCount = surging ? 2 : 1;
 
                 TM_Action.DoAction_HealPawn(this.Pawn, this.Pawn, healCount, healAmt);
 
-                float restAmt = this.parent.Severity * .01f * healCount;
+                float restAmt = magnitude * .01f * healCount;
                 if(this.Pawn.needs != null && this.Pawn.needs.rest != null)
                 {
                     this.Pawn.needs.rest.CurLevel += restAmt;

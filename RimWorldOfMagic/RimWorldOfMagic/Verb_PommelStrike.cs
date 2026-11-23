@@ -33,14 +33,15 @@ namespace TorannMagic
                 var weapon = body.equipment?.Primary;
                 float amount = part != null && weapon != null ? 3 * factor : 4;
                 float penetration = part == null ? 2 : weapon == null ? 12 : 6 * factor;
-                damage = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_DisablingBlow, amount, penetration, -1, body,
+                damage = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_DisablingBlow, amount * ClassProgression.FiniteSkillEffects.Factor(owner?.Pawn, "TM_PommelStrike", 0, .03f), penetration, -1, body,
                     part, part != null ? weapon?.def : null, DamageInfo.SourceCategory.ThingOrUnknown, target);
                 var start = body.DrawPos;
                 start.z += .7f;
                 var angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(start, target.DrawPos)).ToAngleFlat();
                 TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Strike, start, body.Map, .5f, .1f, .05f, .1f, 0, 10f, angle, angle);
             }
-            target.TakeDamage(damage);
+            var ability = owner?.AbilityData?.Powers?.FirstOrDefault(a => a.Def == TorannMagicDefOf.TM_PommelStrike);
+            ClassProgression.InfiniteActionExperience.Strike(body, ability, target, damage);
         }
     }
 }

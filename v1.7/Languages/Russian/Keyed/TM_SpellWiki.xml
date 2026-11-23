@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellWikiDiscipline>Дисциплина и минимальная ступень</TM_SpellWikiDiscipline>
+  <TM_SpellWikiClassic>Список заклинаний классического класса</TM_SpellWikiClassic>
+  <TM_SpellWikiCustom>Способность класса</TM_SpellWikiCustom>
+  <TM_SpellWikiNovice>Маг-новичок может выбрать до двух разных стартовых заклинаний.</TM_SpellWikiNovice>
+  <TM_SpellWikiChaos>Маг хаоса может временно получить это заклинание при смене набора.</TM_SpellWikiChaos>
+  <TM_SpellWikiScroll>Учебный свиток (расходуется при изучении)</TM_SpellWikiScroll>
+  <TM_SpellWikiNativeReader>Этим способом свиток могут изучить только представители указанной дисциплины</TM_SpellWikiNativeReader>
+  <TM_SpellWikiMageReader>Учебный свиток доступен магам и странникам.</TM_SpellWikiMageReader>
+  <TM_SpellWikiTraits>Нужна одна из указанных черт читателя</TM_SpellWikiTraits>
+  <TM_SpellWikiShared>Свиток позволяет изучить заклинание вне родной дисциплины и до её указанной ступени.</TM_SpellWikiShared>
+  <TM_SpellWikiBrand>Големанту нужна ступень адепта и изученное клеймение. При освоении клеймения также выдаются до двух случайных клейм.</TM_SpellWikiBrand>
+  <TM_SpellWikiViolence>При чтении свитка игра учитывает запрет на насилие.</TM_SpellWikiViolence>
+  <TM_SpellWikiCustomReaders>Пользовательские классы с разрешением на этот свиток</TM_SpellWikiCustomReaders>
+  <TM_SpellWikiNoCustom>Ни один загруженный пользовательский класс мага не указывает этот ограниченный свиток.</TM_SpellWikiNoCustom>
+  <TM_SpellWikiCustomCantrip>Для пользовательского класса мага учитывается разрешение на заговоры или указанные на свитке черты читателя.</TM_SpellWikiCustomCantrip>
+  <TM_SpellWikiParent>Даёт родительская способность</TM_SpellWikiParent>
+  <TM_SpellWikiChain>Появляется после применения</TM_SpellWikiChain>
+  <TM_SpellWikiItem>Применение через предмет без изучения заклинания</TM_SpellWikiItem>
+  <TM_SpellWikiInnate>Врождённая способность существа</TM_SpellWikiInnate>
+  <TM_SpellWikiCopy>Безликий может воспроизвести эхо этой способности.</TM_SpellWikiCopy>
+  <TM_SpellWikiNoRoute>Для этой способности отдельный способ изучения не указан.</TM_SpellWikiNoRoute>
+  <TM_SpellWikiSpace>Для доступа через гримуар нужны Odyssey, орбитальные технологии и усовершенствованное начертание.</TM_SpellWikiSpace>
+  <TM_SpellWikiLich>Появляется после превращения некроманта в лича.</TM_SpellWikiLich>
+  <TM_SpellWikiAura>Чародею нужно изучить зачарованное тело.</TM_SpellWikiAura>
+  <TM_SpellWikiWolf>Чародею нужны превращение и универсальность превращения 3.</TM_SpellWikiWolf>
+  <TM_SpellWikiTimeMark>Даёт заклинание возврата. Для возвращения нужна действующая временная метка.</TM_SpellWikiTimeMark>
+  <TM_SpellWikiMass>Магу света нужен переход света с силой 1.</TM_SpellWikiMass>
+  <TM_SpellWikiGlobal>Магу света нужен переход света с силой 2.</TM_SpellWikiGlobal>
+  <TM_SpellWikiNano>Даёт оружейная специализация техноманта.</TM_SpellWikiNano>
+  <TM_SpellWikiCurrent>Ступень выбранного персонажа</TM_SpellWikiCurrent>
+  <TM_SpellWikiWanderer>Странник с магическим призванием может освоить заклинание, если оно выпадет после испытания и чтения классовой книги. Из шести предложенных уроков можно выбрать до двух.</TM_SpellWikiWanderer>
+  <TM_SpellWikiOtherClasses>При повышении ступени в другой дисциплине это заклинание не выдаётся. Если есть другие способы изучения, они указаны отдельно.</TM_SpellWikiOtherClasses>
+  <TM_SpellWikiOtherReaders>Персонажи без подходящего магического призвания или класса не могут изучить заклинание чтением этого свитка.</TM_SpellWikiOtherReaders>
+  <TM_SpellWikiAscend>Выдаётся при вознесении у большого магического круга. Подношение для ритуала</TM_SpellWikiAscend>
+  <TM_SpellWikiTeach>Маги получают эту способность на 20-м уровне магии.</TM_SpellWikiTeach>
+  <TM_SpellWikiBond>Команда перемещения появляется при действующей связи душ с живым партнёром.</TM_SpellWikiBond>
+  <TM_SpellWikiOtherClassic>Остальные классические классы не получают доступ через этот классовый список. Альтернативные способы указаны выше.</TM_SpellWikiOtherClassic>
+  <TM_SpellWikiEnrolledReader>В системе дисциплин читать этот свиток может только указанный класс</TM_SpellWikiEnrolledReader>
+  <TM_SpellWikiClassicBrand>По классическим правилам обычные маги и магические странники могут прочесть свиток клейма. Пользовательские классы следуют своим разрешениям на свитки.</TM_SpellWikiClassicBrand>
+</LanguageData>

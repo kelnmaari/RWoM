@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion_pwr_desc>Сокращает перезарядку иссушения духа на 10% за ранг.</TM_SpiritExhaustion_pwr_desc>
+  <TM_SpiritExhaustion_eff_desc>Снижает стоимость применения и повышает восстановление энергии духа из других источников на 10% за ранг.</TM_SpiritExhaustion_eff_desc>
+  <TM_SpiritExhaustion_ver_desc>Сокращает подготовку иссушения духа на 15% за ранг.</TM_SpiritExhaustion_ver_desc>
+</LanguageData>

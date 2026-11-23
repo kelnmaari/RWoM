@@ -28,11 +28,14 @@ internal static class ElementalDefinitionTests
             Check.Equal("PawnKind/Elementals/"+family+"/Elemental",(string?)graphic.Element("texPath"),"approved family sprite "+name);
             Check.Equal("(1, 1, 1)",(string?)graphic.Element("color"),"full-color sprite avoids legacy tint multiplication "+name);
             Check.Equal("Graphic_Multi",(string?)graphic.Element("graphicClass"),"four directional assets "+name);
-            Check.Equal("TransparentPostLight",(string?)graphic.Element("shaderType"),"existing lighting behavior "+name);
+            Check.Equal("Cutout",(string?)graphic.Element("shaderType"),"elemental body must render above the native shadow "+name);
         }
-        // Whole pre-change definition, excluding ONLY the three intended visual fields.
+        // Normalize the intentional shader change back to its pre-change value.
+        // Exclude only the three fields already excluded by the sprite replacement.
         // Includes every stat, skill, attack, race/kind identity, size, AI and death action.
         var normalized=new XmlDocument();normalized.Load(Defs(f));
+        foreach(XmlNode node in normalized.SelectNodes("//bodyGraphicData/shaderType")!)
+            node.InnerText="TransparentPostLight";
         foreach(XmlNode node in normalized.SelectNodes("//bodyGraphicData/texPath | //bodyGraphicData/color | //race/renderTree")!.Cast<XmlNode>().ToArray())
             node.ParentNode!.RemoveChild(node);
         string actual=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(normalized.OuterXml)));
@@ -48,8 +51,8 @@ internal static class ElementalDefinitionTests
                 string path=Path.Combine(f.Repository,"v1.7/Textures/PawnKind/Elementals",family,"Elemental_"+direction+".png");
                 byte[] png=File.ReadAllBytes(path);
                 Check.Equal("89504E470D0A1A0A",Convert.ToHexString(png.AsSpan(0,8)),"PNG signature");
-                Check.Equal(512,BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16,4)),"consistent sprite width");
-                Check.Equal(512,BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20,4)),"consistent sprite height");
+                Check.Equal(480,BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16,4)),"approved sprite width");
+                Check.Equal(480,BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20,4)),"approved sprite height");
                 Check.Equal((byte)6,png[25],"explicit alpha RGBA");
                 hashes.Add(Convert.ToHexString(SHA256.HashData(png)));
             }

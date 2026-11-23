@@ -22,6 +22,13 @@ namespace TorannMagic
 
         internal int NextDiagnosticTick { get; set; }
         public IReadOnlyList<SpellKnowledge> Spells => spells;
+        internal void ReplaceForEditor(List<SpellKnowledge> replacement) => spells = replacement;
+        internal void ReimportForEditor()
+        {
+            legacyImported = false;
+            pendingReconcile = false;
+            ImportLegacy();
+        }
 
         public static AbilityKnowledgeComp ActiveFor(Pawn pawn)
             => CoreBridge.Available ? pawn?.TryGetComp<AbilityKnowledgeComp>() : null;

@@ -15,6 +15,7 @@ internal static class BrightmageProgressionTests
     {
         yield return new("BrightmageProgression.NativeBooksAndStageGates", Books);
         yield return new("BrightmageProgression.NativeChildrenAndSavedRetention", Children);
+        yield return new("BrightmageProgression.NativeGrimoireRelativityRanks", GrimoireRelativityRanks);
         yield return new("BrightmageProgression.NativeChildManaCosts", Costs);
         yield return new("BrightmageProgression.KeyedUiCoverageInSevenLanguages", KeyedCoverage);
         yield return new("BrightmageProgression.PreservedOwnersRanksAndMissingProfileGate", Ownership);
@@ -217,6 +218,33 @@ internal static class BrightmageProgressionTests
         Check.Equal(true, w.Magic.SoL == null, "child restore never summons spirit");
         Check.Equal(0, w.Caster.story.traits.allTraits.Count, "no stock custom trait inserted");
         Check.Equal(true, w.Magic.customClass == null, "no stock custom identity synthesized");
+    }
+
+    static void GrimoireRelativityRanks(RuntimeFixture f)
+    {
+        using var w = new Fixture(f);
+        w.Path.RecordCompletedTrial(w.Profile.adeptTrialId);
+        Check.Equal(true, ClassInitiation.CompleteBook(w.Caster, w.Book(w.Profile.adeptBook)), "adept learns Light Skip");
+        var skip = TorannMagicDefOf.TM_LightSkip;
+        var mass = TorannMagicDefOf.TM_LightSkipMass;
+        var global = TorannMagicDefOf.TM_LightSkipGlobal;
+        var skills = w.Magic.MagicData.MagicPowerSkill_LightSkip;
+        var relativity = skills.Single(s => s.label == "TM_LightSkip_pwr");
+        var otherSkill = skills.First(s => s != relativity);
+        otherSkill.level = 2;
+        GrimoireKnowledge.SyncRank(w.Caster, skip, otherSkill.label, otherSkill.level);
+        int Count(TMAbilityDef ability) => w.Magic.AbilityData.Powers.Count(a => a.Def == ability);
+        Check.Equal(0, Count(mass) + Count(global), "other upgrades do not grant either variant");
+
+        relativity.level = 1;
+        GrimoireKnowledge.SyncRank(w.Caster, skip, relativity.label, relativity.level);
+        Check.Equal(1, Count(mass), "Grimoire rank one immediately adds Mass Light Skip");
+        Check.Equal(0, Count(global), "rank one leaves Global Light Skip locked");
+
+        relativity.level = 2;
+        GrimoireKnowledge.SyncRank(w.Caster, skip, relativity.label, relativity.level);
+        Check.Equal(1, Count(mass), "rank two keeps Mass Light Skip without duplicating it");
+        Check.Equal(1, Count(global), "Grimoire rank two immediately adds Global Light Skip");
     }
 
     sealed class UnpaidScroll : ThingWithComps

@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using Verse.Sound;
 using RimWorld;
 using AbilityUser;
@@ -20,16 +20,19 @@ namespace TorannMagic
         private float radius = 4;
         private bool trainingCaptured;
 
+        private float primaryFactor = 1f;
         internal void CaptureTraining(Pawn source)
         {
             if(trainingCaptured) return;
             verVal=TM_Calc.GetSkillVersatilityLevel(source,TorannMagicDefOf.TM_RifleSpec,true);
+            primaryFactor = ClassProgression.FiniteSkillEffects.Factor(source, "TM_Mk203GL", 0, .03f);
             trainingCaptured=true;
         }
 
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref primaryFactor, "primaryFactor", 1f);
             Scribe_Values.Look(ref trainingCaptured,"trainingCaptured",false);
             Scribe_Values.Look(ref initialized,"initialized",false);
             Scribe_Values.Look(ref verVal,"verVal",0);
@@ -48,12 +51,12 @@ namespace TorannMagic
                 caster = this.launcher as Pawn;
                 this.strikePos = base.Position;
                 //verVal = TM_Calc.GetMightSkillLevel(caster, comp.MightData.MightPowerSkill_RifleSpec, "TM_RifleSpec", "_ver", true);
-                if(!trainingCaptured) verVal = TM_Calc.GetSkillVersatilityLevel(caster, TorannMagicDefOf.TM_RifleSpec, true);
+                if(!trainingCaptured) CaptureTraining(caster);
                 this.radius = this.def.projectile.explosionRadius;
                 this.initialized = true;
             }
 
-            GenExplosion.DoExplosion(this.strikePos, map, this.def.projectile.explosionRadius, this.def.projectile.damageDef, this.launcher as Pawn, Mathf.RoundToInt((this.def.projectile.GetDamageAmount(1f, null) + (1.5f * verVal)) * mightPwr), 3, this.def.projectile.soundExplode, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, true);
+            GenExplosion.DoExplosion(this.strikePos, map, this.def.projectile.explosionRadius, this.def.projectile.damageDef, this.launcher as Pawn, Mathf.RoundToInt((this.def.projectile.GetDamageAmount(1f, null) + (1.5f * verVal)) * mightPwr * primaryFactor), 3, this.def.projectile.soundExplode, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, true);
             strikePos.x += Mathf.RoundToInt(Rand.Range(-radius, radius));
             strikePos.z += Mathf.RoundToInt(Rand.Range(-radius, radius));
             GenExplosion.DoExplosion(this.strikePos, map, this.def.projectile.explosionRadius/2f, this.def.projectile.damageDef, this.launcher as Pawn, Mathf.RoundToInt(((this.def.projectile.GetDamageAmount(1f, null)/2f) + (1f * verVal)) * mightPwr), 0, this.def.projectile.soundExplode, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, true);

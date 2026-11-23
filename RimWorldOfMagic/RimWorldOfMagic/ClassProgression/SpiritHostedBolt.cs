@@ -14,6 +14,7 @@ namespace TorannMagic.ClassProgression
     {
         private static readonly (string job, Func<TMAbilityDef> spell, Type effect)[] Families =
             new (string job, Func<TMAbilityDef> spell, Type effect)[] {
+            ("TM_SpiritHostedDrain", () => TorannMagicDefOf.TM_SpiritDrain, typeof(Verb_SpiritDrain)),
             ("TM_SpiritFirebolt", () => TorannMagicDefOf.TM_Firebolt, typeof(Projectile_Firebolt)),
             ("TM_SpiritFireclaw", () => TorannMagicDefOf.TM_Fireclaw, typeof(Projectile_Fireclaw)),
             ("TM_SpiritIcebolt", () => TorannMagicDefOf.TM_Icebolt, typeof(Projectile_Icebolt)),
@@ -280,7 +281,7 @@ namespace TorannMagic.ClassProgression
                     f.effect == def.MainVerb.defaultProjectile?.thingClass &&
                     (typeof(Projectile_SpiritNativeAbility).IsAssignableFrom(f.effect) || typeof(Projectile_SpiritBolt).IsAssignableFrom(f.effect) || typeof(Projectile_SpiritRay).IsAssignableFrom(f.effect) || typeof(Projectile_DemonField).IsAssignableFrom(f.effect) || f.effect == typeof(Projectile_ChronostaticField) || f.effect == typeof(Projectile_AccelerateTime) || f.effect == typeof(Projectile_Sentinel) || f.effect == typeof(Projectile_EarthernHammer) || f.effect == typeof(Projectile_Encase) || f.effect == typeof(Projectile_IgniteBlood) || f.effect == typeof(Projectile_BloodMoon) || SpiritHostedSummons.IsProjectile(f.effect))))) ||
                 (def.MainVerb.burstShotCount != 1 && !IsBurst(def)) || def.bloodCost != 0 && def != TorannMagicDefOf.TM_BloodShield && def != TorannMagicDefOf.TM_IgniteBlood && def != TorannMagicDefOf.TM_BloodForBlood && def.MainVerb.verbClass != typeof(Verb_Rend) && def.MainVerb.defaultProjectile?.thingClass != typeof(Projectile_BloodMoon) || def.chiCost != 0 ||
-                (def.requiredNeed != null && def != TorannMagicDefOf.TM_MindKiller && def != TorannMagicDefOf.TM_SuppressiveAura && def != TorannMagicDefOf.TM_IncitePassion && def != TorannMagicDefOf.TM_HarvestPassion && def != TorannMagicDefOf.TM_FadeEmotions && def != TorannMagicDefOf.TM_Symbiosis) ||
+                (def.requiredNeed != null && def != TorannMagicDefOf.TM_SpiritDrain && def != TorannMagicDefOf.TM_MindKiller && def != TorannMagicDefOf.TM_SuppressiveAura && def != TorannMagicDefOf.TM_IncitePassion && def != TorannMagicDefOf.TM_HarvestPassion && def != TorannMagicDefOf.TM_FadeEmotions && def != TorannMagicDefOf.TM_Symbiosis) ||
                 def.requiredHediff != null || !def.consumeEnergy || power.MagicUser.Mana == null) return false;
             if (def == TorannMagicDefOf.TM_SummonDemon && !DemonRitual.CanStart(body,power.Pawn,out _,out _,out _)) return false;
             if (def == TorannMagicDefOf.TM_HarvestPassion && !body.Inspired) return false;
@@ -626,8 +627,8 @@ namespace TorannMagic.ClassProgression
             var def = SpiritHostedBolt.Spell(job.def);
             this.FailOn(() => SpiritHostedBolt.Find(pawn, job.targetB.Pawn, def) == null);
             var wait = Toils_General.Wait(1);
-            wait.initAction = () => ticksLeftThisToil = Mathf.Max(1,
-                GenTicks.SecondsToTicks(def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier));
+            wait.initAction = () => ticksLeftThisToil = TorannMagic.ClassProgression.InfiniteCombat.BeginPreparation(SpiritHostedBolt.Find(pawn,job.targetB.Pawn,def), Mathf.Max(1,
+                GenTicks.SecondsToTicks(def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier)));
             yield return wait;
             yield return Toils_General.Do(() => {
                 if (attempted || pawn.CurJob != job || pawn.jobs.curDriver != this) { EndJobWith(JobCondition.Incompletable); return; }

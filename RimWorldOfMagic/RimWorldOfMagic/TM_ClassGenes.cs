@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Verse;
 using HarmonyLib;
+using TorannMagic.ClassProgression;
 
 namespace TorannMagic
 {
@@ -241,6 +242,16 @@ namespace TorannMagic
                 return;
             }
             childGenes.RemoveAll((GeneDef g) => g == manaGene || g == staminaGene || g == hiddenMageGene || g == sleepingWarriorGene);
+            if (ClassLineages.Enabled)
+            {
+                var magic = InheritLine(father, mother, hiddenMageGene, manaGene, true);
+                var might = InheritLine(father, mother, sleepingWarriorGene, staminaGene, false);
+                if (magic.inherited) childGenes.Add(hiddenMageGene);
+                if (might.inherited) childGenes.Add(sleepingWarriorGene);
+                ClassLineageInheritance.Record(childGenes, new ClassLineage { Magic = magic.generation, Might = might.generation });
+                ClassLineageInheritance.Observe(childGenes);
+                return;
+            }
             int mageParents = FamilyParentCount(father, mother, hiddenMageGene, manaGene);
             int mightParents = FamilyParentCount(father, mother, sleepingWarriorGene, staminaGene);
             if (mageParents > 0 && Rand.Chance(mageParents > 1 ? 0.5f : 0.1f))
@@ -251,8 +262,46 @@ namespace TorannMagic
             {
                 childGenes.Add(sleepingWarriorGene);
             }
+            // PregnancyUtility reuses this list. A classic roll is a known zero,
+            // distinct from an old save with no lineage record.
+            ClassLineageInheritance.Record(childGenes, default);
+            ClassLineageInheritance.Observe(childGenes);
             // enchantment genes themselves are plain inheritable endogenes and
             // pass on through the vanilla rolls above untouched
+        }
+
+        internal static ClassLineage LineageForExistingGenes(Pawn father, Pawn mother, List<GeneDef> genes)
+        {
+            if (!GenesLoaded()) return default;
+            long FromParents(bool magic)
+            {
+                long trained = System.Math.Max(ClassLineages.ParentGeneration(father, magic),
+                    ClassLineages.ParentGeneration(mother, magic));
+                return trained > 0 ? ClassLineages.NextGeneration(trained) :
+                    System.Math.Max(ClassLineages.DormantGeneration(father, magic),
+                        ClassLineages.DormantGeneration(mother, magic));
+            }
+            return new ClassLineage
+            {
+                Magic = genes.Contains(hiddenMageGene) || genes.Contains(manaGene) ? FromParents(true) : 0,
+                Might = genes.Contains(sleepingWarriorGene) || genes.Contains(staminaGene) ? FromParents(false) : 0
+            };
+        }
+
+        private static (bool inherited, long generation) InheritLine(Pawn father, Pawn mother,
+            GeneDef latent, GeneDef active, bool magic)
+        {
+            long fatherGeneration = ClassLineages.ParentGeneration(father, magic);
+            long motherGeneration = ClassLineages.ParentGeneration(mother, magic);
+            bool Dormant(Pawn parent, long trained) => trained == 0 && parent?.genes != null &&
+                (ClassLineages.DormantGeneration(parent, magic) > 0 ||
+                    parent.genes.HasActiveGene(latent) || parent.genes.HasActiveGene(active));
+            bool fatherDormant = Dormant(father, fatherGeneration);
+            bool motherDormant = Dormant(mother, motherGeneration);
+            int count = (fatherDormant ? 1 : 0) + (motherDormant ? 1 : 0);
+            long oldest = System.Math.Max(fatherDormant ? ClassLineages.DormantGeneration(father, magic) : 0,
+                motherDormant ? ClassLineages.DormantGeneration(mother, magic) : 0);
+            return ClassLineages.Roll(fatherGeneration, motherGeneration, count, oldest, Rand.Chance);
         }
 
         /// <summary>

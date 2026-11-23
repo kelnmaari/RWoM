@@ -8,13 +8,15 @@ namespace TorannMagic.ClassProgression
 {
     internal static class MonkMeditation
     {
+        internal static float ChiRecovery(Pawn owner) => 4 + 2 * MonkMartialPath.Rank(owner);
+
         internal static bool Finish(Pawn pawn)
         {
             var owner=MonkMartialPath.Owner(pawn);
             var path=MonkMartialPath.Path(owner);
             var chi=MonkMartialPath.Chi(owner);
             if (path?.MartialAlternate!=true || chi==null || !pawn.Spawned || pawn.Dead || pawn.Downed) return false;
-            chi.Severity = UnityEngine.Mathf.Min(MonkMartialPath.Capacity(chi), chi.Severity+4+2*MonkMartialPath.Rank(owner));
+            chi.Severity = UnityEngine.Mathf.Min(MonkMartialPath.Capacity(chi), chi.Severity + ChiRecovery(owner));
             MonkMartialPath.Cultivated(owner);
             return true;
         }

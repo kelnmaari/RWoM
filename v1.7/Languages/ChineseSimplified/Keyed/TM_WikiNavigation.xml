@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>魔典指南</TM_WikiTitle>
+  <TM_WikiBestiary>生物图鉴</TM_WikiBestiary>
+  <TM_WikiSpells>法术</TM_WikiSpells>
+  <TM_WikiSearch>按名称搜索</TM_WikiSearch>
+  <TM_WikiEmpty>未找到条目。</TM_WikiEmpty>
+  <TM_WikiConversionHelp>启用测试版职业成长后，选中符合条件的经典职业殖民者，使用转换指令。等级和经验会保留，旧职业特性会替换为职业方向特性。只加载旧存档会保留经典特性。确认转换后再关闭测试版成长也不会恢复旧特性。</TM_WikiConversionHelp>
+</LanguageData>

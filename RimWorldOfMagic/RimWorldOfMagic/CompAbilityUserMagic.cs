@@ -3563,11 +3563,14 @@ namespace TorannMagic
         }     
 
         public float ActualManaCost(TMAbilityDef magicDef)
-            => ActualManaCost(magicDef, false);
+            => CalculateManaCost(magicDef, false, false);
 
         // Read-only rank is used only for retained EnchantWeapon upkeep. All
         // modifiers and the native final cost floor remain shared below.
         private float ActualManaCost(TMAbilityDef magicDef, bool savedUpkeepRank)
+            => CalculateManaCost(magicDef, savedUpkeepRank, true);
+
+        private float CalculateManaCost(TMAbilityDef magicDef, bool savedUpkeepRank, bool upkeep)
         {
             float adjustedManaCost = magicDef.manaCost;
             if (magicDef.efficiencyReductionPercent != 0)
@@ -3641,11 +3644,15 @@ namespace TorannMagic
             {
                 adjustedManaCost = adjustedManaCost * 1.2f;
             }
+            adjustedManaCost *= ClassProgression.FiniteSkillEffects.CastCost(Pawn, magicDef.defName);
             if (this.Pawn.Map != null && this.Pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
             {
-                return Mathf.Max(adjustedManaCost *.5f, 0f);
+                float cost = Mathf.Max(adjustedManaCost *.5f, 0f);
+                return upkeep ? cost : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,true,cost,magicDef.manaCost,0f);
             }
-            return Mathf.Max(adjustedManaCost, (.5f * magicDef.manaCost));
+            float floor = .5f * magicDef.manaCost;
+            float normalCost = Mathf.Max(adjustedManaCost,floor);
+            return upkeep ? normalCost : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,true,normalCost,magicDef.manaCost,floor);
         }
 
         public override List<HediffDef> IgnoredHediffs()
@@ -6231,7 +6238,7 @@ namespace TorannMagic
                 {
                     RestoreTechnoWeapon(this.Pawn.equipment.Primary);
 
-                    if (!this.Pawn.equipment.Primary.def.defName.Contains("TM_TechnoWeapon_Base") && (this.technoWeaponThing != null || this.technoWeaponThingDef != null))
+                    if (!Compatibility.NativeTechnoWeaponCopy.IsCopy(this.Pawn.equipment.Primary) && (this.technoWeaponThing != null || this.technoWeaponThingDef != null))
                     {
                         this.technoWeaponThing = null;
                         this.technoWeaponThingDef = null;
@@ -6346,8 +6353,8 @@ namespace TorannMagic
             float _arcalleumCooldown = 0f;
 
             //Determine trait adjustments
-            IEnumerable<TMDefs.DefModExtension_TraitEnchantments> traitEnum = this.Pawn.story.traits.allTraits
-                .Select((Trait t) => t.def.GetModExtension<TMDefs.DefModExtension_TraitEnchantments>());
+            IEnumerable<TMDefs.DefModExtension_TraitEnchantments> traitEnum = ClassProgression.ClassPassiveEffects.EnchantmentSources(this.Pawn)
+                .Select(trait => trait.GetModExtension<TMDefs.DefModExtension_TraitEnchantments>());
             foreach (TMDefs.DefModExtension_TraitEnchantments e in traitEnum)
             {
                 if (e != null)
@@ -6619,7 +6626,7 @@ namespace TorannMagic
                     var aspect = effect.def == TorannMagicDefOf.TM_EnchantedBodyHD ? TorannMagicDefOf.TM_EnchantedBody : TorannMagicDefOf.TM_EnchantedAura;
                     int efficiency = ClassProgression.SpiritRebirthRuntime.SavedRank(MagicData, "TM_EnchantedBody_eff");
                     int versatility = ClassProgression.SpiritRebirthRuntime.SavedRank(MagicData, "TM_EnchantedBody_ver");
-                    _maxMPUpkeep += aspect.upkeepEnergyCost * (1f - aspect.upkeepEfficiencyPercent * efficiency);
+                    _maxMPUpkeep += aspect.upkeepEnergyCost * (1f - aspect.upkeepEfficiencyPercent * efficiency) * ClassProgression.FiniteSkillEffects.Reserve(Pawn, aspect.defName);
                     _mpRegenRateUpkeep += aspect.upkeepRegenCost * (1f - aspect.upkeepEfficiencyPercent * versatility);
                 }
             }
@@ -6644,7 +6651,7 @@ namespace TorannMagic
                             level = (applyOriginalBody ? this.MagicData.GetSkill_Efficiency(TorannMagicDefOf.TM_EnchantedBody).level : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, TorannMagicDefOf.TM_EnchantedBody, "_eff"));
                         }
 
-                        _maxMPUpkeep += (ability.upkeepEnergyCost * (1f - (ability.upkeepEfficiencyPercent * level)));
+                        _maxMPUpkeep += (ability.upkeepEnergyCost * (1f - (ability.upkeepEfficiencyPercent * level)) * ClassProgression.FiniteSkillEffects.Reserve(Pawn, ability.defName));
 
                         if (ability == TorannMagicDefOf.TM_EnchantedAura || ability == TorannMagicDefOf.TM_EnchantedBody)
                         {
@@ -6873,6 +6880,13 @@ namespace TorannMagic
             spiritRuntimeClock?.RestoreCooldowns(this);
         }
 
+        internal void ClearCooldownsForEditor()
+        {
+            foreach(var ability in AbilityData.Powers)if(ability!=null)ability.CooldownTicksLeft=0;
+            foreach(var power in GrimoireEditing.GrimoireEditorSummary.ExistingPowers<MagicPower>(ExistingMagicData))power.ticksUntilNextCast=-1;
+            spiritRuntimeClock?.ClearCooldownsForEditor();
+        }
+
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref nextEntertainTick, "TM_nextEntertainTick", -1);
@@ -7027,6 +7041,7 @@ namespace TorannMagic
                     LongEventHandler.ExecuteWhenFinished(() => ClassProgression.GolemancerLifecycle.SyncWallControl(this));
                 if (brands?.Count > 0 && ClassProgression.SpiritRebirthEnergy.Marked(Pawn))
                     LongEventHandler.ExecuteWhenFinished(() => ClassProgression.GolemancerLifecycle.SyncBrandControl(this));
+                if (summonedSentinels?.Count > 0) LongEventHandler.ExecuteWhenFinished(SyncSentinelControl);
                 if (weaponEnchants?.Count > 0) LongEventHandler.ExecuteWhenFinished(SyncEnchantWeaponControl);
                 if (enchanterStones?.Count > 0) LongEventHandler.ExecuteWhenFinished(SyncEnchanterStoneControl);
                 TM_ClassState.RestoreSharedMagicProgression(this);

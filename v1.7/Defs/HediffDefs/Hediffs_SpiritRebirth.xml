@@ -4,7 +4,7 @@
     <defName>TM_SpiritRebirthForm</defName>
     <hediffClass>TorannMagic.ClassProgression.Hediff_SpiritRebirthForm</hediffClass>
     <label>ethereal form</label>
-    <description>Ethereal Spirit form. Cannot manipulate or carry physical objects.</description>
+    <description>An ethereal spirit can work outside a body. Some jobs use reduced effective skills until the corresponding work group is trained. The Spirit Work section of the grimoire shows the effective levels.</description>
     <initialSeverity>0.5</initialSeverity>
     <maxSeverity>4</maxSeverity>
     <isBad>false</isBad>

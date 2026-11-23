@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <TM_SpiritRebirthForm.label>ethereal form</TM_SpiritRebirthForm.label>
-  <TM_SpiritRebirthForm.description>Ethereal Spirit form. Cannot manipulate or carry physical objects.</TM_SpiritRebirthForm.description>
+  <TM_SpiritRebirthForm.description>An ethereal spirit can work outside a body. Some jobs use reduced effective skills until the corresponding work group is trained. The Spirit Work section of the grimoire shows the effective levels.</TM_SpiritRebirthForm.description>
 </LanguageData>

@@ -447,8 +447,8 @@ namespace TorannMagic.ClassProgression
                     name==Verb_AnimalFriend.Order && !Verb_AnimalFriend.ValidTarget(pawn,job.targetB.Pawn,pawn.Position,owner.mightDef.MainVerb.range) ||
                     SpiritHostedMartial.UsesCombatTarget(name) &&
                     !SpiritHostedMartial.CanMelee(pawn, job.targetB.Pawn, owner,name)) { EndJobWith(JobCondition.Incompletable); return; }
-                ticksLeftThisToil = UnityEngine.Mathf.Max(1, GenTicks.SecondsToTicks(
-                    owner.Def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier));
+                ticksLeftThisToil = TorannMagic.ClassProgression.InfiniteCombat.BeginPreparation(owner, UnityEngine.Mathf.Max(1, GenTicks.SecondsToTicks(
+                    owner.Def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * FiniteSkillEffects.Warmup(owner.Pawn, owner.Def.defName))));
             };
             yield return warmup;
             yield return Toils_General.Do(() => {

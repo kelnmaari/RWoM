@@ -14,6 +14,80 @@ internal static class FleshTargetingTests
     }
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("FleshTargeting.ScavengeUsesNativeTreesAndRespectsOrders", f => {
+            var defs = System.Xml.Linq.XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/ThinkTreeDefs/InsertHook_TMagic.xml"));
+            var hooks = defs.Root!.Elements("ThinkTreeDef")
+                .Where(node => (string?)node.Element("thinkRoot")?.Attribute("Class") == typeof(JobGiver_UndeadScavenge).FullName)
+                .Select(node => node.Element("insertTag")?.Value).Order().ToArray();
+            Check.Equal("Animal_PreWander,Humanlike_PreMain", string.Join(",", hooks), "human and animal tree entry points");
+            InWorld((actor, map, targeter) => {
+                Current.Game.questManager = new QuestManager();
+                var giver = new JobGiver_UndeadScavenge();
+                var p = FleshRepository.Ensure(actor);
+                Check.Equal(false, giver.TryIssueJobPackage(actor, default).IsValid, "unlinked undead does not scavenge");
+                var type = typeof(FleshProgress).Assembly.GetType("TorannMagic.HediffComp_Undead")!;
+                var link = (HediffComp)Activator.CreateInstance(type, true)!;
+                var owner = Pawn(false);
+                Set(owner, "factionInt", actor.Faction);
+                Set(link, "linkedPawn", owner);
+                var marker = new HediffWithComps { pawn = actor, def = new HediffDef { defName = "TM_UndeadAnimalHD" }, comps = [link] };
+                link.parent = marker;
+                actor.health.hediffSet.hediffs.Clear();
+                actor.health.hediffSet.hediffs.Add(marker);
+                actor.jobs = new Pawn_JobTracker(actor);
+                actor.jobs.curJob = new Job { playerForced = true };
+                Check.Equal(false, giver.TryIssueJobPackage(actor, default).IsValid, "ordered job takes priority");
+                Check.Equal(0, p.NextScavengeTick, "player order prevented the scan entirely");
+                actor.jobs.curJob = null;
+                p.Thirst = 0f;
+                Check.Equal(false, giver.TryIssueJobPackage(actor, default).IsValid, "sated animal ignores gear");
+                Check.Equal(FleshActions.Now + 600, p.NextScavengeTick, "eligible animal used the scheduler");
+            });
+        });
+        yield return new("FleshTargeting.UndeadEquipmentUsesPrimaryWeaponAndCurrentOutfit", _ => InWorld((actor, map, targeter) => {
+            var weapon = new ThingWithComps { def = Def(ThingCategory.Item) };
+            weapon.def.equipmentType = EquipmentType.Primary;
+            bool Eligible(string name, Thing item) => (bool)typeof(JobGiver_UndeadScavenge)
+                .GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [actor, item])!;
+            Check.Equal(false, Eligible("SuitableWeapon", weapon), "an item must have an equippable component");
+            Set(weapon, "comps", new List<ThingComp> { new CompEquippable { parent = weapon } });
+            Check.Equal(true, Eligible("SuitableWeapon", weapon), "ordinary primary weapon accepted");
+            weapon.def.equipmentType = EquipmentType.None;
+            Check.Equal(false, Eligible("SuitableWeapon", weapon), "non-primary equipment excluded");
+            var policy = new ApparelPolicy { filter = new ThingFilter() };
+            actor.outfits = new Pawn_OutfitTracker(actor);
+            Set(actor.outfits, "curApparelPolicy", policy);
+            var armor = new Apparel { def = Def(ThingCategory.Item) };
+            armor.def.apparel = new ApparelProperties();
+            Check.Equal(false, Eligible("SuitableApparel", armor), "forbidden armor respects the assigned outfit");
+        }));
+        yield return new("FleshTargeting.AutomaticDevourRequiresThirstAndCooldown", _ => InWorld((actor, map, targeter) => {
+            var p = FleshRepository.Ensure(actor);
+            p.Thirst = 9.99f;
+            Check.Equal(false, JobGiver_UndeadScavenge.NeedsCorpse(actor, p), "below half thirst no corpse is spent");
+            p.Thirst = 10f;
+            Check.Equal(true, JobGiver_UndeadScavenge.NeedsCorpse(actor, p), "half thirst permits automatic feeding");
+            p.AutoDevour = false;
+            Check.Equal(false, JobGiver_UndeadScavenge.NeedsCorpse(actor, p), "disabled auto-devour blocks autonomous feeding at half thirst");
+            Check.Equal(true, FleshActions.CanActivate(actor, FleshSkill.Devour), "manual devour remains available with auto-devour disabled");
+            p.AutoDevour = true;
+            Check.Equal(true, JobGiver_UndeadScavenge.NeedsCorpse(actor, p), "re-enabling restores autonomous feeding");
+            p.SetReadyTick(FleshSkill.Devour, FleshActions.Now + 300);
+            Check.Equal(false, JobGiver_UndeadScavenge.NeedsCorpse(actor, p), "manual and automatic feeding share cooldown");
+        }));
+        yield return new("FleshTargeting.AutomaticDevourProtectsFriendlyAndNeutralBodies", _ => InWorld((actor, map, targeter) => {
+            Set(Current.Game, "questManager", new QuestManager());
+            var body = Pawn(false);
+            var corpse = new Corpse { def = Def(ThingCategory.Item), InnerPawn = body };
+            Spawn(corpse);
+            Check.Equal(true, JobGiver_UndeadScavenge.UnprotectedBody(actor, corpse), "wild animal can be scavenged");
+            Set(body, "factionInt", actor.Faction);
+            Check.Equal(false, JobGiver_UndeadScavenge.UnprotectedBody(actor, corpse), "colony animals protected");
+            body.RaceProps.intelligence = Intelligence.Humanlike;
+            Check.Equal(false, JobGiver_UndeadScavenge.UnprotectedBody(actor, corpse), "colony human protected");
+            Set(body, "factionInt", null!);
+            Check.Equal(false, JobGiver_UndeadScavenge.UnprotectedBody(actor, corpse), "unaffiliated human protected");
+        }));
         yield return new("FleshTargeting.CorpsePassesRealEngineSelector", _ => InWorld((actor, map, targeter) => {
             var corpse = new Corpse { def = Def(ThingCategory.Item) };
             corpse.InnerPawn = Pawn(false);

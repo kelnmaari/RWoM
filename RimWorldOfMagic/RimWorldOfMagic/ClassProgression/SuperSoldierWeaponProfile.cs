@@ -1,12 +1,27 @@
 using System;
 using System.Linq;
-using System.Reflection;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
-using UnityEngine;
 using Verse;
+
+namespace TorannMagic
+{
+    // These weapon stats depend on the current wielder, school and learned rank.
+    // Vanilla otherwise treats a plain cooldown StatDef as immutable and keeps
+    // its first ground/equipped value for the entire lifetime of the weapon.
+    [HarmonyPatch(typeof(StatDef),nameof(StatDef.IsImmutable))]
+    internal static class SuperSoldierWeaponStatMutabilityPatch
+    {
+        private static void Postfix(StatDef __instance,ref bool __result)
+        {
+            if(__instance==StatDefOf.RangedWeapon_DamageMultiplier || __instance==StatDefOf.RangedWeapon_Cooldown ||
+               __instance==StatDefOf.AccuracyTouch || __instance==StatDefOf.AccuracyShort ||
+               __instance==StatDefOf.AccuracyMedium || __instance==StatDefOf.AccuracyLong) __result=false;
+        }
+    }
+}
 
 namespace TorannMagic.ClassProgression
 {
@@ -21,13 +36,13 @@ namespace TorannMagic.ClassProgression
             internal int Rank;
         }
         private static readonly ConditionalWeakTable<Verb,VerbState> verbs=new();
-        private static readonly MethodInfo clone=AccessTools.Method(typeof(object),"MemberwiseClone");
 
         internal static bool TryGet(ThingWithComps weapon,out string school,out int rank)
         {
             school=null;rank=0;
             if(weapon?.def==null || weapon.Destroyed || weapon.def.defName?.Contains("Spec_Base")==true ||
-               weapon.ParentHolder is not Pawn_EquipmentTracker tracker || tracker.Primary!=weapon || !weapon.def.IsRangedWeapon) return false;
+               Compatibility.NativeTechnoWeaponCopy.IsCopy(weapon) ||
+               weapon.ParentHolder is not Pawn_EquipmentTracker tracker || tracker.Primary!=weapon || !SuperSoldierWeapons.IsRangedWeapon(weapon.def)) return false;
             var body=tracker.pawn;
             var owner=HasLegacySchool(body)?body:SuperSoldierMartialPath.Owner(body);
             var path=SuperSoldierMartialPath.Path(owner);
@@ -51,19 +66,7 @@ namespace TorannMagic.ClassProgression
             rank=data.GetSkill_Power((TMAbilityDef)power.abilityDef)?.level??0;
             return true;
         }
-        private static bool Matches(ThingDef weapon,string school)
-        {
-            string name=weapon.defName??"",lower=name.ToLowerInvariant();
-            switch(school)
-            {
-                case "TM_PistolSpec": return lower.Contains("pistol") || name.Contains("SMG") || lower.Contains("revolver") || Listed(name,"TM_Category_Pistols");
-                case "TM_RifleSpec": return ((lower.Contains("rifle") || name.Contains("LMG")) && !lower.Contains("sniper")) || Listed(name,"TM_Category_Rifles");
-                case "TM_ShotgunSpec": return lower.Contains("shotgun") || Listed(name,"TM_Category_Shotguns");
-                default:return false;
-            }
-        }
-        private static bool Listed(string weapon,string category) =>
-            DefDatabase<WeaponCategoryList>.GetNamedSilentFail(category)?.weaponDefNames?.Any(name=>name==weapon || name=="*")==true;
+        private static bool Matches(ThingDef weapon,string school) => SuperSoldierWeapons.Matches(weapon,school);
         internal static bool HasWeapon(Pawn body) => TryGet(body?.equipment?.Primary,out _,out _);
         private static bool HasLegacySchool(Pawn pawn) => pawn?.story?.traits?.HasTrait(TorannMagicDefOf.TM_SuperSoldier)==true ||
             pawn?.GetCompAbilityUserMight()?.customClass?.classFighterAbilities?.Any(a=>a!=null && SuperSoldierMartialPath.Schools.Contains(a.defName))==true;
@@ -77,19 +80,14 @@ namespace TorannMagic.ClassProgression
             if(SuperSoldierMartialPath.Path(owner)==null && !HasLegacySchool(owner)) return false;
             return owner==body || body?.GetCompAbilityUserMight()?.customClass==null;
         }
-        internal static bool ReadyWeapon(Pawn body) => HasWeapon(body) || (body?.GetCompAbilityUserMight()?.specWpnRegNum??-1)>=0;
+        internal static bool ReadyWeapon(Pawn body) => SuperSoldierWeapons.CategoryOverride(body?.equipment?.Primary?.def)!=SuperSoldierWeaponCategory.Disabled &&
+            (HasWeapon(body) || (body?.GetCompAbilityUserMight()?.specWpnRegNum??-1)>=0);
         internal static float Factor(ThingWithComps weapon,StatDef stat)
         {
             if(stat!=StatDefOf.RangedWeapon_DamageMultiplier && stat!=StatDefOf.RangedWeapon_Cooldown &&
                stat!=StatDefOf.AccuracyTouch && stat!=StatDefOf.AccuracyShort && stat!=StatDefOf.AccuracyMedium && stat!=StatDefOf.AccuracyLong) return 1;
             if(!TryGet(weapon,out string school,out int rank)) return 1;
-            bool pistol=school=="TM_PistolSpec",rifle=school=="TM_RifleSpec";
-            if(stat==StatDefOf.RangedWeapon_DamageMultiplier) return 1+(pistol ? .03f:.02f)*rank;
-            if(stat==StatDefOf.RangedWeapon_Cooldown) return 1-(pistol ? .025f:rifle ? .01f:.03f)*rank;
-            if(stat==StatDefOf.AccuracyTouch) return 1+(!pistol&&!rifle ? .01f:0)*rank;
-            if(stat==StatDefOf.AccuracyShort) return 1+(rifle ? .01f:.015f)*rank;
-            if(stat==StatDefOf.AccuracyMedium) return 1+(rifle ? .01f:.005f)*rank;
-            return 1+(rifle ? .01f:0)*rank;
+            return SuperSoldierWeapons.StatFactor(school,rank,stat);
         }
         internal static void Refresh(ThingWithComps weapon,Verb verb)
         {
@@ -108,12 +106,7 @@ namespace TorannMagic.ClassProgression
                 verbs.Remove(verb);return;
             }
             if(verb.verbProps==state.Modified && state.School==school && state.Rank==rank) return;
-            var properties=(VerbProperties)clone.Invoke(state.Baseline,null);
-            bool pistol=school=="TM_PistolSpec",rifle=school=="TM_RifleSpec";
-            properties.range=state.Baseline.range*(1+(rifle ? .02f:.01f)*rank);
-            properties.warmupTime=state.Baseline.warmupTime*(1-(pistol ? .025f:rifle ? .01f:.03f)*rank);
-            properties.burstShotCount=Mathf.RoundToInt(state.Baseline.burstShotCount*(1+(pistol ? .02f:rifle ? .03f:0)*rank));
-            properties.ticksBetweenBurstShots=Mathf.RoundToInt(state.Baseline.ticksBetweenBurstShots*(1-(pistol ? .03f:.02f)*rank));
+            var properties=SuperSoldierWeapons.Enhance(state.Baseline,school,rank);
             state.Modified=properties;state.School=school;state.Rank=rank;verb.verbProps=properties;
         }
     }

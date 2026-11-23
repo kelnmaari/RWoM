@@ -8,14 +8,24 @@ namespace TorannMagic.ClassProgression
         public string profileId;
         public override string LabelBase => profileId == "rwom.necromancer" && ClassIdentity.IsLich(pawn)
             ? TorannMagicDefOf.Lich?.DataAtDegree(0)?.label ?? ClassIdentity.DisciplineLabel(profileId)
-            : ClassIdentity.DisciplineLabel(profileId);
+            : ClassIdentity.Component(pawn)?.State?.Find(profileId) is DisciplineProgress path
+                ? ClassIdentity.DisplayLabel(path) : ClassIdentity.DisciplineLabel(profileId);
         public override string TipStringExtra
         {
             get
             {
                 var progress = ClassIdentity.Component(pawn)?.State?.Find(profileId);
-                return progress == null ? base.TipStringExtra
-                    : ("TM_ProgressionStage_" + progress.Stage).Translate().ToString();
+                if (progress == null) return base.TipStringExtra;
+                string stage = ("TM_ProgressionStage_" + progress.Stage).Translate();
+                bool? magic = progress.Domain == DisciplineDomain.Magic ? true :
+                    progress.Domain == DisciplineDomain.Might ? false : null;
+                string lineage = ClassLineages.Describe(pawn, magic);
+                if (lineage.Length > 0) stage += "\n\n" + lineage;
+                if (profileId == "rwom.wanderer")
+                    foreach (var passive in PortableClassPassives.Learned(pawn))
+                        stage += "\n" + passive.LabelCap;
+                string effects = string.Join("\n", DisciplineTraitEffects.DescribeDiscipline(pawn, progress));
+                return effects.Length == 0 ? stage : stage + "\n\n" + "TM_ClassEffectsTitle".Translate() + "\n" + effects;
             }
         }
         public override bool TryMergeWith(Hediff other) => false;

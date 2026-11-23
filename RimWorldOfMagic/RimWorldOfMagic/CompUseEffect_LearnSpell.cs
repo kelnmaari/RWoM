@@ -9,6 +9,9 @@ namespace TorannMagic
     {
         private static readonly HashSet<MagicPower> sharedLearning = new HashSet<MagicPower>();
 
+        public override AcceptanceReport CanBeUsedBy(Pawn pawn) => ClassProgression.CorpseChild.Path(pawn) != null
+            ? (AcceptanceReport)"TM_CorpseChildOnlyBodies".Translate() : base.CanBeUsedBy(pawn);
+
         // Called only after the original noncustom mage and required-trait checks.
         // Native DoEffect is the completed reading job's payment boundary.
         private bool TryCompleteEnrolledSharedScroll(Pawn user, CompAbilityUserMagic comp)
@@ -240,6 +243,7 @@ namespace TorannMagic
 
         public override void DoEffect(Pawn user)
         {
+            if (ClassProgression.CorpseChild.Path(user) != null) return;
             CompAbilityUserMagic comp = user.GetCompAbilityUserMagic();
             MagicPower magicPower;
             if (ClassProgression.ClassIdentity.TryGetState(user, out _))

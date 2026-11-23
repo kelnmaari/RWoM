@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_ScrollOfWildSummoning</defName>
+    <label>scroll of wild summoning</label>
+    <description>A one-use summoning scroll. A mage reading it calls one unpredictable creature, from a tiny spirit crow to a bear. It serves the colony briefly before returning to the aether. The scroll is occasionally found among quest rewards.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>TM_SkillBooks</li></thingCategories>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <statBases>
+      <MarketValue>1650</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Books/scroll_power</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>TorannMagic.ClassProgression.CompUseEffect_WildSummoning</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <TorannMagic.ClassProgression.WildSummonEntry>
+    <defName>TM_WildSummon_SpiritCrow</defName>
+    <kind>TM_SpiritCrow</kind>
+    <weight>40</weight>
+    <duration>5000</duration>
+  </TorannMagic.ClassProgression.WildSummonEntry>
+  <TorannMagic.ClassProgression.WildSummonEntry>
+    <defName>TM_WildSummon_SpiritMongoose</defName>
+    <kind>TM_SpiritMongoose</kind>
+    <weight>28</weight>
+    <duration>7500</duration>
+  </TorannMagic.ClassProgression.WildSummonEntry>
+  <TorannMagic.ClassProgression.WildSummonEntry>
+    <defName>TM_WildSummon_SpiritWolf</defName>
+    <kind>TM_SpiritWolf</kind>
+    <weight>16</weight>
+    <duration>10000</duration>
+  </TorannMagic.ClassProgression.WildSummonEntry>
+  <TorannMagic.ClassProgression.WildSummonEntry>
+    <defName>TM_WildSummon_LesserEarthElemental</defName>
+    <kind>TM_LesserEarth_Elemental</kind>
+    <weight>11</weight>
+    <duration>10000</duration>
+  </TorannMagic.ClassProgression.WildSummonEntry>
+  <TorannMagic.ClassProgression.WildSummonEntry>
+    <defName>TM_WildSummon_SpiritBear</defName>
+    <kind>TM_SpiritBear</kind>
+    <weight>5</weight>
+    <duration>15000</duration>
+  </TorannMagic.ClassProgression.WildSummonEntry>
+</Defs>

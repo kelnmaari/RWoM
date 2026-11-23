@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
@@ -28,6 +28,7 @@ namespace TorannMagic
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref duration, "teachingDuration", 1260);
             Scribe_Values.Look(ref age, "teachAge", -1);
             Scribe_Values.Look(ref lastEffect, "teachLastEffect");
             Scribe_Values.Look(ref isMageTeaching, "teachMagic");
@@ -65,6 +66,7 @@ namespace TorannMagic
             CompAbilityUser comp = magic ? (CompAbilityUser)pawn.GetCompAbilityUserMagic() : pawn.GetCompAbilityUserMight();
             var power = comp?.AbilityData.Powers.FirstOrDefault(a => a.Def == def);
             if (power == null || power.CooldownTicksLeft > 0 || !power.CanCastPowerCheck(AbilityContext.Player, out _)) return false;
+            duration = Mathf.RoundToInt(1260 * ClassProgression.FiniteSkillEffects.Factor(pawn, def.defName, 0, -.05f));
             activationPaid = true;
             power.PostAbilityAttempt();
             return true;
@@ -325,6 +327,7 @@ namespace TorannMagic
                     xpGain = Mathf.RoundToInt(xpGain * studentComp.xpGain);
                     MoteMaker.ThrowText(student.DrawPos, student.MapHeld, "XP +" + xpGain, -1f);
                     studentComp.MagicUserXP += xpGain;
+                    ClassProgression.InfiniteActionExperience.Work(student, job, ClassProgression.DisciplineDomain.Magic, xpGain, true);
                     if (this.pawn.needs.joy != null)
                     {
                         this.pawn.needs.joy.GainJoy(.4f, TorannMagicDefOf.Gaming_Cerebral);
@@ -367,6 +370,7 @@ namespace TorannMagic
                     xpGain = Mathf.RoundToInt(xpGain * studentComp.xpGain);
                     MoteMaker.ThrowText(student.DrawPos, student.MapHeld, "XP +" + xpGain, -1f);
                     studentComp.MightUserXP += xpGain;
+                    ClassProgression.InfiniteActionExperience.Work(student, job, ClassProgression.DisciplineDomain.Might, xpGain, true);
                     if (this.pawn.needs.joy != null)
                     {
                         this.pawn.needs.joy.GainJoy(.4f, TorannMagicDefOf.Gaming_Dexterity);

@@ -149,7 +149,8 @@ namespace TorannMagic.Compatibility
             if (pawn?.story?.traits == null || pawn.Dead || pawn.IsShambler || pawn.IsGhoul) return;
             bool mage = TM_ClassState.HasCurrentClass(pawn, true);
             bool fighter = TM_ClassState.HasCurrentClass(pawn, false);
-            if (!mage && !fighter) return;
+            bool freeSpirit = ClassProgression.SpiritRebirthFormPolicy.IsEthereal(pawn);
+            if (!mage && !fighter && !freeSpirit) return;
             TM_PawnTracker.EnsureClassComps(pawn);
             TM_PawnTracker.ResolveComps(pawn);
             var magic = pawn.GetCompAbilityUserMagic();
@@ -165,6 +166,11 @@ namespace TorannMagic.Compatibility
                 might.RecoverMissingProgression();
                 TM_ClassState.RestoreCurrentMightRuntime(might);
                 RestoreNeed(pawn, TorannMagicDefOf.TM_MightUserHD, TorannMagicDefOf.TM_Stamina);
+            }
+            if (freeSpirit && magic != null && ClassProgression.SpiritRebirthAbilities.Ensure(pawn))
+            {
+                pawn.needs?.AddOrRemoveNeedsAsAppropriate();
+                magic.RestoreSavedCooldowns();
             }
         }
 

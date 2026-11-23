@@ -53,7 +53,10 @@ namespace TorannMagic.ClassProgression
         internal static bool Bow(Pawn ranger)
         {
             var weapon = ranger?.equipment?.Primary;
-            var verb = weapon?.TryGetComp<CompEquippable>()?.PrimaryVerb as Verb_Shoot;
+            var primary = weapon?.TryGetComp<CompEquippable>()?.PrimaryVerb;
+            var native = Compatibility.NativeBallisticTechniques.Weapon?.Invoke(primary);
+            if (native.HasValue) return native.Value.Bow;
+            var verb = primary as Verb_Shoot;
             var round = verb?.Projectile;
             if (verb?.GetType() != typeof(Verb_Shoot) || round?.thingClass != typeof(Bullet) || round.projectile?.explosionRadius != 0f)
                 return false;
@@ -104,7 +107,7 @@ namespace TorannMagic.ClassProgression
             if (ranger?.Spawned != true || !RangerAscension.HasHunt(source) || ranger.WorkTagIsDisabled(WorkTags.Violent) ||
                 !HasPair(ranger, source, RangerCareer.Companion(source)) || !Verb_RangerBreakthrough.Bow(ranger)) return false;
             var stamina = source.GetCompAbilityUserMight()?.Stamina;
-            return stamina?.MaxLevel > 0f && stamina.CurLevel >= .60f * stamina.MaxLevel &&
+            return stamina?.MaxLevel > 0f && stamina.CurLevel >= stamina.MaxLevel * CareerFiniteSkills.LaunchCost(source, "TM_RangerBreakthrough") &&
                 Find.TickManager.TicksGame >= RangerCareer.Path(source).RangerHuntReadyAt;
         }
         private bool Together() => Source != null && (!Hosted || (Owner != null &&
@@ -130,8 +133,8 @@ namespace TorannMagic.ClassProgression
             AddFinishAction(_ => Interrupt());
             this.FailOn(() => !Together() || (!paid && !Ready(pawn,Source)));
             yield return Toils_General.Do(Begin);
-            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300f * AbilityTiming.WarmupMultiplier)),TargetIndex.A)
-                .WithProgressBarToilDelay(TargetIndex.A);
+            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300f * AbilityTiming.WarmupMultiplier * FiniteSkillEffects.Factor(Source, "TM_RangerBreakthrough", 0, -.05f))),TargetIndex.A)
+                .CareerPreparation(this, Source, "TM_RangerBreakthrough").WithProgressBarToilDelay(TargetIndex.A);
             for (int i=0;i<Arrows;i++)
             {
                 if (i != 0) yield return Toils_General.Wait(240);
@@ -163,7 +166,7 @@ namespace TorannMagic.ClassProgression
                 var target=marks[(index+i)%marks.Count];
                 if (target == null || !Verb.Fire(target)) continue;
                 fired++;
-                if (!paid) Pay(.60f,120000);
+                if (!paid) Pay(CareerFiniteSkills.LaunchCost(Source, "TM_RangerBreakthrough"), 120000);
                 return;
             }
             EndJobWith(JobCondition.Incompletable);

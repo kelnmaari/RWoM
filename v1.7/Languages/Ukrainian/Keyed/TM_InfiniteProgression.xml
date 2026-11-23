@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InfiniteTitle>Нескінченний розвиток</TM_InfiniteTitle>
+  <TM_InfiniteRequirements>Досягніть звичайної межі рівня та завершіть дисципліну кожної сторони свого покликання, щоб відкрити атрибути.</TM_InfiniteRequirements>
+  <TM_InfiniteBalance>Рівень {0}     Досвід {1} / {2}     Вільні очки {3}</TM_InfiniteBalance>
+  <TM_InfiniteUnlocked>Для {0} відкрито нескінченний розвиток.</TM_InfiniteUnlocked>
+  <TM_Infinite_MagicPower>Могутність</TM_Infinite_MagicPower>
+  <TM_Infinite_Focus>Зосередженість</TM_Infinite_Focus>
+  <TM_Infinite_Frugality>Ощадливість</TM_Infinite_Frugality>
+  <TM_Infinite_ManaRecovery>Відновлення мани</TM_Infinite_ManaRecovery>
+  <TM_Infinite_Concentration>Стійкість концентрації</TM_Infinite_Concentration>
+  <TM_Infinite_CombatPower>Бойова сила</TM_Infinite_CombatPower>
+  <TM_Infinite_Technique>Техніка</TM_Infinite_Technique>
+  <TM_Infinite_Endurance>Витривале виконання</TM_Infinite_Endurance>
+  <TM_Infinite_SecondWind>Друге дихання</TM_Infinite_SecondWind>
+  <TM_Infinite_Fortitude>Стійкість</TM_Infinite_Fortitude>
+  <TM_Infinite_MagicArt>Магічне мистецтво</TM_Infinite_MagicArt>
+  <TM_Infinite_MartialArt>Бойове мистецтво</TM_Infinite_MartialArt>
+  <TM_Infinite_Coordination>Узгодженість</TM_Infinite_Coordination>
+  <TM_Infinite_Balance>Рівновага</TM_Infinite_Balance>
+  <TM_Infinite_Rhythm>Зміна ритму</TM_Infinite_Rhythm>
+  <TM_Infinite_Composure>Зібраність</TM_Infinite_Composure>
+  <TM_ClassEffectsTitle>Бонуси й штрафи класу</TM_ClassEffectsTitle>
+  <TM_ClassEffectsEmpty>Цей персонаж не має активних модифікаторів класу.</TM_ClassEffectsEmpty>
+  <TM_InfiniteRespec>Перерозподілити очки</TM_InfiniteRespec>
+  <TM_InfiniteRespecCancel>Скасувати перерозподіл</TM_InfiniteRespecCancel>
+  <TM_InfiniteRespecTime>До перерозподілу залишилося {0}.</TM_InfiniteRespecTime>
+  <TM_FiniteTitle>Покращення навичок</TM_FiniteTitle>
+  <TM_FiniteEmpty>Персонаж ще не вивчив умінь із гілками покращень.</TM_FiniteEmpty>
+  <TM_FiniteMagicPoints>Очки магії: {0}</TM_FiniteMagicPoints>
+  <TM_FiniteMightPoints>Очки сили: {0}</TM_FiniteMightPoints>
+  <TM_InfiniteTip_MagicPower>Збільшує шкоду вивчених вогняних, крижаних і магічних стріл та вогняної кулі. Лікування кожної рани посилюється щонайбільше на 25%. Бонус до шкоди: 4% × log₂(1 + очки/5).</TM_InfiniteTip_MagicPower>
+  <TM_InfiniteTip_CombatPower>Збільшує основну фізичну шкоду зброї ближнього бою, куль і підтримуваних бойових прийомів. Бонус до шкоди: 4% × log₂(1 + очки/5).</TM_InfiniteTip_CombatPower>
+  <TM_InfiniteTip_Focus>Скорочує підготовку вивчених заклять. Межа: 20%</TM_InfiniteTip_Focus>
+  <TM_InfiniteTip_Frugality>Зменшує витрати мани на закляття в межах звичайної мінімальної вартості. Межа: 20%</TM_InfiniteTip_Frugality>
+  <TM_InfiniteTip_ManaRecovery>Прискорює додатне відновлення мани після витрат на підтримання. Межа: 25%</TM_InfiniteTip_ManaRecovery>
+  <TM_InfiniteTip_Concentration>Скорочує перешкоду від Печаті долоні ченця та першого імпульсу Мовчазного меридіана. Межа: 15%</TM_InfiniteTip_Concentration>
+  <TM_InfiniteTip_Technique>Скорочує підготовку вивчених бойових прийомів. Межа: 15%</TM_InfiniteTip_Technique>
+  <TM_InfiniteTip_Endurance>Зменшує витрати витривалості на прийоми в межах звичайної мінімальної вартості. Межа: 20%</TM_InfiniteTip_Endurance>
+  <TM_InfiniteTip_SecondWind>Прискорює додатне відновлення витривалості після витрат на підтримання. Межа: 25%</TM_InfiniteTip_SecondWind>
+  <TM_InfiniteTip_Fortitude>Зменшує фізичну шкоду й шкоду підтримуваних заклять від інших персонажів. Межа: 10%</TM_InfiniteTip_Fortitude>
+  <TM_InfiniteTip_Coordination>Зменшує витрати мани й витривалості на здібності в межах звичайної мінімальної вартості. Межа: 10%</TM_InfiniteTip_Coordination>
+  <TM_InfiniteTip_Balance>Прискорює додатне відновлення мани й витривалості після витрат на підтримання. Межа: 15%</TM_InfiniteTip_Balance>
+  <TM_InfiniteTip_Rhythm>Після дії, що принесла досвід поза навчанням, скорочує підготовку наступної здібності іншої дисципліни протягом 300 тактів. Межа: 15%</TM_InfiniteTip_Rhythm>
+  <TM_InfiniteTip_MagicArt>Збільшує шкоду вивчених вогняних, крижаних і магічних стріл та вогняної кулі. Лікування кожної рани посилюється щонайбільше на 25%. Бонус до шкоди: 4% × log₂(1 + очки/5).</TM_InfiniteTip_MagicArt>
+  <TM_InfiniteTip_MartialArt>Збільшує основну фізичну шкоду зброї ближнього бою, куль і підтримуваних бойових прийомів. Бонус до шкоди: 4% × log₂(1 + очки/5).</TM_InfiniteTip_MartialArt>
+  <TM_InfiniteTip_Composure>Зменшує фізичну шкоду й шкоду підтримуваних заклять від інших персонажів. Межа: 8%</TM_InfiniteTip_Composure>
+  <TM_InfiniteArchived>Попередні вкладення в цій ролі заморожено до перерозподілу очок.</TM_InfiniteArchived>
+</LanguageData>

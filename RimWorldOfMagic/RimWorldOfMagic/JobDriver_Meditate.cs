@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Verse.AI;
 using RimWorld;
 using Verse;
@@ -46,19 +46,37 @@ namespace TorannMagic
             Scribe_Values.Look(ref cultivationCompleted,"monkCultivationCompleted");
             Scribe_Values.Look(ref activationPaid,"monkHostedActivationPaid");
         }
-        public int durationTicks = 8000;
+        private const int DefaultDurationTicks = 8000;
+        private const int RecoveryInterval = 60;
+        private const float MinChiPerInterval = .2f;
+        private const float MaxChiPerInterval = .3f;
+
+        public int durationTicks = DefaultDurationTicks;
         Hediff chiHD = null;
-        int effVal = 0;
+        float chiRecoveryFactor = 1f;
         int verVal = 0;
         int pwrVal = 0;
         int chiMultiplier = 1;
+
+        private static float ChiRecoveryFactor(MightData data)
+            => 1f + .1f * (data?.MightPowerSkill_Meditate.FirstOrDefault(x => x.label == "TM_Meditate_eff")?.level ?? 0);
+
+        internal static bool HasRoomForRecovery(Pawn pawn, Hediff chi, bool cultivation)
+        {
+            if (chi == null) return false;
+            // A full session can include 134 recovery ticks, depending on its start tick.
+            float recovery = cultivation ? ClassProgression.MonkMeditation.ChiRecovery(pawn)
+                : ((DefaultDurationTicks + RecoveryInterval) / RecoveryInterval) * MaxChiPerInterval
+                    * ChiRecoveryFactor(pawn.GetCompAbilityUserMight()?.ExistingMightData);
+            return chi.Severity < ClassProgression.MonkMartialPath.Capacity(chi) - recovery;
+        }
 
         private bool RefreshTraining()
         {
             chiHD = SkillOwner?.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ChiHD, false);
             var comp = SkillOwner?.GetCompAbilityUserMight();
             if (comp == null || chiHD == null) return false;
-            effVal = comp.MightData.MightPowerSkill_Meditate.FirstOrDefault(x => x.label == "TM_Meditate_eff")?.level ?? 0;
+            chiRecoveryFactor = ChiRecoveryFactor(comp.MightData);
             pwrVal = comp.MightData.MightPowerSkill_Meditate.FirstOrDefault(x => x.label == "TM_Meditate_pwr")?.level ?? 0;
             verVal = comp.MightData.MightPowerSkill_Meditate.FirstOrDefault(x => x.label == "TM_Meditate_ver")?.level ?? 0;
             return true;
@@ -120,8 +138,17 @@ namespace TorannMagic
                         Vector3 startPos = rndPos;
                         TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Chi_Grayscale, startPos, this.pawn.Map, Rand.Range(.1f, .22f), 0.2f, .3f, .2f, 30, .2f * (rndPos - this.pawn.DrawPos).MagnitudeHorizontal(), direction, direction);
                     }
-                    if(Find.TickManager.TicksGame % 60 == 0)
+                    if(Find.TickManager.TicksGame % RecoveryInterval == 0)
                     {
+                        // Lesson meditation only replenishes the resource used by the borrowed technique.
+                        if (ClassProgression.WandererLessons.UsesLessonChi(SkillOwner))
+                        {
+                            chiHD.Severity = Mathf.Min(ClassProgression.MonkMartialPath.Capacity(chiHD),
+                                chiHD.Severity + Rand.Range(MinChiPerInterval, MaxChiPerInterval) * chiRecoveryFactor);
+                            if (chiHD.Severity >= ClassProgression.MonkMartialPath.Capacity(chiHD))
+                                EndJobWith(JobCondition.Succeeded);
+                            return;
+                        }
                         List<Hediff> afflictionList = TM_Calc.GetPawnAfflictions(this.pawn);
                         List<Hediff> addictionList = TM_Calc.GetPawnAddictions(this.pawn);
 
@@ -189,7 +216,7 @@ namespace TorannMagic
                         }
                         else
                         {
-                            chiHD.Severity += (Rand.Range(.2f, .3f) * (1 + (effVal * .1f)));
+                            chiHD.Severity += Rand.Range(MinChiPerInterval, MaxChiPerInterval) * chiRecoveryFactor;
                             try
                             {
                                 this.pawn.needs.rest.CurLevel += (.003f * (1 + (.1f * verVal)));

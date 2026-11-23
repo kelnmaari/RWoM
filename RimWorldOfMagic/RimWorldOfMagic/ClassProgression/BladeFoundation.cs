@@ -16,9 +16,9 @@ namespace TorannMagic.ClassProgression
         {
             if (stat == null) return 0f;
             var path = BladeCareer.ActivePath(pawn,out var owner);
-            if (path == null || path.BladeMemory || pawn.story?.traits?.HasTrait(TorannMagicDefOf.Bladedancer) == true)
+            if (path == null || DisciplineTraitEffects.HasNativeSource(pawn,TorannMagicDefOf.Bladedancer))
                 return 0f;
-            int rank=UnityEngine.Mathf.Clamp(Training(owner),0,3);
+            int rank=DisciplineTraitEffects.TrainingDegree(owner,TorannMagicDefOf.Bladedancer,Training(owner));
             var degree = TorannMagicDefOf.Bladedancer?.degreeDatas?.Find(d => d.degree == rank);
             return degree?.statOffsets?.FirstOrDefault(offset => offset.stat == stat)?.value ?? 0f;
         }

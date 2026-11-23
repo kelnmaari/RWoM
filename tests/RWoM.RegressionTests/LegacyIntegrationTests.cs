@@ -12,7 +12,29 @@ internal static class LegacyIntegrationTests
         yield return new("IntegrationLegacy.BirthMagicTrait", f => Birth(f, TorannMagicDefOf.InnerFire, false));
         yield return new("IntegrationLegacy.BirthFighterTrait", f => Birth(f, TorannMagicDefOf.Gladiator, true));
         yield return new("IntegrationLegacy.ActivePoliciesAndBirthPatch", Policies);
+        yield return new("IntegrationLegacy.UnfinishedWorkRequiresProvider", f =>
+        {
+            Check.Equal(false, TorannMagic.Compatibility.OptionalCompatibility.SharesUnfinishedWork(new RecipeDef()), "ordinary crafting keeps author ownership without provider");
+            var asm = Assembly.LoadFrom(Environment.GetEnvironmentVariable("RWOM_INTEGRATIONS_ASSEMBLY")!);
+            var adapter = asm.GetType("TorannMagic.Integrations.NoJobAuthorsAdapter", true)!;
+            var prepare = adapter.GetMethod("Prepare", BindingFlags.Static | BindingFlags.NonPublic)!;
+            Check.Equal(false, (bool)prepare.Invoke(null, null)!, "sharing bridge not patched without active provider");
+        });
         yield return new("IntegrationLegacy.GuidanceAndBodyProviders", Providers);
+        yield return new("IntegrationSmithing.AbsentProviderNoPatches", f =>
+        {
+            var asm = Assembly.LoadFrom(Environment.GetEnvironmentVariable("RWOM_INTEGRATIONS_ASSEMBLY")!);
+            var harmonyType = Assembly.Load("0Harmony").GetType("HarmonyLib.Harmony")!;
+            string id = "rwom.tests.smithing.absent." + Guid.NewGuid();
+            var harmony = Activator.CreateInstance(harmonyType, id)!;
+            asm.GetType("TorannMagic.Integrations.SmithingAdapter", true)!.GetMethod("Install", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [harmony]);
+            var patched = (IEnumerable<MethodBase>)harmonyType.GetMethod("GetAllPatchedMethods")!.Invoke(null, null)!;
+            foreach (var method in patched)
+            {
+                var info = harmonyType.GetMethod("GetPatchInfo")!.Invoke(null, [method])!;
+                Check.Equal(false, ((IEnumerable<string>)info.GetType().GetProperty("Owners")!.GetValue(info)!).Contains(id), "absent Smithing does not patch native methods");
+            }
+        });
         yield return new("IntegrationLegacy.RemainingVendorBoundaries", f =>
         {
             var root = Path.Combine(f.Repository,"RimWorldOfMagic/RimWorldOfMagic");

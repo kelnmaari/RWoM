@@ -23,7 +23,7 @@ namespace TorannMagic
             
             if (!projected) ReadCasterStats((Pawn)launcher);
             using (ClassProgression.IceTrials.Creating(this.localAbilityDef == TorannMagicDefOf.TM_Icebolt && this.def.defName == "Projectile_Icebolt" ? SpellInstigator as Pawn : null, ClassProgression.IceTrials.Spell.Icebolt))
-                GenExplosion.DoExplosion(base.Position, map, 0.4f, TMDamageDefOf.DamageDefOf.Iceshard, SpellInstigator, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1,null) * this.arcaneDmg), 0, this.def.projectile.soundExplode, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, false);
+                GenExplosion.DoExplosion(base.Position, map, 0.4f, TMDamageDefOf.DamageDefOf.Iceshard, SpellInstigator, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1,null) * this.arcaneDmg * (1 + infinitePower)), 0, this.def.projectile.soundExplode, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, false);
             CellRect cellRect = CellRect.CenteredOn(base.Position, 3);
             cellRect.ClipInsideMap(map);
             for (int i = 0; i < Rand.Range((2 + verVal), (3 + 4*verVal)); i++)

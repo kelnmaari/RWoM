@@ -20,10 +20,14 @@ namespace TorannMagic.ClassProgression
         private bool primaryResolved;
         private bool reachedArmor;
         private int rank;
+        private int damageRank;
+        public override int DamageAmount => damageRank == 0 ? base.DamageAmount :
+            Mathf.Max(1, Mathf.RoundToInt(base.DamageAmount * (1f + .03f * damageRank)));
 
         public override void Launch(Thing launcher, Vector3 origin, LocalTargetInfo usedTarget, LocalTargetInfo intendedTarget,
             ProjectileHitFlags hitFlags, bool preventFriendlyFire = false, Thing equipment = null, ThingDef targetCoverDef = null)
         {
+            damageRank = FiniteSkillTrees.Rank(TechniqueOwner(launcher), "TM_SniperArmorFracture", 0);
             rank = SniperTraining.Rank(TechniqueOwner(launcher), breach: true);
             base.Launch(launcher, origin, usedTarget, intendedTarget, hitFlags, preventFriendlyFire, equipment, targetCoverDef);
         }
@@ -31,6 +35,7 @@ namespace TorannMagic.ClassProgression
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref damageRank, "finiteFractureDamageRank");
             Scribe_Values.Look(ref rank, "sniperFractureRank");
         }
 

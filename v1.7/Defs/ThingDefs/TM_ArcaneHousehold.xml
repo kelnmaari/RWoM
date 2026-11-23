@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="TM_ArcaneApplianceBase" ParentName="TM_BuildingBase" Abstract="True">
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <useHitPoints>true</useHitPoints>
+    <designationCategory>TM_RWoM</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <researchPrerequisites><li>TM_Enchanting</li></researchPrerequisites>
+    <comps><li Class="CompProperties_Flickable" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_ArcaneApplianceBase">
+    <defName>TM_ArcaneStove</defName>
+    <label>arcane stove</label>
+    <description>An enchanted stove that cooks simple meals from raw food in adjoining hoppers. Choose a stock target and leave a free cell beside it for the meals.</description>
+    <graphicData>
+      <texPath>Items/ArcaneHousehold/ArcaneStove</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <costList><Steel>75</Steel><RawMagicyte>35</RawMagicyte></costList>
+    <comps>
+      <li Class="TorannMagic.Household.CompProperties_ArcaneStove" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_ArcaneApplianceBase">
+    <defName>TM_EnchantedBroomStand</defName>
+    <label>enchanted broom stand</label>
+    <description>A bewitched broom that sweeps within nine cells of its stand. It cleans filth in the home area within sight of the stand.</description>
+    <graphicData>
+      <texPath>Items/ArcaneHousehold/EnchantedBroomStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.9</Flammability>
+    </statBases>
+    <costList><WoodLog>35</WoodLog><Cloth>10</Cloth><RawMagicyte>20</RawMagicyte></costList>
+    <comps>
+      <li Class="TorannMagic.Household.CompProperties_EnchantedBroomStand" />
+    </comps>
+  </ThingDef>
+</Defs>

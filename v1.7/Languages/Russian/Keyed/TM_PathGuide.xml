@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_PathGuide>Справочник класса</TM_PathGuide>
+  <TM_PathGuideStartTitle>Как выбрать путь</TM_PathGuideStartTitle>
+  <TM_PathGuideStart>Выделите одарённого колониста, нажмите «Стать магом» и подтвердите выбор. В гримуаре выберите два базовых заклинания. Затем выделите мага и щёлкните правой кнопкой по книге основ нужной дисциплины. Колонист с физическим даром может выбрать боевой путь с помощью боевого руководства.</TM_PathGuideStart>
+  <TM_PathGuideTomeTitle>Как использовать том мастерства</TM_PathGuideTomeTitle>
+  <TM_PathGuideTomes>Магу нужна ступень адепта той же дисциплины, что и у тома. Пройдите испытание мастерства, выделите мага и щёлкните правой кнопкой по тому, чтобы изучить его. Завершив чтение, маг расходует один экземпляр и достигает ступени мастера. Второй экземпляр не повышает эту ступень повторно. Странник после экспедиции может изучить том мастерства любой дисциплины.</TM_PathGuideTomes>
+  <TM_PathGuideOldTitle>Старые сохранения и классы</TM_PathGuideOldTitle>
+  <TM_PathGuideOld>Сбрасывать класс не требуется. При включённой новой прогрессии игра переносит поддерживаемые классы во время загрузки сохранения и определяет начальную ступень по сохранённым способностям. Изученные способности и их ранги остаются у пешки. Для остальных классов действуют классические правила. Если маг огня и льда освоил обе высшие способности, выберите дисциплину для вознесения в гримуаре.</TM_PathGuideOld>
+  <TM_PathGuideBook>Книга — {0}</TM_PathGuideBook>
+  <TM_PathGuideDone>✓ {0} · пройдено</TM_PathGuideDone>
+  <TM_PathGuideCurrent>▶ {0} · текущая ступень</TM_PathGuideCurrent>
+  <TM_PathGuideLater>○ {0} · впереди</TM_PathGuideLater>
+  <TM_PathGuideNext>Следующие шаги для этой пешки</TM_PathGuideNext>
+  <TM_PathGuideStudy>Изучить {0}</TM_PathGuideStudy>
+  <TM_PathGuideRelief>Начать учение помощи</TM_PathGuideRelief>
+  <TM_PathGuideCover>Прикрыть союзника</TM_PathGuideCover>
+  <TM_PathGuideHold>Отработать удержание строя</TM_PathGuideHold>
+  <TM_PathGuideEvac>Отработать эвакуацию</TM_PathGuideEvac>
+  <TM_PathGuideCircle>Применить «Последний круг»</TM_PathGuideCircle>
+</LanguageData>

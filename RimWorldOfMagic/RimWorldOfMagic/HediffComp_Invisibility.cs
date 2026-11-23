@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using Verse;
 
 namespace TorannMagic
@@ -6,6 +6,13 @@ namespace TorannMagic
     public class HediffComp_Invisibility : HediffComp
     {
         private bool initializing = true;
+        internal float DurationFactor = 1f;
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref DurationFactor,"finiteDurationFactor",1f);
+        }
 
         public string labelCap
         {
@@ -56,7 +63,7 @@ namespace TorannMagic
             }
             if (Find.TickManager.TicksGame % 60 == 0)
             {
-                severityAdjustment--;
+                severityAdjustment -= 1f / System.Math.Max(1f, DurationFactor);
             }
         }
     }

@@ -1471,8 +1471,8 @@ Level 3: 40% absorbed, 50% transferred</TM_Symbiosis_ver_desc>
 <TM_SpiritPossession_pwr_desc>Increases the psychic sensitivity and consciousness while in spirit form and increases the amount of energy gained through spirit tap by 10% per level:
 Sensitivity: +[40%, 65%, 85%, 100%]
 Consciousness: +[0%, 15%, 25%, 40%]</TM_SpiritPossession_pwr_desc>
-<TM_SpiritPossession_eff_desc>Reduces the cost of spirit possession by 15% per skill level increases compatibility when possessing an occupied body.</TM_SpiritPossession_eff_desc>
-<TM_SpiritPossession_ver_desc>Reduces the chance spirit possession is resisted by 20% and maximum spirit by 15 per skill level.</TM_SpiritPossession_ver_desc>
+<TM_SpiritPossession_eff_desc>Reduces the cost of spirit possession by 15% per rank and improves compatibility with an occupied body. For beta spirits, also reduces passive energy loss outside a body by 15% per rank (up to 45%). Does not reduce work or damage costs.</TM_SpiritPossession_eff_desc>
+<TM_SpiritPossession_ver_desc>Adds 20 percentage points to the chance of successful possession and increases maximum spirit energy by 15 per rank.</TM_SpiritPossession_ver_desc>
 <TM_SpiritDrain_pwr_desc>Increases the amount of spirit drain applied to enemies while reducing the amount applied to allies by 15% per skill level.</TM_SpiritDrain_pwr_desc>
 <TM_SpiritDrain_eff_desc>Increases the amount of spirit energy gained from any source by 10% per skill level.</TM_SpiritDrain_eff_desc>
 <TM_SpiritDrain_ver_desc>Decreases the duration of spirit drain by 15% per skill level; the amount of spirit drain applied and spirit energy absorbed remains the same.</TM_SpiritDrain_ver_desc>
@@ -2383,7 +2383,7 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_ProgressionOpenGrimoire>Open Grimoire</TM_ProgressionOpenGrimoire>
   <TM_ProgressionOpenGrimoireDesc>Open the class Grimoire.</TM_ProgressionOpenGrimoireDesc>
   <TM_ProgressionEnrollMage>Become a mage (new progression)</TM_ProgressionEnrollMage>
-  <TM_ProgressionEnrollMageDesc>Enroll into the experimental new class progression as an apprentice mage.</TM_ProgressionEnrollMageDesc>
+  <TM_ProgressionEnrollMageDesc>Begin the path of a mage and choose two basic spells in the grimoire. Class disciplines are learned through books. This replaces magical potential with the Mage vocation.</TM_ProgressionEnrollMageDesc>
   <TM_SleepingSpells>Unresolved spells</TM_SleepingSpells>
   <TM_SleepingSpellsDesc>Known spell whose definition is missing from the current version. It is skipped by autocast and becomes usable again if the spell returns.</TM_SleepingSpellsDesc>
   <TM_ProgressionBookUnavailable>This book belongs to the new class progression and cannot be used without enrollment.</TM_ProgressionBookUnavailable>
@@ -2395,95 +2395,95 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
 
   <!-- Beta progression UI strings. -->
   <TM_ProgressionArcanistAscension>Arcanist ascension ritual</TM_ProgressionArcanistAscension>
-  <TM_ProgressionArcanistAscensionRequirements>Arcanist ascension requirements:</TM_ProgressionArcanistAscensionRequirements>
+  <TM_ProgressionArcanistAscensionRequirements>Requires a Master arcanist, a large magic circle and a Fold Reality learning scroll. One game hour; the scroll is consumed and the ultimate unlocked only at completion.</TM_ProgressionArcanistAscensionRequirements>
   <TM_ProgressionArcanistAttunement>Arcanist attunement ritual</TM_ProgressionArcanistAttunement>
-  <TM_ProgressionArcanistAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionArcanistAttunementHint>
-  <TM_ProgressionArcanistFoundationTrial>Arcanist foundation trial</TM_ProgressionArcanistFoundationTrial>
-  <TM_ProgressionArcanistMasteryTrial>Arcanist mastery trial</TM_ProgressionArcanistMasteryTrial>
+  <TM_ProgressionArcanistAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionArcanistAttunementHint>
+  <TM_ProgressionArcanistFoundationTrial>Deal 20 actual MagicMissile damage to hostile creatures, or successfully Blink at least 8 cells.</TM_ProgressionArcanistFoundationTrial>
+  <TM_ProgressionArcanistMasteryTrial>Apply your Shadow aura to another free ally, or successfully retrieve an item from at least 8 cells away with Summon. Failed or stationary casts do not count.</TM_ProgressionArcanistMasteryTrial>
   <TM_ProgressionBardAscension>Bard ascension ritual</TM_ProgressionBardAscension>
-  <TM_ProgressionBardAscensionRequirements>Bard ascension requirements:</TM_ProgressionBardAscensionRequirements>
+  <TM_ProgressionBardAscensionRequirements>Requires a Master bard, a large magic circle and a Battle Hymn learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks the ultimate.</TM_ProgressionBardAscensionRequirements>
   <TM_ProgressionBardAttunement>Bard attunement ritual</TM_ProgressionBardAttunement>
-  <TM_ProgressionBardAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionBardAttunementHint>
-  <TM_ProgressionBardFoundationTrial>Bard foundation trial</TM_ProgressionBardFoundationTrial>
-  <TM_ProgressionBardMasteryTrial>Bard mastery trial</TM_ProgressionBardMasteryTrial>
+  <TM_ProgressionBardAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionBardAttunementHint>
+  <TM_ProgressionBardFoundationTrial>Entertain another free living human ally, creating or refreshing their memory of your performance.</TM_ProgressionBardFoundationTrial>
+  <TM_ProgressionBardMasteryTrial>Use your Inspire aura to start a new inspiration on another free living human ally.</TM_ProgressionBardMasteryTrial>
   <TM_ProgressionBloodMageAscension>Blood mage ascension ritual</TM_ProgressionBloodMageAscension>
-  <TM_ProgressionBloodMageAscensionRequirements>Blood mage ascension requirements:</TM_ProgressionBloodMageAscensionRequirements>
+  <TM_ProgressionBloodMageAscensionRequirements>Requires a Master blood mage, a large magic circle and a Blood Moon learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Blood Moon.</TM_ProgressionBloodMageAscensionRequirements>
   <TM_ProgressionBloodMageAttunement>Blood mage attunement ritual</TM_ProgressionBloodMageAttunement>
-  <TM_ProgressionBloodMageAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionBloodMageAttunementHint>
-  <TM_ProgressionBloodMageFoundationTrial>Blood mage foundation trial</TM_ProgressionBloodMageFoundationTrial>
-  <TM_ProgressionBloodMageMasteryTrial>Blood mage mastery trial</TM_ProgressionBloodMageMasteryTrial>
+  <TM_ProgressionBloodMageAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionBloodMageAttunementHint>
+  <TM_ProgressionBloodMageFoundationTrial>Apply or strengthen your owned Blood Shield on another free living allied human with an existing injury.</TM_ProgressionBloodMageFoundationTrial>
+  <TM_ProgressionBloodMageMasteryTrial>Deal 20 actual damage to living hostile pawns with your owned Ignite Blood.</TM_ProgressionBloodMageMasteryTrial>
   <TM_ProgressionBrightmageAscension>Brightmage ascension ritual</TM_ProgressionBrightmageAscension>
-  <TM_ProgressionBrightmageAscensionRequirements>Brightmage ascension requirements:</TM_ProgressionBrightmageAscensionRequirements>
+  <TM_ProgressionBrightmageAscensionRequirements>Requires a Master brightmage, a large magic circle and a Spirit of Light learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Spirit of Light.</TM_ProgressionBrightmageAscensionRequirements>
   <TM_ProgressionBrightmageAttunement>Brightmage attunement ritual</TM_ProgressionBrightmageAttunement>
-  <TM_ProgressionBrightmageAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionBrightmageAttunementHint>
-  <TM_ProgressionBrightmageFoundationTrial>Brightmage foundation trial</TM_ProgressionBrightmageFoundationTrial>
-  <TM_ProgressionBrightmageMasteryTrial>Brightmage mastery trial</TM_ProgressionBrightmageMasteryTrial>
+  <TM_ProgressionBrightmageAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionBrightmageAttunementHint>
+  <TM_ProgressionBrightmageFoundationTrial>Deal 20 actual damage to living hostile pawns with your owned Light Lance.</TM_ProgressionBrightmageFoundationTrial>
+  <TM_ProgressionBrightmageMasteryTrial>Apply or strengthen actual blindness on a living hostile pawn with your owned Light Burst.</TM_ProgressionBrightmageMasteryTrial>
   <TM_ProgressionChronomancerAscension>Chronomancer ascension ritual</TM_ProgressionChronomancerAscension>
-  <TM_ProgressionChronomancerAscensionRequirements>Chronomancer ascension requirements:</TM_ProgressionChronomancerAscensionRequirements>
+  <TM_ProgressionChronomancerAscensionRequirements>Requires a Master chronomancer, a large magic circle and a Recall learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Recall through Time Mark.</TM_ProgressionChronomancerAscensionRequirements>
   <TM_ProgressionChronomancerAttunement>Chronomancer attunement ritual</TM_ProgressionChronomancerAttunement>
-  <TM_ProgressionChronomancerAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionChronomancerAttunementHint>
-  <TM_ProgressionChronomancerFoundationTrial>Chronomancer foundation trial</TM_ProgressionChronomancerFoundationTrial>
-  <TM_ProgressionChronomancerMasteryTrial>Chronomancer mastery trial</TM_ProgressionChronomancerMasteryTrial>
+  <TM_ProgressionChronomancerAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionChronomancerAttunementHint>
+  <TM_ProgressionChronomancerFoundationTrial>With your owned Prediction active, successfully foresee a native event and place it in the incident queue. Activating Prediction alone does not complete the trial.</TM_ProgressionChronomancerFoundationTrial>
+  <TM_ProgressionChronomancerMasteryTrial>Use your owned Reverse Time to restore hit points or reduce food rot on a non-hostile item on your map.</TM_ProgressionChronomancerMasteryTrial>
   <TM_ProgressionDruidAscension>Druid ascension ritual</TM_ProgressionDruidAscension>
-  <TM_ProgressionDruidAscensionRequirements>Druid ascension requirements:</TM_ProgressionDruidAscensionRequirements>
+  <TM_ProgressionDruidAscensionRequirements>Requires a Master druid, a large magic circle and a Regrow Limb learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks the ultimate.</TM_ProgressionDruidAscensionRequirements>
   <TM_ProgressionDruidAttunement>Druid attunement ritual</TM_ProgressionDruidAttunement>
-  <TM_ProgressionDruidAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionDruidAttunementHint>
-  <TM_ProgressionDruidFoundationTrial>Druid foundation trial</TM_ProgressionDruidFoundationTrial>
-  <TM_ProgressionDruidMasteryTrial>Druid mastery trial</TM_ProgressionDruidMasteryTrial>
+  <TM_ProgressionDruidAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionDruidAttunementHint>
+  <TM_ProgressionDruidFoundationTrial>Calm a living manhunter animal outside your faction with your Soothe Animal.</TM_ProgressionDruidFoundationTrial>
+  <TM_ProgressionDruidMasteryTrial>Apply or strengthen Regenerate on another free living human ally with at least 8 injury severity.</TM_ProgressionDruidMasteryTrial>
   <TM_ProgressionEmpathAscension>Empath ascension ritual</TM_ProgressionEmpathAscension>
-  <TM_ProgressionEmpathAscensionRequirements>Empath ascension requirements:</TM_ProgressionEmpathAscensionRequirements>
+  <TM_ProgressionEmpathAscensionRequirements>Requires a Master empath, a large magic circle and one Gem of Arcane Insight. The ritual takes one game hour; only completion consumes the gem and unlocks Symbiosis. It does not create a host or a Symbiosis link.</TM_ProgressionEmpathAscensionRequirements>
   <TM_ProgressionEmpathAttunement>Empath attunement ritual</TM_ProgressionEmpathAttunement>
-  <TM_ProgressionEmpathAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionEmpathAttunementHint>
-  <TM_ProgressionEmpathFoundationTrial>Empath foundation trial</TM_ProgressionEmpathFoundationTrial>
-  <TM_ProgressionEmpathMasteryTrial>Empath mastery trial</TM_ProgressionEmpathMasteryTrial>
+  <TM_ProgressionEmpathAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionEmpathAttunementHint>
+  <TM_ProgressionEmpathFoundationTrial>Use your permanently learned Mind Killer to actually drain a hostile target&apos;s mood.</TM_ProgressionEmpathFoundationTrial>
+  <TM_ProgressionEmpathMasteryTrial>Use your own Suppressive Aura to grant new emotional protection to another free living ally. Refreshing existing protection does not count.</TM_ProgressionEmpathMasteryTrial>
   <TM_ProgressionEnchanterAscension>Enchanter ascension ritual</TM_ProgressionEnchanterAscension>
-  <TM_ProgressionEnchanterAscensionRequirements>Enchanter ascension requirements:</TM_ProgressionEnchanterAscensionRequirements>
+  <TM_ProgressionEnchanterAscensionRequirements>Requires a Master enchanter, a large magic circle and a Shapeshift learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Shapeshift.</TM_ProgressionEnchanterAscensionRequirements>
   <TM_ProgressionEnchanterAttunement>Enchanter attunement ritual</TM_ProgressionEnchanterAttunement>
-  <TM_ProgressionEnchanterAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionEnchanterAttunementHint>
-  <TM_ProgressionEnchanterFoundationTrial>Enchanter foundation trial</TM_ProgressionEnchanterFoundationTrial>
-  <TM_ProgressionEnchanterMasteryTrial>Enchanter mastery trial</TM_ProgressionEnchanterMasteryTrial>
+  <TM_ProgressionEnchanterAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionEnchanterAttunementHint>
+  <TM_ProgressionEnchanterFoundationTrial>Use your owned Transmutate to consume part or all of a raw-resource stack and successfully place a positive amount of a different resource.</TM_ProgressionEnchanterFoundationTrial>
+  <TM_ProgressionEnchanterMasteryTrial>Apply a new enchantment with your owned Enchant Weapon to the equipped melee weapon of another free, living allied human.</TM_ProgressionEnchanterMasteryTrial>
   <TM_ProgressionFireAscension>Fire mage ascension ritual</TM_ProgressionFireAscension>
-  <TM_ProgressionFireAscensionRequirements>Fire mage ascension requirements:</TM_ProgressionFireAscensionRequirements>
+  <TM_ProgressionFireAscensionRequirements>Requires a Master fire mage, a large magic circle and a Firestorm learning scroll. The ritual takes one game hour. The scroll is consumed only at completion; interruption preserves it. Ascension unlocks Firestorm.</TM_ProgressionFireAscensionRequirements>
   <TM_ProgressionFireAttunement>Fire mage attunement ritual</TM_ProgressionFireAttunement>
   <TM_ProgressionFireAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionFireAttunementHint>
   <TM_ProgressionFireFoundationTrial>Fire mage foundation trial</TM_ProgressionFireFoundationTrial>
   <TM_ProgressionFireMasteryTrial>Fire mage mastery trial</TM_ProgressionFireMasteryTrial>
   <TM_ProgressionGeomancerAscension>Geomancer ascension ritual</TM_ProgressionGeomancerAscension>
-  <TM_ProgressionGeomancerAscensionRequirements>Geomancer ascension requirements:</TM_ProgressionGeomancerAscensionRequirements>
+  <TM_ProgressionGeomancerAscensionRequirements>Requires a Master geomancer, a large magic circle and a Meteor learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Meteor.</TM_ProgressionGeomancerAscensionRequirements>
   <TM_ProgressionGeomancerAttunement>Geomancer attunement ritual</TM_ProgressionGeomancerAttunement>
-  <TM_ProgressionGeomancerAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionGeomancerAttunementHint>
-  <TM_ProgressionGeomancerFoundationTrial>Geomancer foundation trial</TM_ProgressionGeomancerFoundationTrial>
-  <TM_ProgressionGeomancerMasteryTrial>Geomancer mastery trial</TM_ProgressionGeomancerMasteryTrial>
+  <TM_ProgressionGeomancerAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionGeomancerAttunementHint>
+  <TM_ProgressionGeomancerFoundationTrial>Freshly apply your owned Stoneskin ward to another free, living allied human.</TM_ProgressionGeomancerFoundationTrial>
+  <TM_ProgressionGeomancerMasteryTrial>Create at least 3 distinct new stone wall cells with one owned Encase cast.</TM_ProgressionGeomancerMasteryTrial>
   <TM_ProgressionGolemancerAscension>Golemancer ascension ritual</TM_ProgressionGolemancerAscension>
-  <TM_ProgressionGolemancerAscensionRequirements>Golemancer ascension requirements:</TM_ProgressionGolemancerAscensionRequirements>
+  <TM_ProgressionGolemancerAscensionRequirements>Requires a Master golemancer, a large magic circle and a Living Wall learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Living Wall.</TM_ProgressionGolemancerAscensionRequirements>
   <TM_ProgressionGolemancerAttunement>Golemancer attunement ritual</TM_ProgressionGolemancerAttunement>
-  <TM_ProgressionGolemancerAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionGolemancerAttunementHint>
-  <TM_ProgressionGolemancerFoundationTrial>Golemancer foundation trial</TM_ProgressionGolemancerFoundationTrial>
-  <TM_ProgressionGolemancerMasteryTrial>Golemancer mastery trial</TM_ProgressionGolemancerMasteryTrial>
+  <TM_ProgressionGolemancerAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionGolemancerAttunementHint>
+  <TM_ProgressionGolemancerFoundationTrial>Complete native rune carving that spends mana and adds a new rune or arcane tattoo to a living ally.</TM_ProgressionGolemancerFoundationTrial>
+  <TM_ProgressionGolemancerMasteryTrial>Personally apply a new Awareness, Emotion, Fitness, Protection or Vitality brand to another free living ally. Refreshing or taking over an existing brand does not count.</TM_ProgressionGolemancerMasteryTrial>
   <TM_ProgressionIceAscension>Ice mage ascension ritual</TM_ProgressionIceAscension>
-  <TM_ProgressionIceAscensionRequirements>Ice mage ascension requirements:</TM_ProgressionIceAscensionRequirements>
+  <TM_ProgressionIceAscensionRequirements>Requires a Master ice mage, a large magic circle and a Blizzard learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Blizzard.</TM_ProgressionIceAscensionRequirements>
   <TM_ProgressionIceAttunement>Ice mage attunement ritual</TM_ProgressionIceAttunement>
-  <TM_ProgressionIceAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionIceAttunementHint>
-  <TM_ProgressionIceFoundationTrial>Ice mage foundation trial</TM_ProgressionIceFoundationTrial>
-  <TM_ProgressionIceMasteryTrial>Ice mage mastery trial</TM_ProgressionIceMasteryTrial>
+  <TM_ProgressionIceAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionIceAttunementHint>
+  <TM_ProgressionIceFoundationTrial>Deal 20 actual Icebolt damage to hostile creatures, or apply your Soothe aura to an ally other than yourself.</TM_ProgressionIceFoundationTrial>
+  <TM_ProgressionIceMasteryTrial>Damage two different hostile creatures with Snowball, or successfully change the weather with your Rainmaker. Separate casts may count.</TM_ProgressionIceMasteryTrial>
   <TM_ProgressionLightningAscension>Storm caster ascension ritual</TM_ProgressionLightningAscension>
-  <TM_ProgressionLightningAscensionRequirements>Storm caster ascension requirements:</TM_ProgressionLightningAscensionRequirements>
+  <TM_ProgressionLightningAscensionRequirements>Requires a Master lightning mage, a large magic circle and an Eye of the Storm learning scroll. One game hour; the scroll is consumed and the ultimate unlocked only at completion.</TM_ProgressionLightningAscensionRequirements>
   <TM_ProgressionLightningAttunement>Storm caster attunement ritual</TM_ProgressionLightningAttunement>
-  <TM_ProgressionLightningAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionLightningAttunementHint>
-  <TM_ProgressionLightningFoundationTrial>Storm caster foundation trial</TM_ProgressionLightningFoundationTrial>
-  <TM_ProgressionLightningMasteryTrial>Storm caster mastery trial</TM_ProgressionLightningMasteryTrial>
+  <TM_ProgressionLightningAttunementHint>Peaceful alternative: complete an attunement exercise at a large magic circle for 100 silver and one game hour. Only the current trial is completed; the book is still required.</TM_ProgressionLightningAttunementHint>
+  <TM_ProgressionLightningFoundationTrial>Deal 20 actual LightningBolt damage to hostile creatures, or apply or strengthen AMP on an ally other than yourself.</TM_ProgressionLightningFoundationTrial>
+  <TM_ProgressionLightningMasteryTrial>Damage two different hostile creatures with LightningCloud. Separate casts may count; stuns alone do not count.</TM_ProgressionLightningMasteryTrial>
   <TM_ProgressionNecromancerAscension>Necromancer ascension ritual</TM_ProgressionNecromancerAscension>
-  <TM_ProgressionNecromancerAscensionRequirements>Necromancer ascension requirements:</TM_ProgressionNecromancerAscensionRequirements>
+  <TM_ProgressionNecromancerAscensionRequirements>Requires a Master necromancer, a large magic circle and a Lich Form learning scroll. The ritual takes one game hour. The scroll is consumed only at completion; interruption preserves it. Ascension unlocks the Lich Form transformation. Passions and timetable are retained.</TM_ProgressionNecromancerAscensionRequirements>
   <TM_ProgressionNecromancerAttunement>Necromancer attunement ritual</TM_ProgressionNecromancerAttunement>
   <TM_ProgressionNecromancerAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionNecromancerAttunementHint>
   <TM_ProgressionNecromancerFoundationTrial>Necromancer foundation trial</TM_ProgressionNecromancerFoundationTrial>
   <TM_ProgressionNecromancerMasteryTrial>Necromancer mastery trial</TM_ProgressionNecromancerMasteryTrial>
   <TM_ProgressionPaladinAscension>Paladin ascension ritual</TM_ProgressionPaladinAscension>
-  <TM_ProgressionPaladinAscensionRequirements>Paladin ascension requirements:</TM_ProgressionPaladinAscensionRequirements>
+  <TM_ProgressionPaladinAscensionRequirements>Requires a Master paladin, a large magic circle and a Holy Wrath learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks the ultimate.</TM_ProgressionPaladinAscensionRequirements>
   <TM_ProgressionPaladinAttunement>Paladin attunement ritual</TM_ProgressionPaladinAttunement>
-  <TM_ProgressionPaladinAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionPaladinAttunementHint>
-  <TM_ProgressionPaladinFoundationTrial>Paladin foundation trial</TM_ProgressionPaladinFoundationTrial>
-  <TM_ProgressionPaladinMasteryTrial>Paladin mastery trial</TM_ProgressionPaladinMasteryTrial>
+  <TM_ProgressionPaladinAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionPaladinAttunementHint>
+  <TM_ProgressionPaladinFoundationTrial>With one Heal, restore at least 8 actual injury severity on another free ally.</TM_ProgressionPaladinFoundationTrial>
+  <TM_ProgressionPaladinMasteryTrial>Newly apply your Ray of Hope buff to another free ally.</TM_ProgressionPaladinMasteryTrial>
   <TM_ProgressionPriestAscension>Priest ascension ritual</TM_ProgressionPriestAscension>
   <TM_ProgressionPriestAscensionRequirements>Priest ascension requirements:</TM_ProgressionPriestAscensionRequirements>
   <TM_ProgressionPriestAttunement>Priest attunement ritual</TM_ProgressionPriestAttunement>
@@ -2491,60 +2491,60 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_ProgressionPriestFoundationTrial>Priest foundation trial</TM_ProgressionPriestFoundationTrial>
   <TM_ProgressionPriestMasteryTrial>Priest mastery trial</TM_ProgressionPriestMasteryTrial>
   <TM_ProgressionShamanAscension>Shaman ascension ritual</TM_ProgressionShamanAscension>
-  <TM_ProgressionShamanAscensionRequirements>Shaman ascension requirements:</TM_ProgressionShamanAscensionRequirements>
+  <TM_ProgressionShamanAscensionRequirements>Requires a Master shaman, a large magic circle and a Guardian Spirit learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Guardian Spirit.</TM_ProgressionShamanAscensionRequirements>
   <TM_ProgressionShamanAttunement>Shaman attunement ritual</TM_ProgressionShamanAttunement>
-  <TM_ProgressionShamanAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionShamanAttunementHint>
-  <TM_ProgressionShamanFoundationTrial>Shaman foundation trial</TM_ProgressionShamanFoundationTrial>
-  <TM_ProgressionShamanMasteryTrial>Shaman mastery trial</TM_ProgressionShamanMasteryTrial>
+  <TM_ProgressionShamanAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionShamanAttunementHint>
+  <TM_ProgressionShamanFoundationTrial>Have your personally summoned Healing Totem restore 8 total actual injury severity to free living allies.</TM_ProgressionShamanFoundationTrial>
+  <TM_ProgressionShamanMasteryTrial>Apply a new Hex to a living hostile flesh pawn with your owned Hex spell.</TM_ProgressionShamanMasteryTrial>
   <TM_ProgressionSummonerAscension>Summoner ascension ritual</TM_ProgressionSummonerAscension>
-  <TM_ProgressionSummonerAscensionRequirements>Summoner ascension requirements:</TM_ProgressionSummonerAscensionRequirements>
+  <TM_ProgressionSummonerAscensionRequirements>Requires a Master summoner, a large magic circle and a Summon Poppi learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks the ultimate.</TM_ProgressionSummonerAscensionRequirements>
   <TM_ProgressionSummonerAttunement>Summoner attunement ritual</TM_ProgressionSummonerAttunement>
-  <TM_ProgressionSummonerAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionSummonerAttunementHint>
-  <TM_ProgressionSummonerFoundationTrial>Summoner foundation trial</TM_ProgressionSummonerFoundationTrial>
-  <TM_ProgressionSummonerMasteryTrial>Summoner mastery trial</TM_ProgressionSummonerMasteryTrial>
+  <TM_ProgressionSummonerAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionSummonerAttunementHint>
+  <TM_ProgressionSummonerFoundationTrial>Maintain the same living minion and active pylon, both your own summons on your map, for 600 observed ticks (10 seconds at normal speed).</TM_ProgressionSummonerFoundationTrial>
+  <TM_ProgressionSummonerMasteryTrial>Have a hostile creature spring your summoned mine and start its fuse.</TM_ProgressionSummonerMasteryTrial>
   <TM_ProgressionSuccubusAscension>Succubus ascension ritual</TM_ProgressionSuccubusAscension>
-  <TM_ProgressionSuccubusAscensionRequirements>Succubus ascension requirements:</TM_ProgressionSuccubusAscensionRequirements>
+  <TM_ProgressionSuccubusAscensionRequirements>Requires a Master succubus, a large magic circle and a Scorn learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks the ultimate.</TM_ProgressionSuccubusAscensionRequirements>
   <TM_ProgressionSuccubusAttunement>Succubus attunement ritual</TM_ProgressionSuccubusAttunement>
-  <TM_ProgressionSuccubusAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionSuccubusAttunementHint>
-  <TM_ProgressionSuccubusFoundationTrial>Succubus foundation trial</TM_ProgressionSuccubusFoundationTrial>
-  <TM_ProgressionSuccubusMasteryTrial>Succubus mastery trial</TM_ProgressionSuccubusMasteryTrial>
+  <TM_ProgressionSuccubusAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionSuccubusAttunementHint>
+  <TM_ProgressionSuccubusFoundationTrial>Establish a new reciprocal Soul Bond with another free living human in your faction.</TM_ProgressionSuccubusFoundationTrial>
+  <TM_ProgressionSuccubusMasteryTrial>Increase Gravity Slow on a living hostile pawn with your native Attraction.</TM_ProgressionSuccubusMasteryTrial>
   <TM_ProgressionTechnomancerAscension>Technomancer ascension ritual</TM_ProgressionTechnomancerAscension>
-  <TM_ProgressionTechnomancerAscensionRequirements>Technomancer ascension requirements:</TM_ProgressionTechnomancerAscensionRequirements>
+  <TM_ProgressionTechnomancerAscensionRequirements>Requires a Master technomancer, a large magic circle and an Orbital Strike learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks Orbital Strike.</TM_ProgressionTechnomancerAscensionRequirements>
   <TM_ProgressionTechnomancerAttunement>Technomancer attunement ritual</TM_ProgressionTechnomancerAttunement>
-  <TM_ProgressionTechnomancerAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionTechnomancerAttunementHint>
-  <TM_ProgressionTechnomancerFoundationTrial>Technomancer foundation trial</TM_ProgressionTechnomancerFoundationTrial>
-  <TM_ProgressionTechnomancerMasteryTrial>Technomancer mastery trial</TM_ProgressionTechnomancerMasteryTrial>
+  <TM_ProgressionTechnomancerAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionTechnomancerAttunementHint>
+  <TM_ProgressionTechnomancerFoundationTrial>Have your owned TechnoBit actually repair a damaged building of your faction.</TM_ProgressionTechnomancerFoundationTrial>
+  <TM_ProgressionTechnomancerMasteryTrial>Apply or strengthen your owned TechnoShield on another free, living allied human.</TM_ProgressionTechnomancerMasteryTrial>
   <TM_ProgressionWarlockAscension>Warlock ascension ritual</TM_ProgressionWarlockAscension>
-  <TM_ProgressionWarlockAscensionRequirements>Warlock ascension requirements:</TM_ProgressionWarlockAscensionRequirements>
+  <TM_ProgressionWarlockAscensionRequirements>Requires a Master warlock, a large magic circle and a Psychic Shock learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks the ultimate.</TM_ProgressionWarlockAscensionRequirements>
   <TM_ProgressionWarlockAttunement>Warlock attunement ritual</TM_ProgressionWarlockAttunement>
-  <TM_ProgressionWarlockAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionWarlockAttunementHint>
-  <TM_ProgressionWarlockFoundationTrial>Warlock foundation trial</TM_ProgressionWarlockFoundationTrial>
-  <TM_ProgressionWarlockMasteryTrial>Warlock mastery trial</TM_ProgressionWarlockMasteryTrial>
-  <TM_ProgressionArcanistTrialProgress>Arcane missile trial damage: {0}</TM_ProgressionArcanistTrialProgress>
-  <TM_ProgressionBloodMageTrialProgress>Ignite trial damage: {0}</TM_ProgressionBloodMageTrialProgress>
-  <TM_ProgressionBrightmageTrialProgress>Light lance trial damage: {0}</TM_ProgressionBrightmageTrialProgress>
-  <TM_ProgressionShamanTrialProgress>Healing trial done: {0} health restored</TM_ProgressionShamanTrialProgress>
-  <TM_ProgressionSummonerTrialProgress>Summon control time: {0} in-game hours</TM_ProgressionSummonerTrialProgress>
-  <TM_ProgressionIceTrialProgress>Distinct chilled victims: {0}</TM_ProgressionIceTrialProgress>
+  <TM_ProgressionWarlockAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionWarlockAttunementHint>
+  <TM_ProgressionWarlockFoundationTrial>Establish a new reciprocal Soul Bond with another free living human in your faction.</TM_ProgressionWarlockFoundationTrial>
+  <TM_ProgressionWarlockMasteryTrial>Launch a living hostile pawn with your native Repulsion.</TM_ProgressionWarlockMasteryTrial>
+  <TM_ProgressionArcanistTrialProgress>MagicMissile damage: {0}/20.</TM_ProgressionArcanistTrialProgress>
+  <TM_ProgressionBloodMageTrialProgress>Ignite Blood damage: {0}/20.</TM_ProgressionBloodMageTrialProgress>
+  <TM_ProgressionBrightmageTrialProgress>Light Lance damage: {0}/20.</TM_ProgressionBrightmageTrialProgress>
+  <TM_ProgressionShamanTrialProgress>Healing Totem healing: {0}/8.</TM_ProgressionShamanTrialProgress>
+  <TM_ProgressionSummonerTrialProgress>Summons maintained: {0}/600 ticks.</TM_ProgressionSummonerTrialProgress>
+  <TM_ProgressionIceTrialProgress>Icebolt damage: {0}/20. Snowball targets: {1}/2.</TM_ProgressionIceTrialProgress>
   <TM_ProgressionGeomancerTrialProgress>Walls raised: {0}</TM_ProgressionGeomancerTrialProgress>
   <TM_ProgressionDruidTrialProgress>Soothed animals: {0}</TM_ProgressionDruidTrialProgress>
   <TM_ProgressionAscension>Ascension</TM_ProgressionAscension>
-  <TM_ProgressionAscensionRequirements>Ascension requirements:</TM_ProgressionAscensionRequirements>
+  <TM_ProgressionAscensionRequirements>Requires a Master priest, a large magic circle and a Resurrection learning scroll. The ritual takes one game hour. The scroll is offered only when the ritual completes; interruption preserves it.</TM_ProgressionAscensionRequirements>
   <TM_ProgressionAscensionUnavailable>requirements not met</TM_ProgressionAscensionUnavailable>
-  <TM_ProgressionNextBook>Next: read {0}</TM_ProgressionNextBook>
+  <TM_ProgressionNextBook>After completing the trial, read {0} to advance.</TM_ProgressionNextBook>
   <TM_ProgressionNoviceChoices>Novice spell choices: {0} / {1}</TM_ProgressionNoviceChoices>
   <TM_ProgressionPriestVow>Priest vow: healing the faithful. Harming allies weakens the healing gift.</TM_ProgressionPriestVow>
   <TM_ProgressionServantTime>Servant control remaining: {0} h</TM_ProgressionServantTime>
   <TM_ProgressionChooseDemonBranch>Read {1} to choose the {0} branch</TM_ProgressionChooseDemonBranch>
   <TM_ProgressionFireboltDamage>Firebolt trial damage: {0}</TM_ProgressionFireboltDamage>
-  <TM_ProgressionFireboltTrial>Firebolt trial</TM_ProgressionFireboltTrial>
-  <TM_ProgressionFireclawTrial>Fireclaw trial</TM_ProgressionFireclawTrial>
-  <TM_ProgressionFoundationBook>Foundation: read {1} to begin the {0} path</TM_ProgressionFoundationBook>
-  <TM_ProgressionNecromancerControlTrial>Necromancer servant control trial</TM_ProgressionNecromancerControlTrial>
-  <TM_ProgressionNecromancerDeathMarkTrial>Necromancer death mark trial</TM_ProgressionNecromancerDeathMarkTrial>
-  <TM_ProgressionPriestHealingTrial>Priest healing trial</TM_ProgressionPriestHealingTrial>
-  <TM_ProgressionPriestPurificationTrial>Priest purification trial: permanently remove a scar</TM_ProgressionPriestPurificationTrial>
-  <TM_ProgressionPaladinAttunementHint>Perform the attunement at a magic circle while the required offering is in your inventory.</TM_ProgressionPaladinAttunementHint>
+  <TM_ProgressionFireboltTrial>Firebolt trial: deal 100 actual Firebolt damage to hostile creatures. Allies, prisoners and buildings do not count.</TM_ProgressionFireboltTrial>
+  <TM_ProgressionFireclawTrial>Deal damage to two different hostile creatures with a single Fireclaw. Allies, prisoners and buildings do not count.</TM_ProgressionFireclawTrial>
+  <TM_ProgressionFoundationBook>To begin {0}, read {1}.</TM_ProgressionFoundationBook>
+  <TM_ProgressionNecromancerControlTrial>Control trial: maintain the same owned undead servant for one day. Time counts only while you and the servant are on the same map. Leaving the map or travelling in a caravan pauses progress; losing or replacing the servant resets it.</TM_ProgressionNecromancerControlTrial>
+  <TM_ProgressionNecromancerDeathMarkTrial>Death Mark trial: defeat a hostile enemy while your own Death Mark is active on them. An ally may deliver the final blow. Allies and prisoners do not count.</TM_ProgressionNecromancerDeathMarkTrial>
+  <TM_ProgressionPriestHealingTrial>Healing trial: use your Advanced Heal spell to heal another friendly, living humanlike pawn. Before the cast, their injuries must total at least 20 severity; a single cast must remove at least 10.</TM_ProgressionPriestHealingTrial>
+  <TM_ProgressionPriestPurificationTrial>Purification trial: use your own Purify spell to completely remove a pre-existing permanent injury or scar from another friendly, living humanlike pawn. Partial treatment, self-treatment and item casts do not complete the trial.</TM_ProgressionPriestPurificationTrial>
+  <TM_ProgressionPaladinAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionPaladinAttunementHint>
   <TM_ProgressionVocation_Mage>Mage</TM_ProgressionVocation_Mage>
   <TM_ProgressionVocation_Warrior>Warrior</TM_ProgressionVocation_Warrior>
   <TM_ProgressionVocation_WarriorMage>Warrior-mage</TM_ProgressionVocation_WarriorMage>
@@ -2552,7 +2552,7 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_ProgressionStage_Adept>Adept</TM_ProgressionStage_Adept>
   <TM_ProgressionStage_Master>Master</TM_ProgressionStage_Master>
   <TM_ProgressionStage_Ascended>Ascended</TM_ProgressionStage_Ascended>
-  <TM_ProgressionLightningTrialProgress>Bolt trial damage: {0}, distinct storm victims: {1}</TM_ProgressionLightningTrialProgress>
+  <TM_ProgressionLightningTrialProgress>LightningBolt damage: {0}/20. LightningCloud targets: {1}/2.</TM_ProgressionLightningTrialProgress>
   <TM_ArcaneBolt_pwr_desc>Increases Arcane Bolt damage.</TM_ArcaneBolt_pwr_desc>
   <TM_ArcaneBolt_eff_desc>Reduces the mana cost of Arcane Bolt.</TM_ArcaneBolt_eff_desc>
   <TM_ArcaneBolt_ver_desc>Increases the number of Arcane Bolt casts before cooldown scales.</TM_ArcaneBolt_ver_desc>

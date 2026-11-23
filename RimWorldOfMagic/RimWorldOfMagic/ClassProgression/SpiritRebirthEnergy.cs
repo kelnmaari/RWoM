@@ -17,9 +17,17 @@ namespace TorannMagic.ClassProgression
         internal static void Change(Pawn pawn, Need_Spirit need, float amount, bool deferCollapse = false)
         {
             if (float.IsNaN(amount) || float.IsInfinity(amount) || !ReferenceEquals(Need(pawn), need)
-                || !SpiritRebirthFormPolicy.IsEthereal(pawn) || !SpiritRebirthState.TryGet(pawn, out var state)) return;
+                || !SpiritRebirthState.TryGet(pawn, out var state)
+                || (!SpiritRebirthFormPolicy.IsEthereal(pawn) && !state.HasValidHost(pawn))) return;
             if (!state.DepletionPending) need.CurLevel += amount;
             if (need.CurLevel <= 0f && state.BeginDepletion(pawn) && !deferCollapse) Retry(pawn);
+        }
+
+        internal static void RecoverHosted(Pawn original)
+        {
+            if (SpiritRebirthState.TryGet(original, out var state) && state.HasValidHost(original)
+                && Need(original) != null && state.ObserveHostedEnergy(Find.TickManager.TicksGame))
+                Need(original)?.GainNeed(RoyaltyResourceRecovery.Gain(state.Host, .025f)); // Base recovery: 10 per day.
         }
 
         internal static bool AbsorbDamage(Pawn pawn, float amount)

@@ -42,8 +42,10 @@ namespace TorannMagic.ClassProgression
                     LegacyTrait = profile.legacyTrait
                 });
             }
+            if (TorannMagicDefOf.TM_Wanderer != null)
+                result.Add(new GrantOption { Id = TorannMagicDefOf.TM_Wanderer.defName, Label = DisplayName(TorannMagicDefOf.TM_Wanderer), Domain = "Magic", LegacyTrait = TorannMagicDefOf.TM_Wanderer });
             foreach (var traitName in new[] { "Gladiator", "TM_Sniper", "Bladedancer", "Ranger", "TM_Commander",
-                "DeathKnight", "TM_Psionic", "TM_Monk", "Faceless", "TM_SuperSoldier", "TM_Apothecary" })
+                "DeathKnight", "TM_Psionic", "TM_Monk", "Faceless", "TM_SuperSoldier", "TM_Apothecary", "TM_Wayfarer" })
             {
                 var trait = DefDatabase<TraitDef>.GetNamedSilentFail(traitName);
                 if (trait != null)

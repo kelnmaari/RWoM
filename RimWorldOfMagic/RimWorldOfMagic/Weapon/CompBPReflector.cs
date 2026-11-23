@@ -109,13 +109,15 @@ namespace TorannMagic.Weapon
                         drawPos.x += ((instigator.DrawPos.x - drawPos.x) / 20f) + Rand.Range(-.2f, .2f);
                         drawPos.z += ((instigator.DrawPos.z - drawPos.z) / 20f) + Rand.Range(-.2f, .2f);
                         TM_MoteMaker.ThrowSparkFlashMote(drawPos, this.GetPawn.Map, 2f);
-                        Thing thing = new Thing();
-                        thing.def = dinfo.Weapon;
                         if (instigator is Pawn shooterPawn)
                         {
-                            if (!dinfo.Weapon.IsMeleeWeapon && dinfo.WeaponBodyPartGroup == null)
+                            ThingDef incoming = dinfo.Weapon;
+                            ThingDef round = incoming.projectile != null
+                                ? incoming
+                                : shooterPawn.equipment?.PrimaryEq?.PrimaryVerb?.verbProps?.defaultProjectile;
+                            if (round != null)
                             {
-                                TM_CopyAndLaunchProjectile.CopyAndLaunchThing(shooterPawn.equipment.PrimaryEq.PrimaryVerb.verbProps.defaultProjectile, this.GetPawn, instigator, shooterPawn, ProjectileHitFlags.IntendedTarget, null);
+                                TM_CopyAndLaunchProjectile.CopyAndLaunchThing(round, this.GetPawn, instigator, shooterPawn, ProjectileHitFlags.IntendedTarget, null);
                             }
                         }
                     }

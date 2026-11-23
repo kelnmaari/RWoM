@@ -60,6 +60,136 @@ internal static class ClassInitiationTests
 
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("CorpseChild.MealStagesAndRankCosts", f =>
+        {
+            using var scope = new MapScope();
+            GrimoireProgressionTests.LoadBaseDefinitions(f);
+            var p = GrimoireProgressionTests.PawnWithComps(true, true);
+            var comp = new CompClassProgression { parent = p.pawn };
+            p.pawn.AllComps.Add(comp);
+            Check.Equal(true, comp.BeginNewProgression(Vocation.WarriorMage), "begin hybrid");
+            var choose = typeof(ClassProgressionState).GetMethod("ChooseCorpseChild", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Check.Equal(true, (bool)choose.Invoke(comp.State, [Vocation.WarriorMage])!, "choose corpse route");
+            var path = comp.State.Find("rwom.wanderer");
+            var mechanic = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.CorpseChild", true)!;
+            var countMeal = mechanic.GetMethod("CountMeal", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var upgrade = mechanic.GetMethod("Upgrade", BindingFlags.Static | BindingFlags.NonPublic)!;
+            void Count(bool gifted, bool trained) => countMeal.Invoke(null, [p.pawn, path, gifted, trained]);
+            bool Train(bool magic, int rank) => (bool)upgrade.Invoke(null, [p.pawn, magic, rank])!;
+            Count(false, false);
+            Count(false, false);
+            Check.Equal(InitiationStage.Foundation, path.Stage, "the first two bodies are insufficient");
+            Count(false, false);
+            Check.Equal(InitiationStage.Adept, path.Stage, "third body reaches Adept");
+            Count(true, false);
+            Count(true, false);
+            Check.Equal(InitiationStage.Master, path.Stage, "two gifted bodies reach Master");
+            Count(true, true);
+            Count(true, true);
+            Check.Equal(InitiationStage.Master, path.Stage, "two trained bodies are insufficient");
+            Count(true, true);
+            Check.Equal(InitiationStage.Ascended, path.Stage, "third trained body reaches Ascended");
+            p.magic.MagicData.MagicAbilityPoints = 5;
+            p.might.MightData.MightAbilityPoints = 45;
+            Check.Equal(true, Train(true, 0), "magic purchase succeeds");
+            Check.Equal(false, Train(false, 0), "stale purchase charges nothing");
+            Check.Equal(false, Train(true, 1), "empty selected purse cannot borrow points");
+            for (int rank = 1; rank < 10; rank++)
+                Check.Equal(true, Train(false, rank), "martial purchase succeeds at rank " + rank);
+            p.might.MightData.MightAbilityPoints = 5;
+            Check.Equal(false, Train(false, 10), "rank cap prevents purchase");
+            Check.Equal(5, p.might.MightData.MightAbilityPoints, "rank cap leaves points untouched");
+            Check.Equal(0, p.magic.MagicData.MagicAbilityPoints, "only one magic payment");
+        });
+        yield return new("CorpseChild.PortablePassivesRespectBranchAndPersist", f =>
+        {
+            using var scope = new MapScope();
+            var originalHate = TorannMagicDefOf.TM_HateHD;
+            var originalBit = TorannMagicDefOf.TM_TechnoBitHD;
+            try
+            {
+                TorannMagicDefOf.TM_HateHD = new HediffDef { defName = "PortableHate" };
+                TorannMagicDefOf.TM_TechnoBitHD = new HediffDef { defName = "PortableTechnoBit" };
+                Rollout(f);
+            }
+            finally
+            {
+                TorannMagicDefOf.TM_HateHD = originalHate!;
+                TorannMagicDefOf.TM_TechnoBitHD = originalBit!;
+            }
+            static void Rollout(RuntimeFixture f)
+            {
+                GrimoireProgressionTests.LoadBaseDefinitions(f);
+                var p = GrimoireProgressionTests.PawnWithComps(true, true);
+                var data = new Envelope { progression = new CompClassProgression { parent = p.pawn } };
+                p.pawn.AllComps.Add(data.progression);
+                Check.Equal(true, data.progression.BeginNewProgression(Vocation.Warrior), "start single martial branch");
+                var choose = typeof(ClassProgressionState).GetMethod("ChooseCorpseChild", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                Check.Equal(true, (bool)choose.Invoke(data.progression.State, [Vocation.Warrior])!, "choose corpse path");
+                var type = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.PortableClassPassives", true)!;
+                var learn = type.GetMethod("Learn", BindingFlags.Static | BindingFlags.NonPublic)!;
+                var has = type.GetMethod("Has", BindingFlags.Static | BindingFlags.NonPublic)!;
+                Check.Equal(false, (bool)learn.Invoke(null, [p.pawn, TorannMagicDefOf.TM_TechnoBit])!, "cannot install magical passive on a warrior");
+                Check.Equal(true, (bool)learn.Invoke(null, [p.pawn, TorannMagicDefOf.TM_RangerTraining])!, "rank-zero ranger training is portable");
+                Check.Equal(false, (bool)learn.Invoke(null, [p.pawn, TorannMagicDefOf.TM_RangerTraining])!, "passive learned once");
+                Check.Equal(true, (bool)learn.Invoke(null, [p.pawn, TorannMagicDefOf.TM_Shroud])!, "shroud is portable");
+                var result = RoundTrip(f, data, "corpse-child-portable-passives", owner: p.pawn);
+                p.pawn.AllComps.Remove(data.progression);
+                result.progression.parent = p.pawn;
+                p.pawn.AllComps.Add(result.progression);
+                Check.Equal(true, (bool)has.Invoke(null, [p.pawn, TorannMagicDefOf.TM_RangerTraining])!, "saved ranger foundation survives");
+                Check.Equal(true, (bool)has.Invoke(null, [p.pawn, TorannMagicDefOf.TM_Shroud])!, "saved shroud survives");
+                Check.Equal(false, p.pawn.story.traits.HasTrait(TorannMagicDefOf.Ranger), "portable training does not issue the donor class");
+                Check.Equal(false, p.might.AbilityData.Powers.Any(a => a.Def == TorannMagicDefOf.TM_Shroud), "passive does not add cast command");
+            }
+        });
+        yield return new("CorpseChild.RewardChoicesSurviveReload", f =>
+        {
+            using var map = new MapScope();
+            var data = new Envelope();
+            Check.Equal(true, data.progression.BeginNewProgression(Vocation.Mage), "start magic route");
+            var state = data.progression.State;
+            var select = typeof(ClassProgressionState).GetMethod("ChooseCorpseChild", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Check.Equal(true, (bool)select.Invoke(state, [Vocation.Mage])!, "choose corpse path");
+            var lessonsProperty = typeof(DisciplineProgress).GetProperty("Lessons", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var ensure = typeof(DisciplineProgress).GetMethod("EnsureLessons", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var open = typeof(WandererLessons).GetMethod("TryOpenOffer", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var remaining = typeof(WandererLessons).GetProperty("Remaining", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var offer = typeof(WandererLessons).GetProperty("Offer", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var lessons = ensure.Invoke(state.Find("rwom.wanderer"), null);
+            string[] choices = ["M/CorpseSpellA", "M/CorpseSpellB", "M/CorpseSpellC"];
+            Check.Equal(true, (bool)open.Invoke(lessons, [choices, 2])!, "open two choices");
+            Check.Equal(false, (bool)open.Invoke(lessons, [new[] { "M/OtherSpell" }, 1])!, "new corpse cannot replace pending choices");
+            var loaded = RoundTrip(f, data, "corpse-child-pending-choice").progression.State;
+            lessons = lessonsProperty.GetValue(loaded.Find("rwom.wanderer"));
+            Check.Equal(2, (int)remaining.GetValue(lessons)!, "remaining choices persist");
+            Check.Equal(string.Join(",", choices), string.Join(",", (IReadOnlyList<string>)offer.GetValue(lessons)!), "offer remains in original order");
+        });
+        yield return new("CorpseChild.PathSelectionAndSave", f =>
+        {
+            using var map = new MapScope();
+            var select = typeof(ClassProgressionState).GetMethod("ChooseCorpseChild", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var marker = typeof(DisciplineProgress).GetProperty("IsCorpseChild", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            foreach (var vocation in new[] { Vocation.Mage, Vocation.Warrior, Vocation.WarriorMage })
+            {
+                var data = new Envelope();
+                Check.Equal(true, data.progression.BeginNewProgression(vocation), "start an untrained branch");
+                var source = data.progression.State;
+                Check.Equal(true, (bool)select.Invoke(source, [vocation])!, "enroll in Corpse Child");
+                Check.Equal(false, (bool)select.Invoke(source, [vocation])!, "cannot enroll the same pawn twice");
+                var loaded = RoundTrip(f, data, "corpse-child-" + vocation).progression.State;
+                Check.Equal(vocation, loaded.Vocation, "selected resource branches survive the save");
+                Check.Equal(true, (bool)marker.GetValue(loaded.Find("rwom.wanderer"))!, "variant survives the save");
+            }
+
+            var existing = new Envelope();
+            Check.Equal(true, existing.progression.BeginNewProgression(Vocation.Mage), "ordinary candidate is untrained");
+            var wanderer = typeof(ClassProgressionState).GetMethod("ChooseWanderer", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Check.Equal(true, (bool)wanderer.Invoke(existing.progression.State, [Vocation.Mage])!, "choose the existing path");
+            var normal = RoundTrip(f, existing, "corpse-child-ordinary-wanderer").progression.State;
+            Check.Equal(false, (bool)marker.GetValue(normal.Find("rwom.wanderer"))!, "existing path defaults to book lessons");
+            Check.Equal(false, (bool)select.Invoke(normal, [Vocation.Mage])!, "ordinary Wanderers cannot replace their existing path");
+        });
         yield return new("LegacyConversion.WarriorPostLoadInitializesOnlyMight", f =>
         {
             using var map = new MapScope();

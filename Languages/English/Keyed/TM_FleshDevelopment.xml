@@ -59,4 +59,6 @@
   <TM_Flesh_HealthHarden>Sharp and blunt armor: +{0} percentage points.</TM_Flesh_HealthHarden>
   <TM_Flesh_HealthFeast>Feast is active. Current Thirst: {1}/{2}. Rage persists until Thirst falls to 20% or the owner stops it.</TM_Flesh_HealthFeast>
   <TM_Flesh_BiteRules>Undead melee attacks outside Feast have a 10% chance to become critical bites (+50% damage). Successful bites add 1% toxic buildup, reduced by toxic resistance.</TM_Flesh_BiteRules>
+  <TM_Flesh_AutoDevour>Auto-devour corpses</TM_Flesh_AutoDevour>
+  <TM_Flesh_AutoDevourDesc>Automatically use Devour Flesh on eligible nearby corpses at 50% Thirst or higher. You can still order it manually when ready.</TM_Flesh_AutoDevourDesc>
 </LanguageData>

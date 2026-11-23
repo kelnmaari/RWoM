@@ -26,7 +26,7 @@ namespace TorannMagic
         }
 
         internal float PrimaryRadius(float radius) => mastery == "reach" ? radius * 1.25f : radius;
-        internal float PrimaryDamage(float damage) => mastery == "focus" ? damage * 1.25f : damage;
+        internal float PrimaryDamage(float damage) => damage * (mastery == "focus" ? 1.25f : 1f) * (1 + infinitePower);
 
         public override void ExposeData()
         {
@@ -50,7 +50,8 @@ namespace TorannMagic
 			ThingDef def = this.def;
 
             //GenExplosion.DoExplosion(base.Position, map, this.def.projectile.explosionRadius, DamageDefOf.Bomb, SpellInstigator, SoundDefOf.PlanetkillerImpact, def, this.equipmentDef, null, 0f, 1, false, null, 0f, 1);
-            GenExplosion.DoExplosion(base.Position, map, PrimaryRadius(this.def.projectile.explosionRadius), DamageDefOf.Bomb, SpellInstigator, Mathf.RoundToInt(PrimaryDamage(Rand.Range(this.def.projectile.GetDamageAmount(1,null)/2, this.def.projectile.GetDamageAmount(1,null)) * (projected ? 1f : this.arcaneDmg))), 0, TorannMagicDefOf.TM_SoftExplosion, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
+            using (CaptureInfiniteExplosion())
+                GenExplosion.DoExplosion(base.Position, map, PrimaryRadius(this.def.projectile.explosionRadius), DamageDefOf.Bomb, SpellInstigator, Mathf.RoundToInt(PrimaryDamage(Rand.Range(this.def.projectile.GetDamageAmount(1,null)/2, this.def.projectile.GetDamageAmount(1,null)) * (projected ? 1f : this.arcaneDmg))), 0, TorannMagicDefOf.TM_SoftExplosion, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
 
             //GenExplosion.DoExplosion(Position, Map,this.def.projectile.explosionRadius, DamageDefOf.Bomb, Launcher, Mathf.RoundToInt(Rand.Range(this.def.projectile.GetDamageAmount(1, null) / 2, this.def.projectile.GetDamageAmount(1, null)) * this.arcaneDmg), 0f, TorannMagicDefOf.TM_SoftExplosion)
                 

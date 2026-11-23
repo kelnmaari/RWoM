@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FactionDef ParentName="TM_ReclaimedFactionBase">
+    <defName>TM_MageHunters</defName>
+    <label>mage hunters</label>
+    <description>The mage hunters train to fight spellcasters. Plate-clad vanguards hold the line while leather-clad trackers pursue their quarry and suppression specialists keep mages under pressure.</description>
+    <pawnSingular>mage hunter</pawnSingular>
+    <pawnsPlural>mage hunters</pawnsPlural>
+    <leaderTitle>hunt marshal</leaderTitle>
+    <naturalEnemy>true</naturalEnemy>
+    <earliestRaidDays>22</earliestRaidDays>
+    <configurationListOrderPriority>75</configurationListOrderPriority>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <colorSpectrum><li>(0.30, 0.36, 0.25)</li></colorSpectrum>
+    <apparelStuffFilter>
+      <thingDefs><li>Leather_Plain</li><li>Steel</li></thingDefs>
+    </apparelStuffFilter>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <options>
+          <TM_MageHunterTracker>10</TM_MageHunterTracker>
+          <TM_MageHunterVanguard>5</TM_MageHunterVanguard>
+          <TM_MageHunterSuppressor>2</TM_MageHunterSuppressor>
+        </options>
+      </li>
+      <li>
+        <kindDef>Peaceful</kindDef>
+        <options>
+          <TM_MageHunterTracker>5</TM_MageHunterTracker>
+          <TM_MageHunterVanguard>2</TM_MageHunterVanguard>
+        </options>
+      </li>
+      <li>
+        <kindDef>Settlement</kindDef>
+        <options>
+          <TM_MageHunterTracker>10</TM_MageHunterTracker>
+          <TM_MageHunterVanguard>8</TM_MageHunterVanguard>
+          <TM_MageHunterSuppressor>2</TM_MageHunterSuppressor>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+</Defs>

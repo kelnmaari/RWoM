@@ -15,6 +15,15 @@ internal static class SpiritRebirthFormTests
             .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, args)!;
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("SpiritRebirthForm.ComponentsCanReadEarlyPawnStats", _ =>
+        {
+            var pawn = new Pawn();
+            Check.Equal(false, (bool)Call("SpiritRebirthFormPolicy", "IsEthereal", pawn),
+                "construction-time pawn has no health tracker or spirit identity");
+            float value = 7f;
+            SpiritRebirthBodyStatPatch.Postfix(pawn, new RimWorld.StatDef { defName = "ComponentInitializationStat" }, ref value);
+            Check.Equal(7f, value, "a component can read stats before Pawn.PostMake creates the trackers");
+        });
         yield return new("SpiritRebirthForm.AutocastSettingsBelongToEachOwner", f =>
         {
             using var w = new SpiritRebirthStateTests.Fixture(f);

@@ -100,6 +100,18 @@ internal static partial class OdysseyBeaconTests
                 return GravshipUtility.GetPlayerGravEngine_NewTemp(map);
             }
             Check.Same(engine, Lookup(), "native lookup discovers spawned magical core");
+            var originalGame = Current.Game;
+            var otherGame = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Set(otherGame, "maps", new List<Map> { map });
+            try
+            {
+                Current.Game = otherGame;
+                object?[] otherGameLookup = [map, null];
+                patch.GetMethod("Postfix")!.Invoke(null, otherGameLookup);
+                Check.Equal<Building_GravEngine?>(null, (Building_GravEngine?)otherGameLookup[1],
+                    "a new game cannot inherit a core through a reused map index");
+            }
+            finally { Current.Game = originalGame; }
             var vanilla = NativeEngine(new HashSet<IntVec3>());
             defs[ThingDefOf.GravEngine] = [vanilla];
             Check.Same(vanilla, Lookup(), "native engine lookup priority preserved");
@@ -154,11 +166,13 @@ internal static partial class OdysseyBeaconTests
                 object?[] args = [map, null]; post.Invoke(null, args);
                 Check.Equal<Building_GravEngine?>(null, (Building_GravEngine?)args[1], "empty quest map stays empty");
             }
-            Check.Equal(true, mapHolder.visits <= 1, "1000 same-tick misses must traverse holders at most once, not 1000 times; visits=" + mapHolder.visits);
-            int visits = mapHolder.visits;
-            Set(Find.TickManager, "ticksGameInt", Find.TickManager.TicksGame + 1);
-            object?[] nextTick = [map, null]; post.Invoke(null, nextTick);
-            Check.Equal(visits + 1, mapHolder.visits, "negative cache refreshes on the next tick");
+            for (int i = 0; i < 120; i++)
+            {
+                Set(Find.TickManager, "ticksGameInt", Find.TickManager.TicksGame + 1);
+                object?[] nextTick = [map, null]; post.Invoke(null, nextTick);
+                Check.Equal<Building_GravEngine?>(null, (Building_GravEngine?)nextTick[1], "tick-spanning map miss stays empty");
+            }
+            Check.Equal(0, mapHolder.visits, "RWoM misses never enumerate map inventories, including on subsequent ticks");
             worldHolder.GetDirectlyHeldThings().Remove(package);
             Set(engine, "factionInt", faction);
             Find.Maps.Clear();

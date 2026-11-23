@@ -88,8 +88,8 @@ namespace TorannMagic.ClassProgression
             AddFinishAction(_=>Finish());
             this.FailOn(()=>!Valid(Power));
             var warmup=Toils_General.Wait(1);
-            warmup.initAction=()=>ticksLeftThisToil=UnityEngine.Mathf.Max(1,GenTicks.SecondsToTicks(
-                Power.mightDef.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier));
+            warmup.initAction=()=>ticksLeftThisToil=TorannMagic.ClassProgression.InfiniteCombat.BeginPreparation(Power, UnityEngine.Mathf.Max(1,GenTicks.SecondsToTicks(
+                Power.mightDef.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier)));
             yield return warmup;
             var channel=new Toil{defaultCompleteMode=ToilCompleteMode.Never};
             channel.initAction=()=>{if(!Begin())EndJobWith(JobCondition.Incompletable);};

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritIdentity>Spirit</TM_SpiritIdentity>
+  <TM_SpiritWorkTitle>Spirit work</TM_SpiritWorkTitle>
+  <TM_SpiritPoint>point</TM_SpiritPoint>
+  <TM_SpiritProgressionDesc>A spirit earns experience by using abilities and spends magic points on spells and passives. Spirit Control reduces passive energy loss; Spirit Manipulation improves possession and increases energy capacity. While possessing a body, including a reanimated corpse, the spirit recovers 10 energy per day before bonuses.</TM_SpiritProgressionDesc>
+  <TM_SpiritWork0>Hauling and cleaning</TM_SpiritWork0>
+  <TM_SpiritWork1>Plant work</TM_SpiritWork1>
+  <TM_SpiritWork2>Mining</TM_SpiritWork2>
+  <TM_SpiritWork3>Construction</TM_SpiritWork3>
+  <TM_SpiritWork4>Medicine</TM_SpiritWork4>
+  <TM_SpiritWork5>Animal handling</TM_SpiritWork5>
+  <TM_SpiritWork6>Cooking</TM_SpiritWork6>
+  <TM_SpiritWork7>Hunting</TM_SpiritWork7>
+  <TM_SpiritWork8>Crafting, smithing and tailoring</TM_SpiritWork8>
+  <TM_SpiritWork9>Art</TM_SpiritWork9>
+  <TM_SpiritWork10>Wardening and social work</TM_SpiritWork10>
+  <TM_SpiritWork11>Research</TM_SpiritWork11>
+  <TM_SpiritWork12>Magic work</TM_SpiritWork12>
+  <TM_SpiritWork13>Basic work and patient care</TM_SpiritWork13>
+  <TM_SpiritWork14>Other work</TM_SpiritWork14>
+  <TM_SpiritWorkRules>These ranks apply outside a body. Work that spirits could already do starts without a penalty. Other work starts at −20 to effective skill, with a minimum of 0. Background and skill requirements still apply.</TM_SpiritWorkRules>
+  <TM_SpiritWorkLogisticsDetail>Work capacity: {0}%. Additional energy: {1} per day worked.</TM_SpiritWorkLogisticsDetail>
+  <TM_SpiritWorkEnergyDetail>Skill penalty: {0}. Additional energy: {1} per day worked.</TM_SpiritWorkEnergyDetail>
+  <TM_SpiritWorkSpeedDetail>Work speed: {0}%.</TM_SpiritWorkSpeedDetail>
+  <TM_SpiritWorkOtherDetail>Skill penalty: {0}. Skillless work speed: {1}%.</TM_SpiritWorkOtherDetail>
+  <TM_SpiritWorkSkillDetail>Skill penalty: {0}.</TM_SpiritWorkSkillDetail>
+  <TM_SpiritWorkEffectiveSkills>Effective outside a body: {0}</TM_SpiritWorkEffectiveSkills>
+  <TM_SpiritManaCapacity>Mana capacity</TM_SpiritManaCapacity>
+  <TM_SpiritEnergyCapacity>Spirit capacity</TM_SpiritEnergyCapacity>
+  <TM_SpiritEnergyCapacityDesc>Increases maximum spirit energy by 10 per rank.</TM_SpiritEnergyCapacityDesc>
+</LanguageData>

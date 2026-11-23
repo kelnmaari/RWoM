@@ -90,7 +90,7 @@ namespace TorannMagic.ClassProgression
                 shooter.WorkTagIsDisabled(WorkTags.Violent)) return false;
             var stamina = source.GetCompAbilityUserMight()?.Stamina;
             return SniperSurvey.Path(source).OpeningReadyAt <= Find.TickManager.TicksGame &&
-                stamina?.MaxLevel > 0f && stamina.CurLevel >= stamina.MaxLevel * .60f;
+                stamina?.MaxLevel > 0f && stamina.CurLevel >= stamina.MaxLevel * CareerFiniteSkills.LaunchCost(source, "TM_SniperSingleOpening");
         }
 
         private bool CanContinue()
@@ -120,8 +120,8 @@ namespace TorannMagic.ClassProgression
             AddFinishAction(_ => Interrupt());
             this.FailOn(() => !CanContinue() || (!paid && !Ready(pawn, Source)));
             yield return Toils_General.Do(() => { begun = true; mapId = pawn.Map.uniqueID; });
-            yield return Toils_General.Wait(Mathf.Max(1, Mathf.RoundToInt(300f * AbilityTiming.WarmupMultiplier)),
-                TargetIndex.A).WithProgressBarToilDelay(TargetIndex.A);
+            yield return Toils_General.Wait(Mathf.Max(1, Mathf.RoundToInt(300f * AbilityTiming.WarmupMultiplier * FiniteSkillEffects.Factor(Source, "TM_SniperSingleOpening", 0, -.05f))),
+                TargetIndex.A).CareerPreparation(this, Source, "TM_SniperSingleOpening").WithProgressBarToilDelay(TargetIndex.A);
             yield return Toils_General.Do(() => Shoot(0));
             yield return Toils_General.Wait(270, TargetIndex.A);
             yield return Toils_General.Do(() => Shoot(1));
@@ -139,7 +139,7 @@ namespace TorannMagic.ClassProgression
                 return;
             }
             fired++;
-            if (!paid) Pay(.60f, 120000);
+            if (!paid) Pay(CareerFiniteSkills.LaunchCost(Source, "TM_SniperSingleOpening"), 120000);
         }
 
         private void Interrupt()

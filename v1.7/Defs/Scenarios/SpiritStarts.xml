@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenPartDef>
+    <defName>TM_SpiritStart</defName><label>spirit awakening</label><category>Fixed</category>
+    <scenPartClass>TorannMagic.ScenPart_SpiritStart</scenPartClass>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded><canBePlayerAddedRemoved>false</canBePlayerAddedRemoved>
+  </ScenPartDef>
+  <ScenarioDef ParentName="ScenarioBase">
+    <defName>TM_LoneSpirit</defName><label>Lone Spirit</label>
+    <description>You awaken without a body. The world of the living carries on around you. Find a vessel and decide what your second existence will become. Requires beta class progression.</description>
+    <scenario><summary>One ethereal spirit. No prepared host: find a body yourself. Requires beta class progression.</summary><parts>
+      <li Class="TorannMagic.ScenPart_SpiritStart"><def>TM_SpiritStart</def><graveyard>false</graveyard></li>
+      <li Class="ScenPart_ConfigPage_ConfigureStartingPawns"><def>ConfigPage_ConfigureStartingPawns</def><pawnCount>1</pawnCount><pawnChoiceCount>5</pawnChoiceCount></li>
+      <li Class="ScenPart_PlayerPawnsArriveMethod"><def>PlayerPawnsArriveMethod</def><method>Standing</method><visible>false</visible></li>
+      <li Class="ScenPart_GameStartDialog"><def>GameStartDialog</def><textKey>TM_LoneSpiritStart</textKey><closeSound>GameStartSting</closeSound></li>
+    </parts></scenario>
+  </ScenarioDef>
+  <ScenarioDef ParentName="ScenarioBase">
+    <defName>TM_VillageGraveyardSpirits</defName><label>Spirits of the Village Graveyard</label>
+    <description>Three souls awaken among the graves of a forgotten village. The graves stand open, their bodies within reach. Choose your vessels and begin again. Requires beta class progression.</description>
+    <scenario><summary>Three ethereal spirits, three opened graves and three exposed bodies. Possess them when you choose. Requires beta class progression.</summary><parts>
+      <li Class="TorannMagic.ScenPart_SpiritStart"><def>TM_SpiritStart</def><graveyard>true</graveyard></li>
+      <li Class="ScenPart_ConfigPage_ConfigureStartingPawns"><def>ConfigPage_ConfigureStartingPawns</def><pawnCount>3</pawnCount><pawnChoiceCount>8</pawnChoiceCount></li>
+      <li Class="ScenPart_PlayerPawnsArriveMethod"><def>PlayerPawnsArriveMethod</def><method>Standing</method><visible>false</visible></li>
+      <li Class="ScenPart_GameStartDialog"><def>GameStartDialog</def><textKey>TM_GraveyardSpiritsStart</textKey><closeSound>GameStartSting</closeSound></li>
+    </parts></scenario>
+  </ScenarioDef>
+</Defs>

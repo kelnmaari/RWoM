@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>Успешно примените «Чистое небо» и «Плодородный дождь», затем прочитайте полный том погодного мага.</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>Успешно примените «Тёплый фронт» и «Прохладный фронт», затем прочитайте том мастера.</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>Текущие условия на карте не позволяют применить это заклинание.</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>Успешно применено заклинаний {0}/2</TM_ProgressionWeatherTrialProgress>
+</LanguageData>

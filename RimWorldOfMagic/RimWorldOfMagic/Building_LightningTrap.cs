@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RimWorld;
 using Verse;
 using Verse.Sound;
@@ -15,9 +15,11 @@ namespace TorannMagic
         public bool extendedTrap = false;
         public bool iceTrap = false;
 
+        internal float lightningFactor = 1f;
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref lightningFactor, "lightningFactor", 1f);
             Scribe_Values.Look<bool>(ref this.extendedTrap, "extendedTrap",false, false);
             Scribe_Values.Look<bool>(ref this.iceTrap, "iceTrap", false, false);
         }       
@@ -38,6 +40,7 @@ namespace TorannMagic
                 Thing eyeThing = new Thing();
                 eyeThing.def = TorannMagicDefOf.FlyingObject_LightningTrap;
                 FlyingObject_LightningTrap flyingObject = (FlyingObject_LightningTrap)GenSpawn.Spawn(TorannMagicDefOf.FlyingObject_LightningTrap, this.Position, this.Map);
+                flyingObject.lightningFactor = lightningFactor;
                 flyingObject.Launch(p, this.Position.ToVector3Shifted(), t.Cell, eyeThing, this.Faction, null, speed);
             }
             if(iceTrap)

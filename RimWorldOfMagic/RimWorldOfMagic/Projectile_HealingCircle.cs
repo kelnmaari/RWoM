@@ -181,7 +181,7 @@ namespace TorannMagic
                 .Where(injury => injury.CanHealNaturally())
                 .Take(1 + verVal).ToList();
 
-            float healAmount = (10.0f + pwrVal * 2f) * arcaneDmg;
+            float healAmount = (10.0f + pwrVal * 2f) * arcaneDmg * (1 + Mathf.Min(.25f, infinitePower));
             foreach (Hediff_Injury injury in injuries)
             {
                 if (!Rand.Chance(.8f)) continue;  // 80% chance to heal, 20% chance to skip

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestiaryAttacks>天生攻击方式：{0}。</TM_BestiaryAttacks>
+  <TM_BestiaryRelated>近缘形态：{0}。</TM_BestiaryRelated>
+  <TM_BestiaryGolem>魔像在自己的工作站上被唤醒。机体决定了可用的升级和能做的工作。</TM_BestiaryGolem>
+  <TM_BestiaryElemental>法师可以召唤友方元素生物。元素裂隙也会释放敌对的元素生物。每种元素都有低阶、普通和高阶三种形态。</TM_BestiaryElemental>
+  <TM_BestiaryDemon>在恶魔袭击时出现。两种恶魔都能迅速接近目标，也能远程攻击。体型较大的恶魔可以连射。</TM_BestiaryDemon>
+  <TM_BestiaryMinion>法师可以召唤仆从协助殖民地工作。同一个法术也可以召唤高阶仆从。</TM_BestiaryMinion>
+  <TM_BestiarySentinel>威胁靠近时，哨兵会从石头里现身。法术强度决定它的形态。</TM_BestiarySentinel>
+  <TM_BestiarySkeleton>在流浪巫妖事件中，巫妖可能派出骷髅和巨型骷髅袭击殖民地。</TM_BestiarySkeleton>
+  <TM_BestiarySpiritAnimal>这三种动物都可能在群体召唤动物之灵时出现，也可能成为与施法者缔结契约的守护灵。</TM_BestiarySpiritAnimal>
+  <TM_BestiarySpiritWolf>可以用召唤灵狼法术或集结灵体的能力召来灵狼参战。</TM_BestiarySpiritWolf>
+  <TM_BestiaryDireWolf>变形者可以化身为这种狼。</TM_BestiaryDireWolf>
+  <TM_BestiarySpirit>在魔法阵举行招灵仪式可以召来游魂。灵体附身后可以通过宿主行动。</TM_BestiarySpirit>
+  <TM_BestiaryPoppi>召唤出的波皮会向目标跃去。死亡时它会爆炸，灼伤附近的目标。</TM_BestiaryPoppi>
+  <TM_BestiaryTower>来自法师塔旧存档的守卫。在新游戏中没有常规遭遇途径。</TM_BestiaryTower>
+  <TM_BestiaryEther>Odyssey。以太之门消耗100单位魔法燃料，召来这名友方工人，持续一天。</TM_BestiaryEther>
+  <TM_BestiaryStation>工作站：{0}。</TM_BestiaryStation>
+  <TM_BestiaryUpgrades>可用升级：{0}。</TM_BestiaryUpgrades>
+</LanguageData>

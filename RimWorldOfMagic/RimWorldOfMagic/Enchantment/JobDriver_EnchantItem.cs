@@ -127,6 +127,7 @@ namespace TorannMagic.Enchantment
                         pawnComp.Mana.CurLevel -= .5f;
                         int num = Rand.Range(130, 180);
                         pawnComp.MagicUserXP += num;
+                        ClassProgression.InfiniteActionExperience.Work(actor, job, ClassProgression.DisciplineDomain.Magic, num, false);
                         MoteMaker.ThrowText(actor.DrawPos, actor.Map, "XP +" + num, -1f);
                         MoteMaker.ThrowText(TargetLocA.ToVector3Shifted(), actor.Map, "TM_Enchanted".Translate(), -1);
                         SoundStarter.PlayOneShotOnCamera(TorannMagicDefOf.ItemEnchanted, null);

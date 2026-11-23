@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ConvertClassicClass>Перейти на бета-прогресію</TM_ConvertClassicClass>
+  <TM_ConvertClassicClassConfirm>Класичні риси класу замінить риса покликання. Кожна дисципліна з’явиться на вкладці «Здоров’я». Рівні, досвід, очки та вивчені здібності збережуться. Для роботи покликання потрібна ввімкнена бета-прогресія. Продовжити?</TM_ConvertClassicClassConfirm>
+  <TM_ConvertClassicClassUnavailable>Для переходу потрібен підтримуваний клас з однозначною історією розвитку та класовими рисами, які можна замінити.</TM_ConvertClassicClassUnavailable>
+</LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Torn_BookOfWeather.label>Разорванный свиток: погодный маг</Torn_BookOfWeather.label>
+  <Torn_BookOfWeather.description>Обучает первым двум погодным заклинаниям мага, который ещё не выбрал специализацию.</Torn_BookOfWeather.description>
+  <BookOfWeather.label>Магический том: погодный маг</BookOfWeather.label>
+  <BookOfWeather.description>Обучает двум магическим фронтам после завершения испытания ученика.</BookOfWeather.description>
+  <TM_MasterTomeWeather.label>Том мастера: погодный маг</TM_MasterTomeWeather.label>
+  <TM_MasterTomeWeather.description>Обучает рассеиванию осадков и полярному сиянию после освоения обоих магических фронтов. Чтение расходует том. Вознесённый погодный маг может написать такой том.</TM_MasterTomeWeather.description>
+</LanguageData>

@@ -11,9 +11,12 @@ namespace TorannMagic.ClassProgression
         // still has its classic identity and the exact same power owners.
         internal static bool IsRetainedSource(Pawn pawn, TraitDef trait)
             => trait != null && ClassIdentity.TryGetState(pawn, out var state)
-                && state.Disciplines.Any(d => d.ImportedTrait == trait.defName ||
+                && IsSource(state, trait.defName);
+
+        internal static bool IsSource(ClassProgressionState state, string traitName)
+            => state.Disciplines.Any(d => d != null && (d.ImportedTrait == traitName ||
                     (d.ClassId == "rwom.wanderer" && d.Domain == DisciplineDomain.WarriorMage &&
-                     d.ImportedTrait == "TM_Wanderer" && trait.defName == "TM_Wayfarer"));
+                     d.ImportedTrait == "TM_Wanderer" && traitName == "TM_Wayfarer")));
 
         internal static bool TryImport(Pawn pawn)
         {
@@ -21,6 +24,11 @@ namespace TorannMagic.ClassProgression
             if (comp == null || comp.DebugKeepClassic || comp.SpiritRebirth != null || pawn.Dead ||
                 pawn.story?.traits == null || pawn.IsGhoul || pawn.IsShambler) return false;
             if (comp.State != null) return ClassIdentity.TryGetState(pawn,out var active) && RecognizePaidUltimates(pawn,active);
+            return ReadClassic(pawn, comp);
+        }
+
+        internal static bool ReadClassic(Pawn pawn, CompClassProgression comp)
+        {
             var traits = pawn.story.traits.allTraits;
             if (traits.Any(t => t.def == TorannMagicDefOf.TM_TheShadow))
                 return TryImportShadow(pawn, comp);
@@ -39,7 +47,7 @@ namespace TorannMagic.ClassProgression
                 var profiles = ClassInitiation.FoundationProfiles.Where(p => p.profileId == "rwom.necromancer"
                     && p.legacyTrait == TorannMagicDefOf.Necromancer).Take(2).ToList();
                 if (profiles.Count != 1 || TorannMagicDefOf.TM_DeathBolt == null ||
-                    !magic.ExistingMagicData.MagicPowersN.Any(p => p.learned && p.TMabilityDefs.Contains(TorannMagicDefOf.TM_DeathBolt))
+                    magic.ExistingMagicData.magicPowerN?.Any(p => p?.learned == true && p.TMabilityDefs?.Contains(TorannMagicDefOf.TM_DeathBolt) == true) != true
                     || !comp.BeginNewProgression(Vocation.Mage)) return false;
                 comp.State.TryAddFoundation(profiles[0].profileId, DisciplineDomain.Magic);
                 comp.State.Find(profiles[0].profileId).ImportLegacyStage(sources[0].def.defName, InitiationStage.Ascended);
@@ -77,7 +85,7 @@ namespace TorannMagic.ClassProgression
                 if (profile?.legacyTrait?.defName != path.ImportedTrait || !pawn.story.traits.HasTrait(profile.legacyTrait) ||
                     ultimate == null || profile.spells?.Count(s => s?.ability == ultimate && s.stage == InitiationStage.Ascended) != 1) continue;
                 var magic = pawn.GetCompAbilityUserMagic();
-                var powers = ClassInitiation.Powers(magic?.ExistingMagicData,profile);
+                var powers = SavedMagicOwners(magic?.ExistingMagicData, profile);
                 var owners = powers?.Where(p => p?.TMabilityDefs?.Contains(ultimate) == true).Take(2).ToList();
                 if (owners?.Count != 1) continue;
                 // Absent learned nodes deserialize as true. An explicit spell flag
@@ -139,7 +147,9 @@ namespace TorannMagic.ClassProgression
             if (((role & Vocation.Mage) != 0 && pawn.GetCompAbilityUserMagic()?.ExistingMagicData == null)
                 || ((role & Vocation.Warrior) != 0 && might == null)) return false;
             var picked = (role & Vocation.Warrior) != 0
-                ? might.AllMightPowersWithSkills.Where(p => p?.learned == true && !might.MightPowersW.Contains(p)).ToList()
+                ? new[] { might.mightPowerCustom, might.mightPowerM, might.mightPowerDK, might.mightPowerG, might.mightPowerS,
+                    might.mightPowerB, might.mightPowerR, might.mightPowerF, might.mightPowerP, might.mightPowerC, might.mightPowerSS,
+                    might.mightPowerShadow, might.mightPowerApothecary }.Where(list => list != null).SelectMany(list => list).Where(p => p?.learned == true).ToList()
                 : new List<MightPower>();
             if (!comp.BeginNewProgression(role)) return false;
             comp.State.ChooseWanderer(role);
@@ -147,6 +157,17 @@ namespace TorannMagic.ClassProgression
             path.ImportLegacyStage((role & Vocation.Mage) != 0 ? "TM_Wanderer" : "TM_Wayfarer", InitiationStage.Foundation);
             path.EnsureLessons().ImportMartialPicks(picked);
             return true;
+        }
+
+        private static List<MagicPower> SavedMagicOwners(MagicData data, ClassDisciplineDef profile)
+        {
+            if (data == null || string.IsNullOrEmpty(profile?.magicPowerList)) return null;
+            // Property getters can seed absent families, including learned defaults.
+            // The profile names the serialized backing field.
+            if (profile.profileId == "rwom.empath" && profile.magicPowerList == "magicPowerCustom")
+                return EmpathOwners.ResolveSaved(data.magicPowerCustom);
+            if (!TM_ClassGroups.MagicEntriesField.Any(e => e.trait == profile.legacyTrait?.defName && e.field == profile.magicPowerList)) return null;
+            return typeof(MagicData).GetField(profile.magicPowerList)?.GetValue(data) as List<MagicPower>;
         }
 
         private static bool TryReadMagicPath(MagicData data, Trait source, out ClassDisciplineDef profile, out InitiationStage earned)
@@ -162,7 +183,7 @@ namespace TorannMagic.ClassProgression
                   profile.profileId == "rwom.golemancer" || profile.profileId == "rwom.empath") ||
                 registrations[0].traitDegree != source.Degree || !registrations[0].isMage ||
                 registrations[0].isAdvancedClass || registrations[0].isFighter)) return false;
-            var powers = ClassInitiation.Powers(data, profile);
+            var powers = SavedMagicOwners(data, profile);
             if (profile.domain != DisciplineDomain.Magic || powers == null || profile.spells == null) return false;
             var spells = profile.spells.Where(s => s != null && s.stage >= InitiationStage.Foundation && s.stage <= InitiationStage.Master).ToList();
             if (!spells.Any(s => s.stage == InitiationStage.Foundation) || spells.Any(s => s.ability == null
@@ -170,7 +191,7 @@ namespace TorannMagic.ClassProgression
             foreach (var stage in new[] { InitiationStage.Adept, InitiationStage.Master })
             {
                 var tier = spells.Where(s => s.stage == stage).ToList();
-                if (tier.Count == 0 || tier.Any(s => !powers.Single(p => p.TMabilityDefs.Contains(s.ability)).learned)) break;
+                if (tier.Count == 0 || tier.Any(s => !powers.Single(p => p?.TMabilityDefs?.Contains(s.ability) == true).learned)) break;
                 earned = stage;
             }
             return true;

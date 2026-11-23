@@ -1,0 +1,10 @@
+<LanguageData>
+  <TM_MageTowerEntrance.label>вход в башню мага</TM_MageTowerEntrance.label><TM_MageTowerEntrance.description>Зачарованный переход на жилой этаж башни. Через его меню можно перемещать людей и припасы. Разобрать его нельзя.</TM_MageTowerEntrance.description>
+  <TM_MageTowerLibraryStair.label>запечатанный проход в библиотеку</TM_MageTowerLibraryStair.label><TM_MageTowerLibraryStair.description>Печать закрывает путь в библиотеку. Назначьте поселенца расшифровать её. Прогресс сохраняется при прерывании работы.</TM_MageTowerLibraryStair.description>
+  <TM_MageTowerExit.label>обратный переход</TM_MageTowerExit.label><TM_MageTowerExit.description>Путь на предыдущий этаж или во двор. Через меню перехода можно забрать людей и припасы.</TM_MageTowerExit.description>
+  <TM_TowerLamp.label>светоч башни</TM_TowerLamp.label><TM_TowerLamp.description>Сохранившееся заклинание мягко освещает помещение. Светоч привязан к кладке башни, его нельзя перенести или разобрать.</TM_TowerLamp.description>
+  <TM_TowerArchive.label>архив хранителя</TM_TowerArchive.label><TM_TowerArchive.description>Последнее письмо хранителя лежит на каменной кафедре. Выберите её, чтобы прочесть сохранившуюся запись.</TM_TowerArchive.description>
+  <TM_TowerBurntCatalogue.label>обгоревший каталог</TM_TowerBurntCatalogue.label><TM_TowerBurntCatalogue.description>Обгоревший каталог среди разрушенных шкафов. Исследуйте его, чтобы восстановить часть печати архива.</TM_TowerBurntCatalogue.description>
+  <TM_TowerScatteredNotes.label>разрозненные записи учеников</TM_TowerScatteredNotes.label><TM_TowerScatteredNotes.description>Страницы возле повреждённых полок. В них может сохраниться часть печати архива.</TM_TowerScatteredNotes.description>
+  <TM_TowerDeskClue.label>рабочие заметки хранителя</TM_TowerDeskClue.label><TM_TowerDeskClue.description>Выцветшие заметки в кабинете хранителя. Исследуйте их, чтобы восстановить часть печати архива.</TM_TowerDeskClue.description>
+</LanguageData>

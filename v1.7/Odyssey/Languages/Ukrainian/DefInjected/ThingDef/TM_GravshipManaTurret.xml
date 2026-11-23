@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>манова турель гравікорабля</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>Автоматична турель для захисту гравікорабля. З’єднайте її маяками мани з резервуаром у режимі передачі. Накопичувач вміщує 30 мани й витрачає 3 мани на магічний розряд. Від’єднана від мережі турель може стріляти, доки має заряд.</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>фокусувальна лінза</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>Лінза перетворює накопичену ману на магічний розряд.</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>магічний розряд турелі</TM_GravshipManaBolt.label>
+</LanguageData>

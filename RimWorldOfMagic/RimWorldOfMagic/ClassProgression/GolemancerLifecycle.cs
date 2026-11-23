@@ -19,6 +19,8 @@ namespace TorannMagic.ClassProgression
         internal static Pawn MasterBody(Pawn master)
         {
             if (master.DestroyedOrNull() || master.Dead) return null;
+            if (master.ParentHolder is HediffComp_SpiritPossession link)
+                return SpiritHostActivities.Soul(link.Pawn) == master ? link.Pawn : null;
             if (!SpiritRebirthState.TryGet(master, out var state)) return master;
             return !state.DepletionPending && state.HasValidHost(master) ? state.Host : null;
         }
@@ -36,7 +38,7 @@ namespace TorannMagic.ClassProgression
             {
                 if (body.Faction != faction || body.Destroyed || body.Dead) continue;
                 if (ReferenceEquals(MasterBody(body), body) && KnowsGolemancy(body)) yield return body;
-                if (SpiritRebirthState.TryGetPossessingSpirit(body, out var soul) && soul.Faction == faction &&
+                if (SpiritHostActivities.Soul(body) is Pawn soul && soul.Faction == faction &&
                     ReferenceEquals(MasterBody(soul), body) && KnowsGolemancy(soul)) yield return soul;
             }
         }
@@ -47,8 +49,7 @@ namespace TorannMagic.ClassProgression
             bool Learned(CompAbilityUserMagic magic) => magic?.ExistingMagicData != null &&
                 GetLearnedNativeOwner(magic, TorannMagicDefOf.TM_RuneCarving) != null;
             if (Learned(local)) return local;
-            if (SpiritRebirthState.TryGetPossessingSpirit(surgeon, out var soul) &&
-                SpiritRebirthState.TryGet(soul, out var state) && !state.DepletionPending)
+            if (SpiritHostActivities.Soul(surgeon) is Pawn soul)
             {
                 var projected = soul.GetCompAbilityUserMagic();
                 if (Learned(projected)) return projected;

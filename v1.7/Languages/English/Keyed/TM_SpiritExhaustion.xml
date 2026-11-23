@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion_pwr_desc>Reduces Spirit Drain's cooldown by 10% per rank.</TM_SpiritExhaustion_pwr_desc>
+  <TM_SpiritExhaustion_eff_desc>Reduces the cast cost and increases spirit energy gained from other sources by 10% per rank.</TM_SpiritExhaustion_eff_desc>
+  <TM_SpiritExhaustion_ver_desc>Shortens the channel by 15% per rank.</TM_SpiritExhaustion_ver_desc>
+</LanguageData>

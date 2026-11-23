@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -103,9 +103,11 @@ namespace TorannMagic
             }
         }       
 
+        internal float lightningFactor = 1f;
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref lightningFactor, "lightningFactor", 1f);
             Scribe_Values.Look<Vector3>(ref this.origin, "origin", default(Vector3), false);
             Scribe_Values.Look<Vector3>(ref this.destination, "destination", default(Vector3), false);
             Scribe_Values.Look<int>(ref this.ticksToImpact, "ticksToImpact", 0, false);
@@ -253,9 +255,9 @@ namespace TorannMagic
                 for (int k = 0; k < Rand.Range(1, 5); k++)
                 {
                     IntVec3 randomCell = cellRect.RandomCell;
-                    GenExplosion.DoExplosion(randomCell, base.Map, Rand.Range(.4f, .8f), TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(4, 6)), 0, SoundDefOf.Thunder_OnMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
+                    GenExplosion.DoExplosion(randomCell, base.Map, Rand.Range(.4f, .8f), TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(4, 6) * lightningFactor), 0, SoundDefOf.Thunder_OnMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
                 }
-                GenExplosion.DoExplosion(target.Position, base.Map, 1f, TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(5, 9) * this.arcaneDmg), 0, SoundDefOf.Thunder_OffMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
+                GenExplosion.DoExplosion(target.Position, base.Map, 1f, TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(5, 9) * this.arcaneDmg * lightningFactor), 0, SoundDefOf.Thunder_OffMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
                 this.lastStrike = this.age;
             }            
             DrawStrikeFading();
@@ -363,11 +365,11 @@ namespace TorannMagic
                         CellRect cellRect = CellRect.CenteredOn(strikeCell, 2);
                         cellRect.ClipInsideMap(base.Map);
                         IntVec3 randomCell = cellRect.RandomCell;
-                        GenExplosion.DoExplosion(randomCell, base.Map, Rand.Range(.2f, .6f), TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(2, 6)), 0, SoundDefOf.Thunder_OffMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
+                        GenExplosion.DoExplosion(randomCell, base.Map, Rand.Range(.2f, .6f), TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(2, 6) * lightningFactor), 0, SoundDefOf.Thunder_OffMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
                     }
                 }
             }
-            GenExplosion.DoExplosion(this.origin.ToIntVec3(), base.Map, 1f, TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(4, 8)), 0, SoundDefOf.Thunder_OffMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
+            GenExplosion.DoExplosion(this.origin.ToIntVec3(), base.Map, 1f, TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(4, 8) * lightningFactor), 0, SoundDefOf.Thunder_OffMap, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.1f, true);
 
 
             this.Destroy(DestroyMode.Vanish);

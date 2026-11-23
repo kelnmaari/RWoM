@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using Verse;
 using AbilityUser;
@@ -127,6 +127,14 @@ namespace TorannMagic.Weapon
                     stuff = ThingDefOf.BlocksGranite;
                 }
                 Thing thing = ThingMaker.MakeThing(def, stuff);
+                if (thing is Building_TMBarrier barrier)
+                {
+                    barrier.strength = ClassProgression.FiniteSkillEffects.Factor(CasterPawn, "TM_ArcaneBarrier", 0, .05f);
+                    barrier.HitPoints = Mathf.RoundToInt(barrier.HitPoints * barrier.strength);
+                    var life = barrier.TryGetComp<CompLifespan>();
+                    if (life != null) life.age -= Mathf.RoundToInt(life.Props.lifespanTicks * .05f *
+                        ClassProgression.FiniteSkillTrees.Rank(CasterPawn, "TM_ArcaneBarrier", 1));
+                }
                 GenSpawn.Spawn(thing, position, map, Rot4.North, WipeMode.Vanish, false);                
             }
         }

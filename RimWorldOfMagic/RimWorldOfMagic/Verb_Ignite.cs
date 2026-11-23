@@ -67,7 +67,7 @@ namespace TorannMagic
                 this.arcaneDmg = comp.arcaneDmg;                
                 this.TargetsAoE.Clear();
                 this.FindTargets();
-                float energy = 200000 * this.arcaneDmg * classBonus;
+                float energy = 200000 * this.arcaneDmg * classBonus * ClassProgression.FiniteSkillEffects.Factor(p, "TM_Ignite", 0, .03f);
                 GenTemperature.PushHeat(this.currentTarget.Cell, p.Map, energy);
                 
                 for (int i = 0; i < pawns.Count; i++)

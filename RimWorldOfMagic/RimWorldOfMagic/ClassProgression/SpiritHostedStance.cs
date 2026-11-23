@@ -106,7 +106,7 @@ namespace TorannMagic.ClassProgression
         {
             var data = might.MightData;
             var training = data.MightPowerSkill_FieldTraining.FirstOrDefault(skill => skill.label=="TM_FieldTraining_eff")?.level ?? 0;
-            float amount = regen ? def.upkeepRegenCost : def.upkeepEnergyCost;
+            float amount = regen ? def.upkeepRegenCost : def.upkeepEnergyCost * FiniteSkillEffects.Reserve(might.Pawn, def.defName);
             float efficiency = def.upkeepEfficiencyPercent == 0 ? 0 : SprintFamily(def) ? Rank(data,"eff") : data.GetSkill_Efficiency(def)?.level ?? 0;
             return amount * (1f - def.upkeepEfficiencyPercent * efficiency) * (1f - .03f * training);
         }

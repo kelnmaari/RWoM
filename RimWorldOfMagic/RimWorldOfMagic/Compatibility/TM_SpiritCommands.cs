@@ -78,6 +78,7 @@ namespace TorannMagic.Compatibility
                 {
                     host.health.RemoveHediff(link.parent);
                     ClassProgression.SpiritRebirthHealthForm.TryRefreshPending(original);
+                    ClassProgression.SpiritRebirthRuntime.RestoreOwnedAbilities(original);
                 }
                 return;
             }

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenPartDef><defName>TM_MageTowerStart</defName><label>inherit a mage tower</label><category>Fixed</category><scenPartClass>TorannMagic.ScenPart_MageTowerStart</scenPartClass><canBeRandomlyAdded>false</canBeRandomlyAdded><canBePlayerAddedRemoved>false</canBePlayerAddedRemoved></ScenPartDef>
+  <JobDef><defName>TM_StudyTowerSeal</defName><driverClass>TorannMagic.JobDriver_StudyTowerSeal</driverClass><reportString>deciphering the library ward.</reportString><casualInterruptible>true</casualInterruptible></JobDef>
+  <TerrainDef>
+    <defName>TM_TowerVoid</defName><label>arcane boundary</label><texturePath>Terrain/Surfaces/Soil</texturePath><color>(0.035,0.03,0.06)</color><renderPrecedence>5</renderPrecedence><edgeType>Hard</edgeType><passability>Impassable</passability><fertility>0</fertility><affordances/><layerable>false</layerable>
+  </TerrainDef>
+  <ThingDef Name="TM_TowerStairBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>TorannMagic.Building_MageTowerStair</thingClass><label>tower stairway</label><description>A warded passage between the tower's floors. Use it to travel or send supplies. It cannot be dismantled.</description>
+    <useHitPoints>false</useHitPoints><destroyable>false</destroyable><rotatable>false</rotatable><tickerType>Normal</tickerType><passability>Standable</passability><size>(3,3)</size>
+    <graphicData><texPath>Other/PortalBldg</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData>
+    <building><deconstructible>false</deconstructible><isTargetable>false</isTargetable><isInert>true</isInert><claimable>false</claimable></building>
+  </ThingDef>
+  <ThingDef ParentName="TM_TowerStairBase"><defName>TM_MageTowerEntrance</defName><label>mage tower entrance</label><portal><pocketMapSize>65</pocketMapSize><pocketMapGenerator>TM_MageTowerLiving</pocketMapGenerator></portal></ThingDef>
+  <ThingDef ParentName="TM_TowerStairBase"><defName>TM_MageTowerLibraryStair</defName><label>sealed library stairway</label><portal><pocketMapSize>65</pocketMapSize><pocketMapGenerator>TM_MageTowerLibrary</pocketMapGenerator></portal></ThingDef>
+  <ThingDef ParentName="PocketMapExit"><defName>TM_MageTowerExit</defName><thingClass>TorannMagic.Building_MageTowerExit</thingClass><label>return stairway</label><description>The passage back to the previous floor or the courtyard. Use its travel menu to bring people and supplies with you.</description><graphicData><texPath>Other/PortalBldg</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData><size>(3,3)</size></ThingDef>
+  <ThingDef ParentName="BuildingBase"><defName>TM_TowerLamp</defName><label>tower wardlight</label><description>A surviving ward casts a gentle light. Bound to the tower's masonry, it cannot be moved or dismantled.</description><useHitPoints>false</useHitPoints><destroyable>false</destroyable><rotatable>false</rotatable><passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/Building/Misc/TorchLamp</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <building><deconstructible>false</deconstructible><isInert>true</isInert><claimable>false</claimable></building>
+    <comps><li Class="CompProperties_Glower"><glowRadius>12</glowRadius><glowColor>(220,195,150,0)</glowColor></li></comps>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase"><defName>TM_TowerArchive</defName><label>keeper's archive</label><description>The former keeper's final letter rests on a stone lectern. Select it to read the surviving entry.</description><thingClass>TorannMagic.Building_TowerArchive</thingClass><useHitPoints>false</useHitPoints><destroyable>false</destroyable><rotatable>false</rotatable><size>(2,1)</size><passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/Building/Furniture/Table2x2</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(4,4)</drawSize></graphicData><building><deconstructible>false</deconstructible><isInert>true</isInert></building>
+  </ThingDef>
+  <MapGeneratorDef><defName>TM_MageTowerLiving</defName><label>tower living quarters</label><isUnderground>true</isUnderground><disableCallAid>true</disableCallAid><pocketMapProperties><biome>Underground</biome><temperature>21</temperature><canBeCleaned>true</canBeCleaned></pocketMapProperties><genSteps><li>TM_MageTowerLivingGen</li></genSteps></MapGeneratorDef>
+  <MapGeneratorDef><defName>TM_MageTowerLibrary</defName><label>tower library</label><isUnderground>true</isUnderground><disableCallAid>true</disableCallAid><pocketMapProperties><biome>Underground</biome><temperature>21</temperature><canBeCleaned>true</canBeCleaned></pocketMapProperties><genSteps><li>TM_MageTowerLibraryGen</li></genSteps></MapGeneratorDef>
+  <GenStepDef><defName>TM_MageTowerLivingGen</defName><order>200</order><genStep Class="TorannMagic.GenStep_MageTowerFloor"><library>false</library></genStep></GenStepDef>
+  <GenStepDef><defName>TM_MageTowerLibraryGen</defName><order>200</order><genStep Class="TorannMagic.GenStep_MageTowerFloor"><library>true</library></genStep></GenStepDef>
+  <JobDef><defName>TM_SearchTowerClue</defName><driverClass>TorannMagic.JobDriver_SearchTowerClue</driverClass><reportString>searching the abandoned library.</reportString><casualInterruptible>true</casualInterruptible></JobDef>
+  <ThingDef Name="TM_TowerClueBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>TorannMagic.Building_TowerClue</thingClass><useHitPoints>false</useHitPoints><destroyable>false</destroyable><rotatable>false</rotatable><passability>Standable</passability>
+    <graphicData><texPath>Things/Item/Book/Textbook/Textbook_Open</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1.5,1.5)</drawSize></graphicData>
+    <building><deconstructible>false</deconstructible><isInert>true</isInert><claimable>false</claimable></building>
+    <comps><li Class="CompProperties_Glower"><glowRadius>3</glowRadius><glowColor>(100,120,150,0)</glowColor></li></comps>
+  </ThingDef>
+  <ThingDef ParentName="TM_TowerClueBase"><defName>TM_TowerBurntCatalogue</defName><label>scorched catalogue</label><description>A scorched catalogue among the ruined stacks. Search it for a fragment of the archive's seal.</description></ThingDef>
+  <ThingDef ParentName="TM_TowerClueBase"><defName>TM_TowerScatteredNotes</defName><label>scattered apprentice notes</label><description>Loose pages left beside the fallen shelves. Search them for a fragment of the archive's seal.</description></ThingDef>
+  <ThingDef ParentName="TM_TowerClueBase"><defName>TM_TowerDeskClue</defName><label>keeper's working notes</label><description>Faded working notes in the keeper's study. Search them for the final fragment of the archive's seal.</description></ThingDef>
+  <ThingDef ParentName="TM_TowerStairBase"><defName>TM_MageTowerServiceStair</defName><label>service stairway</label><description>The archive reveals a passage to the kitchens. Two hostile stone servants still guard the service floor. Prepare your party before entering; the return passage remains open.</description><portal><pocketMapSize>65</pocketMapSize><pocketMapGenerator>TM_MageTowerService</pocketMapGenerator></portal></ThingDef>
+  <MapGeneratorDef><defName>TM_MageTowerService</defName><label>tower kitchens and stores</label><isUnderground>true</isUnderground><disableCallAid>true</disableCallAid><pocketMapProperties><biome>Underground</biome><temperature>18</temperature><canBeCleaned>true</canBeCleaned></pocketMapProperties><genSteps><li>TM_MageTowerServiceGen</li></genSteps></MapGeneratorDef>
+  <GenStepDef><defName>TM_MageTowerServiceGen</defName><order>200</order><genStep Class="TorannMagic.GenStep_MageTowerFloor"><service>true</service></genStep></GenStepDef>
+  <ThingDef ParentName="TM_TowerClueBase"><defName>TM_TowerKitchenLedger</defName><label>steward's ledger</label><description>A record of a banquet that never took place. Defeat the two hostile servants, then send a colonist to examine it.</description></ThingDef>
+  <ThinkTreeDef><defName>TM_TowerServitorAI</defName><thinkRoot Class="ThinkNode_Priority"><subNodes><li Class="ThinkNode_Subtree"><treeDef>Despawned</treeDef></li><li Class="ThinkNode_Subtree"><treeDef>Downed</treeDef></li><li Class="ThinkNode_Subtree"><treeDef>LordDuty</treeDef></li><li Class="JobGiver_WanderAnywhere"/></subNodes></thinkRoot></ThinkTreeDef>
+  <ThingDef ParentName="BasePawn"><defName>TM_TowerServitor</defName><label>stone kitchen servant</label><description>A weathered stone servant. Its last order was to admit nobody until the banquet began. The guests never arrived, but the order remains.</description>
+    <statBases><MoveSpeed>2.2</MoveSpeed><MarketValue>0</MarketValue><Flammability>0</Flammability><MeatAmount>0</MeatAmount><LeatherAmount>0</LeatherAmount><ComfyTemperatureMin>-100</ComfyTemperatureMin><ComfyTemperatureMax>200</ComfyTemperatureMax><PsychicSensitivity>0</PsychicSensitivity><ArmorRating_Sharp>0.20</ArmorRating_Sharp><ArmorRating_Blunt>0.05</ArmorRating_Blunt></statBases>
+    <tools><li><label>stone fist</label><capacities><li>Blunt</li></capacities><power>6</power><cooldownTime>2.6</cooldownTime></li></tools>
+    <race><body>TM_StoneGolem</body><fleshType>TM_StoneFlesh</fleshType><intelligence>ToolUser</intelligence><thinkTreeMain>TM_TowerServitorAI</thinkTreeMain><hasGenders>false</hasGenders><needsRest>false</needsRest><foodType>None</foodType><baseBodySize>0.7</baseBodySize><baseHealthScale>0.65</baseHealthScale><lifeExpectancy>5000</lifeExpectancy><trainability>None</trainability><bloodDef>Filth_RubbleRock</bloodDef><lifeStageAges><li><def>TM_StoneGolemLS</def><minAge>0</minAge></li></lifeStageAges></race>
+  </ThingDef>
+  <PawnKindDef><defName>TM_TowerServitorKind</defName><label>stone kitchen servant</label><race>TM_TowerServitor</race><combatPower>40</combatPower><aiAvoidCover>true</aiAvoidCover><lifeStages><li><bodyGraphicData><texPath>Golems/Stone/Stone</texPath><graphicClass>Graphic_Multi</graphicClass><shaderType>CutoutComplex</shaderType><color>(150,140,125)</color><drawSize>1.8</drawSize></bodyGraphicData></li></lifeStages></PawnKindDef>
+</Defs>
+
+
+
+

@@ -21,7 +21,7 @@ namespace TorannMagic
         {
             var map = CasterPawn?.Map;
             if (map == null || map.Disposed || map.thingGrid == null || Scribe.mode != LoadSaveMode.Inactive || !target.IsValid || !target.Cell.InBounds(map)) return null;
-            return target.Cell.GetThingList(map).FirstOrDefault(t => TM_Action.CanCopyTechnoWeapon(t.def));
+            return target.Cell.GetThingList(map).FirstOrDefault(TM_Action.CanCopyTechnoWeaponInstance);
         }
 
         protected override bool TryCastShot()
@@ -35,6 +35,7 @@ namespace TorannMagic
             // Equip now owns the pawn. Do not overwrite its stance with this transient casting verb.
             nonInterruptingSelfCast = true;
             this.burstShotsLeft = 0;
+            if (caster == owner && Ability is MagicAbility magic) magic.PayForAttempt(caster);
             return true;
         }
     }

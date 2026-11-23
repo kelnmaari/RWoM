@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_FiniteName_TM_AlterStorm>Перемечивый Шторм</TM_FiniteName_TM_AlterStorm>
+  <TM_Finite_TM_AlterStorm_A>Время подготовки −5% / −10% / −15%</TM_Finite_TM_AlterStorm_A>
+  <TM_Finite_TM_AlterStorm_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_AlterStorm_B>
+  <TM_FiniteName_TM_ArcaneBarrier>Чародейский барьер</TM_FiniteName_TM_ArcaneBarrier>
+  <TM_Finite_TM_ArcaneBarrier_A>Прочность каждого сегмента барьера +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_A>
+  <TM_Finite_TM_ArcaneBarrier_B>Время до распада барьера +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_B>
+  <TM_FiniteName_TM_AwarenessBrand>Клеймо: Восприятие</TM_FiniteName_TM_AwarenessBrand>
+  <TM_Finite_TM_AwarenessBrand_A>Прибавки метки к возможностям организма +3% / +6% / +9%</TM_Finite_TM_AwarenessBrand_A>
+  <TM_Finite_TM_AwarenessBrand_B>Время подготовки −3% / −6% / −9%</TM_Finite_TM_AwarenessBrand_B>
+  <TM_FiniteName_TM_BlankMind>Чистый Разум</TM_FiniteName_TM_BlankMind>
+  <TM_Finite_TM_BlankMind_A>Длительность замешательства у союзника −5% / −10% / −15%</TM_Finite_TM_BlankMind_A>
+  <TM_Finite_TM_BlankMind_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_BlankMind_B>
+  <TM_FiniteName_TM_Blur>Размытие</TM_FiniteName_TM_Blur>
+  <TM_Finite_TM_Blur_A>Прибавка к уклонению +1 / +2 / +3 п. п.</TM_Finite_TM_Blur_A>
+  <TM_Finite_TM_Blur_B>Резерв маны на поддержание −5% / −10% / −15%</TM_Finite_TM_Blur_B>
+  <TM_FiniteName_TM_BreachingCharge>Проломный заряд</TM_FiniteName_TM_BreachingCharge>
+  <TM_Finite_TM_BreachingCharge_A>Урон разрушаемым постройкам +5% / +10% / +15%</TM_Finite_TM_BreachingCharge_A>
+  <TM_Finite_TM_BreachingCharge_B>Дальность размещения +0,5 / +1 / +1,5 клетки</TM_Finite_TM_BreachingCharge_B>
+  <TM_FiniteName_TM_BriarPatch>Колючий Кустарник</TM_FiniteName_TM_BriarPatch>
+  <TM_Finite_TM_BriarPatch_A>Урон шипов +3% / +6% / +9%</TM_Finite_TM_BriarPatch_A>
+  <TM_Finite_TM_BriarPatch_B>Дополнительные допустимые клетки +1 / +2 / +3 клетки</TM_Finite_TM_BriarPatch_B>
+  <TM_FiniteName_TM_Buckshot>Картечь</TM_FiniteName_TM_Buckshot>
+  <TM_Finite_TM_Buckshot_A>Урон каждой дробины +3% / +6% / +9%</TM_Finite_TM_Buckshot_A>
+  <TM_Finite_TM_Buckshot_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_Buckshot_B>
+  <TM_FiniteName_TM_BurningFury>Жгучая Ярость</TM_FiniteName_TM_BurningFury>
+  <TM_Finite_TM_BurningFury_A>Периодический урон огнём по врагам +3% / +6% / +9%</TM_Finite_TM_BurningFury_A>
+  <TM_FiniteName_TM_CauterizeWound>Прижигание раны</TM_FiniteName_TM_CauterizeWound>
+  <TM_Finite_TM_CauterizeWound_A>Урон ожога от прижигания −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_A>
+  <TM_Finite_TM_CauterizeWound_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_B>
+  <TM_FiniteName_TM_ChargeBattery>Зарядка батареи</TM_FiniteName_TM_ChargeBattery>
+  <TM_Finite_TM_ChargeBattery_A>Заряд, передаваемый батарее +5% / +10% / +15%</TM_Finite_TM_ChargeBattery_A>
+  <TM_Finite_TM_ChargeBattery_B>Дальность +1 / +2 / +3 клетки</TM_Finite_TM_ChargeBattery_B>
+  <TM_FiniteName_TM_DirtDevil>Земляной Дьявол</TM_FiniteName_TM_DirtDevil>
+  <TM_Finite_TM_DirtDevil_A>Скорость движения убирающего вихря +5% / +10% / +15%</TM_Finite_TM_DirtDevil_A>
+  <TM_Finite_TM_DirtDevil_B>Длительность эффекта +5% / +10% / +15%</TM_Finite_TM_DirtDevil_B>
+  <TM_FiniteName_TM_DryGround>Высушить землю</TM_FiniteName_TM_DryGround>
+  <TM_Finite_TM_DryGround_A>Дополнительные допустимые клетки +1 / +2 / +3 клетки</TM_Finite_TM_DryGround_A>
+  <TM_Finite_TM_DryGround_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_DryGround_B>
+  <TM_FiniteName_TM_EMP>ЭМИ</TM_FiniteName_TM_EMP>
+  <TM_Finite_TM_EMP_A>Урон ЭМИ +3% / +6% / +9%</TM_Finite_TM_EMP_A>
+  <TM_Finite_TM_EMP_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_EMP_B>
+  <TM_FiniteName_TM_EmotionBrand>Клеймо: Эмоции</TM_FiniteName_TM_EmotionBrand>
+  <TM_Finite_TM_EmotionBrand_A>Бонус настроения от метки +3% / +6% / +9%</TM_Finite_TM_EmotionBrand_A>
+  <TM_Finite_TM_EmotionBrand_B>Время подготовки −3% / −6% / −9%</TM_Finite_TM_EmotionBrand_B>
+  <TM_FiniteName_TM_EnchantedAura>Зачарованная Аура</TM_FiniteName_TM_EnchantedAura>
+  <TM_Finite_TM_EnchantedAura_A>Бонусы к социальному влиянию, торговле и переговорам +3% / +6% / +9%</TM_Finite_TM_EnchantedAura_A>
+  <TM_Finite_TM_EnchantedAura_B>Резерв маны на поддержание −5% / −10% / −15%</TM_Finite_TM_EnchantedAura_B>
+  <TM_FiniteName_TM_FadeEmotions>Исчезают Эмоции</TM_FiniteName_TM_FadeEmotions>
+  <TM_Finite_TM_FadeEmotions_A>Расход настроения за удалённое воспоминание 29 / 28 / 27</TM_Finite_TM_FadeEmotions_A>
+  <TM_Finite_TM_FadeEmotions_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_FadeEmotions_B>
+  <TM_FiniteName_TM_FertileLands>Плодородные Земли</TM_FiniteName_TM_FertileLands>
+  <TM_Finite_TM_FertileLands_A>Дополнительные допустимые клетки +1 / +2 / +3 клетки</TM_Finite_TM_FertileLands_A>
+  <TM_Finite_TM_FertileLands_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_FertileLands_B>
+  <TM_FiniteName_TM_FightersFocus>Фокусировка бойца</TM_FiniteName_TM_FightersFocus>
+  <TM_Finite_TM_FightersFocus_A>Прибавка к порогу болевого шока +1 / +2 / +3 п. п.</TM_Finite_TM_FightersFocus_A>
+  <TM_Finite_TM_FightersFocus_B>Резерв выносливости на поддержание −5% / −10% / −15%</TM_Finite_TM_FightersFocus_B>
+  <TM_FiniteName_TM_FitnessBrand>Клеймо: Физическая форма</TM_FiniteName_TM_FitnessBrand>
+  <TM_Finite_TM_FitnessBrand_A>Прибавки метки к возможностям организма +3% / +6% / +9%</TM_Finite_TM_FitnessBrand_A>
+  <TM_Finite_TM_FitnessBrand_B>Время подготовки −3% / −6% / −9%</TM_Finite_TM_FitnessBrand_B>
+  <TM_FiniteName_TM_Flight>Полет</TM_FiniteName_TM_Flight>
+  <TM_Finite_TM_Flight_A>Дальность +1 / +2 / +3 клетки</TM_Finite_TM_Flight_A>
+  <TM_Finite_TM_Flight_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_Flight_B>
+  <TM_FiniteName_TM_GearRepair>Зубчатый ремонт</TM_FiniteName_TM_GearRepair>
+  <TM_Finite_TM_GearRepair_A>Восстановление прочности за такт ремонта +5% / +10% / +15%</TM_Finite_TM_GearRepair_A>
+  <TM_Finite_TM_GearRepair_B>Резерв выносливости на поддержание −5% / −10% / −15%</TM_Finite_TM_GearRepair_B>
+  <TM_FiniteName_TM_HeatShield>Тепловой экран</TM_FiniteName_TM_HeatShield>
+  <TM_Finite_TM_HeatShield_A>Длительность защиты +5% / +10% / +15%</TM_Finite_TM_HeatShield_A>
+  <TM_Finite_TM_HeatShield_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_HeatShield_B>
+  <TM_FiniteName_TM_HeavyBlow>тяжелый удар</TM_FiniteName_TM_HeavyBlow>
+  <TM_Finite_TM_HeavyBlow_A>Прибавка к урону в ближнем бою +1 / +2 / +3 п. п.</TM_Finite_TM_HeavyBlow_A>
+  <TM_Finite_TM_HeavyBlow_B>Резерв выносливости на поддержание −5% / −10% / −15%</TM_Finite_TM_HeavyBlow_B>
+  <TM_FiniteName_TM_HerbalBliss>Блаженство</TM_FiniteName_TM_HerbalBliss>
+  <TM_Finite_TM_HerbalBliss_A>Длительность действия трав +5% / +10% / +15%</TM_Finite_TM_HerbalBliss_A>
+  <TM_Finite_TM_HerbalBliss_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_HerbalBliss_B>
+  <TM_FiniteName_TM_HerbalClarity>Ясность</TM_FiniteName_TM_HerbalClarity>
+  <TM_Finite_TM_HerbalClarity_A>Длительность действия трав +5% / +10% / +15%</TM_Finite_TM_HerbalClarity_A>
+  <TM_Finite_TM_HerbalClarity_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_HerbalClarity_B>
+  <TM_FiniteName_TM_Ignite>Поджигание</TM_FiniteName_TM_Ignite>
+  <TM_Finite_TM_Ignite_A>Количество выделенного тепла +3% / +6% / +9%</TM_Finite_TM_Ignite_A>
+  <TM_Finite_TM_Ignite_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_Ignite_B>
+  <TM_FiniteName_TM_InnerHealing>внутреннее исцеление</TM_FiniteName_TM_InnerHealing>
+  <TM_Finite_TM_InnerHealing_A>Бонус стойки к скорости заживления +5% / +10% / +15%</TM_Finite_TM_InnerHealing_A>
+  <TM_Finite_TM_InnerHealing_B>Резерв выносливости на поддержание −5% / −10% / −15%</TM_Finite_TM_InnerHealing_B>
+  <TM_FiniteName_TM_Invisibility>Невидимость</TM_FiniteName_TM_Invisibility>
+  <TM_Finite_TM_Invisibility_A>Длительность эффекта +5% / +10% / +15%</TM_Finite_TM_Invisibility_A>
+  <TM_Finite_TM_Invisibility_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_Invisibility_B>
+  <TM_FiniteName_TM_Legion>Одолжить</TM_FiniteName_TM_Legion>
+  <TM_Finite_TM_Legion_A>Дистанция копирования приёма +1 / +2 / +3 клетки</TM_Finite_TM_Legion_A>
+  <TM_Finite_TM_Legion_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_Legion_B>
+  <TM_FiniteName_TM_LightSkipGlobal>Глобальный Световой Прыжок</TM_FiniteName_TM_LightSkipGlobal>
+  <TM_Finite_TM_LightSkipGlobal_A>Радиус сбора союзников +0,25 / +0,5 / +0,75 клетки</TM_Finite_TM_LightSkipGlobal_A>
+  <TM_Finite_TM_LightSkipGlobal_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_LightSkipGlobal_B>
+  <TM_FiniteName_TM_LightSkipMass>Массовый Световой Прыжок</TM_FiniteName_TM_LightSkipMass>
+  <TM_Finite_TM_LightSkipMass_A>Радиус сбора союзников +0,25 / +0,5 / +0,75 клетки</TM_Finite_TM_LightSkipMass_A>
+  <TM_Finite_TM_LightSkipMass_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_LightSkipMass_B>
+  <TM_FiniteName_TM_LightningTrap>Ловушка с молнией</TM_FiniteName_TM_LightningTrap>
+  <TM_Finite_TM_LightningTrap_A>Урон при срабатывании ловушки +3% / +6% / +9%</TM_Finite_TM_LightningTrap_A>
+  <TM_Finite_TM_LightningTrap_B>Дальность размещения +1 / +2 / +3 клетки</TM_Finite_TM_LightningTrap_B>
+  <TM_FiniteName_TM_MagicWardrobe>Волшебный Шкаф</TM_FiniteName_TM_MagicWardrobe>
+  <TM_Finite_TM_MagicWardrobe_A>Время подготовки −5% / −10% / −15%</TM_Finite_TM_MagicWardrobe_A>
+  <TM_Finite_TM_MagicWardrobe_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_MagicWardrobe_B>
+  <TM_FiniteName_TM_ManaShield>Щит маны</TM_FiniteName_TM_ManaShield>
+  <TM_Finite_TM_ManaShield_A>Расход маны за единицу поглощённого урона −3% / −6% / −9%</TM_Finite_TM_ManaShield_A>
+  <TM_Finite_TM_ManaShield_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_ManaShield_B>
+  <TM_FiniteName_TM_MechaniteReprogramming>Перепрограммирование механитов</TM_FiniteName_TM_MechaniteReprogramming>
+  <TM_Finite_TM_MechaniteReprogramming_A>Время подготовки −5% / −10% / −15%</TM_Finite_TM_MechaniteReprogramming_A>
+  <TM_Finite_TM_MechaniteReprogramming_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_MechaniteReprogramming_B>
+  <TM_FiniteName_TM_Mk203GL>Подствольный гранатомёт Mk203</TM_FiniteName_TM_Mk203GL>
+  <TM_Finite_TM_Mk203GL_A>Урон первичного взрыва +3% / +6% / +9%</TM_Finite_TM_Mk203GL_A>
+  <TM_Finite_TM_Mk203GL_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_Mk203GL_B>
+  <TM_FiniteName_TM_NanoStimulant>Стимулятор Нано</TM_FiniteName_TM_NanoStimulant>
+  <TM_Finite_TM_NanoStimulant_A>Длительность эффекта +5% / +10% / +15%</TM_Finite_TM_NanoStimulant_A>
+  <TM_Finite_TM_NanoStimulant_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_NanoStimulant_B>
+  <TM_FiniteName_TM_PistolWhip>Удар рукоятью пистолета</TM_FiniteName_TM_PistolWhip>
+  <TM_Finite_TM_PistolWhip_A>Урон прямого попадания +3% / +6% / +9%</TM_Finite_TM_PistolWhip_A>
+  <TM_Finite_TM_PistolWhip_B>Расход выносливости за применение −4% / −8% / −12%</TM_Finite_TM_PistolWhip_B>
+  <TM_FiniteName_TM_PommelStrike>Удар Навершием</TM_FiniteName_TM_PommelStrike>
+  <TM_Finite_TM_PommelStrike_A>Урон прямого попадания +3% / +6% / +9%</TM_Finite_TM_PommelStrike_A>
+  <TM_Finite_TM_PommelStrike_B>Расход выносливости за применение −4% / −8% / −12%</TM_Finite_TM_PommelStrike_B>
+  <TM_FiniteName_TM_PowerNode>Чародейский энергоузел</TM_FiniteName_TM_PowerNode>
+  <TM_Finite_TM_PowerNode_A>Полезная выходная мощность +5% / +10% / +15%</TM_Finite_TM_PowerNode_A>
+  <TM_Finite_TM_PowerNode_B>Дальность размещения +1 / +2 / +3 клетки</TM_Finite_TM_PowerNode_B>
+  <TM_FiniteName_TM_ProtectionBrand>Клеймо: Защита</TM_FiniteName_TM_ProtectionBrand>
+  <TM_Finite_TM_ProtectionBrand_A>Число блоков на единицу силы метки +3% / +6% / +9%</TM_Finite_TM_ProtectionBrand_A>
+  <TM_Finite_TM_ProtectionBrand_B>Время подготовки −3% / −6% / −9%</TM_Finite_TM_ProtectionBrand_B>
+  <TM_FiniteName_TM_ShapeshiftDW>Смена облика: Ужасный Волк</TM_FiniteName_TM_ShapeshiftDW>
+  <TM_Finite_TM_ShapeshiftDW_A>Длительность эффекта +5% / +10% / +15%</TM_Finite_TM_ShapeshiftDW_A>
+  <TM_Finite_TM_ShapeshiftDW_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_ShapeshiftDW_B>
+  <TM_FiniteName_TM_SiphonBrand>Клеймо: Сифон</TM_FiniteName_TM_SiphonBrand>
+  <TM_Finite_TM_SiphonBrand_A>Объём изъятия и передачи меткой +3% / +6% / +9%</TM_Finite_TM_SiphonBrand_A>
+  <TM_Finite_TM_SiphonBrand_B>Время подготовки −3% / −6% / −9%</TM_Finite_TM_SiphonBrand_B>
+  <TM_FiniteName_TM_SiphonMana>Сифон маны</TM_FiniteName_TM_SiphonMana>
+  <TM_Finite_TM_SiphonMana_A>Потери при передаче маны −5% / −10% / −15%</TM_Finite_TM_SiphonMana_A>
+  <TM_Finite_TM_SiphonMana_B>Дальность +1 / +2 / +3 клетки</TM_Finite_TM_SiphonMana_B>
+  <TM_FiniteName_TM_SnapFreeze>Замораживающий щелчок</TM_FiniteName_TM_SnapFreeze>
+  <TM_Finite_TM_SnapFreeze_A>Урон холодом +3% / +6% / +9%</TM_Finite_TM_SnapFreeze_A>
+  <TM_Finite_TM_SnapFreeze_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_SnapFreeze_B>
+  <TM_FiniteName_TM_SpellMending>Заклинание починки</TM_FiniteName_TM_SpellMending>
+  <TM_Finite_TM_SpellMending_A>Прочность, восстанавливаемая у цели +5% / +10% / +15%</TM_Finite_TM_SpellMending_A>
+  <TM_Finite_TM_SpellMending_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_SpellMending_B>
+  <TM_FiniteName_TM_StrongBack>крепкая спина</TM_FiniteName_TM_StrongBack>
+  <TM_Finite_TM_StrongBack_A>Прибавка к грузоподъёмности +2 / +4 / +6 кг</TM_Finite_TM_StrongBack_A>
+  <TM_Finite_TM_StrongBack_B>Дополнительная усталость от стойки −5% / −10% / −15%</TM_Finite_TM_StrongBack_B>
+  <TM_FiniteName_TM_Sunlight>Солнечный Светоч</TM_FiniteName_TM_Sunlight>
+  <TM_Finite_TM_Sunlight_A>Дальность размещения +1 / +2 / +3 клетки</TM_Finite_TM_Sunlight_A>
+  <TM_Finite_TM_Sunlight_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_Sunlight_B>
+  <TM_FiniteName_TM_SuppressingFire>Подавляющий огонь</TM_FiniteName_TM_SuppressingFire>
+  <TM_Finite_TM_SuppressingFire_A>Урон одного выстрела +3% / +6% / +9%</TM_Finite_TM_SuppressingFire_A>
+  <TM_Finite_TM_SuppressingFire_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_SuppressingFire_B>
+  <TM_FiniteName_TM_TeachMagic>Наставник Магии</TM_FiniteName_TM_TeachMagic>
+  <TM_Finite_TM_TeachMagic_A>Время проведения урока −5% / −10% / −15%</TM_Finite_TM_TeachMagic_A>
+  <TM_Finite_TM_TeachMagic_B>Дистанция начала урока +1 / +2 / +3 клетки</TM_Finite_TM_TeachMagic_B>
+  <TM_FiniteName_TM_TeachMight>Боевая тренировка</TM_FiniteName_TM_TeachMight>
+  <TM_Finite_TM_TeachMight_A>Время проведения урока −5% / −10% / −15%</TM_Finite_TM_TeachMight_A>
+  <TM_Finite_TM_TeachMight_B>Дистанция начала урока +1 / +2 / +3 клетки</TM_Finite_TM_TeachMight_B>
+  <TM_FiniteName_TM_TempestStrike>Штормовой удар</TM_FiniteName_TM_TempestStrike>
+  <TM_Finite_TM_TempestStrike_A>Урон прямого попадания +3% / +6% / +9%</TM_Finite_TM_TempestStrike_A>
+  <TM_Finite_TM_TempestStrike_B>Расход выносливости за применение −4% / −8% / −12%</TM_Finite_TM_TempestStrike_B>
+  <TM_FiniteName_TM_ThickSkin>толстая кожа</TM_FiniteName_TM_ThickSkin>
+  <TM_Finite_TM_ThickSkin_A>Бонусы брони от дробящего, острого и теплового урона +1 / +2 / +3 п. п.</TM_Finite_TM_ThickSkin_A>
+  <TM_Finite_TM_ThickSkin_B>Расширение комфортного диапазона в каждую сторону +1 / +2 / +3 °C</TM_Finite_TM_ThickSkin_B>
+  <TM_FiniteName_TM_ThrowingKnife>Метание ножа</TM_FiniteName_TM_ThrowingKnife>
+  <TM_Finite_TM_ThrowingKnife_A>Урон прямого попадания +3% / +6% / +9%</TM_Finite_TM_ThrowingKnife_A>
+  <TM_Finite_TM_ThrowingKnife_B>Дальность +1 / +2 / +3 клетки</TM_Finite_TM_ThrowingKnife_B>
+  <TM_FiniteName_TM_TimeMark>Метка времени</TM_FiniteName_TM_TimeMark>
+  <TM_Finite_TM_TimeMark_A>Срок действия установленной метки +5% / +10% / +15%</TM_Finite_TM_TimeMark_A>
+  <TM_Finite_TM_TimeMark_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_TimeMark_B>
+  <TM_FiniteName_TM_TransferMana>Передача Маны</TM_FiniteName_TM_TransferMana>
+  <TM_Finite_TM_TransferMana_A>Потери при передаче маны −5% / −10% / −15%</TM_Finite_TM_TransferMana_A>
+  <TM_Finite_TM_TransferMana_B>Дальность +1 / +2 / +3 клетки</TM_Finite_TM_TransferMana_B>
+  <TM_FiniteName_TM_VitalityBrand>Клеймо: Жизненная сила</TM_FiniteName_TM_VitalityBrand>
+  <TM_Finite_TM_VitalityBrand_A>Положительные бонусы метки к характеристикам +3% / +6% / +9%</TM_Finite_TM_VitalityBrand_A>
+  <TM_Finite_TM_VitalityBrand_B>Время подготовки −3% / −6% / −9%</TM_Finite_TM_VitalityBrand_B>
+  <TM_FiniteName_TM_WetGround>Увлажжнение земли</TM_FiniteName_TM_WetGround>
+  <TM_Finite_TM_WetGround_A>Дополнительные допустимые клетки +1 / +2 / +3 клетки</TM_Finite_TM_WetGround_A>
+  <TM_Finite_TM_WetGround_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_WetGround_B>
+  <TM_FiniteName_TM_ApothecaryAntitoxin>Антидот</TM_FiniteName_TM_ApothecaryAntitoxin>
+  <TM_Finite_TM_ApothecaryAntitoxin_A>Доля снимаемой текущей тяжести пищевого отравления 21% / 22% / 23%</TM_Finite_TM_ApothecaryAntitoxin_A>
+  <TM_Finite_TM_ApothecaryAntitoxin_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_ApothecaryAntitoxin_B>
+  <TM_FiniteName_TM_ApothecaryGoldenHour>Набор золотого часа</TM_FiniteName_TM_ApothecaryGoldenHour>
+  <TM_Finite_TM_ApothecaryGoldenHour_A>Дополнительное время защиты от кровотечения после перевязки +60 / +120 / +180 тиков</TM_Finite_TM_ApothecaryGoldenHour_A>
+  <TM_Finite_TM_ApothecaryGoldenHour_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_ApothecaryGoldenHour_B>
+  <TM_FiniteName_TM_BladePassage>Проход клинка</TM_FiniteName_TM_BladePassage>
+  <TM_Finite_TM_BladePassage_A>Дальность +1 / +2 / +3 клетки</TM_Finite_TM_BladePassage_A>
+  <TM_Finite_TM_BladePassage_B>Расход выносливости за применение −4% / −8% / −12%</TM_Finite_TM_BladePassage_B>
+  <TM_FiniteName_TM_BladeSevenSteps>Форма семи шагов</TM_FiniteName_TM_BladeSevenSteps>
+  <TM_Finite_TM_BladeSevenSteps_A>Длительность истощения после формы 342 / 324 / 306 тиков</TM_Finite_TM_BladeSevenSteps_A>
+  <TM_Finite_TM_BladeSevenSteps_B>Расход при запуске от максимума выносливости 57,6% / 55,2% / 52,8%</TM_Finite_TM_BladeSevenSteps_B>
+  <TM_FiniteName_TM_CommanderWorkCrew>Рабочая команда</TM_FiniteName_TM_CommanderWorkCrew>
+  <TM_Finite_TM_CommanderWorkCrew_A>Срок действия рабочего приказа 1890 / 1980 / 2070 тиков</TM_Finite_TM_CommanderWorkCrew_A>
+  <TM_Finite_TM_CommanderWorkCrew_B>Радиус набора работников 7 / 7 / 8 клетки</TM_Finite_TM_CommanderWorkCrew_B>
+  <TM_FiniteName_TM_CommanderRally>Точка сбора</TM_FiniteName_TM_CommanderRally>
+  <TM_Finite_TM_CommanderRally_A>Дальность размещения +1 / +2 / +3 клетки</TM_Finite_TM_CommanderRally_A>
+  <TM_Finite_TM_CommanderRally_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_CommanderRally_B>
+  <TM_FiniteName_TM_CommanderOperationEvac>Все домой: эвакуация</TM_FiniteName_TM_CommanderOperationEvac>
+  <TM_Finite_TM_CommanderOperationEvac_A>Время на выполнение операции 1260 / 1320 / 1380 тиков</TM_Finite_TM_CommanderOperationEvac_A>
+  <TM_Finite_TM_CommanderOperationEvac_B>Дальность размещения 15 / 15 / 16 клетки</TM_Finite_TM_CommanderOperationEvac_B>
+  <TM_FiniteName_TM_CommanderOperationAid>Все домой: экстренная работа</TM_FiniteName_TM_CommanderOperationAid>
+  <TM_Finite_TM_CommanderOperationAid_A>Время на выполнение операции 1260 / 1320 / 1380 тиков</TM_Finite_TM_CommanderOperationAid_A>
+  <TM_Finite_TM_CommanderOperationAid_B>Дальность размещения 15 / 15 / 16 клетки</TM_Finite_TM_CommanderOperationAid_B>
+  <TM_FiniteName_TM_FacelessEcho>Заимствованный приём</TM_FiniteName_TM_FacelessEcho>
+  <TM_Finite_TM_FacelessEcho_A>Урон или лечение эха +3% / +6% / +9%</TM_Finite_TM_FacelessEcho_A>
+  <TM_Finite_TM_FacelessEcho_B>Подготовка при изучении образца −5% / −10% / −15%</TM_Finite_TM_FacelessEcho_B>
+  <TM_FiniteName_TM_GladiatorManeuver>манёвр</TM_FiniteName_TM_GladiatorManeuver>
+  <TM_Finite_TM_GladiatorManeuver_A>Расход выносливости за применение −4% / −8% / −12%</TM_Finite_TM_GladiatorManeuver_A>
+  <TM_Finite_TM_GladiatorManeuver_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_GladiatorManeuver_B>
+  <TM_FiniteName_TM_GladiatorSweep>взмах</TM_FiniteName_TM_GladiatorSweep>
+  <TM_Finite_TM_GladiatorSweep_A>Урон прямого попадания +3% / +6% / +9%</TM_Finite_TM_GladiatorSweep_A>
+  <TM_Finite_TM_GladiatorSweep_B>Расход выносливости за применение −4% / −8% / −12%</TM_Finite_TM_GladiatorSweep_B>
+  <TM_FiniteName_TM_MonkPalmSeal>Печать ладони</TM_FiniteName_TM_MonkPalmSeal>
+  <TM_Finite_TM_MonkPalmSeal_A>Урон прямого попадания +3% / +6% / +9%</TM_Finite_TM_MonkPalmSeal_A>
+  <TM_Finite_TM_MonkPalmSeal_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_MonkPalmSeal_B>
+  <TM_FiniteName_TM_MonkSilentMeridian>Безмолвный меридиан</TM_FiniteName_TM_MonkSilentMeridian>
+  <TM_Finite_TM_MonkSilentMeridian_A>Личная перезарядка после успешного применения −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_A>
+  <TM_Finite_TM_MonkSilentMeridian_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_B>
+  <TM_FiniteName_TM_PsionicKineticCrucible>кинетический тигель</TM_FiniteName_TM_PsionicKineticCrucible>
+  <TM_Finite_TM_PsionicKineticCrucible_A>Прямой урон псионического импульса +5% / +10% / +15%</TM_Finite_TM_PsionicKineticCrucible_A>
+  <TM_Finite_TM_PsionicKineticCrucible_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_PsionicKineticCrucible_B>
+  <TM_FiniteName_TM_RangerBreakthrough>Охота на прорыв</TM_FiniteName_TM_RangerBreakthrough>
+  <TM_Finite_TM_RangerBreakthrough_A>Время подготовки −5% / −10% / −15%</TM_Finite_TM_RangerBreakthrough_A>
+  <TM_Finite_TM_RangerBreakthrough_B>Расход при запуске от максимума выносливости 57,6% / 55,2% / 52,8%</TM_Finite_TM_RangerBreakthrough_B>
+  <TM_FiniteName_TM_RangerSafeTrail>Безопасная тропа</TM_FiniteName_TM_RangerSafeTrail>
+  <TM_Finite_TM_RangerSafeTrail_A>Срок действия маршрута 504 / 528 / 552 тиков</TM_Finite_TM_RangerSafeTrail_A>
+  <TM_Finite_TM_RangerSafeTrail_B>Максимальная длина маршрута по осям сетки 9 / 10 / 11 клетки</TM_Finite_TM_RangerSafeTrail_B>
+  <TM_FiniteName_TM_SniperArmorFracture>Раскол брони</TM_FiniteName_TM_SniperArmorFracture>
+  <TM_Finite_TM_SniperArmorFracture_A>Урон одного выстрела +3% / +6% / +9%</TM_Finite_TM_SniperArmorFracture_A>
+  <TM_Finite_TM_SniperArmorFracture_B>Расход выносливости за применение −4% / −8% / −12%</TM_Finite_TM_SniperArmorFracture_B>
+  <TM_FiniteName_TM_SniperAimedShot>Прицельный выстрел</TM_FiniteName_TM_SniperAimedShot>
+  <TM_Finite_TM_SniperAimedShot_A>Урон одного выстрела +3% / +6% / +9%</TM_Finite_TM_SniperAimedShot_A>
+  <TM_Finite_TM_SniperAimedShot_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_SniperAimedShot_B>
+  <TM_FiniteName_TM_SniperSingleOpening>Единственный просвет</TM_FiniteName_TM_SniperSingleOpening>
+  <TM_Finite_TM_SniperSingleOpening_A>Время подготовки −5% / −10% / −15%</TM_Finite_TM_SniperSingleOpening_A>
+  <TM_Finite_TM_SniperSingleOpening_B>Расход при запуске от максимума выносливости 57,6% / 55,2% / 52,8%</TM_Finite_TM_SniperSingleOpening_B>
+  <TM_FiniteName_TM_SuperSoldierFieldDressing>полевая перевязка</TM_FiniteName_TM_SuperSoldierFieldDressing>
+  <TM_Finite_TM_SuperSoldierFieldDressing_A>Качество собственной перевязки (предел качества 50%) +5% / +10% / +15%</TM_Finite_TM_SuperSoldierFieldDressing_A>
+  <TM_Finite_TM_SuperSoldierFieldDressing_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_SuperSoldierFieldDressing_B>
+  <TM_FiniteName_TM_Rainmaker>Создатель дождя</TM_FiniteName_TM_Rainmaker>
+  <TM_Finite_TM_Rainmaker_A>Время подготовки −5% / −10% / −15%</TM_Finite_TM_Rainmaker_A>
+  <TM_Finite_TM_Rainmaker_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_Rainmaker_B>
+  <TM_FiniteName_TM_Branding>Наложение клейм</TM_FiniteName_TM_Branding>
+  <TM_Finite_TM_Branding_A>Сила эффекта выбранной метки +3% / +6% / +9%</TM_Finite_TM_Branding_A>
+  <TM_Finite_TM_Branding_B>Время подготовки −3% / −6% / −9%</TM_Finite_TM_Branding_B>
+  <TM_FiniteName_TM_Herbalist>Травник</TM_FiniteName_TM_Herbalist>
+  <TM_Finite_TM_Herbalist_A>Длительность действия трав +5% / +10% / +15%</TM_Finite_TM_Herbalist_A>
+  <TM_Finite_TM_Herbalist_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_Herbalist_B>
+  <TM_FiniteName_TM_LightSkip>Световой Прыжок</TM_FiniteName_TM_LightSkip>
+  <TM_Finite_TM_LightSkip_A>Радиус сбора союзников +0,25 / +0,5 / +0,75 клетки</TM_Finite_TM_LightSkip_A>
+  <TM_Finite_TM_LightSkip_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_LightSkip_B>
+  <TM_FiniteName_TM_Shapeshift>Смена облика</TM_FiniteName_TM_Shapeshift>
+  <TM_Finite_TM_Shapeshift_A>Длительность эффекта +5% / +10% / +15%</TM_Finite_TM_Shapeshift_A>
+  <TM_Finite_TM_Shapeshift_B>Расход маны за применение −4% / −8% / −12%</TM_Finite_TM_Shapeshift_B>
+  <TM_FiniteName_TM_SoldierWeaponTechniques>Оружейные приёмы</TM_FiniteName_TM_SoldierWeaponTechniques>
+  <TM_Finite_TM_SoldierWeaponTechniques_A>Урон дробин или первичного взрыва гранаты +3% / +6% / +9%</TM_Finite_TM_SoldierWeaponTechniques_A>
+  <TM_Finite_TM_SoldierWeaponTechniques_B>Время подготовки −5% / −10% / −15%</TM_Finite_TM_SoldierWeaponTechniques_B>
+</LanguageData>

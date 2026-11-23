@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestiaryAttacks>Природні атаки: {0}.</TM_BestiaryAttacks>
+  <TM_BestiaryRelated>Споріднені форми: {0}.</TM_BestiaryRelated>
+  <TM_BestiaryGolem>Голема пробуджують на його робочій станції. Від корпусу залежать доступні поліпшення та види робіт.</TM_BestiaryGolem>
+  <TM_BestiaryElemental>Маг може прикликати союзного елементаля. Зі стихійних розломів виходять і ворожі елементалі. Кожна стихія має малу, звичайну та велику форми.</TM_BestiaryElemental>
+  <TM_BestiaryDemon>З’являється під час нападу демонів. Обидва демони можуть швидко наблизитися й атакувати здалеку. Більший демон стріляє чергами.</TM_BestiaryDemon>
+  <TM_BestiaryMinion>Маг може прикликати прислужника для роботи в колонії. Це саме закляття може прикликати й старшого прислужника.</TM_BestiaryMinion>
+  <TM_BestiarySentinel>Коли до сторожового каменя наближається загроза, з нього виходить вартовий. Сила закляття визначає його форму.</TM_BestiarySentinel>
+  <TM_BestiarySkeleton>Під час події з мандрівним лічем ліч може послати на колонію скелетів та гігантських скелетів.</TM_BestiarySkeleton>
+  <TM_BestiarySpiritAnimal>Ці три тварини можуть з’явитися під час масового прикликання духів тварин. Кожна також може стати особистим духом-охоронцем.</TM_BestiarySpiritAnimal>
+  <TM_BestiarySpiritWolf>Вовків-духів можна прикликати до бою закляттям прикликання вовків або збору духів.</TM_BestiarySpiritWolf>
+  <TM_BestiaryDireWolf>Закляття зміни подоби дозволяє набрати вигляду цього вовка.</TM_BestiaryDireWolf>
+  <TM_BestiarySpirit>Ритуал прикликання в магічному колі викликає мандрівного духа. Вселившись у носія, дух може діяти через нього.</TM_BestiarySpirit>
+  <TM_BestiaryPoppi>Прикликаний поппі стрибає до цілі. Під час загибелі він вибухає та обпалює всіх поблизу.</TM_BestiaryPoppi>
+  <TM_BestiaryTower>Вартовий зі старих збережень із вежею мага. У новій грі звичайної зустрічі з ним немає.</TM_BestiaryTower>
+  <TM_BestiaryEther>Odyssey. Ефірна брама витрачає 100 одиниць магічного палива, щоб прикликати дружнього працівника на один день.</TM_BestiaryEther>
+  <TM_BestiaryStation>Робоча станція: {0}.</TM_BestiaryStation>
+  <TM_BestiaryUpgrades>Доступні поліпшення: {0}.</TM_BestiaryUpgrades>
+</LanguageData>

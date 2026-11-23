@@ -89,7 +89,16 @@ internal static class ApothecaryCareerTests
         Check.Equal(true,(bool)Call("Claim",pawn,false)!,"unlock custom flask + antidote");
         var flask=might.MightData.MightPowersCustomAll.Single(p=>p.abilityDef.defName=="TM_FireSuppressionFlask");
         Check.Equal(true,flask.learned,"existing custom power owner granted");
-        if (alternate) ApothecaryClinicalTests.Detox(pawn,stock);
+        if (alternate)
+        {
+            ApothecaryClinicalTests.Detox(pawn,stock);
+            might.MightData.MightAbilityPoints += 3;
+            for (int rank = 1; rank <= 3; rank++)
+            {
+                Check.Equal(true, FiniteSkillTrees.TryBuy(pawn, "TM_ApothecaryAntitoxin", 0, rank-1), "purchase antitoxin potency");
+                ApothecaryClinicalTests.Detox(pawn,stock,expectedRank:rank);
+            }
+        }
         for(int i=0;i<(alternate?12:20);i++)
         {
             Check.Equal(false,(bool)Call("Claim",pawn,false)!,"not enough real cases");

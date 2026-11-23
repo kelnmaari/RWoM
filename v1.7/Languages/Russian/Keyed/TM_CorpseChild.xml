@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CorpseChild>Дитя трупов</TM_CorpseChild>
+  <TM_CorpseChildConsume>Поглотить труп</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>Поглощайте тела гуманоидов, чтобы получить опыт класса. Тела с даром или классом могут дать способности. Вместо классовых томов этот путь развивается через поглощение.</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} опыта • активная {2} • пассивная {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>Освоена пассивная способность «{0}».</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>Тело поглощено. Ветка «{1}» получает {0} опыта.</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>Сейчас это тело нельзя поглотить.</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>Сначала выберите или отклоните оставшиеся способности в гримуаре.</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>На этом пути новые способности получают при поглощении тел.</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>Отказаться от оставшихся способностей</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>Освоение поглощения {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>Каждый ранг добавляет 2,5 процентного пункта к шансу получить способность. Для новых ступеней нужны 3 тела, 2 тела с даром и 3 тела с классом. Прогресс: {0}, {1}, {2}.</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>Потратить 5 очков ветки «{0}»</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>В выбранной ветке нельзя купить этот ранг.</TM_CorpseChildCannotTrain>
+</LanguageData>

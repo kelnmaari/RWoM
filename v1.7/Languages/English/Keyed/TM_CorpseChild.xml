@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CorpseChild>Corpse Child</TM_CorpseChild>
+  <TM_CorpseChildConsume>Absorb corpse</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>Absorb humanlike corpses to gain class experience. Bodies with a gift or class can also offer abilities. This path advances through absorption instead of class tomes.</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} XP • Active {2} • Passive {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>Learned passive ability: {0}.</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>Corpse absorbed. {1} gains {0} XP.</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>This body cannot be absorbed right now.</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>Choose or discard the pending abilities in the grimoire first.</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>This path learns new abilities by absorbing corpses.</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>Discard the remaining choices</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>Absorption training {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>Each rank adds 2.5 percentage points to the ability chance. Stage milestones require 3 bodies, 2 gifted bodies and 3 trained bodies. Progress: {0}, {1}, {2}.</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>Spend 5 class points from {0}</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>This rank cannot be purchased with the selected branch.</TM_CorpseChildCannotTrain>
+</LanguageData>

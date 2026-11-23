@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -89,6 +89,7 @@ namespace TorannMagic
         {
             base.ExposeData();
             Scribe_Values.Look<int>(ref this.age, "age", -1, false);
+            Scribe_Values.Look(ref speed, "cleaningSpeed", 9f);
             Scribe_Values.Look<int>(ref this.duration, "duration", 12000, false);
             Scribe_Values.Look<Vector3>(ref this.origin, "origin", default(Vector3), false);
             Scribe_Values.Look<Vector3>(ref this.destination, "destination", default(Vector3), false);
@@ -142,7 +143,8 @@ namespace TorannMagic
                     this.duration = Mathf.RoundToInt(this.duration * 1.25f);
                 }
             }
-            this.duration = Mathf.RoundToInt(this.duration * comp.arcaneDmg);
+            speed *= ClassProgression.FiniteSkillEffects.Factor(pawn, "TM_DirtDevil", 0, .05f);
+            this.duration = Mathf.RoundToInt(this.duration * comp.arcaneDmg * ClassProgression.FiniteSkillEffects.Factor(pawn, "TM_DirtDevil", 1, .05f));
             if (spawned)
             {
                 flyingThing.DeSpawn();

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RaidStrategyDef ParentName="ImmediateAttack">
+    <defName>TM_MageHunterCapture</defName>
+    <workerClass>TorannMagic.Factions.RaidStrategyWorker_MageHunterRaid</workerClass>
+    <selectionWeightPerPointsCurve Inherit="False"><points><li>(0, 3)</li></points></selectionWeightPerPointsCurve>
+    <arriveModes Inherit="False"><li>EdgeWalkIn</li></arriveModes>
+    <letterLabelEnemy>Mage hunt</letterLabelEnemy>
+    <arrivalTextEnemy>Trackers have orders to capture a spellcaster alive. Their vanguard will attack the colony.</arrivalTextEnemy>
+  </RaidStrategyDef>
+</Defs>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -11,10 +12,21 @@ namespace TorannMagic.FleshDevelopment
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
             this.FailOn(() => !FleshActions.CanActivate(pawn, FleshSkill.Devour) || !FleshActions.ValidTarget(pawn, job.targetA.Thing));
+            this.FailOn(() => !job.playerForced && FleshRepository.TryGet(pawn)?.AutoDevour != true);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             yield return Toils_General.Wait(120, TargetIndex.A).WithProgressBarToilDelay(TargetIndex.A);
             var eat = ToilMaker.MakeToil("FleshDevour");
-            eat.initAction = () => { if (!FleshActions.CompleteDevour(pawn, job.targetA.Thing)) EndJobWith(JobCondition.Incompletable); };
+            eat.initAction = () =>
+            {
+                if (!job.playerForced && (!JobGiver_UndeadScavenge.CanAct(pawn)
+                    || !JobGiver_UndeadScavenge.NeedsCorpse(pawn, FleshRepository.TryGet(pawn))
+                    || !job.targetA.Cell.InAllowedArea(pawn) || !JobGiver_UndeadScavenge.UnprotectedBody(pawn, job.targetA.Thing as Corpse)))
+                {
+                    EndJobWith(JobCondition.Incompletable);
+                    return;
+                }
+                if (!FleshActions.CompleteDevour(pawn, job.targetA.Thing)) EndJobWith(JobCondition.Incompletable);
+            };
             eat.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return eat;
         }

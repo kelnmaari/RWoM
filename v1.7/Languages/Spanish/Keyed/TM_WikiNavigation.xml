@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>Guía del grimorio</TM_WikiTitle>
+  <TM_WikiBestiary>Bestiario</TM_WikiBestiary>
+  <TM_WikiSpells>Hechizos</TM_WikiSpells>
+  <TM_WikiSearch>Buscar por nombre</TM_WikiSearch>
+  <TM_WikiEmpty>No hay resultados.</TM_WikiEmpty>
+  <TM_WikiConversionHelp>Con la progresión beta activada, selecciona un colono de una clase clásica compatible y usa la orden de conversión. Conserva el nivel y la experiencia y cambia el rasgo de clase por el de vocación. Cargar una partida conserva el rasgo clásico. Desactivar la beta tras confirmar la conversión no lo restaura.</TM_WikiConversionHelp>
+</LanguageData>

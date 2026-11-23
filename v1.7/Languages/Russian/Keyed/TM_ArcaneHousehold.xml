@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneStoveMealLimit>Запас простых блюд ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Задайте число простых блюд, которое печь будет поддерживать на этой карте.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>Простых блюд: {0}</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveStock>Простых блюд на карте: {0}/{1}</TM_ArcaneStoveStock>
+</LanguageData>

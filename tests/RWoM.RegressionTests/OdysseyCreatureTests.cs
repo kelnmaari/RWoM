@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Xml.Linq;
 using RimWorld;
 using TorannMagic;
 using TorannMagic.Odyssey;
@@ -10,6 +11,8 @@ internal static partial class SpellItemEffectTests
 {
     public static IEnumerable<TestCase> OdysseyCreatureCases()
     {
+        yield return new("Wiki.Bestiary.CreatureInventoryAndDlc", BestiaryInventory);
+        yield return new("Wiki.Bestiary.LoadedFamiliesAndRussianArticle", BestiaryArticles);
         yield return new("Odyssey.Creatures.GolemAndUnrelatedFlesh", f => World(f, w =>
         {
             using var env = new TravelEnvironmentFixture(w.Caster, w.Map) { Vacuum = 1, Temperature = 21 };
@@ -104,6 +107,80 @@ internal static partial class SpellItemEffectTests
             host.health.hediffSet.hediffs.Remove(possession);
             Check.Equal(true, host.HarmedByVacuum, "removed possession hediff cannot grant protection");
         }));
+    }
+
+    static void BestiaryArticles(RuntimeFixture f)
+    {
+        using var language = new LanguageScope(f.Repository);
+        var words = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages/Russian/Keyed/TM_Bestiary.xml")).Root!;
+        foreach (var word in words.Elements())
+            LanguageDatabase.activeLanguage.keyedReplacements[word.Name.LocalName] =
+                new LoadedLanguage.KeyedReplacement { key = word.Name.LocalName, value = word.Value };
+        var wolf = Blank<ThingDef>();
+        wolf.defName = "WikiSpiritWolf"; wolf.label = "духовный волк"; wolf.description = "Призванный союзник.";
+        wolf.race = new RaceProperties(); wolf.tools = [new Tool { label = "клыки" }];
+        var servant = Blank<ThingDef>();
+        servant.defName = "WikiEtherServant"; servant.label = "эфирный слуга"; servant.race = new RaceProperties();
+        using var family = new DefinitionScope<BestiaryFamilyDef>(new BestiaryFamilyDef { defName = "WikiWolfFamily",
+            encounterKey = "TM_BestiarySpiritWolf", creatures = [wolf] });
+        var entries = typeof(BestiaryFamilyDef).Assembly.GetType("TorannMagic.BestiaryWiki")!
+            .GetMethod("Entries", BindingFlags.Static | BindingFlags.NonPublic)!;
+        object[] Rows() => ((System.Collections.IEnumerable)entries.Invoke(null, [null])!).Cast<object>().ToArray();
+        object? Field(object row, string name) => row.GetType().GetField(name)!.GetValue(row);
+        var rows = Rows();
+        var article = rows.Single(row => ReferenceEquals(Field(row, "Icon"), wolf));
+        string body = (string)Field(article, "Body")!;
+        Check.Equal(true, body.Contains(wolf.description), "race description in article: " + body);
+        Check.Equal(true, body.Contains(words.Element("TM_BestiarySpiritWolf")!.Value), "Russian encounter in article: " + body);
+        Check.Equal(true, body.Contains("Естественные атаки: клыки.", StringComparison.OrdinalIgnoreCase), "natural attack in article: " + body);
+        Check.Equal(false, rows.Any(row => ReferenceEquals(Field(row, "Icon"), servant)), "unloaded family is absent");
+        using var optional = new DefinitionScope<BestiaryFamilyDef>(new BestiaryFamilyDef { defName = "WikiEtherFamily",
+            encounterKey = "TM_BestiaryEther", creatures = [servant] });
+        Check.Equal(true, Rows().Any(row => ReferenceEquals(Field(row, "Icon"), servant)), "loaded optional family appears");
+    }
+
+    static void BestiaryInventory(RuntimeFixture f)
+    {
+        var loadedFamilyPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var folder in new[] { "v1.7", "v1.7/Odyssey" })
+        {
+            var defs = Path.Combine(f.Repository, folder, "Defs");
+            var families = new List<XElement>();
+            var expected = new HashSet<string>();
+            foreach (string file in Directory.EnumerateFiles(defs, "*.xml", SearchOption.AllDirectories))
+            {
+                var doc = XDocument.Load(file).Root!;
+                var source = doc.Elements("TorannMagic.BestiaryFamilyDef").ToArray();
+                if (source.Length > 0)
+                {
+                    Check.Equal(true, loadedFamilyPaths.Add(Path.GetRelativePath(defs, file)),
+                        "active load folders must have distinct relative bestiary paths: " + file);
+                    families.AddRange(source);
+                }
+                foreach (var kind in doc.Elements("PawnKindDef"))
+                {
+                    if (kind.Element("defName") == null) continue;
+                    var race = kind.Element("race")?.Value;
+                    if (race != null && race != "Human") expected.Add(race);
+                }
+            }
+            // The spirit factory assigns its race directly, overriding its human pawn-kind parent.
+            if (folder == "v1.7") expected.Add("TM_SpiritTD");
+            var entries = families.SelectMany(family => family.Element("creatures")!.Elements("li"))
+                .Select(li => li.Value).ToArray();
+            Check.Equal(expected.Count, entries.Length, "one article per distinct creature in " + folder);
+            Check.Equal(true, expected.SetEquals(entries), "all creature races in " + folder);
+            foreach (var lang in new[] { "English", "Russian", "Spanish", "Ukrainian", "Portuguese", "PortugueseBrazilian", "ChineseSimplified" })
+            {
+                string path = Path.Combine(f.Repository, "v1.7", "Languages", lang, "Keyed", "TM_Bestiary.xml");
+                var keys = XDocument.Load(path).Root!;
+                foreach (var family in families)
+                    Check.Equal(true, !string.IsNullOrWhiteSpace(keys.Element(family.Element("encounterKey")!.Value)?.Value),
+                        lang + " encounter text for " + family.Element("defName")!.Value);
+                foreach (var key in new[] { "TM_BestiaryAttacks", "TM_BestiaryRelated", "TM_BestiaryStation", "TM_BestiaryUpgrades" })
+                    Check.Equal(true, keys.Element(key)!.Value.Contains("{0}"), lang + " renders list in " + key);
+            }
+        }
     }
 
     public sealed class CreatureSpiritSave : IExposable

@@ -22,7 +22,15 @@ namespace TorannMagic.ClassProgression
         public static List<MagicPower> Resolve(MagicData data)
         {
             if (data == null || Names.Any(name => !ValidDefinition(name, true))) return null;
-            var pool = data.MagicPowersCustom;
+            return ResolveFamilies(data.MagicPowersCustom);
+        }
+        internal static List<MagicPower> ResolveSaved(List<MagicPower> pool)
+        {
+            if (pool == null || Names.Any(name => !ValidDefinition(name, true))) return null;
+            return ResolveFamilies(pool);
+        }
+        private static List<MagicPower> ResolveFamilies(List<MagicPower> pool)
+        {
             var result = new List<MagicPower>();
             foreach (string name in Names)
             {

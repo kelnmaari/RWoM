@@ -43,7 +43,7 @@ namespace TorannMagic
                 else
                 {
                     Messages.Message("TM_CannotAlterWeatherType".Translate(
-                    w.label
+                    w?.label ?? map.weatherManager.curWeather?.label ?? string.Empty
                     ), MessageTypeDefOf.RejectInput);
                 }
             }

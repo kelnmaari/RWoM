@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.0"
+      "version": "1.7.2.60"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.0"
+      "version": "1.7.2.20"
     }
   ],
   "history": [
@@ -31,6 +31,639 @@
         "integrations"
       ],
       "note": "Initial unified version scheme for the existing release; no gameplay changes. Previous metadata: Content 3.0, Core absent, Integrations 0.1. Progression 2.0 remains a design proposal."
+    },
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.1",
+      "components": [
+        "content",
+        "integrations"
+      ],
+      "note": "Character Editor trait synchronization; classic reset and beta same-branch experience transfer."
+    },
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.2",
+      "components": [
+        "integrations"
+      ],
+      "note": "Optional Discord Presence research-based status texts; English and Russian; host privacy and priority retained."
+    },
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.3",
+      "components": [
+        "integrations"
+      ],
+      "note": "Distinct Need Bars and Animated: RWoM need styles, custom resource rendering adapter and native thresholds."
+    },
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.2",
+      "components": [
+        "content"
+      ],
+      "note": "Jewelry circle material extension preserving native jade bonuses."
+    },
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.4",
+      "components": [
+        "integrations"
+      ],
+      "note": "Jewelry gem alternatives for 44 recipes, circle bonuses and legacy bill filter migration; native payment/save checks and full regression verified."
+    },
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.5",
+      "components": [
+        "integrations"
+      ],
+      "note": "Optional Vanilla Achievements Expanded milestones; native transactions, save recovery, two maps and UI verified."
+    },
+    {
+      "date": "2026-11-12",
+      "version": "1.7.2.6",
+      "components": [
+        "integrations"
+      ],
+      "note": "Preserve Simple Sidearms ordinary remembered weapons and preferences during specialized-weapon rebuild; verified switching, techno-weapon dismissal, save/load and Faceless possession."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.7",
+      "components": [
+        "integrations"
+      ],
+      "note": "Colony Manager Redux: exact magicyte deposit forecasts and saved mining-order ownership"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.3",
+      "components": [
+        "content"
+      ],
+      "note": "Correct magofuel refinery, ingredient and mana descriptions in English and six translations"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.4",
+      "components": [
+        "content"
+      ],
+      "note": "Use per-recipe unfinished-work sharing and retain reservation and ritual participant checks."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.8",
+      "components": [
+        "integrations"
+      ],
+      "note": "Respect No Job Authors recipe quality exclusions when resuming Arcane Forge work."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.9",
+      "components": [
+        "integrations"
+      ],
+      "note": "Integrate Smithing native refinement, preserve spell crafting requirements and exclude temporary technomancer copies."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.10",
+      "components": [
+        "integrations"
+      ],
+      "note": "Refresh public integration description and cumulative release notes from Character Editor; tested gameplay binaries unchanged."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.5",
+      "components": [
+        "content"
+      ],
+      "note": "Fix direct Character Editor beta vocation grants before landing."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.11",
+      "components": [
+        "integrations"
+      ],
+      "note": "Document CE base-vocation support and matching Content 1.7.2.5; adapter binaries unchanged."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.6",
+      "components": [
+        "content"
+      ],
+      "note": "Add the grimoire editor with per-pawn drafts, native styling and tooltips, progression and skill editing, and a Dev-only entry point."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.12",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add a compact selected-pawn RWoM summary and grimoire editor button beneath Character Editor traits."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.7",
+      "components": [
+        "content"
+      ],
+      "note": "Add Lone Spirit and Spirits of the Village Graveyard scenarios with explicit beta requirement, native spirit initialization and accessible corpse hosts."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.8",
+      "components": [
+        "content"
+      ],
+      "note": "Spirit grimoire, possession progression and four energy-powered work passives"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.13",
+      "components": [
+        "integrations"
+      ],
+      "note": "Early legacy name alias for Continued Content and Isekai XML gates"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.9",
+      "components": [
+        "content"
+      ],
+      "note": "Fix classless spirit Grimoire button and inherited inspect tab; restore shared spirit energy inside living and reanimated hosts, with saved duplicate-update protection."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.10",
+      "components": [
+        "content"
+      ],
+      "note": "Abandoned Mage Tower chapter one: living floor, searchable library, persistent archive loot and native floor travel."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.11",
+      "components": [
+        "content"
+      ],
+      "note": "Mage Tower service floor: kitchens, hostile stone servants, existing-save passage, investigation and stocked banquet tables."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.12",
+      "components": [
+        "content"
+      ],
+      "note": "Add the Abandoned Academy scenario with sealed wings, gardens and persistent inhabitants"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.13",
+      "components": [
+        "content"
+      ],
+      "note": "Add three world factions, reconcile and trade, and populate the Abandoned Academy"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.14",
+      "components": [
+        "content"
+      ],
+      "note": "Retire the Abandoned Mage Tower from new game scenarios"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.15",
+      "components": [
+        "content"
+      ],
+      "note": "Place the Academy over mountain terrain and open an outdoor route when enclosed"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.16",
+      "components": [
+        "content"
+      ],
+      "note": "Reveal accessible Academy sealed doors without revealing the sealed rooms"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.17",
+      "components": [
+        "content"
+      ],
+      "note": "Add the approved Academy seal decipher command icon"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.18",
+      "components": [
+        "content"
+      ],
+      "note": "Grant a random magical class to classless Academy starters through the shared Odyssey crew initializer"
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.19",
+      "components": [
+        "content"
+      ],
+      "note": "Scale Monk Meditation autocast to one session of Chi recovery and prevent restarting an active meditation."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.20",
+      "components": [
+        "content"
+      ],
+      "note": "Fix Classic Super Soldier startup, live stat cache and equipped weapon infocard; share authoritative weapon enhancement formulas."
+    },
+    {
+      "date": "2026-11-13",
+      "version": "1.7.2.14",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add searchable Super Soldier weapon categories and immutable enhancement preview with persisted overrides and multiplayer editing guard."
+    },
+    {
+      "date": "2026-11-14",
+      "version": "1.7.2.21",
+      "components": [
+        "content"
+      ],
+      "note": "Possessed bodies use the soul vanilla skills for work, social and XP while class ownership rules stay unchanged; read-time projection keeps legacy possessions working on load."
+    },
+    {
+      "date": "2026-11-14",
+      "version": "1.7.2.22",
+      "components": [
+        "content"
+      ],
+      "note": "Possession hediff tooltip lists the possessing spirit ordinary skills with level, passion and disabled markers."
+    },
+    {
+      "date": "2026-11-14",
+      "version": "1.7.2.23",
+      "components": [
+        "content"
+      ],
+      "note": "Possession lifts the spirit ghost-form work restrictions: borrowed bodies read, use and train the soul skills without the disabled markers, restrictions return on exit."
+    },
+    {
+      "date": "2026-11-15",
+      "version": "1.7.2.24",
+      "components": [
+        "content"
+      ],
+      "note": "Spirit exit restores the soul learned runtime spell abilities; possession gizmo no longer disappears after leaving a body."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.25",
+      "components": [
+        "content"
+      ],
+      "note": "Add a gravship mana turret and grimoire class guide, restore possessed spirit activities and corpse decay, improve undead scavenging, and preserve demon flight cooldowns."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.26",
+      "components": [
+        "content"
+      ],
+      "note": "Grimoire bestiary and spell learning guide; voluntary classic class conversion with level retention."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.15",
+      "components": [
+        "integrations"
+      ],
+      "note": "Synchronize classic class conversions in Multiplayer."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.27",
+      "components": [
+        "content"
+      ],
+      "note": "Restore classic class bonuses and penalties; add endless progression, finite skill upgrades and grimoire controls."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.16",
+      "components": [
+        "integrations"
+      ],
+      "note": "Synchronize skill ranks, endless attributes and respec commands in Multiplayer."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.28",
+      "components": [
+        "content"
+      ],
+      "note": "Fit three Grimoire progression dialogs at larger UI scales and prevent the learning helper from covering the grimoire."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.29",
+      "components": [
+        "content"
+      ],
+      "note": "Restore Chi, meditation and psi energy for learned Wanderer techniques."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.30",
+      "components": [
+        "content"
+      ],
+      "note": "Show class bonuses and penalties in the Health tab condition tooltip."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.31",
+      "components": [
+        "content"
+      ],
+      "note": "Allow baseline work and rest for disembodied spirits, recover ability commands on load, and set possession cooldown to two game hours."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.32",
+      "components": [
+        "content"
+      ],
+      "note": "Allow spirit firefighting and Patient work; adapt possession mood and redesign Spirit Drain."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.33",
+      "components": [
+        "content"
+      ],
+      "note": "Show a turquoise possession wisp above active hosts, red when drafted."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.34",
+      "components": [
+        "content"
+      ],
+      "note": "Replace disembodied work locks with effective-skill penalties and independently trainable work groups."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.35",
+      "components": [
+        "content"
+      ],
+      "note": "Collapse Spirit Work by default and add 20 Spirit Capacity ranks."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.36",
+      "components": [
+        "content"
+      ],
+      "note": "Show effective Spirit Work skill levels and correct the ethereal form tooltip."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.37",
+      "components": [
+        "content"
+      ],
+      "note": "Show effective work skills and hunting separately for disembodied spirits in the Bio tab."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.17",
+      "components": [
+        "integrations"
+      ],
+      "note": "Support effective spirit work skill rows and explanations in UI Rethemed Inspector Tabs."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.38",
+      "components": [
+        "content"
+      ],
+      "note": "Show effective work skill levels in disembodied Spirit Work tab tooltips."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.18",
+      "components": [
+        "integrations"
+      ],
+      "note": "Show effective disembodied spirit work skills in the UI Rethemed Colonist Card miniature panel."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.39",
+      "components": [
+        "content"
+      ],
+      "note": "Add independent magic and martial lineages with uncapped generation bonuses and persistent Biotech inheritance."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.40",
+      "components": [
+        "content"
+      ],
+      "note": "Restore inherited lineages from existing pregnancy and IVF genes when upgrading old saves."
+    },
+    {
+      "date": "2026-11-18",
+      "version": "1.7.2.41",
+      "components": [
+        "content"
+      ],
+      "note": "Fix early spirit stat checks during Pokémon and other pawn component initialization."
+    },
+    {
+      "date": "2026-11-19",
+      "version": "1.7.2.42",
+      "components": [
+        "content"
+      ],
+      "note": "Add Combat Extended support for class weapons, ballistic skills, projectile effects and associated save data."
+    },
+    {
+      "date": "2026-11-19",
+      "version": "1.7.2.19",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add optional Combat Extended support for weapons, shields, armor, projectile lineage and faction ammunition."
+    },
+    {
+      "date": "2026-11-19",
+      "version": "1.7.2.43",
+      "components": [
+        "content"
+      ],
+      "note": "Fix Enchanter shapeshift cast completion and restore the original pawn from saves with an active wolf form."
+    },
+    {
+      "date": "2026-11-19",
+      "version": "1.7.2.44",
+      "components": [
+        "content"
+      ],
+      "note": "Expand Dark Coven, Warrior Order and Assassin Guild trade inventories using shared Arcane Fold stock and faction-specific goods."
+    },
+    {
+      "date": "2026-11-20",
+      "version": "1.7.2.45",
+      "components": [
+        "content"
+      ],
+      "note": "Let players switch automatic corpse devouring on or off for each raised undead pawn."
+    },
+    {
+      "date": "2026-11-20",
+      "version": "1.7.2.46",
+      "components": [
+        "content"
+      ],
+      "note": "Integrate Royalty meditation, anima mana recovery, psychic sustenance for spirits, and psycasting apparel bonuses."
+    },
+    {
+      "date": "2026-11-20",
+      "version": "1.7.2.20",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add four faction title tracks, twenty privileges, twenty-four faction contracts, secret oaths, and an Imperial commission."
+    },
+    {
+      "date": "2026-11-20",
+      "version": "1.7.2.47",
+      "components": [
+        "content"
+      ],
+      "note": "Restore learned ranked magic abilities such as Death Bolt after rebuilding the classic ability list."
+    },
+    {
+      "date": "2026-11-20",
+      "version": "1.7.2.48",
+      "components": [
+        "content"
+      ],
+      "note": "Add independent magic and martial lineage editing with live bonus previews to Dev Grimoire."
+    },
+    {
+      "date": "2026-11-20",
+      "version": "1.7.2.49",
+      "components": [
+        "content"
+      ],
+      "note": "Add the Corpse Child path, corpse-based lessons and portable class passives for Wanderers and Wayfarers."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.50",
+      "components": [
+        "content"
+      ],
+      "note": "Add Mage Hunters with targeted capture raids, field suppression, captive rescue sites and a scoutable reinforcement camp."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.51",
+      "components": [
+        "content"
+      ],
+      "note": "Add the Weather Mage discipline, six map-wide spells, and a rare scroll of wild summoning."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.52",
+      "components": [
+        "content"
+      ],
+      "note": "Add the self-writing tome and copper lectern for fuelled passive research with library bonuses."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.53",
+      "components": [
+        "content"
+      ],
+      "note": "Fix Brightmage Relativity upgrades to unlock Mass and Global Light Skip in classic and beta progression."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.54",
+      "components": [
+        "content"
+      ],
+      "note": "Name the beta class books Beginner and Adept Tomes, and let Ascended mages inscribe Master Tomes of their discipline."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.55",
+      "components": [
+        "content"
+      ],
+      "note": "Add an arcane stove and enchanted broom stand for magicyte-fuelled cooking and cleaning."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.56",
+      "components": [
+        "content"
+      ],
+      "note": "Remove operating fuel from the arcane stove and enchanted broom stand while retaining construction costs and cooking ingredients."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.57",
+      "components": [
+        "content"
+      ],
+      "note": "Enable beta class progression for new profiles with a one-time main menu choice, preserving existing preferences."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.58",
+      "components": [
+        "content"
+      ],
+      "note": "Replace all four elemental families with the approved artist sprites and correct body shadows and water spray origins."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.59",
+      "components": [
+        "content"
+      ],
+      "note": "Avoid map-wide rescans when looking up magical grav engines and preserve native Gravcamp engine priority."
+    },
+    {
+      "date": "2026-11-21",
+      "version": "1.7.2.60",
+      "components": [
+        "content"
+      ],
+      "note": "Fix Super Soldier serum consumption as a Wanderer or Wayfarer lesson. Inject the serum and apply its health effect."
     }
   ]
 }

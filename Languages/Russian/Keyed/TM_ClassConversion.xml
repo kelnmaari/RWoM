@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ConvertClassicClass>Перейти на бета-прогрессию</TM_ConvertClassicClass>
+  <TM_ConvertClassicClassConfirm>Классические черты класса заменятся чертой призвания. Каждая дисциплина появится во вкладке «Здоровье». Уровни, опыт, очки и изученные способности сохранятся. Для работы призвания нужна включённая бета-прогрессия. Продолжить?</TM_ConvertClassicClassConfirm>
+  <TM_ConvertClassicClassUnavailable>Для перехода нужен поддерживаемый класс с однозначной историей развития и классовыми чертами, которые можно заменить.</TM_ConvertClassicClassUnavailable>
+</LanguageData>

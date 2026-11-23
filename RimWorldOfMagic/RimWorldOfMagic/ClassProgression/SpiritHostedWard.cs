@@ -126,7 +126,7 @@ namespace TorannMagic.ClassProgression
             prep.initAction=()=>{
                 var ability=SpiritHostedWard.Find(pawn,soul,shield);
                 if(ability==null){EndJobWith(JobCondition.Incompletable);return;}
-                ticksLeftThisToil=UnityEngine.Mathf.Max(1,GenTicks.SecondsToTicks(ability.Def.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier));
+                ticksLeftThisToil=TorannMagic.ClassProgression.InfiniteCombat.BeginPreparation(ability, UnityEngine.Mathf.Max(1,GenTicks.SecondsToTicks(ability.Def.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier)));
             };
             yield return prep;
             yield return Toils_General.Do(()=>{

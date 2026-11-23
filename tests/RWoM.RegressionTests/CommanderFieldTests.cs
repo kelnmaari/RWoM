@@ -71,14 +71,18 @@ internal static class CommanderFieldTests
             Set(worker.jobs,"curJob",job);
             var driver=new JobDriver_HaulToContainer {pawn=worker,job=job};Set(worker.jobs,"curDriver",driver);
             map.thingGrid.Register(worker);
-            int Issue(string style,int serial) => (int)orders.GetMethod("Issue",impl)!.Invoke(null,[commander,worker.Position,Enum.Parse(mode,style),serial])!;
+            var skillOwner = disciplineOwner ?? commander;
+            int crewRank = FiniteSkillTrees.Rank(skillOwner, "TM_CommanderWorkCrew", 0);
+            int gather = 6 + (FiniteSkillTrees.Rank(skillOwner, "TM_CommanderWorkCrew", 1) + 1) / 2;
+            int Issue(string style,int serial, int distance=0) => (int)orders.GetMethod("Issue",impl)!.Invoke(null,[commander,worker.Position + IntVec3.East * distance,Enum.Parse(mode,style),serial])!;
             // Rally keeps the probabilistic acceptance roll: a refusal must not
             // create an assignment (live report: the Work Crew trial could not
             // complete when every roll refused, so Crew orders are now always
             // taken by an eligible worker — pinned right after the Rally case).
             accept=false;Check.Equal(0,Issue("Rally",203),"refusal creates no assignment");
             Check.Equal(false,worker.health.hediffSet.HasHediff(def),"no stale workforce bonus");
-            accept=false;Check.Equal(1,Issue("Crew",201),"crew work order is always accepted");
+            accept=false;Check.Equal(0,Issue("Crew",201,gather+1),"worker outside ranked collection radius");
+            Check.Equal(1,Issue("Crew",201,gather),"worker at ranked collection radius");
             Check.Equal(0,Issue("Crew",202),"another commander order cannot stack");
             accept=true;
             var effect=(CommanderOrderEffect)worker.health.hediffSet.GetFirstHediffOfDef(def);
@@ -97,8 +101,11 @@ internal static class CommanderFieldTests
                 Check.Equal(true,supplies.Contains(201),"completed native haul credits commander");
                 supplies.Remove(201);
             }
-            Set(Find.TickManager,"ticksGameInt",issuedAt+1800);
-            Check.Equal(true,effect.ShouldRemove,"work order expires at thirty seconds");
+            int expiry = issuedAt + 1800 + 90 * crewRank;
+            Set(Find.TickManager,"ticksGameInt",expiry - 1);
+            Check.Equal(false,effect.ShouldRemove,"working crew active through last purchased tick");
+            Set(Find.TickManager,"ticksGameInt",expiry);
+            Check.Equal(true,effect.ShouldRemove,"working crew expires on purchased duration");
             Set(Find.TickManager,"ticksGameInt",issuedAt+1100);
             if(disciplineOwner!=null)
             {

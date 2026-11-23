@@ -49,6 +49,77 @@ internal static class SharedClassScrollTests
 
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("SharedClassScroll.WikiDistinguishesItemScrollAndDiscipline", f =>
+        {
+            GrimoireProgressionTests.LoadBaseDefinitions(f);
+            var language = (LoadedLanguage)RuntimeHelpers.GetUninitializedObject(typeof(LoadedLanguage));
+            language.folderName = "English";
+            GrimoireProgressionTests.Set(language, "dataIsLoaded", true);
+            GrimoireProgressionTests.Set(language, "workerInt", new LanguageWorker_English());
+            var words = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages/English/Keyed/TM_SpellWiki.xml")).Root!.Elements();
+            language.keyedReplacements = words.ToDictionary(x => x.Name.LocalName, x => new LoadedLanguage.KeyedReplacement { key = x.Name.LocalName, value = x.Value });
+            var oldLanguage = LanguageDatabase.activeLanguage;
+            var oldDefault = LanguageDatabase.defaultLanguage;
+            var blink = TorannMagicDefOf.TM_Blink;
+            var oldItem = blink.learnItem;
+            var corePack = (ModContentPack)RuntimeHelpers.GetUninitializedObject(typeof(ModContentPack));
+            var addonPack = (ModContentPack)RuntimeHelpers.GetUninitializedObject(typeof(ModContentPack));
+            var oldBlinkPack = blink.modContentPack;
+            var oldFirePack = TorannMagicDefOf.TM_Firebolt.modContentPack;
+            var oldThings = DefDatabase<ThingDef>.AllDefsListForReading.ToArray();
+            var oldProfiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.ToArray();
+            var gear = Scroll("WikiTestCastGear");
+            gear.label = "test focus";
+            var onlyGear = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            onlyGear.defName = onlyGear.label = "WikiFocalBurst";
+            onlyGear.modContentPack = corePack;
+            var addon = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            addon.defName = addon.label = "TM_AddonAbility";
+            addon.modContentPack = addonPack;
+            gear.comps = [new AbilityUser.CompProperties_AbilityItem { Abilities = [blink, onlyGear, addon] }];
+            var item = Scroll("SpellOf_Blink");
+            item.label = "teaching scroll";
+            item.comps = [new CompProperties { compClass = typeof(CompUseEffect_LearnSpell) }];
+            try
+            {
+                LanguageDatabase.activeLanguage = LanguageDatabase.defaultLanguage = language;
+                blink.learnItem = item;
+                TorannMagicDefOf.TM_Firebolt.modContentPack = blink.modContentPack = corePack;
+                var profile = new ClassDisciplineDef { defName = "WikiTestDiscipline", profileId = "wiki.arcanist", label = "wiki arcanist",
+                    domain = DisciplineDomain.Magic, spells = [new DisciplineSpell { ability = blink, stage = InitiationStage.Adept }] };
+                DefDatabase<ClassDisciplineDef>.Add(profile);
+                const string stageKey = "TM_ProgressionStage_Adept";
+                language.keyedReplacements[stageKey] = new LoadedLanguage.KeyedReplacement { key = stageKey, value = "Adept" };
+                DefDatabase<ThingDef>.Add(gear);
+                var wiki = typeof(ClassSpellAccess).Assembly.GetType("TorannMagic.SpellWiki")!;
+                var rows = ((System.Collections.IEnumerable)wiki.GetMethod("Entries", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, [null])!).Cast<object>().ToList();
+                var row = rows.Single(r => (string)r.GetType().GetField("Title")!.GetValue(r)! == blink.LabelCap.ToString());
+                string body = (string)row.GetType().GetField("Body")!.GetValue(row)!;
+                Check.Equal(true, body.Contains("without the class stage") && body.Contains("Learning scroll") && body.Contains("Cast from an item"), "shared learning and item casting are separate sources");
+                Check.Equal(true, body.Contains("wiki arcanist · Adept") && body.Contains("Other disciplines cannot teach"), "class-stage access and its complement coexist with the shared scroll exception");
+                Check.Same(item, row.GetType().GetField("Icon")!.GetValue(row), "only the learning scroll supplies the teaching icon");
+                Check.Equal(false, rows.Any(r => (string)r.GetType().GetField("Title")!.GetValue(r)! == addon.LabelCap.ToString()), "third-party definition using the TM_ prefix is excluded");
+                var gearRow = rows.Single(r => (string)r.GetType().GetField("Title")!.GetValue(r)! == onlyGear.LabelCap.ToString());
+                string gearBody = (string)gearRow.GetType().GetField("Body")!.GetValue(gearRow)!;
+                Check.Equal(true, gearBody.Contains("No independent learning route") && !gearBody.Contains("Learning scroll"), "an equipment ability alone cannot create permanent access");
+                Check.Equal(true, body.Contains("Readers outside") && body.Contains("other classic classes"), "reader and class exclusions remain visible alongside shared access");
+                var lookup = wiki.GetMethod("ScrollProfile", BindingFlags.NonPublic | BindingFlags.Static)!;
+                Check.Equal("rwom.fire", (string)lookup.Invoke(null, [Scroll("SpellOf_DryGround")])!, "hardcoded fire mage restriction outside the discipline list");
+                Check.Equal(null, (string?)lookup.Invoke(null, [item]), "Blink has no native class restriction");
+            }
+            finally
+            {
+                DefDatabase<ThingDef>.Clear();
+                foreach (var old in oldThings) DefDatabase<ThingDef>.Add(old);
+                DefDatabase<ClassDisciplineDef>.Clear();
+                foreach (var old in oldProfiles) DefDatabase<ClassDisciplineDef>.Add(old);
+                blink.learnItem = oldItem;
+                TorannMagicDefOf.TM_Firebolt.modContentPack = oldFirePack;
+                blink.modContentPack = oldBlinkPack;
+                LanguageDatabase.activeLanguage = oldLanguage;
+                LanguageDatabase.defaultLanguage = oldDefault;
+            }
+        });
         yield return new("SharedClassScroll.ChaosBorrowedBlinkBecomesPaidPermanent", f =>
         {
           foreach(bool classic in new[] { false, true })

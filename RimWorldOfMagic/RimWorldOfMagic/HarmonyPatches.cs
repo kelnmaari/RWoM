@@ -39,8 +39,8 @@ namespace TorannMagic
             var harmonyInstance = new Harmony("rimworld.torann.tmagic");
 
             // The beta class progression kill switch must be known before any patch
-            // application: with the feature disabled the ClassProgression patch set
-            // is skipped entirely and the mod behaves like the classic system.
+            // application: with the feature disabled only classic-safe profiles and
+            // saved-state callbacks from ClassProgression remain active.
             ClassProgression.ClassProgressionFeature.SnapshotFromSettings(this);
 
             // RimWorld 1.7 port note: on 1.6 the [HarmonyPatch] attribute classes below were
@@ -311,14 +311,20 @@ namespace TorannMagic
             foreach (Type patchClass in patchClasses)
             {
                 // Saved possessions and their death/holder callbacks must survive an opt-out.
-                // Combat, trials and all other progression hooks stay inactive.
+                // Original-weapon specialization profiles also serve classic soldiers;
+                // their source/learned gates do not depend on enabling beta progression.
+                // Beta combat, trials and all other progression hooks stay inactive.
                 if (!ClassProgression.ClassProgressionFeature.Enabled
                     && patchClass.Namespace == "TorannMagic.ClassProgression"
                     && patchClass != typeof(ClassProgression.ChronomancerPredictionScribePatch)
                     && patchClass != typeof(ClassProgression.SpiritHostSetDeadPatch)
                     && patchClass != typeof(ClassProgression.SpiritHostRemoveHediffPatch)
                     && patchClass != typeof(ClassProgression.SpiritHostDestroyPatch)
-                    && patchClass != typeof(ClassProgression.SpiritCaravanHostLoss))
+                    && patchClass != typeof(ClassProgression.SpiritCaravanHostLoss)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponVerbPatch)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponAllVerbsPatch)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponCastPatch)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponStatPatch))
                 {
                     skipped++;
                     continue;
@@ -622,6 +628,7 @@ namespace TorannMagic
         {
             private static void Postfix(Pawn pawn, ref bool __result)
             {
+                if (RoyaltyResourceRecovery.CanEtherealSpiritMeditate(pawn)) return;
                 if (__result && (TM_Calc.IsUndead(pawn) || TM_Calc.IsSpirit(pawn)) && !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD))
                 {
                     __result = false;
@@ -634,6 +641,7 @@ namespace TorannMagic
         {
             private static void Postfix(Pawn pawn, ref float __result, Thing focus = null)
             {
+                if (RoyaltyResourceRecovery.CanEtherealSpiritMeditate(pawn) && pawn.HasPsylink) return;
                 if ((TM_Calc.IsUndead(pawn) || TM_Calc.IsSpirit(pawn)) && !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD))
                 {
                     __result = 0f;
@@ -676,6 +684,7 @@ namespace TorannMagic
         public static void Get_RotBodyForUndead(PawnRenderer __instance, Pawn ___pawn, ref RotDrawMode __result)
         {
             Pawn pawn = ___pawn;
+            if (SpiritHostDecay.TryDraw(pawn, ref __result)) return;
             if (pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_UndeadStageHD")))
             {
                 if (ModOptions.Settings.Instance.changeUndeadPawnAppearance && pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_UndeadHD")))
@@ -823,19 +832,16 @@ namespace TorannMagic
         {
             private static void Postfix(float amount, JoyKindDef joyKind, Pawn ___pawn)
             {
-                if(amount > 0 && joyKind.defName == "Meditative")
+                if(amount > 0 && joyKind?.defName == "Meditative")
                 {
                     if(TM_Calc.IsPossessedByOrIsSpirit(___pawn))
                     {
                         Need_Spirit ns = ___pawn.needs.TryGetNeed(TorannMagicDefOf.TM_SpiritND) as Need_Spirit;
                         if(ns != null)
                         {
-                            int verVal = 0;
-                            CompAbilityUserMagic comp = ___pawn.GetCompAbilityUserMagic();
-                            if(comp != null)
-                            {
-                                verVal = comp.MagicData.GetSkill_Versatility(TorannMagicDefOf.TM_SpiritPossession).level;
-                            }
+                            var owner = SpiritHostActivities.Soul(___pawn) ?? ___pawn;
+                            int verVal = ClassProgression.SpiritRebirthRuntime.SavedRank(
+                                owner.GetCompAbilityUserMagic()?.ExistingMagicData, "TM_SpiritPossession_ver");
                             ns.GainNeed(amount * 10 * (1f + (.15f * verVal)));
                         }
                     }
@@ -903,6 +909,7 @@ namespace TorannMagic
         {            
             private static void Postfix(TraitSet __instance, Trait trait, Pawn ___pawn)
             {
+                if (ClassProgression.PlayerClassConversion.InProgress(___pawn)) return;
                 List<TMDefs.TM_CustomClass> acList = TM_ClassUtility.CustomAdvancedClasses.ToList();
                 for (int i = 0; i < acList.Count; i++)
                 {
@@ -4237,6 +4244,21 @@ namespace TorannMagic
             if (__instance.Faction != Faction.OfPlayer) return;
             if (!__instance.Spawned) return;
             __result = TorannMagic.Compatibility.TM_SpiritCommands.AppendLeaveBody(__result, __instance);
+            if (ModsConfig.RoyaltyActive)
+                __result = ClassProgression.SpiritPsyfocusRecovery.Commands(__result, __instance);
+            if (ModOptions.Settings.Instance.grimoireOnAbilityBar && Find.Selector.SingleSelectedThing == __instance &&
+                SpiritHostActivities.GrimoireOwner(__instance) is Pawn spiritOwner)
+            {
+                Pawn host = __instance;
+                __result = __result.Concat(new[] { new Command_Action
+                {
+                    action = () => SpiritHostActivities.OpenGrimoire(host),
+                    Order = 65,
+                    defaultLabel = "TM_Grimoire".Translate() + " (" + spiritOwner.LabelShort + ")",
+                    defaultDesc = "TM_GrimoireDesc".Translate(),
+                    icon = ContentFinder<Texture2D>.Get("Books/arcane", true)
+                } });
+            }
             if (ClassProgression.SpiritHostLoss.IsMarkedHost(__instance))
             {
                 __result = ClassProgression.SpiritHostedBolt.Commands(
@@ -4265,7 +4287,7 @@ namespace TorannMagic
                     // Show for any class holder — magic, might, or hybrid; level/data may still
                     // be uninitialized right after learning, so check the trait itself.
                     if (ModOptions.Settings.Instance.grimoireOnAbilityBar &&
-                        (TM_Calc.HasMightOrMagicTrait(__instance) ||
+                        (ClassProgression.SpiritProgression.HasGrimoire(__instance) || TM_Calc.HasMightOrMagicTrait(__instance) ||
                          ClassProgression.ClassIdentity.TryGetState(__instance, out _) ||
                          (ClassProgression.ClassProgressionFeature.Enabled && ClassProgression.ClassEnrollment.UnenrolledWarrior(__instance))))
                     {
@@ -4333,6 +4355,7 @@ namespace TorannMagic
                         }
                         if (compMagic == null && compMight == null && itemComp == null)
                         {
+                            __result = gizmoList;
                             return;
                         }
                         // Either comp can be absent on its own (post class removal or a
@@ -4340,6 +4363,9 @@ namespace TorannMagic
                         // threw NullReferenceException and broke the pawn's gizmo grid.
                         if ((compMagic == null || !compMagic.IsMagicUser) && (compMight == null || !compMight.IsMightUser) && itemComp == null && !canBecomeClassless)
                         {
+                            // Resource admission must not discard the already-created
+                            // grimoire of a classless spirit (or a pending class owner).
+                            __result = gizmoList;
                             return;
                         }
 
@@ -4391,7 +4417,11 @@ namespace TorannMagic
                             gizmoList.Add(ct);
                         }
                     }
-                    if (((__instance.story.traits.HasTrait(TorannMagicDefOf.Technomancer) || ClassProgression.ClassIdentity.IsTechnomancer(__instance)) || TorannMagic.ClassProgression.ClassIdentity.IsChaosMage(__instance) || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_TechnoBit, compMagic, compMight)) && compMagic != null && compMagic.HasTechnoBit)
+                    if (compMagic != null && compMagic.HasTechnoBit &&
+                        (__instance.story.traits.HasTrait(TorannMagicDefOf.Technomancer) || ClassProgression.ClassIdentity.IsTechnomancer(__instance)
+                         || ClassProgression.ClassIdentity.IsChaosMage(__instance)
+                         || ClassProgression.PortableClassPassives.Has(__instance, TorannMagicDefOf.TM_TechnoBit)
+                         || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_TechnoBit, compMagic, compMight)))
                     {
                         Command_Toggle ct = (Command_Toggle)compMagic.GetGizmoCommands("technoBit");
                         if (ct != null)
@@ -4545,6 +4575,7 @@ namespace TorannMagic
         {
             public static void Postfix(Pawn __instance, ref Corpse __result)
             {
+                if (__result != null && SpiritHostDecay.Restore(__instance, __result)) return;
                 if (__result != null && __result.InnerPawn != null && __result.InnerPawn.health != null && __result.InnerPawn.health.hediffSet != null && __result.InnerPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadStageHD))
                 {
                     CompRottable cr = __result.TryGetComp<CompRottable>();
@@ -5130,6 +5161,7 @@ namespace TorannMagic
                                                 maxDmg = 17f;
                                             }
                                         }
+                                        dmgToSev *= ClassProgression.FiniteSkillEffects.Factor(__instance, "TM_ManaShield", 0, -.03f);
                                         TM_Action.DisplayShieldHit(__instance, dinfo);
                                         if (dmgAmt >= maxDmg)
                                         {
@@ -5307,7 +5339,7 @@ namespace TorannMagic
                                     {
                                         blurVal = .3f;
                                     }
-                                    if (Rand.Chance(blurVal))
+                                    if (Rand.Chance(blurVal + .01f * ClassProgression.FiniteSkillTrees.Rank(pawn, "TM_Blur", 0)))
                                     {
                                         hd.TryGetComp<HediffComp_Blur>().blurTick = Find.TickManager.TicksGame;
                                         absorbed = true;
@@ -5765,7 +5797,7 @@ namespace TorannMagic
 
                         }
                         //bonus damage potential for unarmed psionics
-                        if (instigator != null && instigator.health.hediffSet.HasHediff(HediffDef.Named("TM_PsionicHD"), false) && !ClassProgression.PsionicMartialPath.Quiet(instigator))
+                        if (instigator != null && instigator.health.hediffSet.HasHediff(HediffDef.Named("TM_PsionicHD"), false) && !ClassProgression.PsionicMartialPath.Quiet(instigator) && !ClassProgression.WandererLessons.UsesLessonPsi(instigator))
                         {
                             if (instigator.equipment.Primary == null && dinfo.Def != TMDamageDefOf.DamageDefOf.TM_PsionicInjury && dinfo.Def != DamageDefOf.Stun)
                             {
@@ -6496,6 +6528,7 @@ namespace TorannMagic
             private static void Postfix(Pawn pawn)
             {
                 if (ModOptions.DebugClassRoster.Generating) return;
+                if (Factions.FactionClassAssignment.HasExplicitRole(pawn)) return;
                 if (pawn.IsShambler) goto TraitEnd;
                 if (pawn.IsGhoul) goto TraitEnd;
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AbilityUser;
 using RimWorld;
+using TorannMagic.ClassProgression;
 using UnityEngine;
 using Verse;
 
@@ -31,6 +32,7 @@ namespace TorannMagic
         private static readonly Color ResSpirit = new Color(0.95f, 0.90f, 0.55f);
 
         private readonly Pawn pawn;
+        private Pawn possessionHost;
         private readonly CompAbilityUserMagic magic;
         private readonly CompAbilityUserMight might;
         private Vector2 scrollPos;
@@ -38,7 +40,9 @@ namespace TorannMagic
         public override Vector2 InitialSize => FitWindow(UI.screenWidth, UI.screenHeight);
 
         // Entry points share a single grimoire window, including tab and gizmo opens.
-        public static void OpenFor(Pawn pawn)
+        public static void OpenFor(Pawn pawn) => OpenForHost(pawn, null);
+
+        internal static void OpenForHost(Pawn pawn, Pawn host)
         {
             System.Collections.Generic.IList<Window> windows = Find.WindowStack.Windows;
             for (int i = windows.Count - 1; i >= 0; i--)
@@ -48,7 +52,7 @@ namespace TorannMagic
                     Find.WindowStack.TryRemove(windows[i], doCloseSound: false);
                 }
             }
-            Find.WindowStack.Add(new Window_TMGrimoire(pawn));
+            Find.WindowStack.Add(new Window_TMGrimoire(pawn) { possessionHost = host });
         }
 
         public Window_TMGrimoire(Pawn pawn)
@@ -117,7 +121,7 @@ namespace TorannMagic
                 y += InitiationControlsHeight();
                 y = DrawResourcesBlock(view, y, bars);
 
-                if (magic != null && magic.IsMagicUser && magic.MagicData != null)
+                if (HasMagicPage && magic.MagicData != null)
                 {
                     y = DrawMagicSection(view, y);
                 }
@@ -180,6 +184,7 @@ namespace TorannMagic
             if (compactLayout) y = DrawClassProgress(view, y, true);
 
             // global stat skills (Clarity / Focus / Spirit), 1 point per level
+            y = DrawSpiritWork(view, y);
             y = DrawStatBlock(view, y, "TM_Stats", magicStats);
 
             foreach (MagicPower power in magic.MagicData.AllMagicPowers)
@@ -255,6 +260,7 @@ namespace TorannMagic
                     skill.level++;
                     magic.MagicData.MagicAbilityPoints -= skill.costToLevel;
                     GrimoireKnowledge.SyncRank(pawn, ability, skill.label, skill.level);
+                    ClassProgression.ClassIdentity.Component(pawn)?.SpiritRebirth?.MarkHealthFormDirty();
                 }
                 else if (power.learned && skill.level >= skill.levelMax)
                 {
@@ -350,7 +356,7 @@ namespace TorannMagic
 
         private List<MagicPower> GetMagicClassGroup()
         {
-            return magic != null && magic.IsMagicUser
+            return HasMagicPage
                 ? TM_ClassGroups.GetMagicClassGroup(pawn, magic.MagicData) : null;
         }
 
@@ -543,26 +549,23 @@ namespace TorannMagic
             float statRows = 0f;
             foreach (MagicPowerSkill stat in stats)
             {
-                statRows += SkillRowHeight(SkillRowText(stat.label, stat.level, stat.levelMax, stat.desc), view.width - 14f - 50f) + 12f;
+                statRows += SkillRowHeight(MagicStatText(stat), view.width - 14f - 50f) + 12f;
             }
             Rect panel = new Rect(0f, y, view.width, statRows + 14f);
             TorannMagic.Utils.TMIsekaiUI.Panel(panel);
-            int points = magic != null && magic.IsMagicUser && magic.MagicData != null ? magic.MagicData.MagicAbilityPoints : 0;
+            int points = HasMagicPage && magic.MagicData != null ? magic.MagicData.MagicAbilityPoints : 0;
             float sy = panel.y + 7f;
             foreach (MagicPowerSkill stat in stats)
             {
                 bool canUp = stat.level < stat.levelMax && points >= 1;
                 Text.Font = GameFont.Tiny;
-                string statText = SkillRowText(stat.label, stat.level, stat.levelMax, stat.desc);
+                string statText = MagicStatText(stat);
                 float rowH = SkillRowHeight(statText, panel.width - 14f - 50f);
                 Rect row = new Rect(panel.x + 14f, sy, panel.width - 14f - 50f, rowH);
                 Label(row, statText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
-                if (canUp && Widgets.ButtonText(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
-                {
-                    stat.level++;
-                    magic.MagicData.MagicAbilityPoints -= 1;
+                if (canUp && Widgets.ButtonText(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true)
+                    && TryBuyMagicStat(stat))
                     points -= 1;
-                }
                 else if (stat.level >= stat.levelMax)
                 {
                     Label(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
@@ -570,6 +573,16 @@ namespace TorannMagic
                 sy += rowH + 12f;
             }
             return y + panel.height + 12f;
+        }
+
+        private bool TryBuyMagicStat(MagicPowerSkill stat)
+        {
+            var data = magic.MagicData;
+            if (stat.level >= stat.levelMax || data.MagicAbilityPoints < 1) return false;
+            stat.level++;
+            data.MagicAbilityPoints--;
+            viewHeightKey = long.MinValue;
+            return true;
         }
 
         private float DrawStatBlock(Rect view, float y, string headerKey, List<MightPowerSkill> stats)
@@ -770,8 +783,12 @@ namespace TorannMagic
             long key = (long)(width * 4f) * 4 + (compactLayout ? 1 : 0) + (DebugSettings.godMode ? 2 : 0);
             unchecked
             {
+                key = key * 31 + (spiritWorkExpanded ? 1 : 0);
+                if (spiritWorkExpanded && pawn.skills != null)
+                    foreach (SkillRecord skill in pawn.skills.skills)
+                        key = key * 31 + skill.Level;
                 key = key * 31 + (AbilityKnowledgeComp.ActiveFor(pawn)?.Spells.Count ?? 0);
-                if (magic != null && magic.IsMagicUser && magic.MagicData != null)
+                if (HasMagicPage && magic.MagicData != null)
                 {
                     foreach (MagicPower p in magic.MagicData.AllMagicPowers)
                     {
@@ -798,9 +815,10 @@ namespace TorannMagic
         private float MeasureViewHeight(float width)
         {
             float h = 12f;
-            if (magic != null && magic.IsMagicUser && magic.MagicData != null)
+            if (HasMagicPage && magic.MagicData != null)
             {
                 h += 30f + (compactLayout ? ClassProgressHeight : 0f) + 22f;                       // header + info panel + gap + section label
+                h += SpiritWorkHeight(width);
                 h += StatBlockHeight(magicStats, width);
                 foreach (MagicPower power in magic.MagicData.AllMagicPowers)
                 {
@@ -853,7 +871,7 @@ namespace TorannMagic
         {
             var progression = ClassProgression.ClassIdentity.Component(pawn)?.State;
             var activeChaos = new HashSet<MagicPower>(TM_ChaosProgression.ActivePowers(magic));
-            var learnedMagic = new HashSet<MagicPower>(magic?.IsMagicUser == true
+            var learnedMagic = new HashSet<MagicPower>(HasMagicPage
                 ? magic.MagicData.AllMagicPowers.Where(p => p?.learned == true) : Enumerable.Empty<MagicPower>());
             var learnedMight = new HashSet<MightPower>(might?.IsMightUser == true
                 ? might.MightData.AllMightPowers.Where(p => p?.learned == true) : Enumerable.Empty<MightPower>());
@@ -864,7 +882,7 @@ namespace TorannMagic
             {
                 return;
             }
-            magicStats = magic != null && magic.IsMagicUser && magic.MagicData != null
+            magicStats = HasMagicPage && magic.MagicData != null
                 ? new List<MagicPowerSkill>
                 {
                     magic.MagicData.MagicPowerSkill_global_regen[0],
@@ -872,6 +890,8 @@ namespace TorannMagic
                     magic.MagicData.MagicPowerSkill_global_spirit[0],
                 }
                 : new List<MagicPowerSkill>();
+            if (SpiritProgression.HasGrimoire(pawn))
+                magicStats.Add(magic.MagicData.SpiritEnergyCapacity);
             mightStats = might != null && might.IsMightUser && might.MightData != null
                 ? new List<MightPowerSkill>
                 {
@@ -902,7 +922,7 @@ namespace TorannMagic
         private HashSet<MagicPower> RenderableMagicPowers()
         {
             var allowed = new HashSet<MagicPower>();
-            if (magic == null || !magic.IsMagicUser || magic.MagicData == null)
+            if (!HasMagicPage || magic.MagicData == null)
             {
                 return allowed;
             }
@@ -992,6 +1012,7 @@ namespace TorannMagic
             {
                 return defs;
             }
+            if (ClassProgression.SpiritProgression.HasGrimoire(pawn)) defs.AddRange(ClassProgression.SpiritRebirthCasting.NativeFamily().OfType<TMAbilityDef>());
             if (magic.customClass?.classMageAbilities != null)
             {
                 defs.AddRange(magic.customClass.classMageAbilities);
@@ -1042,9 +1063,16 @@ namespace TorannMagic
             float rows = 0f;
             foreach (MagicPowerSkill stat in stats)
             {
-                rows += SkillRowHeight(SkillRowText(stat.label, stat.level, stat.levelMax, stat.desc), width - 14f - 50f) + 12f;
+                rows += SkillRowHeight(MagicStatText(stat), width - 14f - 50f) + 12f;
             }
             return 26f + rows + 14f + 12f;
+        }
+
+        private string MagicStatText(MagicPowerSkill stat)
+        {
+            string label = stat.label == "TM_global_spirit_pwr" && SpiritProgression.HasGrimoire(pawn)
+                ? "TM_SpiritManaCapacity" : stat.label;
+            return SkillRowText(label, stat.level, stat.levelMax, stat.desc);
         }
 
         private float StatBlockHeight(List<MightPowerSkill> stats, float width)
@@ -1148,7 +1176,7 @@ namespace TorannMagic
             if (ClassProgression.ClassIdentity.TryGetState(pawn, out var current)) return ClassProgression.ClassIdentity.SummaryWithStages(current);
             if (pawn.story?.traits == null)
             {
-                return "unawakened";
+                return ClassProgression.SpiritProgression.HasGrimoire(pawn) ? "TM_SpiritIdentity".Translate().ToString() : "unawakened";
             }
             List<TraitDef> magicTraits = TM_Data.MagicTraits;
             for (int i = 0; i < magicTraits.Count; i++)
@@ -1166,10 +1194,17 @@ namespace TorannMagic
                     return mightTraits[i].degreeDatas[0].label;
                 }
             }
-            return "unawakened";
+            return ClassProgression.SpiritProgression.HasGrimoire(pawn) ? "TM_SpiritIdentity".Translate().ToString() : "unawakened";
         }
 
         private string ClassDescription()
+        {
+            string description = ClassDescriptionWithoutLineage();
+            string lineage = ClassProgression.ClassLineages.Describe(pawn);
+            return lineage.Length == 0 ? description : description.NullOrEmpty() ? lineage : description + "\n\n" + lineage;
+        }
+
+        private string ClassDescriptionWithoutLineage()
         {
             if (ClassProgression.ClassIdentity.TryGetState(pawn, out var current))
             {
@@ -1180,7 +1215,7 @@ namespace TorannMagic
             // full vanilla trait tip: description + stat offsets/effects, same text
             // the trait tooltip shows
             Trait trait = ClassTraitOnPawn();
-            return trait?.TipString(pawn);
+            return trait?.TipString(pawn) ?? (ClassProgression.SpiritProgression.HasGrimoire(pawn) ? "TM_SpiritProgressionDesc".Translate().ToString() : null);
         }
 
         private Trait ClassTraitOnPawn()

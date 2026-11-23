@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>Cast Clear Skies and Fertile Rain successfully, then read the complete weather mage tome.</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>Cast Warm Front and Cool Front successfully, then read the master tome.</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>The current map conditions prevent this spell.</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>Spells cast successfully {0}/2</TM_ProgressionWeatherTrialProgress>
+</LanguageData>

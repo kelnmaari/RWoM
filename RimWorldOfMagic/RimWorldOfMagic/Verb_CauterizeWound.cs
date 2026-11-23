@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -45,21 +45,18 @@ namespace TorannMagic
                 .OfType<Hediff_Injury>()
                 .Where(injury => injury.CanHealNaturally() && injury.TendableNow());
 
-            IEnumerator<Hediff_Injury> enumerator = injuries.GetEnumerator();
-            while (enumerator.MoveNext())
+            foreach (var injury in injuries.ToList())
             {
-                Hediff_Injury injury = enumerator.Current;
-                if (injury == null) break;  // Shouldn't be true, but since we are changing collection in iteration just be safe.
+                if (!pawn.health.hediffSet.hediffs.Contains(injury)) continue;
 
                 if (Rand.Chance(.25f / comp.arcaneDmg))
                 {
-                    DamageInfo dinfo = new DamageInfo(DamageDefOf.Burn, Mathf.RoundToInt(injury.Severity / 2), 0, -1, CasterPawn, injury.Part);
+                    DamageInfo dinfo = new DamageInfo(DamageDefOf.Burn, Mathf.RoundToInt(injury.Severity / 2) * ClassProgression.FiniteSkillEffects.Factor(CasterPawn, "TM_CauterizeWound", 0, -.05f), 0, -1, CasterPawn, injury.Part);
                     dinfo.SetAllowDamagePropagation(false);
                     dinfo.SetInstantPermanentInjury(true);
                     injury.Heal(100);
                     pawn.TakeDamage(dinfo);
                     TM_MoteMaker.ThrowFlames(pawn.DrawPos, pawn.Map, Rand.Range(.2f, .5f));
-                    enumerator.Reset();
                 }
                 else
                 {
@@ -68,7 +65,6 @@ namespace TorannMagic
                     TM_MoteMaker.ThrowFlames(pawn.DrawPos, pawn.Map, Rand.Range(.1f, .4f));
                 }
             }
-            enumerator.Dispose();
 
             IEnumerable<Hediff_MissingPart> missingParts = pawn.health.hediffSet.GetHediffsTendable()
                 .OfType<Hediff_MissingPart>()

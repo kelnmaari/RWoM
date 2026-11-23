@@ -9,6 +9,20 @@ namespace TorannMagic
     [StaticConstructorOnStartup]
     class HediffComp_GearRepair : HediffComp
     {
+        private int repairRemainder;
+        private void Repair(Thing item)
+        {
+            repairRemainder += ClassProgression.FiniteSkillTrees.Rank(ClassProgression.FiniteHediffStages.StanceOwner(parent), "TM_GearRepair", 0);
+            int restored = 1 + repairRemainder / 20;
+            repairRemainder %= 20;
+            item.HitPoints = System.Math.Min(item.MaxHitPoints, item.HitPoints + restored);
+        }
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref repairRemainder, "repairRemainder");
+        }
+
 
         private bool initializing = true;
 
@@ -67,7 +81,7 @@ namespace TorannMagic
             {
                 if(Rand.Chance(.2f) && gear[i].HitPoints < gear[i].MaxHitPoints)
                 {
-                    gear[i].HitPoints++;
+                    Repair(gear[i]);
                 }
 
                 if (comp != null && comp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver").level >= 5)
@@ -83,7 +97,7 @@ namespace TorannMagic
             {
                 if(Rand.Chance(.2f) && weapon.HitPoints < weapon.MaxHitPoints)
                 {
-                    weapon.HitPoints++;
+                    Repair(weapon);
                 }
             }
         }

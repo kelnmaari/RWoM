@@ -41,11 +41,17 @@ namespace TorannMagic
             {
                 if(source!=null) launcher=source;
                 base.Impact(hitThing,blockedByShield);
-                GenExplosion.DoExplosion(cell,map,1f + versatility*.05f,DamageDefOf.Burn,launcher,
-                    Mathf.RoundToInt(def.projectile.GetDamageAmount(1,null)*scale*(1f+.02f*versatility)),0,
-                    def.projectile.soundExplode,def,equipmentDef,intendedTarget.Thing);
+                Explode(cell,map,launcher,def,equipmentDef,intendedTarget.Thing,versatility,scale);
             }
             finally { launcher=physical; }
+        }
+
+        internal static void Explode(IntVec3 cell, Map map, Thing source, ThingDef round, ThingDef equipment,
+            Thing target, int rank, float scale)
+        {
+            GenExplosion.DoExplosion(cell,map,1f + rank*.05f,DamageDefOf.Burn,source,
+                Mathf.RoundToInt(round.projectile.GetDamageAmount(1,null)*scale*(1f+.02f*rank)),0,
+                round.projectile.soundExplode,round,equipment,target);
         }
     }
 }

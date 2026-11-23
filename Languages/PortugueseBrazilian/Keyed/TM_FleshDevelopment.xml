@@ -59,4 +59,6 @@
   <TM_Flesh_HealthHarden>Armadura cortante e contundente: +{0} pontos percentuais.</TM_Flesh_HealthHarden>
   <TM_Flesh_HealthFeast>O Banquete está ativo. Sede atual: {1}/{2}. A fúria continua até a Sede cair para 20% ou o dono interrompê-la.</TM_Flesh_HealthFeast>
   <TM_Flesh_BiteRules>Fora do Banquete, os ataques corpo a corpo dos mortos-vivos têm 10% de chance de se tornarem mordidas críticas (+50% de dano). Mordidas bem-sucedidas adicionam 1% de acúmulo tóxico, reduzido pela resistência tóxica.</TM_Flesh_BiteRules>
+  <TM_Flesh_AutoDevour>Devorar cadáveres automaticamente</TM_Flesh_AutoDevour>
+  <TM_Flesh_AutoDevourDesc>Usa Devorar Carne automaticamente em cadáveres válidos próximos quando a sede chega a 50%. Você ainda pode dar a ordem manualmente quando a habilidade estiver disponível.</TM_Flesh_AutoDevourDesc>
 </LanguageData>

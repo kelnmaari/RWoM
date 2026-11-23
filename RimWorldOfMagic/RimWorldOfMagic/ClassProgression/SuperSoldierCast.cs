@@ -41,6 +41,7 @@ namespace TorannMagic.ClassProgression
             if (job == Mortar) return !body.WorkTagIsDisabled(WorkTags.Violent);
             if (body.WorkTagIsDisabled(WorkTags.Violent) || body.equipment?.Primary == null ||
                 !SuperSoldierWeaponProfile.ReadyWeapon(body)) return false;
+            if (IsBurst(job) && Compatibility.NativeSoldierFire.BlockReason?.Invoke(body.equipment.Primary) != null) return false;
             if ((job == Grenade || IsBurst(job)) && body.apparel != null)
                 foreach (var apparel in body.apparel.WornApparel)
                     if (!apparel.AllowVerbCast(For(body, power, job))) return false;

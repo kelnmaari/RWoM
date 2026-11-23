@@ -15,6 +15,17 @@ internal static class MasterTomeDefinitionTests
 
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("MasterTome.AscendedScribingUsesBlankAndNativeReading", f =>
+        {
+            var source = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/ThingDefs/WriteAbility_Item.xml"));
+            var blank = source.Root!.Elements("ThingDef")
+                .SingleOrDefault(e => (string?)e.Element("defName") == "TM_UnfinishedMasterTome");
+            Check.Equal(true, blank != null, "an Ascended mage can source a writable master tome");
+            Check.Equal("TableMagicPrinter", blank!.Element("recipeMaker")!.Element("recipeUsers")!.Element("li")!.Value,
+                "the blank is made at the existing scribing table");
+            Check.Equal(1, blank.Descendants("compClass").Count(e =>
+                e.Value == "TorannMagic.ClassProgression.CompUseEffect_WriteMasterTome"), "one dedicated writing effect");
+        });
         foreach (var (id, texture) in new[] { ("TM_MasterTomeChaos", "Books/chaos"), ("TM_MasterTomePriest", "Books/priest"), ("TM_MasterTomeNecromancer", "Books/necromancer"), ("TM_MasterTomeFire", "Books/fire"), ("TM_MasterTomeIce", "Books/ice"), ("TM_MasterTomeLightning", "Books/lightning"), ("TM_MasterTomeArcanist", "Books/arcane"), ("TM_MasterTomePaladin", "Books/paladin"), ("TM_MasterTomeSummoner", "Books/summoner"), ("TM_MasterTomeDruid", "Books/druid"), ("TM_MasterTomeBard", "Books/bard"), ("TM_MasterTomeWarlock", "Books/warlock"), ("TM_MasterTomeSuccubus", "Books/warlock"), ("TM_MasterTomeGeomancer", "Books/earth"), ("TM_MasterTomeTechnomancer", "Books/technomancer"), ("TM_MasterTomeBloodMage", "Books/bloodmage"), ("TM_MasterTomeEnchanter", "Books/enchanter"), ("TM_MasterTomeChronomancer", "Books/chronomancer"), ("TM_MasterTomeBrightmage", "Books/brightmage"), ("TM_MasterTomeShaman", "Books/shaman2"), ("TM_MasterTomeGolemancer", "Books/golemancer"), ("TM_MasterTomeEmpath", "Books/tome") })
             foreach (var test in ForTome(id, texture)) yield return test;
     }

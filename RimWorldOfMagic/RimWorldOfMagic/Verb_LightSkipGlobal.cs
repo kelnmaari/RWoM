@@ -57,6 +57,8 @@ namespace TorannMagic
                 && power.MagicUser.Mana != null && power.MagicUser.Mana.CurLevel >= power.MagicUser.ActualManaCost(power.magicDef);
         }
 
+        private float GatheringRadius => 5f + .25f * ClassProgression.FiniteSkillTrees.Rank(Ability?.Pawn, "TM_LightSkipGlobal", 0);
+
         private bool InRange(PlanetTile tile)
         {
             if (!tile.Valid || tile.Layer != origin.Tile.Layer) return false;
@@ -132,7 +134,7 @@ namespace TorannMagic
             c.InBounds(map) && c.Walkable(map) && !c.Fogged(map) && !c.Roofed(map);
 
         private bool Eligible(Pawn pawn) => pawn?.Spawned == true && !pawn.Dead && pawn.Map == origin &&
-            pawn.Faction == CasterPawn.Faction && pawn.Position.InHorDistOf(start,5f) && !pawn.Position.Roofed(origin) &&
+            pawn.Faction == CasterPawn.Faction && pawn.Position.InHorDistOf(start,GatheringRadius) && !pawn.Position.Roofed(origin) &&
             !(ModCheck.Validate.GiddyUp.Core_IsInitialized() && ModCheck.GiddyUp.IsMount(pawn));
 
         public void LaunchLightPod(int destinationTile, IntVec3 destinationCell, TransportersArrivalAction action)
@@ -147,7 +149,7 @@ namespace TorannMagic
         {
             if (!Ready() || !InRange(tile) || (action == null ? !ValidCell(map,cell) || map == origin && cell == start : Find.World.Impassable(tile))) return;
             int request = ++generation;
-            var group = TM_Calc.FindAllPawnsAround(origin,start,5f,CasterPawn.Faction,true).Where(Eligible).Distinct().ToList();
+            var group = TM_Calc.FindAllPawnsAround(origin,start,GatheringRadius,CasterPawn.Faction,true).Where(Eligible).Distinct().ToList();
             if (!group.Contains(CasterPawn)) return;
             var risks = new Dictionary<Pawn,TravelEnvironmentResult>();
             var warnings = new List<string>();

@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using AbilityUser;
 using UnityEngine;
 using System.Linq;
@@ -46,7 +46,17 @@ namespace TorannMagic
 
                 Vector3 drawPos = pawn.DrawPos + (TM_Calc.GetVector(pawn.Position, targetVariation) * .5f);
                 FleckMaker.ThrowSmoke(drawPos, pawn.Map, Rand.Range(.4f, .7f));
-                TM_CopyAndLaunchProjectile.CopyAndLaunchThing(pawn.equipment.Primary.def.Verbs.FirstOrDefault().defaultProjectile, pawn, targetVariation, targetVariation, ProjectileHitFlags.All, pawn.equipment.Primary);
+                var weapon = pawn.equipment.Primary;
+                var owner = ClassProgression.SuperSoldierMartialPath.Owner(pawn) ?? pawn;
+                int rank = ClassProgression.FiniteSkillTrees.Rank(owner, "TM_SuppressingFire", 0);
+                bool? nativeResult = Compatibility.NativeSoldierFire.Fire?.Invoke(this, weapon, targetVariation, rank, 1f);
+                if (nativeResult == false) return false;
+                if (nativeResult == null)
+                {
+                    var round = weapon.def.Verbs.FirstOrDefault()?.defaultProjectile;
+                    if (round?.thingClass == null || !typeof(Projectile).IsAssignableFrom(round.thingClass)) return false;
+                    TM_CopyAndLaunchProjectile.LaunchSoldierRound("TM_SuppressingFire", round, pawn, targetVariation, targetVariation, ProjectileHitFlags.All, weapon);
+                }
                 shotcount--;
                 if (shotcount <= 0)
                 {
@@ -65,7 +75,7 @@ namespace TorannMagic
         {
             int shots = 0;
             var source=ClassProgression.SuperSoldierMartialPath.Owner(pawn) ?? pawn;
-            float weaponDamage = pawn.equipment.Primary.def.Verbs.FirstOrDefault().defaultProjectile.projectile.GetDamageAmount(pawn.equipment.Primary, null);
+            float weaponDamage = Mathf.Max(1, pawn.equipment.Primary.def.Verbs.FirstOrDefault()?.defaultProjectile?.projectile?.GetDamageAmount(pawn.equipment.Primary, null) ?? 1);
             float burstShots = pawn.equipment.Primary.def.Verbs.FirstOrDefault().burstShotCount;
             int effVal = TM_Calc.GetSkillEfficiencyLevel(source, TorannMagicDefOf.TM_RifleSpec);
             shots = Mathf.RoundToInt(((50f / weaponDamage) + (2 * burstShots)) * (1.2f + .15f * effVal) * source.GetCompAbilityUserMight().mightPwr);

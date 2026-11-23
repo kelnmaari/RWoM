@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ConvertClassicClass>转为测试版成长系统</TM_ConvertClassicClass>
+  <TM_ConvertClassicClassConfirm>将旧职业特性替换为对应的职业路线，并在健康面板显示各项专精。保留已有等级、经验、点数和已学能力。该职业路线使用测试版成长系统。是否继续？</TM_ConvertClassicClassConfirm>
+  <TM_ConvertClassicClassUnavailable>仅当旧职业受支持、存档中的成长记录明确且职业特性可以移除时，才能转换。</TM_ConvertClassicClassUnavailable>
+</LanguageData>

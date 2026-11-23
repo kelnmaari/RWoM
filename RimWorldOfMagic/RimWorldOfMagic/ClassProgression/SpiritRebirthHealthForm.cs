@@ -38,7 +38,8 @@ namespace TorannMagic.ClassProgression
             capacity = 0f;
             if (!SpiritRebirthBody.RetainsNeeds(pawn)) return false;
             var data = pawn.GetComp<CompAbilityUserMagic>()?.ExistingMagicData;
-            capacity = 100f + (data?.MagicUserLevel ?? 0) * 2f + Skill(pawn, "TM_SpiritPossession_ver") * 15f;
+            capacity = 100f + (data?.MagicUserLevel ?? 0) * 2f + Skill(pawn, "TM_SpiritPossession_ver") * 15f
+                + (data?.SpiritEnergyCapacityRank ?? 0) * 10f;
             if (pawn.story?.Adulthood?.identifier == "tm_ancient_spirit") capacity += 50f;
             return true;
         }
@@ -121,6 +122,19 @@ namespace TorannMagic.ClassProgression
 
     public sealed class Hediff_SpiritRebirthForm : HediffWithComps
     {
+        private HediffStage materialSource, materialStage;
+        private static readonly System.Reflection.MethodInfo cloneStage = typeof(object).GetMethod("MemberwiseClone", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        private HediffStage WorkStage(HediffStage source)
+        {
+            if (materialStage == null || !ReferenceEquals(materialSource, source))
+            {
+                materialSource = source;
+                materialStage = (HediffStage)cloneStage.Invoke(source, null);
+                materialStage.capMods = source.capMods?.FindAll(m => m.capacity != RimWorld.PawnCapacityDefOf.Manipulation);
+                materialStage.statFactors = source.statFactors?.FindAll(m => m.stat != RimWorld.StatDefOf.CarryingCapacity);
+            }
+            return materialStage;
+        }
         public override HediffStage CurStage
         {
             get
@@ -129,7 +143,7 @@ namespace TorannMagic.ClassProgression
                 var stages = TorannMagicDefOf.TM_SpiritPossessorHD?.stages;
                 if (stages == null) return null;
                 for (int i = stages.Count - 1; i >= 0; i--)
-                    if (stages[i] != null && Severity >= stages[i].minSeverity) return stages[i];
+                    if (stages[i] != null && Severity >= stages[i].minSeverity) return WorkStage(stages[i]);
                 return null;
             }
         }

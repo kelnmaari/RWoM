@@ -38,26 +38,40 @@ namespace TorannMagic.ClassProgression
             return Eligible(original) ? original : null;
         }
 
-        private static Thing SpawnRound(ThingDef vanilla, IntVec3 cell, Map map, WipeMode mode, Verb_LaunchProjectile verb)
+        internal static ThingDef RollElementalRound(Verb verb, out CompAbilityUserMagic magic, out int rank)
         {
             var body = verb.caster as Pawn;
             var weapon = verb.EquipmentSource;
             var model = weapon?.TryGetComp<CompTechnoWeaponCopy>()?.Template ?? weapon?.def;
-            var magic = body != null && verb.Bursting && body.GetPosture()==PawnPosture.Standing &&
+            magic = body != null && verb.Bursting && body.GetPosture()==PawnPosture.Standing &&
                 body.equipment?.Primary == weapon && model?.IsRangedWeapon == true && model.techLevel>=TechLevel.Industrial
                 ? Owner(body) : null;
+            rank = 0;
             if (magic?.Mana == null || !magic.useElementalShotToggle || magic.Mana.CurLevel < .02f)
-                return GenSpawn.Spawn(vanilla,cell,map,mode);
-            int rank = magic.MagicData.MagicPowerSkill_TechnoWeapon.FirstOrDefault(s=>s.label=="TM_TechnoWeapon_ver")?.level ?? 0;
-            if (!Rand.Chance(.2f+.01f*rank)) return GenSpawn.Spawn(vanilla,cell,map,mode);
+                return null;
+            rank = magic.MagicData.MagicPowerSkill_TechnoWeapon.FirstOrDefault(s=>s.label=="TM_TechnoWeapon_ver")?.level ?? 0;
+            if (!Rand.Chance(.2f+.01f*rank)) return null;
 
-            float roll=Rand.Value;
-            bool fire=roll<=.33f, ice=!fire && roll<=.66f;
-            var round=GenSpawn.Spawn(ThingDef.Named(fire?"Bullet_ES_Fire":ice?"Bullet_ES_Ice":"Bullet_ES_Lit"),cell,map,mode);
-            if (round is Projectile_ES_Fire flame) flame.Capture(magic,rank);
-            if (round is Bullet_TechnoElemental bullet && magic.Pawn!=body) bullet.SetSource(magic.Pawn);
+            float roll = Rand.Value;
+            return ThingDef.Named(roll <= .33f ? "Bullet_ES_Fire" : roll <= .66f ? "Bullet_ES_Ice" : "Bullet_ES_Lit");
+        }
+
+        internal static void PayElementalRound(CompAbilityUserMagic magic, ThingDef round, int rank)
+        {
+            bool fire = round.defName == "Bullet_ES_Fire";
+            bool ice = round.defName == "Bullet_ES_Ice";
             magic.Mana.CurLevel -= System.Math.Max(0f,fire ? .02f-.0008f*rank : ice ? .01f-.0004f*rank : .015f-.0006f*rank);
             magic.MagicUserXP += fire ? 4 : ice ? 2 : 3;
+        }
+
+        private static Thing SpawnRound(ThingDef vanilla, IntVec3 cell, Map map, WipeMode mode, Verb_LaunchProjectile verb)
+        {
+            var elemental = RollElementalRound(verb, out var magic, out int rank);
+            if (elemental == null) return GenSpawn.Spawn(vanilla,cell,map,mode);
+            var round = GenSpawn.Spawn(elemental,cell,map,mode);
+            if (round is Projectile_ES_Fire flame) flame.Capture(magic,rank);
+            if (round is Bullet_TechnoElemental bullet && magic.Pawn != verb.caster) bullet.SetSource(magic.Pawn);
+            PayElementalRound(magic, elemental, rank);
             return round;
         }
     }

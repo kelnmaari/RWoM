@@ -39,7 +39,7 @@ internal static class RangerFoundationTests
             TorannMagicDefOf.Ranger.degreeDatas=dataFile.Element("degreeDatas")!.Elements().Select(e=>new TraitDegreeData{degree=(int)e.Element("degree")!,
                 statOffsets=[new StatModifier{stat=StatDefOf.MoveSpeed,value=(float)e.Element("statOffsets")!.Element("MoveSpeed")!}]}).ToList();
             float Factor()=>ClassPassiveEffects.StatFactor(pawn,StatDefOf.MoveSpeed);
-            Check.Equal(trails?0f:.15f,ClassPassiveEffects.StatOffset(pawn,StatDefOf.MoveSpeed),"classic native offset vs specialized path");
+            Check.Equal(.15f,ClassPassiveEffects.StatOffset(pawn,StatDefOf.MoveSpeed),"classic native offset vs specialized path");
             map.info=new MapInfo{Size=new IntVec3(32,1,32)};map.cellIndices=new CellIndices(map);map.roofGrid=new RoofGrid(map);
             Set(pawn,"positionInt",new IntVec3(9,0,9));
             pawn.carryTracker=new Pawn_CarryTracker(pawn);pawn.jobs=new Pawn_JobTracker(pawn);

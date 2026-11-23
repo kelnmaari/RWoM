@@ -228,17 +228,24 @@ namespace TorannMagic.ClassProgression
     [HarmonyPatch(typeof(Verb_UseAbility), nameof(Verb_UseAbility.TryLaunchProjectileCheck))]
     public static class LightningLaunchScopePatch
     {
-        public struct Scope { public LightningTrials.Tag lightning; public ArcanistTrials.Tag arcanist; public SummonerTrials.Tag summoner; public DemonTrials.Tag demon; public GeomancerTrials.Tag geomancer; public BloodMageTrials.Tag blood; }
+        [ThreadStatic] internal static PawnAbility CurrentAbility;
+        public struct Scope { public PawnAbility previous; public LightningTrials.Tag lightning; public ArcanistTrials.Tag arcanist; public SummonerTrials.Tag summoner; public DemonTrials.Tag demon; public GeomancerTrials.Tag geomancer; public BloodMageTrials.Tag blood; }
         public static void Prefix(Verb_UseAbility __instance, ThingDef projectileDef, out Scope __state)
-            => __state = new Scope { lightning = LightningTrials.BeginLaunch(__instance, projectileDef), arcanist = ArcanistTrials.BeginLaunch(__instance, projectileDef), summoner = SummonerTrials.BeginLaunch(__instance, projectileDef), demon = DemonTrials.BeginLaunch(__instance, projectileDef), geomancer = GeomancerTrials.BeginLaunch(__instance, projectileDef), blood = BloodMageTrials.BeginLaunch(__instance, projectileDef) };
+        {
+            __state = new Scope { previous = CurrentAbility, lightning = LightningTrials.BeginLaunch(__instance, projectileDef), arcanist = ArcanistTrials.BeginLaunch(__instance, projectileDef), summoner = SummonerTrials.BeginLaunch(__instance, projectileDef), demon = DemonTrials.BeginLaunch(__instance, projectileDef), geomancer = GeomancerTrials.BeginLaunch(__instance, projectileDef), blood = BloodMageTrials.BeginLaunch(__instance, projectileDef) };
+            CurrentAbility = __instance.Ability;
+        }
         public static Exception Finalizer(Exception __exception, Scope __state)
-        { LightningTrials.EndLaunch(__state.lightning); ArcanistTrials.EndLaunch(__state.arcanist); SummonerTrials.EndLaunch(__state.summoner); DemonTrials.EndLaunch(__state.demon); GeomancerTrials.EndLaunch(__state.geomancer); BloodMageTrials.EndLaunch(__state.blood); return __exception; }
+        { CurrentAbility=__state.previous; LightningTrials.EndLaunch(__state.lightning); ArcanistTrials.EndLaunch(__state.arcanist); SummonerTrials.EndLaunch(__state.summoner); DemonTrials.EndLaunch(__state.demon); GeomancerTrials.EndLaunch(__state.geomancer); BloodMageTrials.EndLaunch(__state.blood); return __exception; }
     }
     [HarmonyPatch(typeof(Projectile_AbilityBase), nameof(Projectile_AbilityBase.Launch), new Type[] { typeof(Thing), typeof(AbilityUser.AbilityDef), typeof(UnityEngine.Vector3), typeof(LocalTargetInfo), typeof(ProjectileHitFlags), typeof(bool), typeof(Thing), typeof(List<ApplyHediffs>), typeof(List<ApplyMentalStates>), typeof(List<SpawnThings>) })]
     public static class LightningLaunchPatch
     {
         public static void Postfix(Projectile_AbilityBase __instance, Thing launcher, AbilityUser.AbilityDef abilityDef)
-        { LightningTrials.Launched(__instance, launcher, abilityDef); ArcanistTrials.Launched(__instance, launcher, abilityDef); SummonerTrials.Launched(__instance, launcher, abilityDef); DemonTrials.Launched(__instance, launcher, abilityDef); GeomancerTrials.Launched(__instance, launcher, abilityDef); BloodMageTrials.Launched(__instance, launcher, abilityDef); }
+        {
+            if (__instance is Projectile_TransferMana transfer && abilityDef == TorannMagicDefOf.TM_TransferMana)
+                transfer.PayAtLaunch(SpiritRebirthCasting.SkillOwner(launcher as Pawn,LightningLaunchScopePatch.CurrentAbility));
+            LightningTrials.Launched(__instance, launcher, abilityDef); ArcanistTrials.Launched(__instance, launcher, abilityDef); SummonerTrials.Launched(__instance, launcher, abilityDef); DemonTrials.Launched(__instance, launcher, abilityDef); GeomancerTrials.Launched(__instance, launcher, abilityDef); BloodMageTrials.Launched(__instance, launcher, abilityDef); }
     }
     [HarmonyPatch(typeof(Projectile_AbilityBase), nameof(Projectile_AbilityBase.ExposeData))]
     public static class LightningProjectileSavePatch { public static void Postfix(Projectile_AbilityBase __instance) { LightningTrials.ExposeProjectile(__instance); ArcanistTrials.ExposeProjectile(__instance); SummonerTrials.ExposeProjectile(__instance); DemonTrials.ExposeProjectile(__instance); GeomancerTrials.ExposeProjectile(__instance); BloodMageTrials.ExposeProjectile(__instance); } }

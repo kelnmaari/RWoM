@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunterQuarry>The hunters are after {PAWN_labelShort}.</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>The hunters have deployed a field suppressor.</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>The suppression field is pulsing.</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>The suppression field is between pulses.</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>The field suppressor is blocking magic here.</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>Captured mage located</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>Scouts spotted {PAWN_labelShort} at a hunter holding camp. You can travel there and free your colonist.</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>Free {PAWN_labelShort}</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>Cannot reach the prisoner.</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort} is free.</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>Captive turned against you</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort} has joined the hunters. Capture and recruit the same pawn to bring them back.</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>Hidden hunter camp</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>Scouts report mage hunters near the {0} edge of the map. They will send reinforcements in waves. Send someone to scout the area before the camp can call in more hunters.</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>north</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>east</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>south</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>west</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>The hidden camp has been discovered. It can no longer call reinforcements.</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>Hunter reinforcements have arrived ({0}/{1}).</TM_MageHunterCampWave>
+</LanguageData>

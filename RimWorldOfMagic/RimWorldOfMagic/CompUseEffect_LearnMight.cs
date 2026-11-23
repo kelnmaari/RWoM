@@ -12,11 +12,15 @@ namespace TorannMagic
         {
             foreach (var choice in ClassProgression.JobDriver_GladiatorInitiation.Choices(pawn, parent)) yield return choice;
         }
+        private bool UsesProgressionSerum(Pawn pawn) =>
+            parent?.def != null && parent.def == TorannMagicDefOf.BookOfSuperSoldier &&
+            ClassProgression.SuperSoldierMartialPath.HasSerumAccess(pawn);
+
         public override AcceptanceReport CanBeUsedBy(Pawn pawn)
         {
             if (parent?.def?.defName == "TM_SuperSoldierFieldManual") return "TM_ProgressionBookUnavailable".Translate();
-            if (parent?.def == TorannMagicDefOf.BookOfSuperSoldier && ClassProgression.SuperSoldierMartialPath.Path(ClassProgression.SuperSoldierMartialPath.Owner(pawn))!=null)
-                return ClassProgression.SuperSoldierMartialPath.CanInject(pawn) ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+            if (UsesProgressionSerum(pawn))
+                return ClassProgression.SuperSoldierMartialPath.CanInject(pawn);
             if (ClassProgression.WandererLessons.Path(pawn) == null) return base.CanBeUsedBy(pawn);
             return ClassProgression.WandererLessons.Accepts(pawn, parent)
                 ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
@@ -24,9 +28,9 @@ namespace TorannMagic
 
 		public override void DoEffect(Pawn user)
         {
-            if (parent?.def == TorannMagicDefOf.BookOfSuperSoldier && ClassProgression.SuperSoldierMartialPath.Path(ClassProgression.SuperSoldierMartialPath.Owner(user))!=null)
+            if (UsesProgressionSerum(user))
             {
-                ClassProgression.SuperSoldierMartialPath.Inject(user,parent);
+                ClassProgression.SuperSoldierMartialPath.Inject(user, parent);
                 return;
             }
             if (ClassProgression.ClassIdentity.TryGetState(user, out _))

@@ -95,6 +95,7 @@ namespace TorannMagic
             {
                 if (Rand.Chance(TM_Calc.GetSpellSuccessChance(caster, pawn, true) - .4f + (.2f * verVal)))
                 {
+                    var originalFaction = pawn.Faction;
                     if (pawn.Faction != caster.Faction)
                     {
                         if (pawn.Faction != null)
@@ -110,7 +111,11 @@ namespace TorannMagic
                     if (pawn.Dead)
                     {
                         wasDead = true;
-                        ResurrectionUtility.TryResurrect(pawn);
+                        if (!SpiritHostDecay.TryReanimate(pawn))
+                        {
+                            if (pawn.Faction != originalFaction) pawn.SetFaction(originalFaction);
+                            return false;
+                        }
                     }
                     TM_Action.PossessPawn(caster, pawn, wasDead, previousFaction);
                 }

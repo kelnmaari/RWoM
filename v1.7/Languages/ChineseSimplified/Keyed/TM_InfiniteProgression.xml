@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InfiniteTitle>无限成长</TM_InfiniteTitle>
+  <TM_InfiniteRequirements>达到常规等级上限，并在职业路线的每个分支完成一项专精，即可解锁成长属性。</TM_InfiniteRequirements>
+  <TM_InfiniteBalance>等级 {0}     经验 {1} / {2}     可用点数 {3}</TM_InfiniteBalance>
+  <TM_InfiniteUnlocked>{0} 已解锁无限成长。</TM_InfiniteUnlocked>
+  <TM_Infinite_MagicPower>法术威力</TM_Infinite_MagicPower>
+  <TM_Infinite_Focus>专注</TM_Infinite_Focus>
+  <TM_Infinite_Frugality>节能施法</TM_Infinite_Frugality>
+  <TM_Infinite_ManaRecovery>法力恢复</TM_Infinite_ManaRecovery>
+  <TM_Infinite_Concentration>专注韧性</TM_Infinite_Concentration>
+  <TM_Infinite_CombatPower>战斗威力</TM_Infinite_CombatPower>
+  <TM_Infinite_Technique>技艺</TM_Infinite_Technique>
+  <TM_Infinite_Endurance>节省体力</TM_Infinite_Endurance>
+  <TM_Infinite_SecondWind>重振精神</TM_Infinite_SecondWind>
+  <TM_Infinite_Fortitude>坚韧</TM_Infinite_Fortitude>
+  <TM_Infinite_MagicArt>奥术造诣</TM_Infinite_MagicArt>
+  <TM_Infinite_MartialArt>武艺造诣</TM_Infinite_MartialArt>
+  <TM_Infinite_Coordination>协调</TM_Infinite_Coordination>
+  <TM_Infinite_Balance>平衡</TM_Infinite_Balance>
+  <TM_Infinite_Rhythm>节奏转换</TM_Infinite_Rhythm>
+  <TM_Infinite_Composure>沉着</TM_Infinite_Composure>
+  <TM_ClassEffectsTitle>职业加成与惩罚</TM_ClassEffectsTitle>
+  <TM_ClassEffectsEmpty>此角色当前没有生效的职业修正。</TM_ClassEffectsEmpty>
+  <TM_InfiniteRespec>重新分配点数</TM_InfiniteRespec>
+  <TM_InfiniteRespecCancel>取消重新分配</TM_InfiniteRespecCancel>
+  <TM_InfiniteRespecTime>距离重新分配还剩 {0}。</TM_InfiniteRespecTime>
+  <TM_FiniteTitle>技能强化</TM_FiniteTitle>
+  <TM_FiniteEmpty>此角色尚未学会可强化的技能。</TM_FiniteEmpty>
+  <TM_FiniteMagicPoints>魔法点数：{0}</TM_FiniteMagicPoints>
+  <TM_FiniteMightPoints>武技点数：{0}</TM_FiniteMightPoints>
+  <TM_InfiniteTip_MagicPower>提高已学火焰箭、火球、冰箭和魔法飞弹的伤害。每处伤口的治疗量最多提高25%。 伤害加成：4% × log₂(1 + 点数/5)。</TM_InfiniteTip_MagicPower>
+  <TM_InfiniteTip_CombatPower>提高近战武器、子弹及适用战技的主要物理伤害。 伤害加成：4% × log₂(1 + 点数/5)。</TM_InfiniteTip_CombatPower>
+  <TM_InfiniteTip_Focus>缩短已学法术的准备时间。 上限为20%。</TM_InfiniteTip_Focus>
+  <TM_InfiniteTip_Frugality>降低施法消耗的法力，最低消耗仍受原有下限约束。 上限为20%。</TM_InfiniteTip_Frugality>
+  <TM_InfiniteTip_ManaRecovery>扣除维持消耗后，若法力为净恢复，则提高恢复量。 上限为25%。</TM_InfiniteTip_ManaRecovery>
+  <TM_InfiniteTip_Concentration>缩短武僧掌印及寂静经脉首次脉冲造成的干扰。 上限为15%。</TM_InfiniteTip_Concentration>
+  <TM_InfiniteTip_Technique>缩短已学战技的准备时间。 上限为15%。</TM_InfiniteTip_Technique>
+  <TM_InfiniteTip_Endurance>降低战技消耗的耐力，最低消耗仍受原有下限约束。 上限为20%。</TM_InfiniteTip_Endurance>
+  <TM_InfiniteTip_SecondWind>扣除维持消耗后，若耐力为净恢复，则提高恢复量。 上限为25%。</TM_InfiniteTip_SecondWind>
+  <TM_InfiniteTip_Fortitude>减少其他角色造成的物理伤害及适用的法术伤害。 上限为10%。</TM_InfiniteTip_Fortitude>
+  <TM_InfiniteTip_Coordination>降低能力的法力和耐力消耗，最低消耗仍受原有下限约束。 上限为10%。</TM_InfiniteTip_Coordination>
+  <TM_InfiniteTip_Balance>扣除维持消耗后，提高法力和耐力的正向恢复量。 上限为15%。</TM_InfiniteTip_Balance>
+  <TM_InfiniteTip_Rhythm>在训练以外的行动中获得经验后，若在300游戏刻内使用另一系能力，则缩短其准备时间，限一次。 上限为15%。</TM_InfiniteTip_Rhythm>
+  <TM_InfiniteTip_MagicArt>提高已学火焰箭、火球、冰箭和魔法飞弹的伤害。每处伤口的治疗量最多提高25%。 伤害加成：4% × log₂(1 + 点数/5)。</TM_InfiniteTip_MagicArt>
+  <TM_InfiniteTip_MartialArt>提高近战武器、子弹及适用战技的主要物理伤害。 伤害加成：4% × log₂(1 + 点数/5)。</TM_InfiniteTip_MartialArt>
+  <TM_InfiniteTip_Composure>减少其他角色造成的物理伤害及适用的法术伤害。 上限为8%。</TM_InfiniteTip_Composure>
+  <TM_InfiniteArchived>先前投入的点数在当前职业中暂时失效，重新分配后即可使用。</TM_InfiniteArchived>
+</LanguageData>

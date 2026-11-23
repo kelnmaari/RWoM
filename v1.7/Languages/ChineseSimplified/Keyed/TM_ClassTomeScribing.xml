@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BeginnerTomeLabel>入门典籍：{0}</TM_BeginnerTomeLabel>
+  <TM_AdeptTomeLabel>进阶典籍：{0}</TM_AdeptTomeLabel>
+  <TM_BeginnerTomeDescription>{0}的入门教材。拥有魔法天赋的角色可通过阅读掌握该学派的基础。</TM_BeginnerTomeDescription>
+  <TM_AdeptTomeDescription>{0}的进阶教材。掌握基础的法师完成该学派的首次试炼后，可通过阅读晋升为进阶法师。</TM_AdeptTomeDescription>
+  <TM_MasterScribingRequiresAscended>只有已飞升且所属学派存在大师典籍的法师才能抄写此书。</TM_MasterScribingRequiresAscended>
+</LanguageData>

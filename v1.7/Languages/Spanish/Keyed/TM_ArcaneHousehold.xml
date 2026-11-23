@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneStoveMealLimit>Reserva de comidas simples ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Elige cuántas comidas simples debe mantener el fogón en este mapa.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} comidas simples</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveStock>Comidas simples en el mapa: {0}/{1}</TM_ArcaneStoveStock>
+</LanguageData>

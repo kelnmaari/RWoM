@@ -97,6 +97,18 @@ namespace TorannMagic.ClassProgression
         internal static bool Claim(Pawn ranger)
         {
             if (!Ready(ranger)) return false;
+            return CommitAdvancement(ranger);
+        }
+
+        internal static bool ClaimFromEditor(Pawn ranger)
+        {
+            var path=Path(ranger);
+            if(path?.Stage!=InitiationStage.Foundation||!path.CompletedTrials.Contains(Trial))return false;
+            return CommitAdvancement(ranger);
+        }
+
+        private static bool CommitAdvancement(Pawn ranger)
+        {
             var might = ranger.GetCompAbilityUserMight();
             if (Owner(might,TorannMagicDefOf.TM_PoisonTrap)?.abilityDef == null ||
                 !ClassIdentity.Component(ranger).State.TryAdvanceAfterTrial(Id, InitiationStage.Foundation, Trial)) return false;

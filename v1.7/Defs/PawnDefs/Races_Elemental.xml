@@ -140,7 +140,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Earth/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>2</drawSize>
 		  <color>(1, 1, 1)</color>
           <shadowData>
@@ -231,7 +231,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Earth/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>3.6</drawSize>
 		  <color>(1, 1, 1)</color>
           <shadowData>
@@ -321,7 +321,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Earth/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>5</drawSize>
 		  <color>(1, 1, 1)</color>
           <shadowData>
@@ -413,7 +413,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Fire/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>1.5</drawSize>
 		  <color>(1, 1, 1)</color>
           <shadowData>
@@ -504,7 +504,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Fire/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>3</drawSize>
 		  <color>(1, 1, 1)</color>
           <shadowData>
@@ -594,7 +594,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Fire/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>4</drawSize>
 		  <color>(1, 1, 1)</color>
           <shadowData>
@@ -686,7 +686,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Water/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>1.6</drawSize>
           <color>(1, 1, 1)</color>
           <shadowData>
@@ -777,7 +777,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Water/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>3.6</drawSize>
           <color>(1, 1, 1)</color>
           <shadowData>
@@ -868,7 +868,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Water/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>4.8</drawSize>
 		  <color>(1, 1, 1)</color>
           <shadowData>
@@ -961,7 +961,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Wind/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>1.6</drawSize>
           <color>(1, 1, 1)</color>
           <shadowData>
@@ -1053,7 +1053,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Wind/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>3</drawSize>
           <color>(1, 1, 1)</color>
           <shadowData>
@@ -1144,7 +1144,7 @@
         <bodyGraphicData>
           <texPath>PawnKind/Elementals/Wind/Elemental</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-		  <shaderType>TransparentPostLight</shaderType>
+		  <shaderType>Cutout</shaderType>
           <drawSize>4</drawSize>
           <color>(1, 1, 1)</color>
           <shadowData>

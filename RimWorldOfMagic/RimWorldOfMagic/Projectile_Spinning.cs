@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Verse;
 using AbilityUser;
 using UnityEngine;
@@ -15,6 +15,11 @@ namespace TorannMagic
         private int rotationOffset = 0;
         public int daggerCount = 2;
 
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref daggerCount, "remainingDaggerCopies", 2);
+        }
         protected override void Tick()
         {
             base.Tick();
@@ -28,7 +33,8 @@ namespace TorannMagic
                     {
                         Projectile_Spinning newProjectile = (Projectile_Spinning)ThingMaker.MakeThing(this.def, null);
                         newProjectile.daggerCount = 0;
-                        TM_CopyAndLaunchProjectile.CopyAndLaunchProjectile(newProjectile, caster, this.intendedTarget, this.intendedTarget, ProjectileHitFlags.All, null);
+                        GenSpawn.Spawn(newProjectile, Position, Map);
+                        newProjectile.Launch(caster, intendedTarget, intendedTarget, ProjectileHitFlags.All);
                         this.daggerCount--;
                     }
                     else
@@ -58,7 +64,7 @@ namespace TorannMagic
 
                     if (victim != null && comp != null && Rand.Chance(.8f))
                     {
-                        TM_Action.DamageEntities(victim, null, this.def.projectile.GetDamageAmount(1, null) * comp.mightPwr, DamageDefOf.Cut, pawn);
+                        TM_Action.DamageEntities(victim, null, this.def.projectile.GetDamageAmount(1, null) * comp.mightPwr * (def.defName == "Projectile_ThrowingKnife" ? ClassProgression.FiniteSkillEffects.Factor(pawn, "TM_ThrowingKnife", 0, .03f) : 1f), DamageDefOf.Cut, pawn);
                         TM_MoteMaker.ThrowBloodSquirt(victim.DrawPos, victim.Map, .8f);
                         if (comp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_pwr").level >= 3)
                         {

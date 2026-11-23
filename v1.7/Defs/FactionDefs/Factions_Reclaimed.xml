@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <FactionDef Name="TM_ReclaimedFactionBase" ParentName="FactionBase" Abstract="True">
+    <settlementGenerationWeight>0.45</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <canMakeRandomly>true</canMakeRandomly>
+    <canSiege>false</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <permanentEnemy>false</permanentEnemy>
+    <earliestRaidDays>10</earliestRaidDays>
+    <techLevel>Industrial</techLevel>
+    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
+    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <factionIconPath>World/ArcaneTown</factionIconPath>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+    <maxConfigurableAtWorldCreation>3</maxConfigurableAtWorldCreation>
+    <raidLootMaker>OutlanderRaidLootMaker</raidLootMaker>
+    <allowedCultures>
+      <li>Rustican</li>
+    </allowedCultures>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Outlander</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0, 110)</li>
+        <li>(700, 190)</li>
+        <li>(1500, 300)</li>
+        <li>(100000, 300)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0.5)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+  <FactionDef ParentName="TM_ReclaimedFactionBase">
+    <defName>TM_DarkCoven</defName>
+    <label>dark coven</label>
+    <description>A secretive circle of fire mages, necromancers and warlocks. The coven claims forbidden libraries and laboratories. Its hostility can be overcome through diplomacy; reconciled colonies can trade for reagents, magical equipment and spellcraft supplies.</description>
+    <pawnSingular>coven mage</pawnSingular>
+    <pawnsPlural>coven mages</pawnsPlural>
+    <leaderTitle>archmage</leaderTitle>
+    <naturalEnemy>true</naturalEnemy>
+    <configurationListOrderPriority>78</configurationListOrderPriority>
+    <colorSpectrum>
+      <li>(0.35, 0.12, 0.45)</li>
+    </colorSpectrum>
+    <caravanTraderKinds>
+      <li>TM_DarkCoven_Caravan</li>
+    </caravanTraderKinds>
+    <visitorTraderKinds>
+      <li>TM_DarkCoven_Visitor</li>
+    </visitorTraderKinds>
+    <baseTraderKinds>
+      <li>TM_DarkCoven_Base</li>
+    </baseTraderKinds>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <options>
+          <TM_CovenAcolyte>12</TM_CovenAcolyte>
+          <TM_CovenInvoker>5</TM_CovenInvoker>
+          <TM_CovenArchmage>1</TM_CovenArchmage>
+        </options>
+      </li>
+      <li>
+        <kindDef>Peaceful</kindDef>
+        <options>
+          <TM_CovenAcolyte>5</TM_CovenAcolyte>
+          <TM_CovenInvoker>2</TM_CovenInvoker>
+          <TM_CovenArchmage>0.3</TM_CovenArchmage>
+        </options>
+      </li>
+      <li>
+        <kindDef>Settlement</kindDef>
+        <options>
+          <TM_CovenAcolyte>10</TM_CovenAcolyte>
+          <TM_CovenInvoker>6</TM_CovenInvoker>
+          <TM_CovenArchmage>2</TM_CovenArchmage>
+        </options>
+      </li>
+      <li>
+        <kindDef>Trader</kindDef>
+        <traders>
+          <Town_Trader>1</Town_Trader>
+        </traders>
+        <carriers>
+          <Muffalo>4</Muffalo>
+          <Dromedary>3</Dromedary>
+          <Alpaca>2</Alpaca>
+        </carriers>
+        <guards>
+          <TM_CovenAcolyte>10</TM_CovenAcolyte>
+          <TM_CovenInvoker>4</TM_CovenInvoker>
+          <TM_CovenArchmage>1</TM_CovenArchmage>
+        </guards>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <FactionDef ParentName="TM_ReclaimedFactionBase">
+    <defName>TM_WarriorOrder</defName>
+    <label>warrior order</label>
+    <description>A neutral order of disciplined gladiators, blade dancers and commanders. Its settlements train warriors and provision expeditions. The order trades in weapons, armor, combat manuals and field supplies.</description>
+    <pawnSingular>order warrior</pawnSingular>
+    <pawnsPlural>order warriors</pawnsPlural>
+    <leaderTitle>marshal</leaderTitle>
+    <naturalEnemy>false</naturalEnemy>
+    <configurationListOrderPriority>79</configurationListOrderPriority>
+    <colorSpectrum>
+      <li>(0.65, 0.51, 0.20)</li>
+    </colorSpectrum>
+    <caravanTraderKinds>
+      <li>TM_WarriorOrder_Caravan</li>
+    </caravanTraderKinds>
+    <visitorTraderKinds>
+      <li>TM_WarriorOrder_Visitor</li>
+    </visitorTraderKinds>
+    <baseTraderKinds>
+      <li>TM_WarriorOrder_Base</li>
+    </baseTraderKinds>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <options>
+          <TM_OrderRecruit>12</TM_OrderRecruit>
+          <TM_OrderKnight>5</TM_OrderKnight>
+          <TM_OrderChampion>1</TM_OrderChampion>
+        </options>
+      </li>
+      <li>
+        <kindDef>Peaceful</kindDef>
+        <options>
+          <TM_OrderRecruit>5</TM_OrderRecruit>
+          <TM_OrderKnight>2</TM_OrderKnight>
+          <TM_OrderChampion>0.3</TM_OrderChampion>
+        </options>
+      </li>
+      <li>
+        <kindDef>Settlement</kindDef>
+        <options>
+          <TM_OrderRecruit>10</TM_OrderRecruit>
+          <TM_OrderKnight>6</TM_OrderKnight>
+          <TM_OrderChampion>2</TM_OrderChampion>
+        </options>
+      </li>
+      <li>
+        <kindDef>Trader</kindDef>
+        <traders>
+          <Town_Trader>1</Town_Trader>
+        </traders>
+        <carriers>
+          <Muffalo>4</Muffalo>
+          <Dromedary>3</Dromedary>
+          <Alpaca>2</Alpaca>
+        </carriers>
+        <guards>
+          <TM_OrderRecruit>10</TM_OrderRecruit>
+          <TM_OrderKnight>4</TM_OrderKnight>
+          <TM_OrderChampion>1</TM_OrderChampion>
+        </guards>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <FactionDef ParentName="TM_ReclaimedFactionBase">
+    <defName>TM_AssassinGuild</defName>
+    <label>assassin guild</label>
+    <description>A clandestine guild whose marksmen, arcanists and shadow warrior-mages secure camps, warehouses and hidden routes. Initially hostile, it accepts diplomatic reconciliation and trades in precision weapons, light equipment, medicine and selected arcane supplies.</description>
+    <pawnSingular>guild operative</pawnSingular>
+    <pawnsPlural>guild operatives</pawnsPlural>
+    <leaderTitle>guildmaster</leaderTitle>
+    <naturalEnemy>true</naturalEnemy>
+    <configurationListOrderPriority>80</configurationListOrderPriority>
+    <colorSpectrum>
+      <li>(0.22, 0.29, 0.32)</li>
+    </colorSpectrum>
+    <caravanTraderKinds>
+      <li>TM_AssassinGuild_Caravan</li>
+    </caravanTraderKinds>
+    <visitorTraderKinds>
+      <li>TM_AssassinGuild_Visitor</li>
+    </visitorTraderKinds>
+    <baseTraderKinds>
+      <li>TM_AssassinGuild_Base</li>
+    </baseTraderKinds>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <options>
+          <TM_GuildStalker>12</TM_GuildStalker>
+          <TM_GuildShadowmage>5</TM_GuildShadowmage>
+          <TM_GuildSpellblade>1</TM_GuildSpellblade>
+        </options>
+      </li>
+      <li>
+        <kindDef>Peaceful</kindDef>
+        <options>
+          <TM_GuildStalker>5</TM_GuildStalker>
+          <TM_GuildShadowmage>2</TM_GuildShadowmage>
+          <TM_GuildSpellblade>0.3</TM_GuildSpellblade>
+        </options>
+      </li>
+      <li>
+        <kindDef>Settlement</kindDef>
+        <options>
+          <TM_GuildStalker>10</TM_GuildStalker>
+          <TM_GuildShadowmage>6</TM_GuildShadowmage>
+          <TM_GuildSpellblade>2</TM_GuildSpellblade>
+        </options>
+      </li>
+      <li>
+        <kindDef>Trader</kindDef>
+        <traders>
+          <Town_Trader>1</Town_Trader>
+        </traders>
+        <carriers>
+          <Muffalo>4</Muffalo>
+          <Dromedary>3</Dromedary>
+          <Alpaca>2</Alpaca>
+        </carriers>
+        <guards>
+          <TM_GuildStalker>10</TM_GuildStalker>
+          <TM_GuildShadowmage>4</TM_GuildShadowmage>
+          <TM_GuildSpellblade>1</TM_GuildSpellblade>
+        </guards>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+</Defs>

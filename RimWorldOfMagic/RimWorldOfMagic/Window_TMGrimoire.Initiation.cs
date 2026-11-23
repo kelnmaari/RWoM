@@ -102,8 +102,8 @@ namespace TorannMagic
                     if (ability != null) text += "\n" + "TM_SniperAscensionLearned".Translate(ability.LabelCap);
                 }
             }
-            if (state.Find("rwom.wanderer") != null)
-                text += "\n" + "TM_WandererSurveyInfo".Translate();
+            if (state.Find("rwom.wanderer") is DisciplineProgress wanderer)
+                text += "\n" + (wanderer.IsCorpseChild ? "TM_CorpseChildDesc" : "TM_WandererSurveyInfo").Translate();
             var shadow = state.Find("rwom.shadow");
             if (shadow != null)
                 text += "\n" + (shadow.Stage == InitiationStage.Foundation ? "TM_ShadowCrossingTrial" : "TM_ShadowCrossingReward").Translate();
@@ -213,16 +213,22 @@ namespace TorannMagic
             }
             if (arcanist?.Stage == InitiationStage.Master)
                 text += "\n\n" + "TM_ProgressionArcanistAscensionRequirements".Translate();
-            foreach (var classId in new[] { "rwom.paladin", "rwom.summoner", "rwom.druid", "rwom.bard", "rwom.warlock", "rwom.succubus", "rwom.geomancer", "rwom.technomancer", "rwom.bloodmage", "rwom.enchanter", "rwom.chronomancer", "rwom.brightmage", "rwom.shaman", "rwom.golemancer", "rwom.empath" })
+            foreach (var classId in new[] { "rwom.paladin", "rwom.summoner", "rwom.druid", "rwom.bard", "rwom.warlock", "rwom.succubus", "rwom.geomancer", "rwom.technomancer", "rwom.bloodmage", "rwom.enchanter", "rwom.chronomancer", "rwom.brightmage", "rwom.shaman", "rwom.golemancer", "rwom.empath", WeatherMageProgression.Id })
             {
                 var discipline = state.Find(classId);
                 var disciplineProfile = ClassIdentity.Profile(classId);
-                string prefix = classId == "rwom.empath" ? "TM_ProgressionEmpath" : classId == "rwom.golemancer" ? "TM_ProgressionGolemancer" : classId == "rwom.shaman" ? "TM_ProgressionShaman" : classId == "rwom.brightmage" ? "TM_ProgressionBrightmage" : classId == "rwom.chronomancer" ? "TM_ProgressionChronomancer" : classId == "rwom.enchanter" ? "TM_ProgressionEnchanter" : classId == "rwom.bloodmage" ? "TM_ProgressionBloodMage" : classId == "rwom.technomancer" ? "TM_ProgressionTechnomancer" : classId == "rwom.geomancer" ? "TM_ProgressionGeomancer" : classId == "rwom.warlock" ? "TM_ProgressionWarlock" : classId == "rwom.succubus" ? "TM_ProgressionSuccubus" : classId == "rwom.druid" ? "TM_ProgressionDruid" : classId == "rwom.bard" ? "TM_ProgressionBard" : classId == "rwom.paladin" ? "TM_ProgressionPaladin" : "TM_ProgressionSummoner";
+                string prefix = classId == WeatherMageProgression.Id ? "TM_ProgressionWeather" : classId == "rwom.empath" ? "TM_ProgressionEmpath" : classId == "rwom.golemancer" ? "TM_ProgressionGolemancer" : classId == "rwom.shaman" ? "TM_ProgressionShaman" : classId == "rwom.brightmage" ? "TM_ProgressionBrightmage" : classId == "rwom.chronomancer" ? "TM_ProgressionChronomancer" : classId == "rwom.enchanter" ? "TM_ProgressionEnchanter" : classId == "rwom.bloodmage" ? "TM_ProgressionBloodMage" : classId == "rwom.technomancer" ? "TM_ProgressionTechnomancer" : classId == "rwom.geomancer" ? "TM_ProgressionGeomancer" : classId == "rwom.warlock" ? "TM_ProgressionWarlock" : classId == "rwom.succubus" ? "TM_ProgressionSuccubus" : classId == "rwom.druid" ? "TM_ProgressionDruid" : classId == "rwom.bard" ? "TM_ProgressionBard" : classId == "rwom.paladin" ? "TM_ProgressionPaladin" : "TM_ProgressionSummoner";
                 if (discipline != null && (discipline.Stage == InitiationStage.Foundation || discipline.Stage == InitiationStage.Adept))
                 {
                     bool first = discipline.Stage == InitiationStage.Foundation;
                     string trial = classId + (first ? ".foundation" : ".mastery");
                     text += "\n\n" + (prefix + (first ? "FoundationTrial" : "MasteryTrial")).Translate();
+                    if (classId == WeatherMageProgression.Id)
+                    {
+                        int step = first ? 0 : 2;
+                        int done = WeatherMageProgression.AbilityIds.Skip(step).Take(2).Count(discipline.CompletedTrials.Contains);
+                        text += "\n" + "TM_ProgressionWeatherTrialProgress".Translate(done);
+                    }
                     if (first && classId == "rwom.summoner")
                         text += "\n" + "TM_ProgressionSummonerTrialProgress".Translate(discipline.SummonerTrials.ControlledTicks);
                     if (first && classId == "rwom.brightmage")
@@ -243,8 +249,11 @@ namespace TorannMagic
         }
 
         private float InitiationControlsHeight()
+            => (ClassIdentity.TryGetState(pawn,out _) ? 160f : 80f) + PathControlsHeight();
+
+        private float PathControlsHeight()
         {
-            if (!ClassIdentity.TryGetState(pawn, out var state)) return ClassEnrollment.UnenrolledWarrior(pawn) ? 184f + 36f * AdditionalMartialRegistry.Paths.Length : 0f;
+            if (!ClassIdentity.TryGetState(pawn, out var state)) return ClassEnrollment.UnenrolledWarrior(pawn) ? 224f + 36f * AdditionalMartialRegistry.Paths.Length : 0f;
             var sniper = state.Find(SniperFoundation.Id);
             float sniperHeight = sniper?.Stage == InitiationStage.Foundation ? 40f
                 : sniper?.ShotChoice == SniperShotChoice.Aimed ? 104f
@@ -253,6 +262,7 @@ namespace TorannMagic
             if (sniper?.Stage == InitiationStage.Master) sniperHeight += 40f;
             return 68f + (AdditionalMartialRegistry.Current(state, out var extraPath)?.ControlsHeight(pawn,extraPath) ?? 0f) + (state.Find(RangerCareer.Id)?.Stage == InitiationStage.Foundation || RangerMastery.Ready(pawn) || RangerAscension.Ready(pawn) ? 48f : 0f) + (state.Find(BladeCareer.Id) != null ? 52f : 0f) + (state.Find(BladeCareer.Id)?.Stage == InitiationStage.Foundation || BladeMastery.Ready(pawn) || BladeAscension.Ready(pawn) ? 40f : 0f) + sniperHeight + (JobDriver_GladiatorDefense.Path(pawn) is DisciplineProgress gladiator ? (gladiator.Stage >= InitiationStage.Adept && gladiator.Defense == GladiatorDefense.Cover ? 80f : 40f) : 0f) + (WandererLessons.Path(pawn)?.Lessons?.Remaining > 0 ? 40f : 0f) + (JobDriver_WandererSurvey.Eligible(pawn) ? 40f : 0f) + (ClassEnrollment.CanChooseWanderer(pawn) ? 184f + 36f * AdditionalMartialRegistry.Paths.Length : 0f) + (state.Find("rwom.chaos")?.Stage == InitiationStage.Ascended ? 40f : 0f) + FoundationBookChoices().Count() * 36f + (state.NoviceSpells.Count < 2 ? NoviceLearning.Options.Count() * 36f : 0f)
                 + (state.NeedsLegacyElementChoice ? 40f : 0f)
+                + (CorpseChild.Path(pawn) != null || ClassEnrollment.CanChooseWanderer(pawn) ? 40f : 0f)
                 + (ClassTomeQuestOffer.Candidate(pawn) != null || ClassTomeQuestOffer.Existing(pawn) != null ? 40f : 0f);
         }
 
@@ -318,8 +328,37 @@ namespace TorannMagic
                                     if (ClassEnrollment.ChooseWanderer(pawn, route)) Close();
                                 })))).ToList()));
                 y += 40f;
+                var corpse = new Rect(0f, y, width, 32f);
+                TooltipHandler.TipRegion(corpse, "TM_CorpseChildDesc".Translate());
+                if (Widgets.ButtonText(corpse, "TM_CorpseChild".Translate()))
+                    Find.WindowStack.Add(new FloatMenu(new[] { Vocation.Mage, Vocation.Warrior, Vocation.WarriorMage }
+                        .Select(route => new FloatMenuOption(("TM_ProgressionVocation_" + route).Translate(), () =>
+                            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("TM_CorpseChildDesc".Translate(), () =>
+                            {
+                                if (ClassEnrollment.ChooseCorpseChild(pawn, route)) Close();
+                            })))).ToList()));
+                y += 40f;
             }
             return y;
+        }
+
+        private float DrawCorpseTraining(float width, float y, DisciplineProgress path)
+        {
+            var row = new Rect(0f, y, width, 32f);
+            var rank = path.CorpseChildRank;
+            string label = "TM_CorpseChildTraining".Translate(rank, CorpseChildRules.MaxFoundationRank);
+            TooltipHandler.TipRegion(row, "TM_CorpseChildTrainingTip".Translate(
+                path.CorpseChildMeals, path.CorpseChildGiftedMeals, path.CorpseChildClassMeals));
+            if (rank < CorpseChildRules.MaxFoundationRank && Widgets.ButtonText(row, label))
+                Find.WindowStack.Add(new FloatMenu(new[] { true, false }
+                    .Where(magic => (path.Domain & (magic ? DisciplineDomain.Magic : DisciplineDomain.Might)) != 0)
+                    .Select(magic => new FloatMenuOption("TM_CorpseChildTrainCost".Translate(CorpseChild.BranchName(magic)), () =>
+                    {
+                        if (!CorpseChild.Upgrade(pawn, magic, rank))
+                            Messages.Message("TM_CorpseChildCannotTrain".Translate(), pawn, MessageTypeDefOf.RejectInput);
+                    })).ToList()));
+            else if (rank >= CorpseChildRules.MaxFoundationRank) Widgets.Label(row, label);
+            return y + 40f;
         }
 
         private void DrawSniperTraining(float width, ref float y, bool breach)
@@ -340,13 +379,36 @@ namespace TorannMagic
             y += 52f;
         }
 
+        private static bool PathAction(Rect rect, string actionKey, string detailsKey)
+        {
+            if (detailsKey != null) TooltipHandler.TipRegion(rect, detailsKey.Translate());
+            return Widgets.ButtonText(rect, actionKey.Translate());
+        }
+
         private void DrawInitiationControls(float width, float y)
         {
+            var guideLabel = ClassProgressionFeature.Enabled ? "TM_PathGuide" : "TM_WikiTitle";
+            if (Widgets.ButtonText(new Rect(0f, y, width, 32f), guideLabel.Translate()))
+                Find.WindowStack.Add(new PathGuide(this));
+            y += 40f;
+            if (Widgets.ButtonText(new Rect(0f,y,width,32f),"TM_ClassEffectsTitle".Translate()))
+                Find.WindowStack.Add(new ClassEffectsWindow(pawn));
+            y += 40f;
+            if (ClassIdentity.TryGetState(pawn,out _))
+            {
+                if (Widgets.ButtonText(new Rect(0f,y,width,32f),"TM_InfiniteTitle".Translate()))
+                    Find.WindowStack.Add(new DevelopmentWindow(pawn));
+                y += 40f;
+                if (Widgets.ButtonText(new Rect(0f,y,width,32f),"TM_FiniteTitle".Translate()))
+                    Find.WindowStack.Add(new SkillDevelopmentWindow(pawn));
+                y += 40f;
+            }
             if (!ClassIdentity.TryGetState(pawn, out var state)) { DrawWandererChoice(width, y); return; }
             if (state.NeedsLegacyElementChoice)
             {
                 if (Widgets.ButtonText(new Rect(0f,y,width,32f),"TM_ImportedElementChoice".Translate()))
-                    Find.WindowStack.Add(new FloatMenu(state.Disciplines.Select(d=>new FloatMenuOption(ClassIdentity.DisciplineLabel(d.ClassId),()=>{
+                    Find.WindowStack.Add(new FloatMenu(state.Disciplines.Where(d => ClassProgressionState.Elemental(d.ClassId) &&
+                        d.ImportedTrait != null && d.AuditedLegacyUltimate).Select(d=>new FloatMenuOption(ClassIdentity.DisciplineLabel(d.ClassId),()=>{
                         if (ClassIdentity.TryGetState(pawn,out var current) && current==state && current.ChooseImportedElement(d.ClassId))
                             ClassIdentity.Component(pawn).SynchronizeHealthDisplay();
                     })).ToList()));
@@ -492,7 +554,8 @@ namespace TorannMagic
             if (gladiator?.Stage == InitiationStage.Foundation)
             {
                 bool ready = JobDriver_GladiatorDefense.CompletedTrial(pawn);
-                if (Widgets.ButtonText(new Rect(0f, y, width, 32f), (ready ? "TM_GladiatorDefenseChoice" : "TM_GladiatorReliefDrill").Translate()))
+                if (PathAction(new Rect(0f, y, width, 32f), ready ? "TM_GladiatorDefenseChoice" : "TM_PathGuideRelief",
+                    ready ? null : "TM_GladiatorReliefDrill"))
                 {
                     if (!ready) { Close(); JobDriver_GladiatorDefense.Target(pawn, true); }
                     else Find.WindowStack.Add(new FloatMenu(new[] { GladiatorDefense.Fortitude, GladiatorDefense.Cover }
@@ -502,14 +565,15 @@ namespace TorannMagic
             }
             else if (gladiator?.Defense == GladiatorDefense.Cover)
             {
-                if (Widgets.ButtonText(new Rect(0f,y,width,32f), "TM_GladiatorUseCover".Translate()))
+                if (PathAction(new Rect(0f,y,width,32f), "TM_PathGuideCover", "TM_GladiatorUseCover"))
                 { Close(); JobDriver_GladiatorDefense.Target(pawn, false); }
                 y += 40f;
             }
             if (gladiator?.Stage == InitiationStage.Adept)
             {
                 bool ready = gladiator.CompletedTrials.Contains(GladiatorMastery.Trial);
-                if (Widgets.ButtonText(new Rect(0f,y,width,32f), (ready ? "TM_GladiatorAttackChoice" : "TM_GladiatorHoldDrill").Translate()))
+                if (PathAction(new Rect(0f,y,width,32f), ready ? "TM_GladiatorAttackChoice" : "TM_PathGuideHold",
+                    ready ? null : "TM_GladiatorHoldDrill"))
                 {
                     if (!ready) { Close(); JobDriver_GladiatorDefense.Target(pawn,true); }
                     else Find.WindowStack.Add(new FloatMenu(new[] { GladiatorAttack.Cleave, GladiatorAttack.Sweep }
@@ -523,7 +587,7 @@ namespace TorannMagic
                     Widgets.Label(new Rect(0f,y,width,32f),"TM_GladiatorLevelGate".Translate());
                 else if (!gladiator.CompletedTrials.Contains(GladiatorAscension.Trial))
                 {
-                    if (Widgets.ButtonText(new Rect(0f,y,width,32f),"TM_GladiatorEvacTrial".Translate()))
+                    if (PathAction(new Rect(0f,y,width,32f),"TM_PathGuideEvac", "TM_GladiatorEvacTrial"))
                     { Close(); JobDriver_GladiatorDefense.Target(pawn,true); }
                 }
                 else if (Widgets.ButtonText(new Rect(0f,y,width,32f),"TM_GladiatorUltimateChoice".Translate()))
@@ -538,19 +602,30 @@ namespace TorannMagic
                 try
                 {
                     GUI.enabled = enabled && JobDriver_LastCircle.Ready(pawn);
-                    if (Widgets.ButtonText(rect,"TM_GladiatorCastCircle".Translate()))
+                    if (PathAction(rect,"TM_PathGuideCircle", "TM_GladiatorCastCircle"))
                     { Close(); pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_GladiatorLastCircle"),pawn),JobTag.Misc); }
                 }
                 finally { GUI.enabled = enabled; }
                 y += 40f;
             }
+            var corpsePath = CorpseChild.Path(pawn);
+            if (corpsePath != null)
+            {
+                y = DrawCorpseTraining(width, y, corpsePath);
+            }
             var lessons = WandererLessons.Path(pawn)?.Lessons;
             if (lessons?.Remaining > 0)
             {
                 if (Widgets.ButtonText(new Rect(0f, y, width, 32f), "TM_WandererLessons".Translate(lessons.Remaining)))
-                    Find.WindowStack.Add(new FloatMenu(lessons.Offer.Select(id => new FloatMenuOption(
+                {
+                    var options = lessons.Offer.Select(id => new FloatMenuOption(
                         DefDatabase<TMAbilityDef>.GetNamedSilentFail(id.Substring(2))?.LabelCap.ToString() ?? id,
-                        () => { if (WandererLessons.Pick(pawn, id)) Close(); })).ToList()));
+                        () => { if (WandererLessons.Pick(pawn, id)) Close(); })).ToList();
+                    if (corpsePath != null)
+                        options.Add(new FloatMenuOption("TM_CorpseChildDiscard".Translate(), () =>
+                            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("TM_CorpseChildDiscard".Translate(), lessons.DiscardOffer))));
+                    Find.WindowStack.Add(new FloatMenu(options));
+                }
                 y += 40f;
             }
             if (JobDriver_WandererSurvey.Eligible(pawn))
@@ -565,7 +640,9 @@ namespace TorannMagic
             y = DrawWandererChoice(width, y);
             foreach (var choice in FoundationBookChoices())
             {
-                if (Widgets.ButtonText(new Rect(0f, y, width, 32f), ClassInitiationMenu.Label(choice.Item2, choice.Item1))
+                var button = new Rect(0f, y, width, 32f);
+                TooltipHandler.TipRegion(button, ClassInitiationMenu.Label(choice.Item2, choice.Item1));
+                if (Widgets.ButtonText(button, "TM_PathGuideStudy".Translate(ClassIdentity.DisciplineLabel(choice.Item2.profileId)))
                     && ClassInitiationMenu.Begin(pawn, choice.Item1, choice.Item2.profileId)) Close();
                 y += 36f;
             }
@@ -613,7 +690,7 @@ namespace TorannMagic
                 finally { GUI.enabled = previousEnabled; }
                 y += 40f;
             }
-            if ((state.Vocation & Vocation.Mage) == 0) return;
+            if ((state.Vocation & Vocation.Mage) == 0 || corpsePath != null) return;
             Widgets.Label(new Rect(0f, y, width, 48f), "TM_ProgressionNoviceChoices".Translate(state.NoviceSpells.Count, 2));
             y += 52f;
             if (state.NoviceSpells.Count >= 2) return;

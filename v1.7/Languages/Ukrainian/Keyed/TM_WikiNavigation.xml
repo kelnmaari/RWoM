@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>Довідник гримуара</TM_WikiTitle>
+  <TM_WikiBestiary>Бестіарій</TM_WikiBestiary>
+  <TM_WikiSpells>Заклинання</TM_WikiSpells>
+  <TM_WikiSearch>Пошук за назвою</TM_WikiSearch>
+  <TM_WikiEmpty>Нічого не знайдено.</TM_WikiEmpty>
+  <TM_WikiConversionHelp>За ввімкненої бета-прогресії виберіть колоніста із сумісним класичним класом і скористайтеся командою переходу. Рівень і досвід зберігаються, а на зміну старій рисі приходить риса покликання. Звичайне завантаження залишає стару рису. Після підтвердження переходу вимкнення бета-прогресії не поверне її.</TM_WikiConversionHelp>
+</LanguageData>

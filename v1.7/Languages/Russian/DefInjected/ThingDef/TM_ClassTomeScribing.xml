@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_UnfinishedMasterTome.label>незаполненный мастерский том</TM_UnfinishedMasterTome.label>
+  <TM_UnfinishedMasterTome.description>Вознесённый маг может вписать сюда знания своей школы и получить мастерский том.</TM_UnfinishedMasterTome.description>
+  <TM_UnfinishedMasterTome.comps.0.useLabel>Написать {0_label}</TM_UnfinishedMasterTome.comps.0.useLabel>
+</LanguageData>

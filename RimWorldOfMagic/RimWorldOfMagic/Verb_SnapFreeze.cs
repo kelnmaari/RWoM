@@ -83,7 +83,7 @@ namespace TorannMagic
                             {
                                 if (Rand.Chance(TM_Calc.GetSpellSuccessChance(this.CasterPawn, pawns[i], true)) && Rand.Chance(distanceModifier))
                                 {
-                                    TM_Action.DamageEntities(pawns[i], pawns[i].def.race.body.AllPartsVulnerableToFrostbite.RandomElement(), Rand.Range(10, 20) * distanceModifier, 1f, TMDamageDefOf.DamageDefOf.TM_FreezingWindsDD, p);
+                                    TM_Action.DamageEntities(pawns[i], pawns[i].def.race.body.AllPartsVulnerableToFrostbite.RandomElement(), Rand.Range(10, 20) * distanceModifier * ClassProgression.FiniteSkillEffects.Factor(p, "TM_SnapFreeze", 0, .03f), 1f, TMDamageDefOf.DamageDefOf.TM_FreezingWindsDD, p);
                                 }
                                 if (Rand.Chance(TM_Calc.GetSpellSuccessChance(this.CasterPawn, pawns[i], true)) && Rand.Chance(distanceModifier))
                                 {

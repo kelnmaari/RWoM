@@ -5,7 +5,6 @@ namespace TorannMagic.ClassProgression
 {
     internal static class SpiritRebirthAbilities
     {
-        // Deliberately not wired to lifecycle/activation yet.
         internal static bool Ensure(Pawn original)
         {
             if (!SpiritRebirthFormPolicy.IsEthereal(original) && !SpiritRebirthRitualTransaction.IsPreparing(original)) return false;

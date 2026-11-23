@@ -94,7 +94,23 @@ namespace TorannMagic
 
         }
 
-        public override void PostAbilityAttempt() => PayForAttempt(Pawn);
+        private float EffectiveCooldownMultiplier
+        {
+            get
+            {
+                float multiplier = MagicUser.coolDown;
+                if (magicDef == TorannMagicDefOf.TM_SpiritDrain && Verb_SpiritDrain.UsesTimedExhaustion)
+                    multiplier *= 1f - .1f * Mathf.Clamp(TM_Calc.GetSkillPowerLevel(Pawn, magicDef), 0, 3);
+                return multiplier;
+            }
+        }
+
+        public override void PostAbilityAttempt()
+        {
+            // Engineer Weapon pays when the copy is created, since hauling can remove its source during warmup.
+            if (magicDef != TorannMagicDefOf.TM_TechnoWeapon
+                && !ClassProgression.WeatherMageProgression.IsWeatherSpell(magicDef?.defName)) PayForAttempt(Pawn);
+        }
 
         internal void PayForAttempt(Pawn body)
         {
@@ -109,7 +125,7 @@ namespace TorannMagic
             }
             else
             {
-                this.CooldownTicksLeft = Mathf.RoundToInt(this.MaxCastingTicks * this.MagicUser.coolDown);
+                this.CooldownTicksLeft = Mathf.RoundToInt(this.MaxCastingTicks * EffectiveCooldownMultiplier);
             }
             if(Rand.Chance(MagicUser.arcalleumCooldown))
             {
@@ -123,18 +139,20 @@ namespace TorannMagic
                 }
                 if (this.MagicUser.Mana != null)
                 {
-                    if(!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting)// for AI
+                    // Transfer stores the actual debit on its successfully launched projectile.
+                    if (magicDef != TorannMagicDefOf.TM_TransferMana)
                     {
-                        this.MagicUser.Mana.UseMagicPower(this.MagicUser.ActualManaCost(magicDef)/2f);
-                    }
-                    else
-                    {                       
-                        this.MagicUser.Mana.UseMagicPower(this.MagicUser.ActualManaCost(magicDef));
+                        float price = MagicUser.ActualManaCost(magicDef);
+                        if (!Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting) price *= .5f;
+                        MagicUser.Mana.UseMagicPower(price);
                     }
                                        
-                    if(this.magicDef != TorannMagicDefOf.TM_TransferMana && magicDef.abilityHediff == null)
+                    if (magicDef != TorannMagicDefOf.TM_TransferMana && magicDef.abilityHediff == null &&
+                        ClassProgression.FiniteSkillEffects.AllowsActivationExperience(Pawn, body, magicDef))
                     {                        
-                        this.MagicUser.MagicUserXP += Mathf.Clamp((int)((magicDef.manaCost * 300) * this.MagicUser.xpGain * ModOptions.Settings.Instance.xpMultiplier), 0, 9999);
+                        int castXp = Mathf.Clamp((int)((magicDef.manaCost * 300) * this.MagicUser.xpGain * ModOptions.Settings.Instance.xpMultiplier), 0, 9999);
+                        this.MagicUser.MagicUserXP += castXp;
+                        ClassProgression.InfiniteActionExperience.Cast(body, this, castXp, false);
                     }
 
                     TM_EventRecords er = new TM_EventRecords();
@@ -382,10 +400,11 @@ namespace TorannMagic
                     );
                 }
 
-                if(this.MagicUser.coolDown != 1f)
+                float cooldownMultiplier = EffectiveCooldownMultiplier;
+                if(cooldownMultiplier != 1f)
                 {
                     text3 = "TM_AdjustedCooldown".Translate(
-                        ((this.MaxCastingTicks * this.MagicUser.coolDown)/60).ToString("0.00")
+                        ((this.MaxCastingTicks * cooldownMultiplier)/60).ToString("0.00")
                     );
                 }
 
@@ -418,6 +437,11 @@ namespace TorannMagic
 
         public override bool CanCastPowerCheck(AbilityContext context, out string reason)
         {
+            if (!ClassProgression.WeatherMageProgression.AllowsCast(Pawn, this))
+            {
+                reason = "TM_ProgressionWeatherUnavailable".Translate();
+                return false;
+            }
             if (!ClassProgression.SpiritRebirthCasting.Allows(Pawn, Def))
             {
                 reason = "TM_SpiritRebirthCastUnavailable".Translate();

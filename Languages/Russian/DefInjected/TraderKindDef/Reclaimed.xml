@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <TM_DarkCoven_Caravan.label>торговец реагентами ковена</TM_DarkCoven_Caravan.label>
+  <TM_DarkCoven_Visitor.label>торговец реагентами ковена</TM_DarkCoven_Visitor.label>
+  <TM_DarkCoven_Base.label>торговец реагентами ковена</TM_DarkCoven_Base.label>
+  <TM_WarriorOrder_Caravan.label>интендант ордена</TM_WarriorOrder_Caravan.label>
+  <TM_WarriorOrder_Visitor.label>интендант ордена</TM_WarriorOrder_Visitor.label>
+  <TM_WarriorOrder_Base.label>интендант ордена</TM_WarriorOrder_Base.label>
+  <TM_AssassinGuild_Caravan.label>снабженец гильдии</TM_AssassinGuild_Caravan.label>
+  <TM_AssassinGuild_Visitor.label>снабженец гильдии</TM_AssassinGuild_Visitor.label>
+  <TM_AssassinGuild_Base.label>снабженец гильдии</TM_AssassinGuild_Base.label>
+</LanguageData>

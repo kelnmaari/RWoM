@@ -13,6 +13,8 @@ namespace TorannMagic.ClassProgression
             // Its existing Spirit need must survive to retry; casting is stricter.
             if (need == null || !RetainsNeeds(pawn)) return false;
             admitted = need == TorannMagicDefOf.TM_SpiritND || need == TorannMagicDefOf.TM_Mana;
+            if (need == NeedDefOf.Rest || need.defName == "Joy")
+                admitted = SpiritRebirthFormPolicy.IsEthereal(pawn) || pawn.needs?.TryGetNeed(need) != null;
             if (need == TorannMagicDefOf.TM_Stamina)
                 admitted = pawn.needs?.TryGetNeed(need) != null || TM_ClassState.HasCurrentClass(pawn, false);
             if (admitted && ((SpiritRebirthRitualTransaction.IsPendingAccountingOwner(pawn)
@@ -27,7 +29,7 @@ namespace TorannMagic.ClassProgression
             => SpiritRebirthFormPolicy.IsEthereal(pawn)
                 || SpiritRebirthRitualTransaction.IsPendingAccountingOwner(pawn)
                 || MapComponent_SpiritCollapse.IsPendingAccountingOwner(pawn)
-                || (pawn != null && !pawn.Dead && SpiritRebirthState.TryGet(pawn, out var state)
+                || (SpiritRebirthState.TryGet(pawn, out var state) && pawn.health != null && !pawn.Dead
                     && (state.HasValidStone(pawn) || state.HasValidHost(pawn)));
 
         internal static bool TryStat(Pawn pawn, StatDef stat, out float value)

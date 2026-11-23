@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_MageHunterSuppressorDevice</defName>
+    <label>field suppressor</label>
+    <description>A portable device that disrupts spellcasting in short pulses. Its field reaches seven tiles. Destroy it or move beyond its radius to cast freely.</description>
+    <thingClass>TorannMagic.Factions.Building_MageHunterSuppressor</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Special/PsychicEmanator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.45, 1.45)</drawSize>
+      <color>(0.53, 0.89, 0.77)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>15</pathCost>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>true</useHitPoints>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <building><isInert>true</isInert></building>
+  </ThingDef>
+</Defs>

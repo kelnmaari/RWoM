@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>Grimoire guide</TM_WikiTitle>
+  <TM_WikiBestiary>Bestiary</TM_WikiBestiary>
+  <TM_WikiSpells>Spells</TM_WikiSpells>
+  <TM_WikiSearch>Search by name</TM_WikiSearch>
+  <TM_WikiEmpty>No entries found.</TM_WikiEmpty>
+  <TM_WikiConversionHelp>With beta progression enabled, select an eligible classic pawn and use the conversion command to replace the old class trait with its vocation trait. Your level and experience carry over. Loading an old save alone keeps the classic trait. Disabling beta after confirming the conversion does not restore that trait.</TM_WikiConversionHelp>
+</LanguageData>

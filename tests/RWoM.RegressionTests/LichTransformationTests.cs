@@ -15,7 +15,8 @@ internal static class LichTransformationTests
     {
         yield return new("LichTransformation.PreservesPawnAndInvestments", Preserve);
         yield return new("LichTransformation.RejectsIneligibleAndUnownedAbilities", Reject);
-        yield return new("LichTransformation.NativeScribeAndMissingHealthRestore", SaveRestore);
+        foreach (int rank in new[] { 0, 1, 2, 3 })
+            yield return new($"LichTransformation.NativeScribeAndMissingHealthRestore.{rank}", f => SaveRestore(f, rank));
         yield return new("LichTransformation.NativeVerbConsumesOwnedFormOnce", Cast);
         yield return new("LichTransformation.NativeEnchantmentResourceBonusOnce", Resources);
     }
@@ -227,10 +228,20 @@ internal static class LichTransformationTests
         Check.Equal(0, w.Pawn.story.traits.allTraits.Count, "verb never enters classic trait transformation");
     }
 
-    static void SaveRestore(RuntimeFixture f)
+    static void SaveRestore(RuntimeFixture f, int rank)
     {
         using var w = new Fixture(f);
         Check.Equal(true, LichTransformation.TryTransform(w.Pawn, w.Ability), "transform before save");
+        var data = w.Magic.MagicData;
+        var deathBolt = data.MagicPowersN.Single(power => power.GetAbilityDef(0) == TorannMagicDefOf.TM_DeathBolt);
+        var family = deathBolt.TMabilityDefs;
+        foreach (var upgraded in family.Skip(1).Cast<TMAbilityDef>()) upgraded.shouldInitialize = false;
+        deathBolt.level = rank;
+        Set(data, "magicPawn", null!);
+        var restoredData = f.Load(f.Save(data));
+        Set(restoredData, "magicPawn", w.Pawn);
+        Set(w.Magic, "magicData", restoredData);
+        w.Magic.AbilityData.Powers.RemoveAll(ability => family.Contains(ability.Def));
         var saved = w.Progression.State;
         var file = Path.Combine(f.WorkingDirectory, "lich-form-state.xml");
         try { Scribe.saver.InitSaving(file, "regression"); Scribe_Deep.Look(ref saved, "progression"); Scribe.saver.FinalizeSaving(); }
@@ -246,8 +257,9 @@ internal static class LichTransformationTests
         Check.Equal(true, ClassIdentity.IsLich(w.Pawn), "missing hediff cannot erase saved form authority");
         ClassSpellAccess.RestoreLearned(w.Magic); ClassSpellAccess.RestoreLearned(w.Magic);
         Check.Equal(1, w.Pawn.health.hediffSet.hediffs.Count(h => h.def == w.LichHealth), "native missing lich health restored once");
-        foreach (var def in new[] { TorannMagicDefOf.TM_DeathBolt, TorannMagicDefOf.TM_Flight })
-            Check.Equal(1, w.Magic.AbilityData.Powers.Count(a => a.Def == def), "postload grant remains unique: " + def.defName);
+        var bolt = w.Magic.AbilityData.Powers.Single(a => family.Contains(a.Def));
+        Check.Same(family[rank], bolt.Def, "postload restores the learned Death Bolt rank without duplicates");
+        Check.Equal(1, w.Magic.AbilityData.Powers.Count(a => a.Def == TorannMagicDefOf.TM_Flight), "postload flight grant remains unique");
         Check.Equal(false, LichTransformation.TryTransform(w.Pawn, w.Ability), "saved form cannot transform twice");
         Check.Equal(0, w.Pawn.story.traits.allTraits.Count, "postload repair creates no legacy trait");
     }

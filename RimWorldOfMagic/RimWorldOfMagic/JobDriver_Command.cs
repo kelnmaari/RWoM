@@ -107,8 +107,10 @@ namespace TorannMagic
             }, false, 0f);
             doMotivate.AddFinishAction(delegate
             {
+                bool completed = age >= duration && !mentalPawn.Dead && mentalPawn.Spawned && mentalPawn.Map == pawn.Map &&
+                    mentalPawn.Position.InHorDistOf(pawn.Position, 5f) && mentalPawn.Faction == pawn.Faction && mentalPawn.InMentalState;
                 mentalPawn.MentalState.RecoverFromState();
-                AssignXP();                
+                AssignXP(completed && !mentalPawn.InMentalState);                
                 mentalPawn.jobs.EndCurrentJob(JobCondition.Succeeded, false);
             });
             yield return doMotivate;
@@ -132,7 +134,7 @@ namespace TorannMagic
 
         }        
 
-        private void AssignXP()
+        private void AssignXP(bool recovered)
         {
             CompAbilityUserMight comp = this.pawn.GetCompAbilityUserMight();
 
@@ -145,6 +147,7 @@ namespace TorannMagic
                     int xpGain = Mathf.RoundToInt(xpBase * comp.xpGain);
                     MoteMaker.ThrowText(pawn.DrawPos, pawn.MapHeld, "XP +" + xpGain, -1f);
                     comp.MightUserXP += xpGain;
+                    if (recovered) ClassProgression.InfiniteActionExperience.Work(pawn, job, ClassProgression.DisciplineDomain.Might, xpGain, false);
                     if (this.pawn.needs.joy != null)
                     {
                         this.pawn.needs.joy.GainJoy(.4f, TorannMagicDefOf.Social);

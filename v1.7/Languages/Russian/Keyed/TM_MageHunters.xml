@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunterQuarry>Цель охотников — {PAWN_labelShort}.</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>Охотники развернули полевой подавитель магии.</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>Импульс подавления активен.</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>Подавитель готовит следующий импульс.</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>Здесь подавитель блокирует магию.</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>Пленный маг найден</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>Разведчики заметили {PAWN_labelShort} в лагере охотников. Доберитесь до лагеря и освободите своего колониста.</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>Освободить {PAWN_labelShort}</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>До пленника не добраться.</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort} на свободе.</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>Пленник перешёл на сторону охотников</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort} теперь на стороне охотников. Чтобы вернуть колониста, возьмите его в плен и завербуйте.</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>Скрытый лагерь охотников</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>Разведчики заметили охотников у {0} края карты. Из лагеря будут прибывать отряды. Осмотрите этот район, чтобы остановить подкрепления.</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>северного</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>восточного</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>южного</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>западного</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>Скрытый лагерь обнаружен. Новых подкреплений не будет.</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>Прибыло подкрепление охотников ({0}/{1}).</TM_MageHunterCampWave>
+</LanguageData>

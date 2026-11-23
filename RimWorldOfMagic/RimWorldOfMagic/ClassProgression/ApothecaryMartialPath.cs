@@ -143,10 +143,15 @@ namespace TorannMagic.ClassProgression
             }
         }
         internal static bool Claim(Pawn p,bool kit)
+            => ClaimCore(p,kit,false);
+
+        internal static bool ClaimFromEditor(Pawn p,bool kit) => ClaimCore(p,kit,true);
+
+        private static bool ClaimCore(Pawn p,bool kit,bool editor)
         {
             if (LegacyMartialConversion.AlternativeConflicts(p,kit)) return false;
             var path=Path(p);
-            if (!Ready(path)) return false;
+            if(editor ? path==null||!path.CompletedTrials.Contains(Career+"."+path.Stage) : !Ready(path)) return false;
             var might=p.GetCompAbilityUserMight();
             var stage=path.Stage;
             if (stage == InitiationStage.Foundation && (Flask(might.MightData)?.abilityDef == null || Ability(Toxin)==null) ||

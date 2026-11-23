@@ -64,7 +64,7 @@ namespace TorannMagic
         {
             if (comp != null)
             {
-                if (comp.Pawn.equipment != null && comp.Pawn.equipment.Primary != null && comp.Pawn.equipment.Primary.def.defName.Contains("TM_TechnoWeapon_Base"))
+                if (Compatibility.NativeTechnoWeaponCopy.IsCopy(comp.Pawn.equipment?.Primary))
                 {                        
                     comp.technoWeaponThing = null;
                     comp.technoWeaponThingDef = null;

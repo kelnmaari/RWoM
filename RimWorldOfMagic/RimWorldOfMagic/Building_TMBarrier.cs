@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using UnityEngine;
 
 namespace TorannMagic
@@ -6,7 +6,12 @@ namespace TorannMagic
     public class Building_TMBarrier : Building
     {
 
-        private bool initialized = false;
+        internal float strength = 1f;
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref strength, "finiteBarrierStrength", 1f);
+        }
 
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {

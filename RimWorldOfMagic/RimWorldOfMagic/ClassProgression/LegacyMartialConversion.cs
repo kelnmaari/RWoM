@@ -32,6 +32,12 @@ namespace TorannMagic.ClassProgression
             ["TM_Apothecary"]=new("rwom.apothecary",d=>d.mightPowerApothecary,null,"TM_PoisonFlask","TM_Elixir")
         };
 
+        private static readonly Dictionary<string,string> legacyTraitsByProfile =
+            profiles.ToDictionary(entry => entry.Value.Id, entry => entry.Key);
+
+        internal static string LegacyTraitName(string profileId)
+            => profileId != null && legacyTraitsByProfile.TryGetValue(profileId, out var name) ? name : null;
+
         internal static bool TryImport(Pawn pawn,CompClassProgression comp)
         {
             var traits=pawn.story.traits.allTraits;

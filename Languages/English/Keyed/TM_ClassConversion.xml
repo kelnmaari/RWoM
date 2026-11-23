@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ConvertClassicClass>Convert to beta progression</TM_ConvertClassicClass>
+  <TM_ConvertClassicClassConfirm>Replace the classic class traits with the matching vocation and show each discipline in the Health tab. Existing levels, XP, points and learned abilities are retained. The vocation uses the beta progression setting. Continue?</TM_ConvertClassicClassConfirm>
+  <TM_ConvertClassicClassUnavailable>Conversion requires a supported class with unambiguous saved progress and removable class traits.</TM_ConvertClassicClassUnavailable>
+</LanguageData>

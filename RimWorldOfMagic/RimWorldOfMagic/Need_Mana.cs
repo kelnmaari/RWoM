@@ -236,6 +236,7 @@ namespace TorannMagic
                     if (!pawn.Faction.IsPlayer && pawn.Map != null)
                     {
                         amount *= (0.025f);
+                        amount = RoyaltyResourceRecovery.Gain(pawn, amount, mana: true);
                         amount = Mathf.Min(amount, this.MaxLevel - this.CurLevel);
                         this.curLevelInt += amount;
                     }
@@ -245,6 +246,7 @@ namespace TorannMagic
                         int manaRegen = spiritOwner ? ClassProgression.SpiritRebirthRuntime.SavedRank(comp.MagicData, "TM_global_regen_pwr") : pawn.GetCompAbilityUserMagic().MagicData.MagicPowerSkill_global_regen.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_regen_pwr").level;
                         this.baseManaGain = (amount * (0.0012f) * ModOptions.Settings.Instance.needMultiplier);
                         amount *= (((0.0012f * comp.mpRegenRate)) * ModOptions.Settings.Instance.needMultiplier);
+                        amount = RoyaltyResourceRecovery.Gain(pawn, amount, mana: true);
                         this.modifiedManaGain = amount - this.baseManaGain;
 
                         if (pawn.health != null && pawn.health.hediffSet != null)
@@ -550,6 +552,7 @@ namespace TorannMagic
                             this.drainManaSickness = 0;
                         }
 
+                        amount = ClassProgression.InfiniteAttributeEffects.Regeneration(pawn,true,amount);
                         this.lastGainPct = amount;
 
                         if (comp.Mana.CurLevel < MaxLevel || (spiritOwner && amount < 0f))

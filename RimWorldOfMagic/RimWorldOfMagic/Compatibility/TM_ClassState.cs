@@ -45,9 +45,16 @@ namespace TorannMagic
         private static FieldInfo[] UnlockFlags(Type type, string prefix) => type.GetFields(BindingFlags.Instance | BindingFlags.Public)
             .Where(f => f.FieldType == typeof(bool) && f.Name.StartsWith(prefix, StringComparison.Ordinal)).ToArray();
 
-        private static bool HasTrait(Pawn pawn, string name) => pawn?.story?.traits?.allTraits.Any(t => t.def?.defName == name) == true;
+        private static bool ConvertedSource(Pawn pawn, string name, int? degree = null)
+            => ClassProgression.ClassIdentity.TryGetState(pawn, out var state) && state.ConvertedSources != null
+                && state.ConvertedSources.TryGetValue(name, out int saved) && (!degree.HasValue || degree == saved)
+                && ClassProgression.LegacyClassConversion.IsSource(state, name);
+
+        private static bool HasTrait(Pawn pawn, string name) => pawn?.story?.traits?.allTraits.Any(t => t.def?.defName == name) == true
+            || ConvertedSource(pawn, name);
         private static bool HasClass(Pawn pawn, TM_CustomClass cls) => cls?.classTrait != null &&
-            pawn?.story?.traits?.allTraits.Any(t => t.def?.defName == cls.classTrait.defName && t.Degree == cls.traitDegree) == true;
+            (pawn?.story?.traits?.allTraits.Any(t => t.def?.defName == cls.classTrait.defName && t.Degree == cls.traitDegree) == true
+             || ConvertedSource(pawn, cls.classTrait.defName, cls.traitDegree));
 
         public static List<TM_CustomClass> CurrentCustomClasses(Pawn pawn, bool magic) =>
             (TM_ClassUtility.CustomClasses ?? new List<TM_CustomClass>())
@@ -60,7 +67,7 @@ namespace TorannMagic
         // trait edits collapse into one transition; Postfix calls this after ResolveComps.
         public static void CaptureBeforeTraitsChanged(Pawn pawn)
         {
-            if (pawn?.story?.traits == null || Scribe.mode != LoadSaveMode.Inactive) return;
+            if (pawn?.story?.traits == null || Scribe.mode != LoadSaveMode.Inactive || ClassProgression.PlayerClassConversion.InProgress(pawn)) return;
             State state = States.GetValue(pawn, key => new State());
             if (state.Reconciling) return;
             if (state.Depth++ == 0) state.Before = Capture(pawn);
@@ -68,7 +75,7 @@ namespace TorannMagic
 
         public static void OnTraitsChanged(Pawn pawn)
         {
-            if (pawn?.story?.traits == null || Scribe.mode != LoadSaveMode.Inactive) return;
+            if (pawn?.story?.traits == null || Scribe.mode != LoadSaveMode.Inactive || ClassProgression.PlayerClassConversion.InProgress(pawn)) return;
             State state = States.GetValue(pawn, key => new State());
             if (state.Reconciling) return;
             if (state.Depth > 0 && --state.Depth > 0) return;
@@ -293,7 +300,11 @@ namespace TorannMagic
 
         private static void Grant(CompAbilityUser comp, AbilityDef current, IEnumerable<AbilityDef> family)
         {
-            if ((current as TMAbilityDef)?.shouldInitialize == true) AddRuntimeAbility(comp, current);
+            // Learned magic ranks inherit the first tier's initialization policy,
+            // matching the staged progression restore path.
+            var initial = comp is CompAbilityUserMagic ? family.FirstOrDefault() : current;
+            if ((initial as TMAbilityDef)?.shouldInitialize == true || (current as TMAbilityDef)?.shouldInitialize == true)
+                AddRuntimeAbility(comp, current);
             foreach (var ability in family.OfType<TMAbilityDef>())
                 if (ability.childAbilities != null)
                     foreach (var child in ability.childAbilities)
@@ -421,8 +432,17 @@ namespace TorannMagic
             }
             ReconcileMight(comp, newData ? new List<ClassEntry>() : classes, classes);
             foreach (var power in ClassProgression.WandererLessons.MartialPicks(comp, ClassProgression.WandererLessons.Path(comp.Pawn)))
+            {
                 Grant(comp, power.abilityDef, power.TMabilityDefs);
-            foreach (var power in comp.MightData.MightPowersStandalone.Concat(comp.MightData.MightPowersCustomStandalone).Where(p => p.learned))
+                ClassProgression.WandererLessons.RestoreMartialResource(comp, power.TMabilityDefs.FirstOrDefault() as TMAbilityDef);
+            }
+            // Explicit editor grants may belong to another class family (for
+            // example Sprint on a novice warrior-mage). Their saved learned
+            // owners remain authoritative when rebuilding the ability bar.
+            var restoredPowers = comp.MightData.EditorSkillsConfigured
+                ? comp.MightData.AllMightPowers
+                : comp.MightData.MightPowersStandalone.Concat(comp.MightData.MightPowersCustomStandalone);
+            foreach (var power in restoredPowers.Where(p => p.learned))
                 Grant(comp, power.abilityDef, power.TMabilityDefs);
             comp.RestoreSavedCooldowns();
         }
@@ -436,6 +456,7 @@ namespace TorannMagic
 
         private static void RestoreEmptyClassicMagicStarter(CompAbilityUserMagic comp, List<ClassEntry> classes)
         {
+            if (comp.MagicData.EditorSkillsConfigured) return;
             if (!CanRestoreClassicStarter(comp)) return;
             var powers = classes.SelectMany(c => c.Abilities).Select(a => PreferredMagicOwner(comp, a))
                 .Where(p => p != null).Distinct().ToList();
@@ -448,6 +469,7 @@ namespace TorannMagic
 
         private static void RestoreEmptyClassicMightStarter(CompAbilityUserMight comp, List<ClassEntry> classes)
         {
+            if (comp.MightData.EditorSkillsConfigured) return;
             if (!CanRestoreClassicStarter(comp)) return;
             var powers = classes.SelectMany(c => c.Abilities)
                 .Select(a => comp.MightData.AllMightPowers.FirstOrDefault(p => p.TMabilityDefs.Contains(a)))

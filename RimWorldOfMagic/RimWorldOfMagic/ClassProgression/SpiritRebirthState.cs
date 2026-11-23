@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Verse;
 
 namespace TorannMagic.ClassProgression
@@ -11,6 +12,38 @@ namespace TorannMagic.ClassProgression
         public const int CurrentVersion = 2;
         public const int RecoveryDurationTicks = 420000;
         private int version;
+        private int lastHostedEnergyTick = -1;
+        private int psyfocusRecoveryReadyAt;
+        internal int PsyfocusRecoveryReadyAt { get => psyfocusRecoveryReadyAt; set => psyfocusRecoveryReadyAt = value; }
+        internal bool ObserveHostedEnergy(int tick)
+        {
+            if (tick < 0 || lastHostedEnergyTick >= 0 && tick - lastHostedEnergyTick < 150) return false;
+            lastHostedEnergyTick = tick;
+            return true;
+        }
+        private int spiritHands, spiritNature, spiritMining, spiritBuilding;
+        private List<int> additionalWorkRanks;
+        internal int WorkRank(int branch)
+            => Math.Clamp(branch switch
+            {
+                0 => spiritHands, 1 => spiritNature, 2 => spiritMining, 3 => spiritBuilding,
+                _ => branch >= 4 && additionalWorkRanks != null && branch - 4 < additionalWorkRanks.Count
+                    ? additionalWorkRanks[branch - 4] : 0
+            }, 0, 3);
+        internal void IncreaseWorkRank(int branch)
+        {
+            int next = Math.Min(3, WorkRank(branch) + 1);
+            if (branch == 0) spiritHands = next;
+            else if (branch == 1) spiritNature = next;
+            else if (branch == 2) spiritMining = next;
+            else if (branch == 3) spiritBuilding = next;
+            else if (branch >= 4 && branch < SpiritProgression.WorkGroupCount)
+            {
+                additionalWorkRanks ??= new List<int>();
+                while (additionalWorkRanks.Count <= branch - 4) additionalWorkRanks.Add(0);
+                additionalWorkRanks[branch - 4] = next;
+            }
+        }
         private SpiritRebirthForm form = SpiritRebirthForm.Dormant;
         private Pawn original;
         private Pawn host;
@@ -265,11 +298,23 @@ namespace TorannMagic.ClassProgression
             form = SpiritRebirthForm.Ethereal;
             MarkHealthFormDirty();
             lastRecoveryTick = -1;
+            // The soul left the container: give its learned abilities back. The
+            // load-time rebuild only covers base mage classes, which spirit
+            // progression does not use, so without this the freed spirit keeps
+            // its learned rows but loses every spell gizmo.
+            SpiritRebirthRuntime.RestoreOwnedAbilities(pawn);
             return true;
         }
 
         public void ExposeData()
         {
+            Scribe_Values.Look(ref lastHostedEnergyTick, "lastHostedEnergyTick", -1);
+            Scribe_Values.Look(ref psyfocusRecoveryReadyAt, "psyfocusRecoveryReadyAt", 0);
+            Scribe_Values.Look(ref spiritHands, "spiritHands", 0);
+            Scribe_Collections.Look(ref additionalWorkRanks, "spiritAdditionalWorkRanks", LookMode.Value);
+            Scribe_Values.Look(ref spiritNature, "spiritNature", 0);
+            Scribe_Values.Look(ref spiritMining, "spiritMining", 0);
+            Scribe_Values.Look(ref spiritBuilding, "spiritBuilding", 0);
             Scribe_Values.Look(ref version, "version", 0);
             Scribe_Values.Look(ref form, "form", SpiritRebirthForm.Dormant);
             Scribe_References.Look(ref original, "originalPawn");

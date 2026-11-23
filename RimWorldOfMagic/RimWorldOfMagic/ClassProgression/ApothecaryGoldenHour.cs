@@ -55,6 +55,7 @@ namespace TorannMagic.ClassProgression
     {
         private bool begun,paid,finished;
         private int pulses,mapId;
+        private int extraDressingTicks;
         private List<Pawn> patients=new();
         // TargetC binds the paying soul for the entire saved job. Older native
         // jobs did not store it; their physical doctor remains their owner.
@@ -98,6 +99,7 @@ namespace TorannMagic.ClassProgression
         {
             base.ExposeData();
             Scribe_Values.Look(ref begun,"begun");Scribe_Values.Look(ref paid,"paid");Scribe_Values.Look(ref finished,"finished");
+            Scribe_Values.Look(ref extraDressingTicks, "extraDressingTicks");
             Scribe_Values.Look(ref pulses,"pulses");Scribe_Values.Look(ref mapId,"mapId");
             Scribe_Collections.Look(ref patients,"fieldPatients",LookMode.Reference);
             if(Scribe.mode==LoadSaveMode.PostLoadInit) patients??=new();
@@ -110,8 +112,8 @@ namespace TorannMagic.ClassProgression
                 if(!Ready(pawn) || !Candidate(pawn,job.targetA.Pawn)){EndJobWith(JobCondition.Incompletable);return;}
                 begun=true;mapId=pawn.Map.uniqueID;
             });
-            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300*Compatibility.AbilityTiming.WarmupMultiplier)),TargetIndex.A)
-                .WithProgressBarToilDelay(TargetIndex.A).FailOn(()=>!Candidate(pawn,job.targetA.Pawn));
+            yield return Toils_General.Wait(Mathf.Max(1,Mathf.RoundToInt(300 * Compatibility.AbilityTiming.WarmupMultiplier * FiniteSkillEffects.Factor(Source, ApothecaryMartialPath.Kit, 1, -.05f))),TargetIndex.A)
+                .CareerPreparation(this, Source, ApothecaryMartialPath.Kit).WithProgressBarToilDelay(TargetIndex.A).FailOn(()=>!Candidate(pawn,job.targetA.Pawn));
             yield return Toils_General.Do(()=>{if(!paid&&!Commit())EndJobWith(JobCondition.Incompletable);});
             for(int i=0;i<4;i++)
             {
@@ -119,6 +121,13 @@ namespace TorannMagic.ClassProgression
                 yield return Toils_General.Wait(300);
                 yield return Toils_General.Do(()=>Pulse(pulse));
             }
+            // The last pulse retains its original timing. Only the bandages' bleeding protection continues.
+            var extension = Toils_General.Wait(1);
+            extension.initAction = () => {
+                if (extraDressingTicks == 0) ReadyForNextToil();
+                else ticksLeftThisToil = extraDressingTicks;
+            };
+            yield return extension;
         }
         private void Cooldown(int ticks)
         {
@@ -153,6 +162,7 @@ namespace TorannMagic.ClassProgression
                 var stock=ApothecaryMartialPath.Stock(Source);
                 if(needed!=0 || stock==null || stock.Severity<.60f*stock.MaxSeverity) return false;
                 stock.Severity-=.60f*stock.MaxSeverity;
+                extraDressingTicks = CareerFiniteSkills.Duration(Source, ApothecaryMartialPath.Kit, 1200) - 1200;
                 patients=candidates;paid=true;Cooldown(120000);
             }
             finally

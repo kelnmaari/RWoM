@@ -125,7 +125,7 @@ namespace TorannMagic
                 if(!CanFire(power) || !SpiritHostedMartial.Ready(pawn,power,Verb_PsionicBlast.Order))
                 {EndJobWith(Verse.AI.JobCondition.Incompletable);return;}
                 rank=power.mightDef;origin=pawn.Position;mapId=pawn.Map.uniqueID;
-                ticksLeftThisToil=Mathf.Max(1,GenTicks.SecondsToTicks(rank.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier));
+                ticksLeftThisToil=TorannMagic.ClassProgression.InfiniteCombat.BeginPreparation(power, Mathf.Max(1,GenTicks.SecondsToTicks(rank.MainVerb.warmupTime*Compatibility.AbilityTiming.WarmupMultiplier)));
             };
             yield return aim;
             yield return new Verse.AI.Toil {

@@ -149,7 +149,7 @@ namespace TorannMagic
                 {
                     DeterminePsionicHD();
                     if(career?.MartialAlternate!=true || body.jobs?.curDriver is not JobDriver_PsionicBarrier)
-                        severityAdjustment += (body.GetStatValue(StatDefOf.PsychicSensitivity, false) * Rand.Range(.04f, .12f));
+                        severityAdjustment += RoyaltyResourceRecovery.Gain(body, body.GetStatValue(StatDefOf.PsychicSensitivity, false) * Rand.Range(.04f, .12f));
                     Hediff hediff = this.Pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_Artifact_PsionicBoostHD);
                     float maxSev = 100;
                     if (hediff != null)
@@ -160,6 +160,7 @@ namespace TorannMagic
 
                 }
 
+                if (ClassProgression.WandererLessons.UsesLessonPsi(Pawn)) return;
                 if (body.Spawned && !body.Downed && body.Map!=null && comp!=null)
                 {                    
                     if (doPsionicAttack && (strikeBody ?? Pawn)!=body) CancelStrike();

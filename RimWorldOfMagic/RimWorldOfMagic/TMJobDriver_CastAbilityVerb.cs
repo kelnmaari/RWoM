@@ -221,6 +221,7 @@ namespace TorannMagic
                         if (target != null && !validCastFlag) 
                         {
                             castStarted = verb.TryStartCastOn(target, false, true);
+                            if (castStarted) duration = ClassProgression.InfiniteAbilityPreparation.Duration(pawn, verb, duration);
                         }
                         if (!castStarted) { this.EndJobWith(JobCondition.Incompletable); return; }
                         using (IEnumerator<Hediff> enumerator = this.pawn.health.hediffSet.hediffs.GetEnumerator())
@@ -411,6 +412,7 @@ namespace TorannMagic
                                 if (target != null && !validCastFlag)
                                 {
                                     castStarted = verb.TryStartCastOn(target, false, canFreeIntercept2);
+                                    if (castStarted) duration = ClassProgression.InfiniteAbilityPreparation.Duration(pawn, verb, duration);
                                 }
                                 if (!castStarted) { this.EndJobWith(JobCondition.Incompletable); return; }
                                 using (IEnumerator<Hediff> enumerator = this.pawn.health.hediffSet.hediffs.GetEnumerator())

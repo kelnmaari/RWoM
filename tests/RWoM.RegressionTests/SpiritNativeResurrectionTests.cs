@@ -11,11 +11,64 @@ internal static class SpiritNativeResurrectionTests
 {
     public static IEnumerable<TestCase> Cases()
     {
+        foreach (var (amount, mode) in new[] { (1200.5f, RotDrawMode.Fresh), (80000.5f, RotDrawMode.Rotting), (180000.5f, RotDrawMode.Dessicated) })
+            yield return new("SpiritHostDecay." + mode, r => WithPreparedCorpse(r, (pawn, corpse) =>
+                PossessedCorpse(r, pawn, corpse, amount, mode)));
         yield return new("SpiritNativeResurrection.ActualCorpseSamePawnAndProgression", r => Resurrect(r, false, false));
         yield return new("SpiritNativeResurrection.CleanupThenNativeRevivalKeepsAttachedClassMarker", r => Resurrect(r, true, false));
         yield return new("SpiritNativeResurrection.PlayerCleanupRevivalRunsWorkAndPopulationCallbacks", r => Resurrect(r, true, true));
         yield return new("SpiritNativeResurrection.RetainedWorkSnapshotRestoresAfterNativeReset", r => Resurrect(r, true, true, true));
         yield return new("SpiritNativeResurrection.RetainedHiddenNumericWorkPrioritySurvives", r => Resurrect(r, true, true, true, true));
+    }
+
+    private static void PossessedCorpse(RuntimeFixture fixture, Pawn host, Corpse corpse, float amount, RotDrawMode expected)
+    {
+        var player = new Faction { def = new FactionDef { defName = "SpiritDecayPlayer", isPlayer = true } };
+        Find.FactionManager.AllFactionsListForReading.Add(player);
+        Set(Find.FactionManager, "ofPlayer", player);
+        var properties = new CompProperties_Rottable { daysToRotStart = 1, daysToDessicated = 2 };
+        var rot = new CompRottable { parent = corpse, disabled = expected == RotDrawMode.Dessicated };
+        rot.Initialize(properties);
+        Set(corpse, "comps", new List<ThingComp> { rot });
+        Set(rot, "rotProgressInt", amount);
+        corpse.timeOfDeath = 123;
+        var decay = typeof(TorannMagic.TorannMagicMod).Assembly.GetType("TorannMagic.SpiritHostDecay", true)!;
+        var reanimate = decay.GetMethod("TryReanimate", BindingFlags.NonPublic | BindingFlags.Static)!;
+        Check.Equal(true, (bool)reanimate.Invoke(null, [host])!, "production possession revives the corpse");
+        Check.Equal(true, corpse.Destroyed && !host.Dead, "original corpse discarded, host revived");
+        void CheckAppearance(Pawn pawn)
+        {
+            var mode = RotDrawMode.Dessicated;
+            if (expected == mode) mode = RotDrawMode.Fresh;
+            TorannMagic.TorannMagicMod.Get_RotBodyForUndead(null!, pawn, ref mode);
+            Check.Equal(expected, mode, "possessed pawn renders the original corpse stage");
+        }
+        CheckAppearance(host);
+        var save = decay.GetMethod("Postfix", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var path = Path.Combine(fixture.WorkingDirectory, "possessed-" + expected + ".xml");
+        var loaded = new Pawn { def = host.def };
+        var culture = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+            Scribe.saver.InitSaving(path, "host"); save.Invoke(null, [host]); Scribe.saver.FinalizeSaving();
+            Scribe.loader.InitLoading(path); save.Invoke(null, [loaded]); Scribe.loader.FinalizeLoading();
+        }
+        finally { Scribe.ForceStop(); System.Globalization.CultureInfo.CurrentCulture = culture; }
+        CheckAppearance(loaded);
+        loaded.RaceProps.corpseDef = corpse.def;
+        corpse.def.comps.Add(properties);
+        using var patches = new FleshStatTests.ProductionPatches();
+        patches.Add(typeof(TorannMagic.TorannMagicMod.DecomposeUndeadOnDeath));
+        var returned = loaded.MakeCorpse(null, false, 0f);
+        var returnedRot = returned.GetComp<CompRottable>();
+        Check.Equal(amount, returnedRot.RotProgress, "new corpse retains exact decay");
+        Check.Equal(rot.disabled, returnedRot.disabled, "native decay setting survives");
+        Check.Equal(rot.Stage, returnedRot.Stage, "native corpse resumes at its original stage");
+        Check.Equal(123, returned.timeOfDeath, "new corpse retains original death tick");
+        object?[] args = [loaded, RotDrawMode.Fresh];
+        Check.Equal(false, (bool)decay.GetMethod("TryDraw", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, args)!,
+            "snapshot consumed on death and cannot affect a later life");
     }
 
     static T Blank<T>() where T : class => (T)RuntimeHelpers.GetUninitializedObject(typeof(T));

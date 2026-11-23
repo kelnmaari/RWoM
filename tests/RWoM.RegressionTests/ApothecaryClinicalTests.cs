@@ -49,7 +49,7 @@ internal static class ApothecaryClinicalTests
         }
         finally {p.jobs=old;}
     }
-    internal static void Detox(Pawn p,Hediff_ApothecaryHerbs stock,Pawn? owner=null,MightAbility? ability=null)
+    internal static void Detox(Pawn p,Hediff_ApothecaryHerbs stock,Pawn? owner=null,MightAbility? ability=null,int expectedRank=0)
     {
         var old=HediffDefOf.FoodPoisoning;var reserve=stock.Severity;
         try
@@ -62,7 +62,7 @@ internal static class ApothecaryClinicalTests
             stock.Severity=19;Check.Equal(false,Fire(),"insufficient herbs");
             stock.Severity=39;Check.Equal(true,Fire(),"first antidote on real illness");Check.Equal(19f,stock.Severity,"one herb payment");
             if(ability!=null)Check.Equal(TorannMagic.Compatibility.AbilityTiming.Cooldown(2400),ability.CooldownTicksLeft,"cooldown belongs to actual source ability");
-            Check.Equal(true,Math.Abs(illness.Severity-.64f)<.001f,"bounded severity reduction");
+            Check.Equal(true,Math.Abs(illness.Severity-.8f*(1f-.20f*(1f+.05f*expectedRank)))<.001f,"bounded severity reduction");
             stock.Severity=80;Check.Equal(false,Fire(),"same illness cannot be dosed twice");Check.Equal(80f,stock.Severity,"repeat cannot charge");
             var path=ClassIdentity.Component(owner??p).State.Find("rwom.apothecary")!;
             var data=path.GetType().GetField("MartialData",Hidden)!.GetValue(path)!;

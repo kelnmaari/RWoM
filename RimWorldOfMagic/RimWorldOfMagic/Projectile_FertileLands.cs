@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 using RimWorld;
 using AbilityUser;
 using System.Linq;
@@ -31,22 +31,9 @@ namespace TorannMagic
             List<IntVec3> affectedCells = new List<IntVec3>();
             affectedCells.Clear();
             affectedCells = ModOptions.Constants.GetGrowthCells();
-            List<IntVec3> targetCells = GenRadial.RadialCellsAround(base.Position, 6, true).ToList();            
-            for (int i = 0; i < targetCells.Count(); i++)
-            {
-                bool uniqueCell = true;
-                for(int j =0; j < affectedCells.Count; j++)
-                {
-                    if(affectedCells[j] == targetCells[i])
-                    {
-                        uniqueCell = false;
-                    }
-                }
-                if(uniqueCell)
-                {
-                    comp.fertileLands.Add(targetCells.ToArray<IntVec3>()[i]);
-                }                
-            }
+            var existing = new HashSet<IntVec3>(affectedCells);
+            comp.fertileLands.AddRange(ClassProgression.FiniteSkillEffects.Area(Position, 6, map,
+                ClassProgression.FiniteSkillTrees.Rank(caster, "TM_FertileLands", 0), cell => !existing.Contains(cell)));
             TM_MoteMaker.ThrowTwinkle(base.Position.ToVector3Shifted(), map, 1f);
             
             ModOptions.Constants.SetGrowthCells(comp.fertileLands);

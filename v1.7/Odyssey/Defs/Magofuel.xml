@@ -4,7 +4,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TM_Magofuel</defName>
     <label>magofuel</label>
-    <description>Chemfuel infused with magicyte in an arcane forge. A dense source of magical energy for equipment designed to use magofuel. It cannot replace chemfuel in ordinary equipment.</description>
+    <description>Chemfuel infused with magicyte at a biofuel refinery. A dense source of magical energy for equipment designed to use magofuel. It cannot replace chemfuel in ordinary equipment.</description>
     <graphicData>
       <texPath>Items/Magofuel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -26,7 +26,7 @@
   <ResearchProjectDef>
     <defName>TM_MagofuelRefining</defName>
     <label>magofuel refining</label>
-    <description>Learn to bind magicyte into chemfuel at an arcane forge, producing magofuel for dedicated magical equipment.</description>
+    <description>Learn to bind magicyte into chemfuel at a biofuel refinery, producing magofuel for dedicated magical equipment.</description>
     <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>TMagic</tab>
@@ -44,7 +44,7 @@
   <RecipeDef>
     <defName>TM_RefineMagofuel</defName>
     <label>refine magofuel x100</label>
-    <description>Infuse 100 chemfuel with 50 magicyte to make 100 magofuel. Requires an arcane forge and its normal magical work and mana expenditure.</description>
+    <description>Infuse 100 chemfuel with 50 magicyte to make 100 magofuel at a biofuel refinery. Requires Intellectual 4. Does not consume mana.</description>
     <jobString>refining magofuel.</jobString>
     <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
     <effectWorking>Smelt</effectWorking>

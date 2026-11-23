@@ -11,6 +11,7 @@ namespace TorannMagic.ClassProgression
 {
     public sealed class Verb_RangerSafeTrail : Verb_UseAbility
     {
+        public override float EffectiveRange => base.EffectiveRange + FiniteSkillTrees.Rank(Ability?.Pawn ?? CasterPawn, "TM_RangerSafeTrail", 1);
         internal const string Order="TM_SpiritCastSafeTrail";
         internal static Verb_RangerSafeTrail For(Pawn body,MightAbility power) =>
             new Verb_RangerSafeTrail{caster=body,Ability=power,verbProps=power.mightDef.MainVerb};
@@ -35,7 +36,7 @@ namespace TorannMagic.ClassProgression
             if (ranger?.Spawned != true || ranger.Dead || ranger.Downed || !RangerMastery.HasTrail(source) ||
                 (source!=ranger && RangerCareer.CareBody(source)!=ranger) ||
                 target.HasThing || !target.IsValid || root == target.Cell || !root.InBounds(ranger.Map) ||
-                (target.Cell-root).LengthManhattan > 8 || !target.Cell.InBounds(ranger.Map) ||
+                (target.Cell-root).LengthManhattan > 8 + FiniteSkillTrees.Rank(source, "TM_RangerSafeTrail", 1) || !target.Cell.InBounds(ranger.Map) ||
                 !GenSight.LineOfSight(root,target.Cell,ranger.Map)) return false;
             return GenSight.PointsOnLineOfSight(root,target.Cell).All(cell => Open(ranger,cell));
         }
@@ -44,7 +45,7 @@ namespace TorannMagic.ClassProgression
             base.DrawHighlight(target);
             var actor = CasterPawn;
             if (actor?.Spawned != true || !target.IsValid || !target.Cell.InBounds(actor.Map) ||
-                (target.Cell-actor.Position).LengthManhattan > 8) return;
+                (target.Cell-actor.Position).LengthManhattan > 8 + FiniteSkillTrees.Rank(Ability?.Pawn ?? actor, "TM_RangerSafeTrail", 1)) return;
             GenDraw.DrawFieldEdges(GenSight.PointsOnLineOfSight(actor.Position,target.Cell).ToList(),
                 CanHitTargetFrom(actor.Position,target) ? RangerSafeTrails.Tint : Color.red);
         }
@@ -127,7 +128,7 @@ namespace TorannMagic.ClassProgression
                 if(projected)owner=source;
                 Cells = GenSight.PointsOnLineOfSight(caster.Position,end).ToList();
                 mapId = caster.Map.uniqueID;
-                expires = Find.TickManager.TicksGame + 480;
+                expires = Find.TickManager.TicksGame + CareerFiniteSkills.Duration(source, "TM_RangerSafeTrail", 480);
             }
             internal bool Live => Caster?.Spawned == true && !Caster.Dead && Caster.Map.uniqueID == mapId &&
                 Find.TickManager.TicksGame < expires && RangerMastery.HasTrail(Source) &&

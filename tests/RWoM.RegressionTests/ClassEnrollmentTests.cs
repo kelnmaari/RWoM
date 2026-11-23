@@ -16,6 +16,9 @@ internal static class ClassEnrollmentTests
 {
     public static IEnumerable<TestCase> Cases()
     {
+        foreach (bool imported in new[] { false, true })
+            yield return new("PlayerClassConversion." + (imported ? "Imported" : "Classic"),
+                f => NativeEnrollment(f, false, convertImported: imported));
         foreach(var roster in DebugClassRosterTests.Cases())yield return roster;
         yield return new("DebugClassRoster.GrantAndProtectExisting",f=>NativeEnrollment(f,false,physicalStart:true,gladiator:"TM_ReadGladiatorSprint",debugRoster:true));
         yield return new("MartialCareer.XMLAndLanguages", MartialCareerDefinitionTests.Verify);
@@ -68,7 +71,7 @@ internal static class ClassEnrollmentTests
     public static bool RescueThreat(ref bool __result) { __result=rescueThreat; return false; }
     public static bool SkipPhysiology() => false;
 
-    static void NativeEnrollment(RuntimeFixture f, bool wanderer, Vocation route = Vocation.WarriorMage, bool dual = false, bool physicalStart = false, string? gladiator = null, bool sniperMastery = false, bool debugRoster = false, bool nearlyComplete = false, bool generated = false)
+    static void NativeEnrollment(RuntimeFixture f, bool wanderer, Vocation route = Vocation.WarriorMage, bool dual = false, bool physicalStart = false, string? gladiator = null, bool sniperMastery = false, bool debugRoster = false, bool nearlyComplete = false, bool generated = false, bool? convertImported = null)
     {
         LoadBaseDefinitions(f);
         RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(NeedDefOf));
@@ -110,6 +113,55 @@ internal static class ClassEnrollmentTests
                 stages = [new HediffStage { enablesNeeds = [TorannMagicDefOf.TM_Mana] }] };
             var prefix = Activator.CreateInstance(harmony.GetType("HarmonyLib.HarmonyMethod")!, typeof(ClassEnrollmentTests).GetMethod(nameof(SkipPhysiology))!)!;
             ht.GetMethod("Patch")!.Invoke(instance, [typeof(Pawn_HealthTracker).GetMethod("CheckForStateChange"), prefix, null, null, null]);
+            if (convertImported.HasValue)
+            {
+                var oldDegrees = TorannMagicDefOf.Gladiator.degreeDatas;
+                var oldHediffs = DefDatabase<HediffDef>.AllDefsListForReading.ToArray();
+                try
+                {
+                    TorannMagicDefOf.Gladiator.degreeDatas = [new TraitDegreeData { degree = 0 }];
+                    if (DefDatabase<HediffDef>.GetNamedSilentFail("TM_ClassDiscipline") == null)
+                        DefDatabase<HediffDef>.Add(new HediffDef { defName = "TM_ClassDiscipline", hediffClass = typeof(Hediff_ClassDiscipline), initialSeverity = 1 });
+                    var warrior = new TraitDef { defName = "TM_VocationWarrior", degreeDatas = [new TraitDegreeData { degree = 0 }] };
+                    if (DefDatabase<TraitDef>.GetNamedSilentFail(warrior.defName) == null) DefDatabase<TraitDef>.Add(warrior);
+                    p.pawn.story.traits.allTraits.Clear();
+                    p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Gladiator));
+                    var bank = new MightData(p.might); Set(p.might, "mightData", bank);
+                    var power = bank.MightPowersG[0];
+                    power.learned = true; power.level = 1; power.ticksUntilNextCast = 413;
+                    bank.MightUserXP = 341; bank.MightUserLevel = 16; bank.MightAbilityPoints = 4;
+                    var assembly = typeof(ClassInitiation).Assembly;
+                    var convert = assembly.GetType("TorannMagic.ClassProgression.PlayerClassConversion")!.GetMethod("TryConvert", BindingFlags.Static|BindingFlags.NonPublic)!;
+                    bool Convert() => (bool)convert.Invoke(null,[p.pawn])!;
+                    if (convertImported.Value)
+                    {
+                        var import = assembly.GetType("TorannMagic.ClassProgression.LegacyClassConversion")!.GetMethod("TryImport", BindingFlags.Static|BindingFlags.NonPublic)!;
+                        Check.Equal(true,(bool)import.Invoke(null,[p.pawn])!, "legacy load import");
+                    }
+                    var stored = comp.State;
+                    var conflict = new Trait(TorannMagicDefOf.Priest);
+                    p.pawn.story.traits.allTraits.Add(conflict);
+                    Check.Equal(false, Convert(), "ambiguous class refused");
+                    Check.Equal(true, ReferenceEquals(stored, comp.State), "failure preserves saved progression");
+                    p.pawn.story.traits.allTraits.Remove(conflict);
+                    var offer = convert.DeclaringType!.GetMethod("CanOffer", BindingFlags.Static|BindingFlags.NonPublic)!;
+                    Check.Equal(true, (bool)offer.Invoke(null,[p.pawn])!, "player conversion offered");
+                    Check.Equal(typeof(Hediff_ClassDiscipline), DefDatabase<HediffDef>.GetNamed("TM_ClassDiscipline").hediffClass, "valid discipline marker");
+                    var converted = Convert();
+                    RuntimeLog.AssertClean();
+                    Check.Equal(true, converted, "explicit conversion succeeds");
+                    Check.Equal(false, Convert(), "conversion cannot replay");
+                    Check.Equal(true, stored == null || ReferenceEquals(stored, comp.State), "preexisting path retained");
+                    Check.Equal(false, p.pawn.story.traits.HasTrait(TorannMagicDefOf.Gladiator), "source trait replaced");
+                    Check.Equal(true, p.pawn.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("TM_VocationWarrior")), "canonical vocation");
+                    Check.Equal("rwom.gladiator", p.pawn.health.hediffSet.hediffs.OfType<Hediff_ClassDiscipline>().Single().profileId, "single health marker");
+                    Check.Same(bank, p.might.MightData, "same progression bank");
+                    Check.Same(power, bank.MightPowersG[0], "same power owner");
+                    Check.Equal((16,341,4,1,413), (bank.MightUserLevel,bank.MightUserXP,bank.MightAbilityPoints,power.level,power.ticksUntilNextCast), "levels, XP, points and cooldown");
+                }
+                finally { TorannMagicDefOf.Gladiator.degreeDatas = oldDegrees; DefDatabase<HediffDef>.Clear(); foreach (var def in oldHediffs) DefDatabase<HediffDef>.Add(def); }
+                return;
+            }
             if (physicalStart)
             {
                 p.pawn.story.traits.allTraits.Clear();
@@ -535,15 +587,15 @@ internal static class ClassEnrollmentTests
             pawn.pather=(Pawn_PathFollower)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_PathFollower));
             Set(pawn.pather,"lastMovedTick",20);
             Set(Find.TickManager,"ticksGameInt",199);
-            Check.Equal(patient?0f:-.1f,ClassPassiveEffects.StatOffset(pawn,aiming),"179 ticks");
+            Check.Equal(-.1f,ClassPassiveEffects.StatOffset(pawn,aiming),"179 ticks");
             Set(Find.TickManager,"ticksGameInt",200);
-            Check.Equal(patient?-.02f:-.1f,ClassPassiveEffects.StatOffset(pawn,aiming),"180 ticks");
-            Check.Equal(patient?0f:-.1f,ClassPassiveEffects.StatOffset(pawn,work),"work tradeoff");
+            Check.Equal(patient?(-.1f-.02f):-.1f,ClassPassiveEffects.StatOffset(pawn,aiming),"180 ticks");
+            Check.Equal(-.1f,ClassPassiveEffects.StatOffset(pawn,work),"work tradeoff");
             training.level=training.levelMax;
-            var expected=patient?-.1f:TorannMagicDefOf.TM_Sniper.degreeDatas.Last().statOffsets.Single(x=>x.stat==aiming).value;
+            var baseline=TorannMagicDefOf.TM_Sniper.degreeDatas.Last().statOffsets.Single(x=>x.stat==aiming).value; var expected=baseline+(patient?-.1f:0f);
             Check.Equal(true,Math.Abs(expected-ClassPassiveEffects.StatOffset(pawn,aiming))<.00001f,"maximum rank");
             Set(pawn.pather,"lastMovedTick",200);
-            Check.Equal(true,Math.Abs((patient?0f:expected)-ClassPassiveEffects.StatOffset(pawn,aiming))<.00001f,"moving resets only Patient Aim");
+            Check.Equal(true,Math.Abs(baseline-ClassPassiveEffects.StatOffset(pawn,aiming))<.00001f,"moving resets only Patient Aim");
             SniperShotTests.Progress(f,pawn,might,comp,patient);
             if (mastery) SniperMasteryTests.Verify(f, pawn, might, comp, patient);
             else SniperFractureImpactTests.Verify(pawn);
@@ -576,6 +628,7 @@ internal static class ClassEnrollmentTests
             map.physicalInteractionReservationManager = new PhysicalInteractionReservationManager();
             book.drawerType = DrawerType.RealtimeOnly;
             pawn.inventory ??= new Pawn_InventoryTracker(pawn);
+            SuperSoldierCareerTests.VerifySerum(pawn, state.Find("rwom.wanderer"));
             var stack = new Thing { def = book, stackCount = 3 };
             Check.Equal(true, pawn.inventory.innerContainer.TryAdd(stack), "owns qualifying full book");
             Check.Equal(true, ClassInitiation.CompleteBook(pawn, stack), "cross-class book opens adept offer");
@@ -609,6 +662,7 @@ internal static class ClassEnrollmentTests
             Check.Equal(false, (bool)survey.Invoke(null,[pawn, goal - new IntVec3(23,0,0), goal])!, "second expedition requires longer route");
             Check.Equal(true, (bool)survey.Invoke(null,[pawn, goal - new IntVec3(24,0,0), goal])!, "second expedition completed");
             Check.Equal(false, ClassInitiation.CompleteBook(pawn, stack), "wrong book tier cannot advance even after trial");
+            SuperSoldierCareerTests.VerifySerum(pawn, state.Find("rwom.wanderer"));
             var master = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
             master.defName = "WandererMasterTome"; master.destroyable = true; master.stackLimit = 20;
             master.thingClass = typeof(Thing); master.category = ThingCategory.Item; master.drawerType = DrawerType.RealtimeOnly;
@@ -618,7 +672,7 @@ internal static class ClassEnrollmentTests
             if (nearlyComplete)
             {
                 var remaining = ((IEnumerable<string>)typeof(WandererLessons).GetMethod("Candidates", flags | BindingFlags.Static)!
-                    .Invoke(null, [pawn,path])!).ToList();
+                    .Invoke(null, [pawn, path, false])!).ToList();
                 var keep = remaining.First();
                 var otherRoots = remaining.Skip(1).Select(id => id.Substring(2)).ToHashSet();
                 foreach (var ability in defs.Where(d => otherRoots.Contains(d.defName) && d.defName != keep.Substring(2))) ability.canCopy = false;
