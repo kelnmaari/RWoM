@@ -181,14 +181,17 @@ namespace TorannMagic
                 .Where(injury => injury.CanHealNaturally())
                 .Take(1 + verVal).ToList();
 
-            float healAmount = (10.0f + pwrVal * 2f) * arcaneDmg * (1 + Mathf.Min(.25f, infinitePower));
+            float healAmount = (10.0f + pwrVal * 2f) * arcaneDmg * (1 + Mathf.Min(.25f, infinitePower)) * HardModeHealing.CurrentMultiplier(pawn);
+            bool anyHealed = false;
             foreach (Hediff_Injury injury in injuries)
             {
                 if (!Rand.Chance(.8f)) continue;  // 80% chance to heal, 20% chance to skip
 
                 injury.Heal(healAmount);
+                anyHealed = true;
                 TM_MoteMaker.ThrowRegenMote(pawn.Position.ToVector3Shifted(), pawn.Map, 1.2f);
             }
+            if (anyHealed) HardModeHealing.ApplyFatigue(pawn, 0.12f);
         }
 
         protected override void Tick()

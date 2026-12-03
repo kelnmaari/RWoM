@@ -20,8 +20,11 @@ namespace TorannMagic
             Pawn pawn = this.launcher as Pawn;
             Pawn victim = hitThing as Pawn;
             CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
-            GenExplosion.DoExplosion(base.Position, map, this.def.projectile.explosionRadius, TMDamageDefOf.DamageDefOf.TM_Arcane, this.launcher,  Mathf.RoundToInt(Rand.Range(5,this.def.projectile.GetDamageAmount(1, null))* comp.arcaneDmg), 1, this.def.projectile.soundExplode, def, this.equipmentDef, this.intendedTarget.Thing, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.0f, false);
+            GenExplosion.DoExplosion(base.Position, map, this.def.projectile.explosionRadius, TMDamageDefOf.DamageDefOf.TM_Arcane, this.launcher,  Mathf.RoundToInt(Rand.Range(5,this.def.projectile.GetDamageAmount(1, null)) * comp.arcaneDmg * DamageMultiplier(comp)), 1, this.def.projectile.soundExplode, def, this.equipmentDef, this.intendedTarget.Thing, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.0f, false);
         }
+
+        private static float DamageMultiplier(CompAbilityUserMagic comp)
+            => 1f + .1f * (comp?.MagicData?.GetSkill_Power(TorannMagicDefOf.TM_ArcaneBolt)?.level ?? 0);
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {

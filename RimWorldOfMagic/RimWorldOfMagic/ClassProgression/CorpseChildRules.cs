@@ -44,7 +44,7 @@ namespace TorannMagic.ClassProgression
                 / (double)DonorLevelForMaximumChance;
             int rank = Math.Min(Math.Max(foundationRank, 0), MaxFoundationRank);
             double activeChance = .25 + .35 * levelProgress + .025 * rank;
-            return hasClass ? (240, 2, activeChance, activeChance / 2) : (80, 1, activeChance, 0);
+            return hasClass ? (240, 1, activeChance, activeChance / 2) : (80, 1, activeChance, 0);
         }
     }
 }

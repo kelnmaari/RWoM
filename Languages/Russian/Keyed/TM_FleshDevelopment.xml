@@ -61,4 +61,6 @@
   <TM_Flesh_BiteRules>Вне Пира ближняя атака нежити с шансом 10% становится критическим укусом (+50% урона). Успешные укусы добавляют 1% токсического отравления с учётом токсической устойчивости.</TM_Flesh_BiteRules>
   <TM_Flesh_AutoDevour>Автопоедание трупов</TM_Flesh_AutoDevour>
   <TM_Flesh_AutoDevourDesc>При жажде от 50% зомби сам использует «Поедание плоти» на подходящих трупах поблизости. Доступную способность можно применить вручную.</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>Автоподбор оружия</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>Автоматически подбирать и экипировать подходящее оружие поблизости, если руки свободны.</TM_Flesh_AutoEquipDesc>
 </LanguageData>

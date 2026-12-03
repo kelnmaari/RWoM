@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ModFactionOptions>Фракції моду (Тех. рівень)</TM_ModFactionOptions>
+  <TM_ModFactionOptionsDesc>Виберіть технологічний рівень для фракцій A RimWorld of Magic (корисно для середньовічних проходжень і World Tech Level).</TM_ModFactionOptionsDesc>
+  <TM_ModFactionTechInfo>Перевизначає технологічний рівень фракцій A RimWorld of Magic. Зміни застосовуються одразу для генерації світу та модів на тех. рівень.</TM_ModFactionTechInfo>
+  <TM_ModFactionTechDefault>За замовчуванням ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAllMedieval>Усі видимі — Середньовіччя</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechHidden>Прихована</TM_ModFactionTechHidden>
+</LanguageData>

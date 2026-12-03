@@ -8,6 +8,7 @@ namespace TorannMagic
     {
         private const float MeditationBonus = .25f;
         private const float AnimaManaBonus = .10f;
+        internal const float AnimaRadius = 8f;
         private const int AnimaRadiusSquared = 8 * 8;
 
         internal static bool IsMeditating(Pawn pawn)
@@ -31,13 +32,23 @@ namespace TorannMagic
         internal static float EtherealLoss(Pawn pawn, float amount)
             => amount < 0f && IsMeditating(pawn) ? amount * (1f - MeditationBonus) : amount;
 
-        private static bool IsNearAnimaTree(Pawn pawn)
+        internal static bool ShouldEmitAnimaMeditation(Pawn pawn)
+            => IsMeditating(pawn) && TryGetAnimaTree(pawn, out _);
+
+        internal static bool TryGetAnimaTree(Pawn pawn, out Thing tree)
         {
+            tree = null;
             if (pawn?.Spawned != true || ThingDefOf.Plant_TreeAnima == null) return false;
-            foreach (var tree in pawn.Map.listerThings.ThingsOfDef(ThingDefOf.Plant_TreeAnima))
-                if (tree.Spawned && !tree.Destroyed && (tree.Position - pawn.Position).LengthHorizontalSquared <= AnimaRadiusSquared)
-                    return true;
+            foreach (var candidate in pawn.Map.listerThings.ThingsOfDef(ThingDefOf.Plant_TreeAnima))
+            {
+                if (!candidate.Spawned || candidate.Destroyed
+                    || (candidate.Position - pawn.Position).LengthHorizontalSquared > AnimaRadiusSquared) continue;
+                tree = candidate;
+                return true;
+            }
             return false;
         }
+
+        private static bool IsNearAnimaTree(Pawn pawn) => TryGetAnimaTree(pawn, out _);
     }
 }

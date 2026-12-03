@@ -95,7 +95,8 @@ namespace TorannMagic
 
             foreach (Hediff_Injury injury in injuries)
             {
-                injury.Heal(Rand.Range(.2f, 1f) * ClassProgression.FiniteSkillEffects.Factor(comp?.Pawn ?? Pawn, "TM_InnerHealing", 0, .05f));
+                float heal = Rand.Range(.2f, 1f) * ClassProgression.FiniteSkillEffects.Factor(comp?.Pawn ?? Pawn, "TM_InnerHealing", 0, .05f);
+                injury.Heal(HardModeHealing.AdjustHealAmount(Pawn, heal, 0.03f));
             }                
         }
 

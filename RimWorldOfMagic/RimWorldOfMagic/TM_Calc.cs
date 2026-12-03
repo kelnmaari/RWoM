@@ -4029,17 +4029,34 @@ namespace TorannMagic
 
         public static Dictionary<Pawn, float> DamageCache = new Dictionary<Pawn, float>();
         private static int DamageCacheTimer = 0;
+        private static System.WeakReference<Game> DamageCacheGame = null;
+
+        private static void EnsureDamageCacheGame()
+        {
+            Game current = Current.Game;
+            if (DamageCacheGame != null && DamageCacheGame.TryGetTarget(out Game cached) && ReferenceEquals(cached, current))
+                return;
+            DamageCacheGame = current != null ? new System.WeakReference<Game>(current) : null;
+            DamageCache.Clear();
+            DamageCache_Melee.Clear();
+            DamageCache_Ranged.Clear();
+            DamageCacheTimer = 0;
+            DamageCacheTimer_Melee = 0;
+            DamageCacheTimer_Ranged = 0;
+        }
 
         public static float GetSkillDamage(Pawn p)
         {
-            if(DamageCacheTimer < Current.Game.tickManager.TicksAbs)
+            EnsureDamageCacheGame();
+            int now = Current.Game?.tickManager?.TicksAbs ?? 0;
+            if (DamageCacheTimer < now || DamageCacheTimer - now > 2505)
             {
-                DamageCacheTimer = Current.Game.tickManager.TicksAbs + 2501;
+                DamageCacheTimer = now + 2501;
                 DamageCache.Clear();
             }
-            if(DamageCache.ContainsKey(p))
+            if (DamageCache.TryGetValue(p, out float cachedDamage))
             {
-                return DamageCache.TryGetValue(p);
+                return cachedDamage;
             }
             float result = 0;
 
@@ -4060,21 +4077,22 @@ namespace TorannMagic
                 if(p.equipment.Primary.def.IsMeleeWeapon)
                 {
                     result = GetSkillDamage_Melee(p, strFactor);
-                    compMight.weaponCritChance = GetWeaponCritChance(p.equipment.Primary);
-                    compMagic.weaponCritChance = GetWeaponCritChance(p.equipment.Primary);
+                    float crit = GetWeaponCritChance(p.equipment.Primary);
+                    if (compMight != null) compMight.weaponCritChance = crit;
+                    if (compMagic != null) compMagic.weaponCritChance = crit;
                 }
                 else
                 {
                     result = GetSkillDamage_Range(p, strFactor);
-                    compMight.weaponCritChance = 0f;
-                    compMagic.weaponCritChance = 0f;
+                    if (compMight != null) compMight.weaponCritChance = 0f;
+                    if (compMagic != null) compMagic.weaponCritChance = 0f;
                 }
             }
             else
             {
                 result = p.GetStatValue(StatDefOf.MeleeDPS, false) * strFactor;
             }
-            DamageCache.Add(p, result);
+            DamageCache[p] = result;
             return result;
         }
 
@@ -4094,19 +4112,21 @@ namespace TorannMagic
 
         public static float GetSkillDamage_Melee(Pawn p, float strFactor)
         {
-            if (DamageCacheTimer_Melee < Current.Game.tickManager.TicksAbs)
+            EnsureDamageCacheGame();
+            int now = Current.Game?.tickManager?.TicksAbs ?? 0;
+            if (DamageCacheTimer_Melee < now || DamageCacheTimer_Melee - now > 2505)
             {
-                DamageCacheTimer_Melee = Current.Game.tickManager.TicksAbs + 2503;
+                DamageCacheTimer_Melee = now + 2503;
                 DamageCache_Melee.Clear();
             }
-            if (DamageCache_Melee.ContainsKey(p))
+            if (DamageCache_Melee.TryGetValue(p, out float cachedMelee))
             {
-                return DamageCache_Melee.TryGetValue(p);
+                return cachedMelee;
             }
             float weaponDPS = p.equipment.Primary.GetStatValue(StatDefOf.MeleeWeapon_AverageDPS, false);
             float pawnDPS = p.GetStatValue(StatDefOf.MeleeDPS, false);
             float result = Mathf.Max((pawnDPS + weaponDPS) * strFactor, 5f);
-            DamageCache_Melee.Add(p, result);
+            DamageCache_Melee[p] = result;
             return result;
         }
 
@@ -4115,14 +4135,16 @@ namespace TorannMagic
 
         public static float GetSkillDamage_Range(Pawn p, float strFactor)
         {
-            if (DamageCacheTimer_Ranged < Current.Game.tickManager.TicksAbs)
+            EnsureDamageCacheGame();
+            int now = Current.Game?.tickManager?.TicksAbs ?? 0;
+            if (DamageCacheTimer_Ranged < now || DamageCacheTimer_Ranged - now > 2505)
             {
-                DamageCacheTimer_Ranged = Current.Game.tickManager.TicksAbs + 2502;
+                DamageCacheTimer_Ranged = now + 2502;
                 DamageCache_Ranged.Clear();
             }
-            if (DamageCache_Ranged.ContainsKey(p))
+            if (DamageCache_Ranged.TryGetValue(p, out float cachedRanged))
             {
-                return DamageCache_Ranged.TryGetValue(p);
+                return cachedRanged;
             }
             VerbProperties vp = p.equipment.Primary.def.Verbs?.FirstOrDefault();
             if (vp == null) return 0;
@@ -4130,12 +4152,12 @@ namespace TorannMagic
             try
             {
                 float result = RangedWeaponDamage(p.equipment.Primary,vp,strFactor);
-                DamageCache_Ranged.Add(p, result);
+                DamageCache_Ranged[p] = result;
                 return result;
             }
             catch
             {
-                DamageCache_Ranged.Add(p, 0);
+                DamageCache_Ranged[p] = 0;
                 return 0;
             }            
         }

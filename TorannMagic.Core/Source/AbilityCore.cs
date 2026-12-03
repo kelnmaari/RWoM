@@ -11,6 +11,7 @@ namespace TorannMagic.Core
         private static IReadOnlyDictionary<string, Def> view;
         // Keep names rather than Def instances across database reloads.
         private static readonly Dictionary<string, (Type type, string name)> aliases = new();
+        private static readonly HashSet<Type> aliasTypes = new();
 
         public static void Invalidate()
         {
@@ -22,8 +23,16 @@ namespace TorannMagic.Core
         {
             if (string.IsNullOrWhiteSpace(spellId) || string.IsNullOrEmpty(def?.defName)) return;
             EnsureRegistry();
-            if (Add(spellId, def))
-                aliases[spellId] = (def.GetType(), def.defName);
+            if (Add(byId, spellId, def))
+            {
+                string declaredId = def.GetModExtension<SpellIdentityExtension>()?.spellId;
+                if (!string.Equals(declaredId, spellId, StringComparison.Ordinal))
+                {
+                    Type defType = def.GetType();
+                    aliases[spellId] = (defType, def.defName);
+                    aliasTypes.Add(defType);
+                }
+            }
         }
 
         public static Def Resolve(string spellId) => TryResolve(spellId, out var def) ? def : null;
@@ -41,29 +50,34 @@ namespace TorannMagic.Core
             get { EnsureRegistry(); return view; }
         }
 
-        private static bool Add(string id, Def def)
+        private static bool Add(Dictionary<string, Def> map, string id, Def def)
         {
-            if (byId.TryAdd(id, def) || ReferenceEquals(byId[id], def)) return true;
+            if (map.TryAdd(id, def) || ReferenceEquals(map[id], def)) return true;
             Log.WarningOnce("[RWoM Core] Duplicate spell ID '" + id + "' on " + def.defName
-                + "; keeping " + byId[id].defName + ".", GenText.StableStringHash("rwom.core.duplicate." + id));
+                + "; keeping " + map[id].defName + ".", GenText.StableStringHash("rwom.core.duplicate." + id));
             return false;
         }
 
         private static void EnsureRegistry()
         {
             if (byId != null) return;
-            byId = new Dictionary<string, Def>(StringComparer.Ordinal);
-            var current = new Dictionary<(Type, string), Def>();
+            var map = new Dictionary<string, Def>(StringComparer.Ordinal);
+            var current = aliases.Count != 0 ? new Dictionary<(Type, string), Def>() : null;
             foreach (var type in GenDefDatabase.AllDefTypesWithDatabases())
                 foreach (var def in GenDefDatabase.GetAllDefsInDatabaseForDef(type))
                 {
-                    if (aliases.Count != 0) current[(def.GetType(), def.defName)] = def;
+                    if (current != null && aliasTypes.Contains(def.GetType()))
+                        current[(def.GetType(), def.defName)] = def;
                     string id = def.GetModExtension<SpellIdentityExtension>()?.spellId;
-                    if (!string.IsNullOrWhiteSpace(id)) Add(id, def);
+                    if (!string.IsNullOrWhiteSpace(id)) Add(map, id, def);
                 }
-            foreach (var alias in aliases)
-                if (current.TryGetValue(alias.Value, out var def)) Add(alias.Key, def);
-            view = new ReadOnlyDictionary<string, Def>(byId);
+            if (current != null)
+            {
+                foreach (var alias in aliases)
+                    if (current.TryGetValue(alias.Value, out var def)) Add(map, alias.Key, def);
+            }
+            byId = map;
+            view = new ReadOnlyDictionary<string, Def>(map);
         }
     }
 }

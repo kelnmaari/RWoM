@@ -89,8 +89,10 @@ namespace TorannMagic
                             .Where(injury => injury.CanHealNaturally())
                             .Take(injuriesToHeal);
 
+                        var injuryList = injuries.ToList();
                         float amountToHeal = pawn.IsColonist ? 4f + .5f * hediffPwr : 10f + 1.5f * hediffPwr;
-                        foreach (Hediff_Injury injury in injuries)
+                        if (injuryList.Count > 0) amountToHeal = HardModeHealing.AdjustHealAmount(pawn, amountToHeal, 0.04f);
+                        foreach (Hediff_Injury injury in injuryList)
                         {
                             injury.Heal(amountToHeal);
                         }                        

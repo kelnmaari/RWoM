@@ -19,7 +19,7 @@ namespace TorannMagic.FleshDevelopment
                 if (corpse != null) return JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_FleshDevour"), corpse);
             }
             if (!pawn.RaceProps.Humanlike || pawn.equipment == null || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)) return null;
-            if (pawn.equipment.Primary == null && !pawn.WorkTagIsDisabled(WorkTags.Violent))
+            if (state.AutoEquip && pawn.equipment.Primary == null && !pawn.WorkTagIsDisabled(WorkTags.Violent))
             {
                 var weapon = Nearby(pawn, ThingRequestGroup.Weapon, t => SuitableWeapon(pawn, t));
                 if (weapon != null) return JobMaker.MakeJob(JobDefOf.Equip, weapon);

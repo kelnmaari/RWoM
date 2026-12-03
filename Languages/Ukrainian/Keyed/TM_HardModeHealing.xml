@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HardModeHealing>Хард-режим: магічне лікування</TM_HardModeHealing>
+  <TM_HardModeHealingDesc>Знижує ефективність прямого магічного лікування (база 45%) і накладає втому від магічного лікування зі спадною віддачею (до 10%) при повторному зціленні, зберігаючи роль лікарів і медикаментів.</TM_HardModeHealingDesc>
+</LanguageData>

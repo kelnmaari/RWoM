@@ -61,4 +61,6 @@
   <TM_Flesh_BiteRules>Undead melee attacks outside Feast have a 10% chance to become critical bites (+50% damage). Successful bites add 1% toxic buildup, reduced by toxic resistance.</TM_Flesh_BiteRules>
   <TM_Flesh_AutoDevour>Auto-devour corpses</TM_Flesh_AutoDevour>
   <TM_Flesh_AutoDevourDesc>Automatically use Devour Flesh on eligible nearby corpses at 50% Thirst or higher. You can still order it manually when ready.</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>Auto-equip weapons</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>Automatically pick up and equip a suitable nearby weapon when unarmed.</TM_Flesh_AutoEquipDesc>
 </LanguageData>

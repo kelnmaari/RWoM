@@ -66,15 +66,17 @@ namespace TorannMagic
                     
                     int injuriesPerBodyPart = !CasterPawn.IsColonist && ModOptions.Settings.Instance.AIHardMode ? 5 : 1 + Mathf.RoundToInt(.2f * verVal);
 
-                    IEnumerable<Hediff_Injury> injuries = pawn.health.hediffSet.hediffs
+                    List<Hediff_Injury> injuries = pawn.health.hediffSet.hediffs
                         .OfType<Hediff_Injury>()
                         .Where(injury => injury.CanHealNaturally() && injury.TendableNow())
                         .DistinctBy(injury => injury.Part, injuriesPerBodyPart)
-                        .Take(injuriesToHeal);
+                        .Take(injuriesToHeal)
+                        .ToList();
 
                     HealthUtility.AdjustSeverity(pawn, TorannMagicDefOf.TM_SoothingBalmHD, .3f - .03f * verVal);
 
                     float healAmount = pawn.IsColonist ? 4.0f + pwrVal : 10 + pwrVal * 3f;
+                    if (injuries.Count > 0) healAmount = HardModeHealing.AdjustHealAmount(pawn, healAmount, 0.12f);
                     foreach (Hediff_Injury injury in injuries)
                     {
                         injury.Heal(healAmount);

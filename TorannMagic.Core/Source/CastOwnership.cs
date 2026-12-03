@@ -10,31 +10,54 @@ namespace TorannMagic.Core
     {
         private static readonly Dictionary<string, Func<Pawn, bool>> providers =
             new Dictionary<string, Func<Pawn, bool>>(StringComparer.Ordinal);
+        private static KeyValuePair<string, Func<Pawn, bool>>[] snapshot =
+            Array.Empty<KeyValuePair<string, Func<Pawn, bool>>>();
+
+        private static void RebuildSnapshot()
+        {
+            if (providers.Count == 0)
+            {
+                snapshot = Array.Empty<KeyValuePair<string, Func<Pawn, bool>>>();
+                return;
+            }
+            var next = new KeyValuePair<string, Func<Pawn, bool>>[providers.Count];
+            int i = 0;
+            foreach (var pair in providers)
+            {
+                next[i++] = pair;
+            }
+            snapshot = next;
+        }
 
         public static bool Register(string id, Func<Pawn, bool> provider)
         {
             if (string.IsNullOrWhiteSpace(id) || provider == null || providers.ContainsKey(id)) return false;
             providers.Add(id, provider);
+            RebuildSnapshot();
             return true;
         }
 
         public static bool Unregister(string id, Func<Pawn, bool> provider)
         {
             if (id == null || !providers.TryGetValue(id, out var current) || current != provider) return false;
-            return providers.Remove(id);
+            bool removed = providers.Remove(id);
+            if (removed) RebuildSnapshot();
+            return removed;
         }
 
         public static bool IsCasting(Pawn pawn)
         {
             if (pawn == null) return false;
-            foreach (var pair in providers)
+            var current = snapshot;
+            for (int i = 0; i < current.Length; i++)
             {
+                var pair = current[i];
                 try { if (pair.Value(pawn)) return true; }
                 catch (Exception e)
                 {
                     // An uncertain owner must not be interrupted by automatic casting.
                     Log.ErrorOnce("RWoM Core cast ownership provider failed: " + pair.Key + ": " + e,
-                        pair.Key.GetHashCode());
+                        GenText.StableStringHash("rwom.core.castownership." + pair.Key));
                     return true;
                 }
             }

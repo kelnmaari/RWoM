@@ -20,11 +20,12 @@ namespace TorannMagic.Achievements
     [HarmonyPatch]
     internal static class SpiritOutcomeHook
     {
-        private static readonly Type owner = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.SpiritRebirthRitualTransaction", true);
-        private static readonly PropertyInfo completed = AccessTools.Property(owner,"Completed");
-        private static readonly PropertyInfo paid = AccessTools.Property(owner,"Paid");
-        private static readonly PropertyInfo original = AccessTools.Property(owner,"Original");
-        private static MethodBase TargetMethod() => AccessTools.Method(owner,"Resume");
+        private static readonly Type owner = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.SpiritRebirthRitualTransaction", false);
+        private static readonly PropertyInfo completed = owner != null ? AccessTools.Property(owner,"Completed") : null;
+        private static readonly PropertyInfo paid = owner != null ? AccessTools.Property(owner,"Paid") : null;
+        private static readonly PropertyInfo original = owner != null ? AccessTools.Property(owner,"Original") : null;
+        private static bool Prepare() => owner != null && completed != null && paid != null && original != null && TargetMethod() != null;
+        private static MethodBase TargetMethod() => owner != null ? AccessTools.Method(owner,"Resume") : null;
         private static void Prefix(object __instance, out bool __state)
         {
             __state = true;
@@ -63,6 +64,16 @@ namespace TorannMagic.Achievements
     [StaticConstructorOnStartup]
     internal static class AchievementStartup
     {
-        static AchievementStartup() => new Harmony("huginn.rwom.integrations.achievements").PatchAll(typeof(AchievementStartup).Assembly);
+        static AchievementStartup()
+        {
+            try
+            {
+                new Harmony("huginn.rwom.integrations.achievements").PatchAll(typeof(AchievementStartup).Assembly);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("[RWoM Integrations] Achievements hooks failed to initialize: " + ex);
+            }
+        }
     }
 }

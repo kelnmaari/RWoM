@@ -126,6 +126,8 @@ namespace TorannMagic.ModOptions
         //Faction settings
         public Dictionary<string, float> FactionFighterSettings = new Dictionary<string, float>();
         public Dictionary<string, float> FactionMageSettings = new Dictionary<string, float>();
+        public Dictionary<string, string> FactionTechLevelOverrides = new Dictionary<string, string>();
+        public bool hardModeHealing = false;
         //Custom Class options
         public Dictionary<string, bool> CustomClass = new Dictionary<string, bool>();
 
@@ -247,6 +249,12 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.GiantsBlood, "GiantsBlood", true, false);
             Scribe_Collections.Look(ref this.FactionFighterSettings, "FactionFighterSettings");
             Scribe_Collections.Look(ref this.FactionMageSettings, "FactionMageSettings");
+            Scribe_Collections.Look(ref this.FactionTechLevelOverrides, "FactionTechLevelOverrides", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && this.FactionTechLevelOverrides == null)
+            {
+                this.FactionTechLevelOverrides = new Dictionary<string, string>();
+            }
+            Scribe_Values.Look<bool>(ref this.hardModeHealing, "hardModeHealing", false, false);
         }
     }
 }

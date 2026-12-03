@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -29,30 +28,22 @@ namespace TorannMagic.Core
 
         public static bool TryConsume(Pawn pawn, string resourceDefName, float amount)
         {
+            if (!float.IsFinite(amount) || amount < 0f) return false;
             var need = FindNeed(pawn, resourceDefName);
-            if (!float.IsFinite(amount) || amount < 0f || need == null || need.CurLevel < amount) return false;
-            need.CurLevel -= amount;
+            if (need == null || !float.IsFinite(need.CurLevel) || need.CurLevel < amount) return false;
+            if (amount > 0f) need.CurLevel -= amount;
             return true;
         }
 
         public static void TryAdd(Pawn pawn, string resourceDefName, float amount)
         {
+            if (!float.IsFinite(amount) || amount <= 0f) return;
             var need = FindNeed(pawn, resourceDefName);
-            if (need != null && float.IsFinite(amount) && amount >= 0f) need.CurLevel += amount;
+            if (need != null && float.IsFinite(need.CurLevel)) need.CurLevel += amount;
         }
 
-        public static bool IsMagicUser(Pawn pawn)
-        {
-            if (pawn?.needs == null) return false;
-            var def = DefDatabase<NeedDef>.GetNamedSilentFail(Mana);
-            return def != null && pawn.needs.TryGetNeed(def) != null;
-        }
+        public static bool IsMagicUser(Pawn pawn) => FindNeed(pawn, Mana) != null;
 
-        public static bool IsMightUser(Pawn pawn)
-        {
-            if (pawn?.needs == null) return false;
-            var def = DefDatabase<NeedDef>.GetNamedSilentFail(Stamina);
-            return def != null && pawn.needs.TryGetNeed(def) != null;
-        }
+        public static bool IsMightUser(Pawn pawn) => FindNeed(pawn, Stamina) != null;
     }
 }

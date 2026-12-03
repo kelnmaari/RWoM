@@ -19,7 +19,7 @@ internal static class SuperSoldierCareerTests
     internal static IDisposable Setup(RuntimeFixture f)
     {
         var defs=new Definitions();
-        foreach(string name in new[]{"TM_SuperSoldierFieldDressing","TM_CQC","TM_PistolSpec","TM_RifleSpec","TM_ShotgunSpec","TM_PistolWhip","TM_SuppressingFire","TM_Buckshot"})
+        foreach(string name in new[]{"TM_SuperSoldierFieldDressing","TM_CQC","TM_PistolSpec","TM_RifleSpec","TM_ShotgunSpec","TM_PistolWhip","TM_SuppressingFire","TM_Mk203GL","TM_Buckshot","TM_BreachingCharge"})
         {
             var def=DefDatabase<TMAbilityDef>.GetNamedSilentFail(name)??f.AddAbility(name);
             defs.Old.Add(def,def.abilityClass);def.abilityClass=typeof(PawnAbility);

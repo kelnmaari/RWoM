@@ -78,6 +78,7 @@ namespace TorannMagic.ModOptions
         private static void InitializeFactionSettings()
         {
             ModOptions.FactionDictionary.InitializeFactionSettings();
+            ModOptions.ModFactionTechSettings.ApplyAll();
         }
 
         private static void CheckForDisabledCustomClass()

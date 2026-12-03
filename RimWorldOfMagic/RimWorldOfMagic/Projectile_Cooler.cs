@@ -99,6 +99,7 @@ namespace TorannMagic
                     Building_TMCooler cooler = thing as Building_TMCooler;
                     if (cooler != null)
                     {
+                        cooler.SetPowerLevel(comp.MagicData.GetSkill_Power(TorannMagicDefOf.TM_Cooler)?.level ?? 0);
                         if (comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_pwr").level >= 12)
                         {
                             cooler.defensive = true;

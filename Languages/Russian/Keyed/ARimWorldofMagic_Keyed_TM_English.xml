@@ -2435,7 +2435,7 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
   <TM_ArcaneBolt_ver_desc>Увеличивает эффективность применений Магического болта.</TM_ArcaneBolt_ver_desc>
   <TM_MageLight_pwr_desc>Увеличивает радиус и яркость Магического света.</TM_MageLight_pwr_desc>
   <TM_MageLight_eff_desc>Уменьшает поддержание маны Магического света.</TM_MageLight_eff_desc>
-  <TM_MageLight_ver_desc>Продлевает длительность Магического света.</TM_MageLight_ver_desc>
+  <TM_MageLight_ver_desc>Уменьшает перезарядку Магического света на 10% за уровень.</TM_MageLight_ver_desc>
   <TM_Extinguish_pwr_desc>Увеличивает область тушения.</TM_Extinguish_pwr_desc>
   <TM_Extinguish_eff_desc>Уменьшает затраты маны на Тушение.</TM_Extinguish_eff_desc>
   <TM_Extinguish_ver_desc>Повышает эффективность Тушения.</TM_Extinguish_ver_desc>
@@ -2444,7 +2444,7 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
   <TM_Heater_ver_desc>Продлевает длительность обогревателя.</TM_Heater_ver_desc>
   <TM_Cooler_pwr_desc>Увеличивает охлаждение охладителя.</TM_Cooler_pwr_desc>
   <TM_Cooler_eff_desc>Уменьшает поддержание маны охладителя.</TM_Cooler_eff_desc>
-  <TM_Cooler_ver_desc>Продлевает длительность охладителя.</TM_Cooler_ver_desc>
+  <TM_Cooler_ver_desc>Уменьшает перезарядку охладителя на 10% за уровень.</TM_Cooler_ver_desc>
   <TM_SmokeCloud_pwr_desc>Увеличивает размер Облака дыма.</TM_SmokeCloud_pwr_desc>
   <TM_SmokeCloud_eff_desc>Уменьшает затраты маны на Облако дыма.</TM_SmokeCloud_eff_desc>
   <TM_SmokeCloud_ver_desc>Продлевает длительность Облака дыма.</TM_SmokeCloud_ver_desc>

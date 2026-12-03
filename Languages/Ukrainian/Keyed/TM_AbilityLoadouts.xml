@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityBar_Button>Панель умінь</TM_AbilityBar_Button>
+  <TM_AbilityBar_Desc>Приховуйте вивчені здібності RWoM або перемикайте набори умінь. Shift+клік — швидке перемикання набору.</TM_AbilityBar_Desc>
+  <TM_AbilityBar_Title>Панель умінь — {0}</TM_AbilityBar_Title>
+  <TM_AbilityBar_All>Усі</TM_AbilityBar_All>
+  <TM_AbilityBar_New>Новий</TM_AbilityBar_New>
+  <TM_AbilityBar_DefaultName>Набір {0}</TM_AbilityBar_DefaultName>
+  <TM_AbilityBar_Configure>Налаштувати...</TM_AbilityBar_Configure>
+  <TM_AbilityBar_UseAll>Режим «Усі»</TM_AbilityBar_UseAll>
+  <TM_AbilityBar_ShowAll>Показати всі</TM_AbilityBar_ShowAll>
+  <TM_AbilityBar_Active>Активний</TM_AbilityBar_Active>
+  <TM_AbilityBar_Activate>Активувати</TM_AbilityBar_Activate>
+  <TM_AbilityBar_Delete>Видалити</TM_AbilityBar_Delete>
+</LanguageData>

@@ -687,6 +687,13 @@ namespace TorannMagic
                 .OfType<Hediff_Injury>()
                 .Where(injury => injury.Bleeding).ToList();
 
+            IEnumerable<Hediff_Injury> allInjuries = pawn.health.hediffSet.hediffs
+                .OfType<Hediff_Injury>();
+            if (allInjuries.Any())
+            {
+                amountToHeal = HardModeHealing.AdjustHealAmount(pawn, amountToHeal, 0.12f);
+            }
+
             int healedInjuries = 0;
             HashSet<BodyPartRecord> bleedingBodyParts = new HashSet<BodyPartRecord>();
             foreach (Hediff_Injury injury in bleedingInjuries)
@@ -1667,6 +1674,7 @@ namespace TorannMagic
 
         public static void PromoteWanderer(Pawn pawn)
         {
+            if (pawn == null || ManaAllergy.HasManaAllergy(pawn)) return;
             RemoveTrait(pawn, TorannMagicDefOf.TM_Gifted);
             pawn.story.traits.GainTrait(new Trait(TorannMagicDefOf.TM_Wanderer, 0, false));
             pawn.needs.AddOrRemoveNeedsAsAppropriate();

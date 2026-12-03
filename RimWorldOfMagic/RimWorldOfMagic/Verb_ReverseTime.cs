@@ -174,7 +174,13 @@ namespace TorannMagic
             }
             var dead = corpse.InnerPawn;
             var position = corpse.Position;
-            if (verVal < 3 || dead?.Dead != true || !ResurrectionUtility.TryResurrectWithSideEffects(dead)) return false;
+            if (verVal < 3 || dead?.Dead != true) return false;
+            if (ManaAllergy.HasManaAllergy(dead))
+            {
+                Messages.Message("TM_ManaAllergyBlocksResurrection".Translate(dead.LabelShort), corpse, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+            if (!ResurrectionUtility.TryResurrectWithSideEffects(dead)) return false;
             TransmutateEffects(position,10);
             AgePawn(dead,Mathf.RoundToInt(15000 * (1 + .1f * verVal)),false);
             HealthUtility.AdjustSeverity(dead,TorannMagicDefOf.TM_DeathReversalHD,1f);

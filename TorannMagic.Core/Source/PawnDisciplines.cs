@@ -5,8 +5,8 @@ using Verse;
 namespace TorannMagic.Core
 {
     [Flags]
-    public enum DisciplineKind { Magic = 1, Might = 2 }
-    public enum DisciplineStage { Classic, Foundation, Adept, Master, Ascended }
+    public enum DisciplineKind { None = 0, Magic = 1, Might = 2 }
+    public enum DisciplineStage { Classic = 0, Foundation = 1, Adept = 2, Master = 3, Ascended = 4 }
     public readonly record struct DisciplineSnapshot(string Id, DisciplineKind Kind, DisciplineStage Stage);
 
     public static class PawnDisciplines
@@ -17,9 +17,18 @@ namespace TorannMagic.Core
         {
             disciplines = Array.Empty<DisciplineSnapshot>();
             if (pawn == null || HostReader == null) return false;
-            var rows = new List<DisciplineSnapshot>();
-            HostReader(pawn, (id, kind, stage) => rows.Add(new(id, (DisciplineKind)kind, (DisciplineStage)stage)));
-            disciplines = rows.AsReadOnly();
+            List<DisciplineSnapshot> rows = null;
+            HostReader(pawn, (id, kind, stage) =>
+            {
+                if (string.IsNullOrEmpty(id)) return;
+                DisciplineKind validKind = (DisciplineKind)(kind & (int)(DisciplineKind.Magic | DisciplineKind.Might));
+                DisciplineStage validStage = Enum.IsDefined(typeof(DisciplineStage), stage)
+                    ? (DisciplineStage)stage
+                    : DisciplineStage.Classic;
+                rows ??= new List<DisciplineSnapshot>();
+                rows.Add(new(id, validKind, validStage));
+            });
+            disciplines = rows != null ? rows.AsReadOnly() : Array.Empty<DisciplineSnapshot>();
             return true;
         }
     }

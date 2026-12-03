@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HardModeHealing>Hard Mode: Magical Healing</TM_HardModeHealing>
+  <TM_HardModeHealingDesc>Reduces direct magical healing effectiveness (45% base) and applies Magical Healing Fatigue with diminishing returns (down to 10%) on repeated heals, preserving the role of colony doctors and medicine.</TM_HardModeHealingDesc>
+</LanguageData>

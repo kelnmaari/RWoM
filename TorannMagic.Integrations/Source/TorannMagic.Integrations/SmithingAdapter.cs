@@ -41,7 +41,11 @@ namespace TorannMagic.Integrations
             preserveOriginalBehaviour = AccessTools.Field(model, "preserveOriginalBehaviour");
             if (allModels != null && nativeSmithing != null && supportsRefinement != null && preserveOriginalBehaviour != null)
             {
-                harmony.Patch(AccessTools.Method(imports, "Initialize"), postfix: new HarmonyMethod(typeof(SmithingAdapter), nameof(ReviewNativeModels)));
+                var initialize = AccessTools.Method(imports, "Initialize");
+                if (initialize != null)
+                {
+                    harmony.Patch(initialize, postfix: new HarmonyMethod(typeof(SmithingAdapter), nameof(ReviewNativeModels)));
+                }
                 ReviewNativeModels();
             }
         }

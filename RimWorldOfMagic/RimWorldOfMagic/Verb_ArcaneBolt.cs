@@ -66,9 +66,13 @@ namespace TorannMagic
             this.burstShotsLeft--;
             //Log.Message("burst shots left " + this.burstShotsLeft);
             float burstCountFloat = (float)(15f - this.burstShotsLeft);
+            burstCountMin += CastCapacity(comp) - 1;
             float mageLevelFloat = (float)(burstCountMin + (comp.MagicUserLevel/10f));
             result = Rand.Chance(mageLevelFloat - burstCountFloat);            
             return result;
         }
+
+        private static int CastCapacity(CompAbilityUserMagic comp)
+            => 1 + (comp?.MagicData?.GetSkill_Versatility(TorannMagicDefOf.TM_ArcaneBolt)?.level ?? 0);
     }
 }

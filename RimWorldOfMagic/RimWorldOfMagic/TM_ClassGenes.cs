@@ -83,8 +83,11 @@ namespace TorannMagic
                 {
                     // Selectable active genes also grant potential before a class
                     // is chosen. Do not create a competing latent copy beside them.
-                    TryPairEnchant(pawn, TorannMagicDefOf.TM_Gifted,
-                        pawn.genes.GetGene(manaGene) != null ? manaGene : hiddenMageGene);
+                    if (!ManaAllergy.HasManaAllergy(pawn))
+                    {
+                        TryPairEnchant(pawn, TorannMagicDefOf.TM_Gifted,
+                            pawn.genes.GetGene(manaGene) != null ? manaGene : hiddenMageGene);
+                    }
                     TryPairEnchant(pawn, TorannMagicDefOf.PhysicalProdigy,
                         pawn.genes.GetGene(staminaGene) != null ? staminaGene : sleepingWarriorGene);
                 }
@@ -183,6 +186,9 @@ namespace TorannMagic
                 && name != "TM_ArcaneConduitGene" && name != "TM_ManaWellGene" && name != "TM_BoundlessGene"
                 && name != "TM_FaeBloodGene" && name != "TM_GiantsBloodGene" && name != "TM_EnlightenedGene")) return true;
             if (!trait.sourceGene.Active || !CanGrantTrait(pawn, trait.def)) return false;
+            if (ManaAllergy.HasManaAllergy(pawn) && (name == "TM_ManaGene" || name == "TM_HiddenMageGene"
+                || name == "TM_ArcaneConduitGene" || name == "TM_ManaWellGene" || name == "TM_FaeBloodGene" || name == "TM_EnlightenedGene"))
+                return false;
             return (name != "TM_ManaGene" && name != "TM_StaminaGene" && name != "TM_HiddenMageGene" && name != "TM_SleepingWarriorGene") || !HasAssignedClass(pawn);
         }
 
@@ -317,7 +323,8 @@ namespace TorannMagic
             {
                 return;
             }
-            if (baby.genes.HasActiveGene(hiddenMageGene)
+            if (!ManaAllergy.HasManaAllergy(baby)
+                && baby.genes.HasActiveGene(hiddenMageGene)
                 && !mageEnchantGenes.Any((GeneDef g) => baby.genes.GetGene(g) != null)
                 && Rand.Chance(0.2f))
             {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaAllergyBlocksMagic>У {0} алергія на ману — неможливо вивчити магію.</TM_ManaAllergyBlocksMagic>
+  <TM_ManaAllergyBlocksResurrection>Алергія на ману в {0} відкидає магічне воскресіння.</TM_ManaAllergyBlocksResurrection>
+</LanguageData>

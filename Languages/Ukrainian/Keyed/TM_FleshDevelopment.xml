@@ -61,4 +61,6 @@
   <TM_Flesh_BiteRules>Поза Бенкетом атака нежиті в ближньому бою має 10% шанс стати критичним укусом (+50% шкоди). Успішні укуси додають 1% токсичного отруєння з урахуванням токсичної стійкості.</TM_Flesh_BiteRules>
   <TM_Flesh_AutoDevour>Автопоїдання трупів</TM_Flesh_AutoDevour>
   <TM_Flesh_AutoDevourDesc>За спраги від 50% зомбі самостійно застосовує «Поїдання плоті» до придатних трупів поблизу. Готову здібність можна застосувати вручну.</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>Автопідбір зброї</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>Автоматично підбирати та екіпірувати придатну зброю поблизу, якщо руки вільні.</TM_Flesh_AutoEquipDesc>
 </LanguageData>

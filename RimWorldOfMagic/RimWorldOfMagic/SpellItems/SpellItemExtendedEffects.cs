@@ -30,6 +30,7 @@ namespace TorannMagic.SpellItems
             {
                 Corpse corpse = target.Thing as Corpse;
                 Pawn dead = corpse?.InnerPawn;
+                if (dead != null && ManaAllergy.HasManaAllergy(dead)) return "TM_ManaAllergyBlocksResurrection";
                 return dead != null && dead.Dead && !dead.Discarded && dead.RaceProps.IsFlesh && !TM_Calc.IsUndead(dead)
                     && corpse.TryGetComp<CompRottable>() != null
                     && !dead.HostileTo(caster) && corpse.GetRotStage() == RotStage.Fresh
@@ -62,6 +63,7 @@ namespace TorannMagic.SpellItems
             if (kind == SpellItemKind.Resurrection)
             {
                 Pawn dead = ((Corpse)target.Thing).InnerPawn;
+                if (ManaAllergy.HasManaAllergy(dead)) return false;
                 try { ResurrectionUtility.TryResurrectWithSideEffects(dead); }
                 catch (Exception e) { Compatibility.TM_Log.Warning("SpellItems", "Item resurrection interrupted: " + e); }
                 // Native notifications may throw after revival. Charge for the actual result.
@@ -111,7 +113,7 @@ namespace TorannMagic.SpellItems
             {
                 pulses++; // Record before health notifications; never retry a completed pulse.
                 var injury = SpellItemEffects.HealingTargets(pawn).FirstOrDefault();
-                if (injury != null) injury.Heal(5f);
+                if (injury != null) injury.Heal(HardModeHealing.AdjustHealAmount(pawn, 5f, 0.08f));
             }
         }
         public override void ExposeData()

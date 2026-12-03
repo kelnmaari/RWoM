@@ -39,7 +39,7 @@ namespace TorannMagic.ModOptions
         {
             int num = 0;
             float rowHeight = 28f;
-            Rect sRect = new Rect(canvas.x, canvas.y, canvas.width - 36f, canvas.height + 672f);
+            Rect sRect = new Rect(canvas.x, canvas.y, canvas.width - 36f, canvas.height + 728f);
             scrollPosition = GUI.BeginScrollView(canvas, scrollPosition, sRect, false, true);
 
             Rect rect1 = new Rect(canvas);
@@ -65,6 +65,13 @@ namespace TorannMagic.ModOptions
                 Find.WindowStack.Add(new FactionOptionsWindow());
             }
             TooltipHandler.TipRegion(btn, "TM_FactionOptionsDesc".Translate());
+            num++;
+            btn = UIHelper.GetRowRect(rect1, rowHeight, num);
+            if (Widgets.ButtonText(btn, "TM_ModFactionOptions".Translate(), true, false, true))
+            {
+                Find.WindowStack.Add(new ModFactionTechOptionsWindow());
+            }
+            TooltipHandler.TipRegion(btn, "TM_ModFactionOptionsDesc".Translate());
             num++;
             btn = UIHelper.GetRowRect(rect1, rowHeight, num);
             if (Widgets.ButtonText(btn, "TM_EventOptions".Translate(), true, false, true))
@@ -168,6 +175,10 @@ namespace TorannMagic.ModOptions
             TooltipHandler.TipRegion(row, "AIHardModeDesc".Translate());
             num++;
             row = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Widgets.CheckboxLabeled(row, "TM_HardModeHealing".Translate(), ref Settings.Instance.hardModeHealing, false);
+            TooltipHandler.TipRegion(row, "TM_HardModeHealingDesc".Translate());
+            num++;
+            row = UIHelper.GetRowRect(rect1, rowHeight, num);
             Widgets.CheckboxLabeled(row, "TM_AggressiveAICasting".Translate(), ref Settings.Instance.AIAggressiveCasting, false);
             TooltipHandler.TipRegion(row, "TM_AggressiveAICastingDesc".Translate());
             num++;
@@ -242,6 +253,7 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.autocastMinThreshold = .7f;
                 Settings.Instance.autocastCombatMinThreshold = .2f;
                 Settings.Instance.autocastEvaluationFrequency = 180;
+                Settings.Instance.hardModeHealing = false;
             }
 
             if (challenge)

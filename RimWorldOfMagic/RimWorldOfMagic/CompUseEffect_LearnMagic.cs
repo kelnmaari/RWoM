@@ -16,6 +16,10 @@ namespace TorannMagic
         }
         public override AcceptanceReport CanBeUsedBy(Pawn user)
         {
+            if (ManaAllergy.HasManaAllergy(user))
+                return (AcceptanceReport)(LanguageDatabase.activeLanguage != null
+                    ? "TM_ManaAllergyBlocksMagic".Translate(user.LabelShort).ToString()
+                    : "TM_ManaAllergyBlocksMagic");
             if (!ClassProgression.ClassIdentity.TryGetState(user, out _)) return base.CanBeUsedBy(user);
             return ClassProgression.WandererLessons.Accepts(user, parent) || ClassProgression.ClassInitiation.CanUseFoundation(user, parent, out _)
                 || ClassProgression.ClassInitiation.CanUseAdept(user, parent, out _)
@@ -25,6 +29,11 @@ namespace TorannMagic
 
 		public override void DoEffect(Pawn user)
         {
+            if (ManaAllergy.HasManaAllergy(user))
+            {
+                Messages.Message("TM_ManaAllergyBlocksMagic".Translate(user.LabelShort), user, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
             if (ClassProgression.ClassIdentity.TryGetState(user, out _))
             {
                 if (!ClassProgression.ClassInitiation.CompleteBook(user, parent))

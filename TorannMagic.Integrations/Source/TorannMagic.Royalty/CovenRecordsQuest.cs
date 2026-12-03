@@ -126,6 +126,7 @@ public sealed class QuestPart_CovenRecords : QuestPartActivable
         Scribe_References.Look(ref archive, "archive");
         Scribe_References.Look(ref home, "home");
         Scribe_Collections.Look(ref remaining, "remaining", LookMode.Reference);
+        remaining ??= new List<Thing>();
         Scribe_Values.Look(ref collapseAt, "collapseAt", -1);
     }
 }

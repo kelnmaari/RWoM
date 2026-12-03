@@ -634,5 +634,26 @@ namespace TorannMagic
             mote.def.mote.solidTime = (duration - fadeIn - fadeOut);
             GenSpawn.Spawn(mote, cell, map);
         }
+
+        public static void ThrowAnimaMeditationMotes(Thing tree, Pawn pawn, float radius)
+        {
+            using var visualRandom = PreserveVisualRandom();
+            if (tree?.Spawned != true || pawn?.Spawned != true || tree.Map != pawn.Map || radius <= 0f) return;
+            Map map = pawn.Map;
+            float angle = Rand.Range(0f, 360f);
+            float distance = Mathf.Sqrt(Rand.Range(.04f, 1f)) * radius;
+            Vector3 start = tree.DrawPos + Quaternion.AngleAxis(angle, Vector3.up) * Vector3.forward * distance;
+            if (!start.ToIntVec3().InBounds(map)) return;
+            Vector3 offset = pawn.Position.ToVector3Shifted() - start;
+            float length = offset.MagnitudeHorizontal();
+            if (length < .05f) return;
+            float lifetime = Mathf.Clamp(length / 6f, .35f, 2.75f);
+            float speed = length / lifetime;
+            float direction = offset.AngleFlat();
+            ThrowGenericMote(TorannMagicDefOf.Mote_ArcaneStream, start, map, Rand.Range(.35f, .55f),
+                lifetime * .5f, .05f, lifetime * .4f, 0, speed, direction, direction);
+            ThrowGenericMote(TorannMagicDefOf.Mote_Psi_Arcane, start, map, Rand.Range(.25f, .45f),
+                lifetime * .5f, .05f, lifetime * .4f, 0, speed, direction, direction);
+        }
     }
 }

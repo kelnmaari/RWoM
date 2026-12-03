@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HardModeHealing>Modo difícil: curación mágica</TM_HardModeHealing>
+  <TM_HardModeHealingDesc>Reduce la eficacia de la curación mágica directa (45 % base) y aplica Fatiga de curación mágica con rendimientos decrecientes (hasta el 10 %) al repetir curaciones, conservando el papel de médicos y medicinas.</TM_HardModeHealingDesc>
+</LanguageData>

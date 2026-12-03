@@ -24,6 +24,32 @@ namespace TorannMagic
         public bool buffFresh = false;
 
         private bool initialized = false;
+        private int powerLevel;
+
+        public void SetPowerLevel(int level)
+        {
+            powerLevel = Mathf.Clamp(level, 0, 3);
+            ApplyPower();
+        }
+
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            ApplyPower();
+        }
+
+        private void ApplyPower()
+        {
+            var heat = this.GetComp<CompHeatPusher>();
+            var baseline = def.GetCompProperties<CompProperties_HeatPusher>();
+            if (heat == null || baseline == null) return;
+            heat.props = new CompProperties_HeatPusher
+            {
+                heatPerSecond = baseline.heatPerSecond * (1f + .2f * powerLevel),
+                heatPushMinTemperature = baseline.heatPushMinTemperature,
+                heatPushMaxTemperature = baseline.heatPushMaxTemperature
+            };
+        }
 
         //public override void SpawnSetup(Map map, bool respawningAfterLoad)
         //{
@@ -33,6 +59,7 @@ namespace TorannMagic
 
         public override void ExposeData()
         {
+            Scribe_Values.Look(ref powerLevel, "TM_powerLevel", 0);
             Scribe_Values.Look<bool>(ref this.defensive, "defensive", false, false);
             Scribe_Values.Look<bool>(ref this.buffCool, "buffCool", false, false);
             Scribe_Values.Look<bool>(ref this.buffFresh, "buffFresh", false, false);

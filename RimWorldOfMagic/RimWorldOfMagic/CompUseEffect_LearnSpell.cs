@@ -243,6 +243,11 @@ namespace TorannMagic
 
         public override void DoEffect(Pawn user)
         {
+            if (ManaAllergy.HasManaAllergy(user))
+            {
+                Messages.Message("TM_ManaAllergyBlocksMagic".Translate(user.LabelShort), user, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
             if (ClassProgression.CorpseChild.Path(user) != null) return;
             CompAbilityUserMagic comp = user.GetCompAbilityUserMagic();
             MagicPower magicPower;

@@ -170,6 +170,11 @@ namespace TorannMagic
                     }
                     if (deadPawn != null && deadPawn.RaceProps != null && deadPawn.kindDef != null)
                     {
+                        if (ManaAllergy.HasManaAllergy(deadPawn))
+                        {
+                            Messages.Message("TM_ManaAllergyBlocksResurrection".Translate(deadPawn.LabelShort), MessageTypeDefOf.RejectInput, false);
+                            return;
+                        }
                         if (TM_Calc.IsUndead(deadPawn))
                         {
                             if(deadPawn.RaceProps.Humanlike)

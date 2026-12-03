@@ -7,6 +7,15 @@ namespace TorannMagic
 {
     public class CompUseEffect_GemOfInsight : CompUseEffect
     {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (parent?.def?.defName == "GemstoneOfInsight_Magic" && ManaAllergy.HasManaAllergy(p))
+            {
+                return "TM_ManaAllergyBlocksMagic".Translate(p.LabelShort);
+            }
+            return base.CanBeUsedBy(p);
+        }
+
         public override void DoEffect(Pawn user)
         {
             CompAbilityUserMight compMight = user.GetCompAbilityUserMight();
@@ -18,6 +27,11 @@ namespace TorannMagic
                 
                 if (parent.def != null && parent.def.defName == "GemstoneOfInsight_Magic")
                 {
+                    if (ManaAllergy.HasManaAllergy(user))
+                    {
+                        Messages.Message("TM_ManaAllergyBlocksMagic".Translate(user.LabelShort), user, MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
                     if (user.story.traits.allTraits.Count > 7)
                     {
                         int rnd = Rand.RangeInclusive(0, 6);

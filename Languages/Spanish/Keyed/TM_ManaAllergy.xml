@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaAllergyBlocksMagic>{0} tiene alergia al maná y no puede aprender magia.</TM_ManaAllergyBlocksMagic>
+  <TM_ManaAllergyBlocksResurrection>La alergia al maná de {0} rechaza la resurrección mágica.</TM_ManaAllergyBlocksResurrection>
+</LanguageData>

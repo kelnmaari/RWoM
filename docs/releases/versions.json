@@ -6,19 +6,19 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.60"
+      "version": "1.7.2.64"
     },
     {
       "id": "core",
       "packageId": "huginn.rwom.core",
       "about": "TorannMagic.Core/About/About.xml",
-      "version": "1.7.2.0"
+      "version": "1.7.2.1"
     },
     {
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.20"
+      "version": "1.7.2.21"
     }
   ],
   "history": [
@@ -664,6 +664,54 @@
         "content"
       ],
       "note": "Fix Super Soldier serum consumption as a Wanderer or Wayfarer lesson. Inject the serum and apply its health effect."
+    },
+    {
+      "date": "2026-12-02",
+      "version": "1.7.2.61",
+      "components": [
+        "content"
+      ],
+      "note": "Undead auto-equip toggle (off by default); Raise Undead prosthetic missing-part NRE and duplicate gene fix; Mod Factions tech level settings window; Super Soldier beta Master Mk203_GL and Breaching Charge grants."
+    },
+    {
+      "date": "2026-12-02",
+      "version": "1.7.2.62",
+      "components": [
+        "content"
+      ],
+      "note": "Corpse Child single active pick per classed corpse; Ability Bar hiding and loadouts; Mana Allergy trait and Biotech gene; Hard Mode Magical Healing with fatigue diminishing returns."
+    },
+    {
+      "date": "2026-12-02",
+      "version": "1.7.2.63",
+      "components": [
+        "content"
+      ],
+      "note": "Add medieval Biotech Arcane Growth Vat powered by raw magicyte without electricity or industrial components."
+    },
+    {
+      "date": "2026-12-03",
+      "version": "1.7.2.64",
+      "components": [
+        "content"
+      ],
+      "note": "Interactive Grimoire Encyclopedia (6 tabs, simulators, rank inspector, stage stepper, EN/RU) and code-review fixes (Arcane Growth Vat off-grid, Mana Allergy bypasses, Hard Mode Healing coverage, Raise Undead tradeability, cache leaks)."
+    },
+    {
+      "date": "2026-12-03",
+      "version": "1.7.2.1",
+      "components": [
+        "core"
+      ],
+      "note": "Code-review hardening: atomic AbilityCore registry build, re-entrancy-safe CastOwnership snapshot, NaN guards in TMResource, enum validation, and GameDir MSBuild override."
+    },
+    {
+      "date": "2026-12-03",
+      "version": "1.7.2.21",
+      "components": [
+        "integrations"
+      ],
+      "note": "Native Character Creator (astryl.ModernCC / 3762126187) integration with Magic tab, ISnapshotExtension Undo/Redo and trait sync; fixed Jewelry TM_HollowGolem_CoADeath XPath; hardened Multiplayer, AbilityAI, Royalty, VGE and startup isolation."
     }
   ]
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityBar_Button>Barra de habilidades</TM_AbilityBar_Button>
+  <TM_AbilityBar_Desc>Oculta habilidades de RWoM o cambia entre conjuntos. Mayús+clic para alternar conjuntos.</TM_AbilityBar_Desc>
+  <TM_AbilityBar_Title>Barra de habilidades — {0}</TM_AbilityBar_Title>
+  <TM_AbilityBar_All>Todas</TM_AbilityBar_All>
+  <TM_AbilityBar_New>Nuevo</TM_AbilityBar_New>
+  <TM_AbilityBar_DefaultName>Conjunto {0}</TM_AbilityBar_DefaultName>
+  <TM_AbilityBar_Configure>Configurar...</TM_AbilityBar_Configure>
+  <TM_AbilityBar_UseAll>Modo Todas</TM_AbilityBar_UseAll>
+  <TM_AbilityBar_ShowAll>Mostrar todas</TM_AbilityBar_ShowAll>
+  <TM_AbilityBar_Active>Activo</TM_AbilityBar_Active>
+  <TM_AbilityBar_Activate>Activar</TM_AbilityBar_Activate>
+  <TM_AbilityBar_Delete>Eliminar</TM_AbilityBar_Delete>
+</LanguageData>

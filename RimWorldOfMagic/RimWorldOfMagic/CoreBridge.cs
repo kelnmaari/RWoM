@@ -9,11 +9,13 @@ namespace TorannMagic
     // through this bridge and degrades to a no-op when the core is absent.
     public static class CoreBridge
     {
+        private delegate bool TryResolveDelegate(string spellId, out Def def);
+
         private const string CoreTypeName = "TorannMagic.Core.AbilityCore";
         private const string ExtensionTypeName = "TorannMagic.Core.SpellIdentityExtension";
         private static bool _scanned;
-        private static MethodInfo _register;
-        private static MethodInfo _tryResolve;
+        private static Action<string, Def> _register;
+        private static TryResolveDelegate _tryResolve;
         private static Func<Pawn, bool> _externalCasting;
 
         public static bool IsExternallyCasting(Pawn pawn)
@@ -41,8 +43,10 @@ namespace TorannMagic
                 CoreKnowledgeProvider.Bind(assembly);
                 var ownership = assembly.GetType("TorannMagic.Core.CastOwnership", false)?.GetMethod("IsCasting", new[] { typeof(Pawn) });
                 if (ownership != null) _externalCasting = (Func<Pawn, bool>)Delegate.CreateDelegate(typeof(Func<Pawn, bool>), ownership);
-                _register = core.GetMethod("Register", new[] { typeof(string), typeof(Def) });
-                _tryResolve = core.GetMethod("TryResolve", new[] { typeof(string), typeof(Def).MakeByRefType() });
+                var registerMethod = core.GetMethod("Register", new[] { typeof(string), typeof(Def) });
+                if (registerMethod != null) _register = (Action<string, Def>)Delegate.CreateDelegate(typeof(Action<string, Def>), registerMethod);
+                var tryResolveMethod = core.GetMethod("TryResolve", new[] { typeof(string), typeof(Def).MakeByRefType() });
+                if (tryResolveMethod != null) _tryResolve = (TryResolveDelegate)Delegate.CreateDelegate(typeof(TryResolveDelegate), tryResolveMethod);
                 return;
             }
         }
@@ -53,9 +57,9 @@ namespace TorannMagic
         {
             Scan();
             if (_register == null || def == null || def.defName == null) return;
-            _register.Invoke(null, new object[] { SpellIds.Convention(def), def });
+            _register(SpellIds.Convention(def), def);
             string id = DeclaredId(def);
-            if (id != null) _register.Invoke(null, new object[] { id, def });
+            if (id != null) _register(id, def);
         }
 
         // Stable spellId → Def. False means "sleeping knowledge" (no def, never
@@ -65,10 +69,7 @@ namespace TorannMagic
             Scan();
             def = null;
             if (_tryResolve == null || spellId == null) return false;
-            object[] args = { spellId, null };
-            bool ok = _tryResolve.Invoke(null, args) is bool result && result;
-            def = args[1] as Def;
-            return ok;
+            return _tryResolve(spellId, out def);
         }
 
         internal static string DeclaredId(Def def)

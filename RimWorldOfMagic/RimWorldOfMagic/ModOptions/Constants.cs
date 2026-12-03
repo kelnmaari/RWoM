@@ -111,35 +111,54 @@ namespace TorannMagic.ModOptions
             }
         }
 
-        static List<Pawn> overdrivePawns = new List<Pawn>();
+        private static readonly List<Pawn> overdrivePawns = new List<Pawn>();
+        private static System.WeakReference<Game> overdriveGame = null;
+
+        private static List<Pawn> CurrentOverdriveList()
+        {
+            Game current = Current.Game;
+            if (current != null)
+            {
+                if (overdriveGame != null && overdriveGame.TryGetTarget(out Game prev))
+                {
+                    if (!ReferenceEquals(prev, current))
+                    {
+                        overdrivePawns.Clear();
+                        overdriveGame = new System.WeakReference<Game>(current);
+                    }
+                }
+                else
+                {
+                    if (overdriveGame != null) overdrivePawns.Clear();
+                    overdriveGame = new System.WeakReference<Game>(current);
+                }
+            }
+            return overdrivePawns;
+        }
 
         public static bool ClearOverdrivePawns()
         {
-            overdrivePawns.Clear();
-            return overdrivePawns.Count == 0;
+            List<Pawn> list = CurrentOverdriveList();
+            list.Clear();
+            return list.Count == 0;
         }
 
         public static List<Pawn> SetOverdrivePawnList(List<Pawn> value)
-        {            
-            if(overdrivePawns == null)
+        {
+            List<Pawn> list = CurrentOverdriveList();
+            if (value != null)
             {
-                overdrivePawns = new List<Pawn>();
+                for (int i = 0; i < value.Count; i++)
+                {
+                    list.AddDistinct<Pawn>(value[i]);
+                }
             }
-            for(int i = 0; i < value.Count; i++)
-            {
-                overdrivePawns.AddDistinct<Pawn>(value[i]);
-            }
-            return overdrivePawns;
+            return list;
         }
 
         public static List<Pawn> GetOverdrivePawnList()
         {
-            if(overdrivePawns == null)
-            {
-                overdrivePawns = new List<Pawn>();
-                overdrivePawns.Clear();
-            }
-            return overdrivePawns;
+            return CurrentOverdriveList();
         }
 
         private static int pistolSpecCount;

@@ -10,8 +10,9 @@ namespace TorannMagic.Integrations
     public static class SidearmsAdapter
     {
         private static bool warnedAboutUnsupportedApi;
+        private static bool? availableCached;
         public static bool IsMemoryType(Type type) => type?.FullName == "SimpleSidearms.rimworld.CompSidearmMemory" || type?.FullName == "Dreadarm.SimpleSidearms.Rimworld.CompSidearmMemory";
-        public static bool Available => AccessTools.TypeByName("SimpleSidearms.rimworld.CompSidearmMemory") != null || AccessTools.TypeByName("Dreadarm.SimpleSidearms.Rimworld.CompSidearmMemory") != null;
+        public static bool Available => availableCached ??= (AccessTools.TypeByName("SimpleSidearms.rimworld.CompSidearmMemory") != null || AccessTools.TypeByName("Dreadarm.SimpleSidearms.Rimworld.CompSidearmMemory") != null);
 
         public static void ClearWeaponMemory(Pawn pawn)
         {

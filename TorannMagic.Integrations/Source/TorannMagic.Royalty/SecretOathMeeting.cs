@@ -71,8 +71,8 @@ public sealed class SecretOathMeeting : WorldObject
         arrivedCaravan = null;
         envoy = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Villager, null,
             PawnGenerationContext.NonPlayer, map.Tile, forceGenerateNewPawn: true));
-        var ally = map.mapPawns.FreeColonistsSpawned.First();
-        GenSpawn.Spawn(envoy, CellFinder.RandomSpawnCellForPawnNear(ally.Position, map), map);
+        var anchor = map.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? map.Center;
+        GenSpawn.Spawn(envoy, CellFinder.RandomSpawnCellForPawnNear(anchor, map), map);
         LordMaker.MakeNewLord(attackerFaction, new LordJob_EnvoyAmbush(envoy), map, attackers);
         Find.TickManager.Notify_GeneratedPotentiallyHostileMap();
         Find.LetterStack.ReceiveLetter("TM_Royalty_OathAmbushTitle".Translate(),

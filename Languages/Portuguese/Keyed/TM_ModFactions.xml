@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ModFactionOptions>Nível tecnológico das facções do mod</TM_ModFactionOptions>
+  <TM_ModFactionOptionsDesc>Escolhe o nível tecnológico das facções de A RimWorld of Magic (útil para jogos medievais ou World Tech Level).</TM_ModFactionOptionsDesc>
+  <TM_ModFactionTechInfo>Substitui o nível tecnológico das facções de A RimWorld of Magic. As alterações aplicam-se imediatamente na geração do mundo.</TM_ModFactionTechInfo>
+  <TM_ModFactionTechDefault>Predefinido ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAllMedieval>Todas visíveis para Medieval</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechHidden>Oculta</TM_ModFactionTechHidden>
+</LanguageData>

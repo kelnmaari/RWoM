@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using TorannMagic.ClassProgression;
 using Verse;
 
@@ -16,20 +15,38 @@ namespace TorannMagic
 
             var traits = pawn.story?.traits?.allTraits;
             if (traits == null) return;
-            foreach (var trait in traits)
+            var customClasses = TM_ClassUtility.CustomClasses;
+            var allProfiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading;
+            for (int t = 0; t < traits.Count; t++)
             {
+                var trait = traits[t];
                 if (trait?.def == null || trait.Suppressed) continue;
-                var declared = TM_ClassUtility.CustomClasses?.Where(c => c?.classTrait == trait.def).ToList();
                 int kind = 0;
-                if (declared?.Count > 0)
+                bool hasCustomMatch = false;
+                if (customClasses != null)
                 {
-                    foreach (var cls in declared)
-                        if (cls.traitDegree == trait.Degree) kind |= (cls.isMage ? 1 : 0) | (cls.isFighter ? 2 : 0);
+                    for (int c = 0; c < customClasses.Count; c++)
+                    {
+                        var cls = customClasses[c];
+                        if (cls?.classTrait != trait.def) continue;
+                        hasCustomMatch = true;
+                        if (cls.traitDegree == trait.Degree)
+                            kind |= (cls.isMage ? 1 : 0) | (cls.isFighter ? 2 : 0);
+                    }
                 }
-                else
+                if (!hasCustomMatch)
                 {
                     if (progressed) continue;
-                    var profile = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.FirstOrDefault(d => d.legacyTrait == trait.def && d.profileId != "rwom.wanderer");
+                    ClassDisciplineDef profile = null;
+                    for (int p = 0; p < allProfiles.Count; p++)
+                    {
+                        var d = allProfiles[p];
+                        if (d.legacyTrait == trait.def && d.profileId != "rwom.wanderer")
+                        {
+                            profile = d;
+                            break;
+                        }
+                    }
                     if (profile != null) { add(profile.profileId, (int)profile.domain, 0); continue; }
                     kind = (TM_Data.MagicTraits.Contains(trait.def) ? 1 : 0) | (TM_Data.MightTraits.Contains(trait.def) ? 2 : 0);
                 }

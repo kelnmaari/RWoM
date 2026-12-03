@@ -300,27 +300,42 @@ namespace TorannMagic
             if (!shouldDraw) return;
             
             base.PostDraw();
-            if (Pawn.health.hediffSet.hediffs.Any(hediff =>
-                    hediff.def == TorannMagicDefOf.TM_PossessionHD
-                    || hediff.def == TorannMagicDefOf.TM_CoOpPossessionHD
-                    || hediff.def == TorannMagicDefOf.TM_PossessionHD_I
-                    || hediff.def == TorannMagicDefOf.TM_PossessionHD_II
-                    || hediff.def == TorannMagicDefOf.TM_PossessionHD_III
-                    || hediff.def == TorannMagicDefOf.TM_CoOpPossessionHD_I
-                    || hediff.def == TorannMagicDefOf.TM_CoOpPossessionHD_II
-                    || hediff.def == TorannMagicDefOf.TM_CoOpPossessionHD_III
-                ))
+            var hediffs = Pawn.health?.hediffSet?.hediffs;
+            if (hediffs != null)
             {
-                DrawDeceptionTicker(true);
-            }
-            else if (Pawn.health.hediffSet.hediffs.Any(hediff =>
-                 hediff.def == TorannMagicDefOf.TM_DisguiseHD
-                 || hediff.def == TorannMagicDefOf.TM_DisguiseHD_I
-                 || hediff.def == TorannMagicDefOf.TM_DisguiseHD_II
-                 || hediff.def == TorannMagicDefOf.TM_DisguiseHD_III
-             ))
-            {
-                DrawDeceptionTicker(false);
+                bool hasPossession = false;
+                bool hasDisguise = false;
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    HediffDef hd = hediffs[i].def;
+                    if (hd == TorannMagicDefOf.TM_PossessionHD
+                        || hd == TorannMagicDefOf.TM_CoOpPossessionHD
+                        || hd == TorannMagicDefOf.TM_PossessionHD_I
+                        || hd == TorannMagicDefOf.TM_PossessionHD_II
+                        || hd == TorannMagicDefOf.TM_PossessionHD_III
+                        || hd == TorannMagicDefOf.TM_CoOpPossessionHD_I
+                        || hd == TorannMagicDefOf.TM_CoOpPossessionHD_II
+                        || hd == TorannMagicDefOf.TM_CoOpPossessionHD_III)
+                    {
+                        hasPossession = true;
+                        break;
+                    }
+                    if (!hasDisguise && (hd == TorannMagicDefOf.TM_DisguiseHD
+                        || hd == TorannMagicDefOf.TM_DisguiseHD_I
+                        || hd == TorannMagicDefOf.TM_DisguiseHD_II
+                        || hd == TorannMagicDefOf.TM_DisguiseHD_III))
+                    {
+                        hasDisguise = true;
+                    }
+                }
+                if (hasPossession)
+                {
+                    DrawDeceptionTicker(true);
+                }
+                else if (hasDisguise)
+                {
+                    DrawDeceptionTicker(false);
+                }
             }
 
             
@@ -4754,6 +4769,7 @@ namespace TorannMagic
                 TM_PawnTracker.ResolveMightComp(this);
                 RecoverMissingProgression();
                 Pawn abilityUser = base.Pawn;
+                if (abilityUser?.story?.traits == null) return;
                 int index = TM_ClassUtility.CustomClassIndexOfBaseFighterClass(abilityUser.story.traits.allTraits);
                 if (index >= 0)
                 {

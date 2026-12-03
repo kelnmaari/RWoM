@@ -61,4 +61,6 @@
   <TM_Flesh_BiteRules>Fora do Banquete, os ataques corpo a corpo dos mortos-vivos têm 10% de chance de se tornarem mordidas críticas (+50% de dano). Mordidas bem-sucedidas adicionam 1% de acúmulo tóxico, reduzido pela resistência tóxica.</TM_Flesh_BiteRules>
   <TM_Flesh_AutoDevour>Devorar cadáveres automaticamente</TM_Flesh_AutoDevour>
   <TM_Flesh_AutoDevourDesc>Usa Devorar Carne automaticamente em cadáveres válidos próximos quando a sede chega a 50%. Você ainda pode dar a ordem manualmente quando a habilidade estiver disponível.</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>Equipar armas automaticamente</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>Pegar e equipar automaticamente uma arma adequada próxima quando estiver desarmado.</TM_Flesh_AutoEquipDesc>
 </LanguageData>

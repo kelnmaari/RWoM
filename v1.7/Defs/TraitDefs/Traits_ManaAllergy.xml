@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <TraitDef>
+    <defName>TM_ManaAllergyTD</defName>
+    <commonality>0.08</commonality>
+    <degreeDatas>
+      <li>
+        <label>mana allergy</label>
+        <description>[PAWN_nameDef]'s body violently rejects arcane mana. [PAWN_pronoun] can never awaken as a mage, learn magic classes, or be resurrected by magical means, but this natural resistance grants slightly heightened physical agility and resilience.</description>
+        <degree>0</degree>
+        <statOffsets>
+          <MoveSpeed>0.15</MoveSpeed>
+          <MeleeDodgeChance>4</MeleeDodgeChance>
+          <ToxicResistance>0.15</ToxicResistance>
+          <PsychicSensitivity>-0.25</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+    <conflictingTraits>
+      <li>TM_Gifted</li>
+      <li>TM_ArcaneConduitTD</li>
+      <li>TM_ManaWellTD</li>
+      <li>TM_FaeBloodTD</li>
+      <li>TM_EnlightenedTD</li>
+      <li>TM_Wanderer</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>StormBorn</li>
+      <li>Arcanist</li>
+      <li>Druid</li>
+      <li>Paladin</li>
+      <li>Summoner</li>
+      <li>Necromancer</li>
+      <li>Lich</li>
+      <li>Priest</li>
+      <li>TM_Bard</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>BloodMage</li>
+      <li>Enchanter</li>
+      <li>Chronomancer</li>
+      <li>ChaosMage</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+    </conflictingTraits>
+  </TraitDef>
+</Defs>

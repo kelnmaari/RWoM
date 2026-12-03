@@ -145,6 +145,7 @@ public sealed class QuestPart_OrderEscort : QuestPartActivable
         Scribe_References.Look(ref caller, "caller");
         Scribe_References.Look(ref order, "order");
         Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);
+        guards ??= new List<Pawn>();
         Scribe_Values.Look(ref destination, "destination");
     }
 }

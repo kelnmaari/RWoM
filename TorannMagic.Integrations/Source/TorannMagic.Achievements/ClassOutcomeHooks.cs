@@ -28,12 +28,19 @@ namespace TorannMagic.Achievements
             foreach (string name in names)
             {
                 int split = name.LastIndexOf('.');
-                var type = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression." + name.Substring(0, split), true);
+                var type = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression." + name.Substring(0, split), false);
+                if (type == null)
+                {
+                    Log.Warning("[RWoM Integrations] Achievement hook type missing: " + name);
+                    continue;
+                }
                 var methods = type.GetMethods(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.Instance)
                     .Where(m => m.Name == name.Substring(split+1) && m.ReturnType == typeof(bool)
                         && m.GetParameters().FirstOrDefault()?.ParameterType == typeof(Pawn));
                 // CompleteBook's two-argument overload delegates to this one.
-                yield return methods.Single(m => name != "ClassInitiation.CompleteBook" || m.GetParameters().Length == 3);
+                var target = methods.SingleOrDefault(m => name != "ClassInitiation.CompleteBook" || m.GetParameters().Length == 3);
+                if (target != null) yield return target;
+                else Log.Warning("[RWoM Integrations] Achievement hook method missing or ambiguous: " + name);
             }
         }
 

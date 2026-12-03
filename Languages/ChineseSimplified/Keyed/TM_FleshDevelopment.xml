@@ -61,4 +61,6 @@
   <TM_Flesh_BiteRules>盛宴之外，亡灵的近战攻击有10%概率变为暴击撕咬（伤害+50%）。成功撕咬增加1%毒素积累，受毒素抗性减免。</TM_Flesh_BiteRules>
   <TM_Flesh_AutoDevour>自动吞噬尸体</TM_Flesh_AutoDevour>
   <TM_Flesh_AutoDevourDesc>渴求达到 50% 时，自动对附近符合条件的尸体使用吞噬血肉。技能就绪时仍可手动使用。</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>自动装备武器</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>空手时自动拾取并装备附近合适的武器。</TM_Flesh_AutoEquipDesc>
 </LanguageData>

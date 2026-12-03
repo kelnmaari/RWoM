@@ -33,6 +33,7 @@ namespace TorannMagic.ClassProgression
         private static readonly string[] tracks = {"TM_ReadSuperSoldierCloseQuarters","TM_ReadSuperSoldierFieldAid"};
         internal static readonly string[] Schools = {"TM_PistolSpec","TM_RifleSpec","TM_ShotgunSpec"};
         private static readonly string[] techniques = {"TM_PistolWhip","TM_SuppressingFire","TM_Buckshot"};
+        private static readonly string[] secondaryTechniques = {null,"TM_Mk203GL","TM_BreachingCharge"};
         internal override string Id => PathId;
         internal override string Book => "TM_SuperSoldierFieldManual";
         internal override string[] Choices => tracks;
@@ -57,6 +58,11 @@ namespace TorannMagic.ClassProgression
             var owner=def==null?null:might.MightData.MightPowersSS.FirstOrDefault(p=>p.TMabilityDefs.Contains(def));
             if(owner==null) return;
             owner.learned=true;
+            if(name=="TM_PistolWhip") might.skill_PistolWhip=true;
+            else if(name=="TM_SuppressingFire") might.skill_SuppressingFire=true;
+            else if(name=="TM_Mk203GL") might.skill_Mk203GL=true;
+            else if(name=="TM_Buckshot") might.skill_Buckshot=true;
+            else if(name=="TM_BreachingCharge") might.skill_BreachingCharge=true;
             if(active) TM_ClassState.AddRuntimeAbility(might,owner.abilityDef);
         }
         internal override void Restore(CompAbilityUserMight might,DisciplineProgress path)
@@ -66,7 +72,11 @@ namespace TorannMagic.ClassProgression
             int school=System.Array.IndexOf(Schools,Existing(path)?.School);
             if(school<0) return;
             Grant(might,Schools[school],false);
-            if(path.Stage>=InitiationStage.Master) Grant(might,techniques[school],true);
+            if(path.Stage>=InitiationStage.Master)
+            {
+                Grant(might,techniques[school],true);
+                if(secondaryTechniques[school]!=null) Grant(might,secondaryTechniques[school],true);
+            }
         }
         internal static bool SelectSchool(Pawn p,string school)
         {

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Title & Common -->
+  <TM_WikiTitle>Grimoire Encyclopedia</TM_WikiTitle>
+  <TM_WikiSearch>Search:</TM_WikiSearch>
+  <TM_WikiEmpty>No matching articles found.</TM_WikiEmpty>
+
+  <!-- Tabs & Navigation -->
+  <TM_WikiTab_Path>My Path</TM_WikiTab_Path>
+  <TM_WikiTab_Classes>Classes</TM_WikiTab_Classes>
+  <TM_WikiTab_Spells>Spells</TM_WikiTab_Spells>
+  <TM_WikiTab_Martial>Martial</TM_WikiTab_Martial>
+  <TM_WikiTab_Bestiary>Bestiary</TM_WikiTab_Bestiary>
+  <TM_WikiTab_Mechanics>Mechanics</TM_WikiTab_Mechanics>
+  <TM_WikiBackTooltip>Back</TM_WikiBackTooltip>
+  <TM_WikiForwardTooltip>Forward</TM_WikiForwardTooltip>
+  <TM_WikiSearchPlaceholder>Search title, tags, description...</TM_WikiSearchPlaceholder>
+  <TM_WikiMatchesCount>{0} / {1}</TM_WikiMatchesCount>
+  <TM_WikiInfoCard>Info Card</TM_WikiInfoCard>
+  <TM_WikiRelatedLinks>Related Articles</TM_WikiRelatedLinks>
+  <TM_WikiRelatedItems>Items &amp; Buildings</TM_WikiRelatedItems>
+  <TM_WikiOpenLoadouts>Open Loadout Manager</TM_WikiOpenLoadouts>
+
+  <!-- Filters -->
+  <TM_WikiFilter_All>All</TM_WikiFilter_All>
+  <TM_WikiFilter_Magic>Magic</TM_WikiFilter_Magic>
+  <TM_WikiFilter_Might>Might</TM_WikiFilter_Might>
+  <TM_WikiFilter_Hybrid>Hybrid</TM_WikiFilter_Hybrid>
+  <TM_WikiFilter_MyPawn>This Pawn</TM_WikiFilter_MyPawn>
+  <TM_WikiFilter_Learned>Learned</TM_WikiFilter_Learned>
+  <TM_WikiFilter_Scrolls>Scrolls</TM_WikiFilter_Scrolls>
+  <TM_WikiFilter_Novice>Novice</TM_WikiFilter_Novice>
+  <TM_WikiFilter_Odyssey>Odyssey</TM_WikiFilter_Odyssey>
+  <TM_WikiFilter_Stamina>Stamina</TM_WikiFilter_Stamina>
+  <TM_WikiFilter_Passive>Passive</TM_WikiFilter_Passive>
+  <TM_WikiFilter_Golems>Golems</TM_WikiFilter_Golems>
+  <TM_WikiFilter_Summons>Summons</TM_WikiFilter_Summons>
+  <TM_WikiFilter_Hostile>Hostile</TM_WikiFilter_Hostile>
+  <TM_WikiFilter_Core>Core</TM_WikiFilter_Core>
+  <TM_WikiFilter_Crafting>Crafting</TM_WikiFilter_Crafting>
+  <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
+  <TM_WikiFilter_Interactive>Interactive</TM_WikiFilter_Interactive>
+
+  <!-- Badges & Short Labels -->
+  <TM_WikiDomain_Magic>Magic</TM_WikiDomain_Magic>
+  <TM_WikiDomain_Might>Might</TM_WikiDomain_Might>
+  <TM_WikiDomain_Hybrid>Hybrid</TM_WikiDomain_Hybrid>
+  <TM_WikiClassicTag>Classic</TM_WikiClassicTag>
+  <TM_WikiOnPawn>Active on pawn</TM_WikiOnPawn>
+  <TM_WikiLearnedTag>Learned</TM_WikiLearnedTag>
+  <TM_WikiNotLearnedTag>Not learned</TM_WikiNotLearnedTag>
+  <TM_WikiInteractiveTag>Interactive Example</TM_WikiInteractiveTag>
+  <TM_WikiResearched>Researched</TM_WikiResearched>
+  <TM_WikiLocked>Locked</TM_WikiLocked>
+  <TM_WikiManaShort>{0} MP</TM_WikiManaShort>
+  <TM_WikiStaminaShort>{0} SP</TM_WikiStaminaShort>
+  <TM_WikiPassiveShort>Passive</TM_WikiPassiveShort>
+  <TM_WikiRanksShort>{0} ranks</TM_WikiRanksShort>
+  <TM_WikiClassCurrentStage>Selected pawn's current stage: {0}.</TM_WikiClassCurrentStage>
+  <TM_WikiMartialClasses>Available to classes: {0}.</TM_WikiMartialClasses>
+  <TM_WikiWeaponReq>Required equipment: {0}.</TM_WikiWeaponReq>
+  <TM_WikiPassiveNote>Passive ability: activates automatically once learned and does not occupy an active cast slot.</TM_WikiPassiveNote>
+
+  <!-- Ability Inspector -->
+  <TM_WikiRankInspector>Interactive Rank Inspector</TM_WikiRankInspector>
+  <TM_WikiRankBase>Base</TM_WikiRankBase>
+  <TM_WikiStat_Mana>Mana</TM_WikiStat_Mana>
+  <TM_WikiStat_Stamina>Stamina</TM_WikiStat_Stamina>
+  <TM_WikiStat_Cooldown>Cooldown</TM_WikiStat_Cooldown>
+  <TM_WikiStat_Warmup>Warmup</TM_WikiStat_Warmup>
+  <TM_WikiStat_Range>Range</TM_WikiStat_Range>
+  <TM_WikiStat_Radius>Radius</TM_WikiStat_Radius>
+  <TM_WikiStat_Violent>Violent</TM_WikiStat_Violent>
+  <TM_WikiYes>Yes</TM_WikiYes>
+  <TM_WikiNo>No</TM_WikiNo>
+  <TM_WikiSeconds>{0}s</TM_WikiSeconds>
+  <TM_WikiCells>{0} tiles</TM_WikiCells>
+  <TM_WikiSelf>Self</TM_WikiSelf>
+  <TM_WikiBlockedByManaAllergy>Blocked for this pawn by Mana Allergy</TM_WikiBlockedByManaAllergy>
+
+  <!-- Class Stage Stepper -->
+  <TM_WikiStageStepper>Interactive Progression Stages</TM_WikiStageStepper>
+  <TM_WikiStageBook>Required Book: {0}</TM_WikiStageBook>
+  <TM_WikiStageOffering>Ascension Offering: {0}</TM_WikiStageOffering>
+  <TM_WikiStageSpells>Spells unlocked at this stage:</TM_WikiStageSpells>
+  <TM_WikiStageNoSpells>No new active spells listed at this stage (see class passives / trials).</TM_WikiStageNoSpells>
+
+  <!-- Bestiary -->
+  <TM_WikiBestiaryCat_Golems>Golem</TM_WikiBestiaryCat_Golems>
+  <TM_WikiBestiaryCat_Summons>Summon</TM_WikiBestiaryCat_Summons>
+  <TM_WikiBestiaryCat_Hostile>Hostile</TM_WikiBestiaryCat_Hostile>
+  <TM_WikiBestiaryQuickStat>HP x{0} · Spd {1}</TM_WikiBestiaryQuickStat>
+  <TM_WikiBestiaryStatsTitle>Live Combat Stats</TM_WikiBestiaryStatsTitle>
+  <TM_WikiStat_HPScale>Health Scale</TM_WikiStat_HPScale>
+  <TM_WikiStat_MoveSpeed>Move Speed</TM_WikiStat_MoveSpeed>
+  <TM_WikiStat_BodySize>Body Size</TM_WikiStat_BodySize>
+  <TM_WikiStat_ArmorSharp>Armor (Sharp)</TM_WikiStat_ArmorSharp>
+  <TM_WikiStat_ArmorBlunt>Armor (Blunt)</TM_WikiStat_ArmorBlunt>
+  <TM_WikiStat_MarketValue>Market Value</TM_WikiStat_MarketValue>
+
+  <!-- Mechanics Categories & Guides -->
+  <TM_WikiMechCat_Core>Core Mechanics</TM_WikiMechCat_Core>
+  <TM_WikiMechCat_Crafting>Arcane Crafting</TM_WikiMechCat_Crafting>
+  <TM_WikiMechCat_Odyssey>Odyssey Space Magic</TM_WikiMechCat_Odyssey>
+  <TM_WikiMechCat_DLC>DLC Feature</TM_WikiMechCat_DLC>
+  <TM_WikiGuide_Network>Magofuel Power Network</TM_WikiGuide_Network>
+  <TM_WikiGuide_SpaceSupport>Orbital &amp; Space Support</TM_WikiGuide_SpaceSupport>
+  <TM_WikiGuide_SpaceSpells>Orbital Space Spells</TM_WikiGuide_SpaceSpells>
+  <TM_WikiResearchStatus>Required Research</TM_WikiResearchStatus>
+
+  <!-- Hard Mode Healing Guide & Interactive Simulator -->
+  <TM_WikiMech_HardModeHealing_Title>Hard Mode Magical Healing</TM_WikiMech_HardModeHealing_Title>
+  <TM_WikiMech_HardModeHealing_Body>Optional difficulty mode in Mod Settings that prevents instant full combat recovery via magic.\n\nWhen enabled, magical healing starts at 45% effectiveness and applies Arcane Healing Fatigue to the patient. Repeated magical heals diminish down to a 10% floor until the fatigue decays over time. Applies to Heal, Advanced Heal, Healing Circle, Regeneration, Healing Totem, Soothing Balm, Holy Wrath, Inner Healing, and Healing Spell Items.</TM_WikiMech_HardModeHealing_Body>
+  <TM_WikiSim_HardHeal_Title>Interactive Healing Fatigue Simulator</TM_WikiSim_HardHeal_Title>
+  <TM_WikiSim_HardHeal_Setting>Current Mod Setting: {0}</TM_WikiSim_HardHeal_Setting>
+  <TM_WikiSim_Enabled>ENABLED</TM_WikiSim_Enabled>
+  <TM_WikiSim_Disabled>DISABLED (100% heal)</TM_WikiSim_Disabled>
+  <TM_WikiSim_BaseHeal>Base Heal Amount: {0} HP</TM_WikiSim_BaseHeal>
+  <TM_WikiSim_CastHeal>Cast Heal (+25% fatigue)</TM_WikiSim_CastHeal>
+  <TM_WikiSim_CastRegen>Regen Pulse (+4%)</TM_WikiSim_CastRegen>
+  <TM_WikiSim_Reset>Reset</TM_WikiSim_Reset>
+  <TM_WikiSim_FatigueBar>Arcane Healing Fatigue: {0}% · Next Heal Multiplier: {1}% ({2} HP)</TM_WikiSim_FatigueBar>
+  <TM_WikiSim_LastCast>Last cast healed {0} HP out of {1} HP ({2}%). Total healed across {3} casts: {4} HP.</TM_WikiSim_LastCast>
+
+  <!-- Mana Allergy Guide & Interactive Checker -->
+  <TM_WikiMech_ManaAllergy_Title>Mana Allergy (Trait &amp; Biotech Gene)</TM_WikiMech_ManaAllergy_Title>
+  <TM_WikiMech_ManaAllergy_Body>A pawn with the Mana Allergy trait or Biotech gene physically rejects arcane energy.\n\nRestrictions: Cannot awaken as a mage, cannot read magic class books, Gemstones of Insight (Magic), or spell scrolls, cannot receive Ideology magic bestowal, and cannot be resurrected via Resurrection, Reverse Time, or Resurrection Spell Items.\n\nBenefits: +0.15 Move Speed, +4 Melee Dodge Chance, +15% Toxic Resistance, -25% Psychic Sensitivity, and full access to all Might (Martial) classes.</TM_WikiMech_ManaAllergy_Body>
+  <TM_WikiSim_Allergy_Title>Interactive Compatibility Checker</TM_WikiSim_Allergy_Title>
+  <TM_WikiSim_Allergy_Live>Selected pawn ({0}): {1}</TM_WikiSim_Allergy_Live>
+  <TM_WikiSim_Allergy_Has>HAS MANA ALLERGY</TM_WikiSim_Allergy_Has>
+  <TM_WikiSim_Allergy_None>No Mana Allergy</TM_WikiSim_Allergy_None>
+  <TM_WikiSim_Allergy_Toggle>Simulate Mana Allergy: {0}</TM_WikiSim_Allergy_Toggle>
+  <TM_WikiSim_Allergy_RowMagic>Magic Books, Scrolls &amp; Gemstone of Insight (Magic)</TM_WikiSim_Allergy_RowMagic>
+  <TM_WikiSim_Allergy_RowRes>Magical Resurrection &amp; Reverse Time</TM_WikiSim_Allergy_RowRes>
+  <TM_WikiSim_Allergy_RowMight>Might / Martial Classes &amp; Combat Manuals</TM_WikiSim_Allergy_RowMight>
+  <TM_WikiSim_Allowed>ALLOWED</TM_WikiSim_Allowed>
+  <TM_WikiSim_Blocked>BLOCKED</TM_WikiSim_Blocked>
+
+  <!-- Ability Bar & Loadouts -->
+  <TM_WikiMech_AbilityBar_Title>Ability Bar &amp; Loadouts</TM_WikiMech_AbilityBar_Title>
+  <TM_WikiMech_AbilityBar_Body>Keep your command bar clean on high-level mages and hybrids.\n\nClick the Ability Bar gizmo to hide all RWoM abilities or create up to 6 custom loadouts (e.g., Combat, Healing, Utility). Hold Shift and click the gizmo to rapidly cycle through loadouts without opening the menu. Loadouts match spells across all upgrade tiers automatically and persist in your save.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiSim_Bar_Title>Interactive Loadout Status</TM_WikiSim_Bar_Title>
+  <TM_WikiSim_Bar_State>Current mode on {0}: {1} ({2} saved loadouts)</TM_WikiSim_Bar_State>
+  <TM_WikiSim_Bar_Hidden>All RWoM abilities hidden</TM_WikiSim_Bar_Hidden>
+  <TM_WikiSim_Bar_All>Showing all abilities</TM_WikiSim_Bar_All>
+
+  <!-- Arcane Growth Vat -->
+  <TM_WikiMech_ArcaneVat_Title>Arcane Growth Vat (Biotech Medieval)</TM_WikiMech_ArcaneVat_Title>
+  <TM_WikiMech_ArcaneVat_Body>A medieval, off-grid Biotech growth vat powered directly by Raw Magicyte instead of electricity and industrial components.\n\nRequires no power conduits, ignores Solar Flares, and consumes 4 Raw Magicyte per day only while actively growing a pawn or embryo. Unlocked via Arcane Forging.</TM_WikiMech_ArcaneVat_Body>
+  <TM_WikiSim_Vat_Title>Interactive Raw Magicyte Fuel Calculator</TM_WikiSim_Vat_Title>
+  <TM_WikiSim_Vat_Days>Growth Duration: {0} days</TM_WikiSim_Vat_Days>
+  <TM_WikiSim_Vat_Result>Estimated Raw Magicyte needed: {0} units (at 4/day, capacity 60 = 15 days per full refill). Electricity required: 0 W.</TM_WikiSim_Vat_Result>
+
+  <!-- Other Mechanics -->
+  <TM_WikiMech_Progression_Title>Class Progression &amp; Disciplines</TM_WikiMech_Progression_Title>
+  <TM_WikiMech_FleshDev_Title>Flesh Development (Undead Servants)</TM_WikiMech_FleshDev_Title>
+  <TM_WikiMech_FleshDev_Body>Raised undead can evolve through Flesh Development, unlocking Devour and specialized combat/labor traits.\n\nWeapon auto-equipping is OFF by default per undead servant so they will not steal colony gear unless you enable the Auto-Equip toggle on their gizmo bar.</TM_WikiMech_FleshDev_Body>
+</LanguageData>

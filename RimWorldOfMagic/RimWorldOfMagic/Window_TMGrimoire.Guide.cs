@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using RimWorld;
 using TorannMagic.ClassProgression;
 using UnityEngine;
 using Verse;
@@ -10,11 +11,11 @@ namespace TorannMagic
     {
         internal static void OpenPathGuide(Pawn pawn)
         {
-            if (pawn != null && !pawn.Destroyed && ClassProgressionFeature.Enabled)
+            if (pawn != null && !pawn.Destroyed)
                 Find.WindowStack.Add(new PathGuide(new Window_TMGrimoire(pawn)));
         }
 
-        private sealed partial class PathGuide : Window
+        internal sealed partial class PathGuide : Window
         {
             private readonly Window_TMGrimoire grimoire;
             private Vector2 scroll;
@@ -22,69 +23,206 @@ namespace TorannMagic
             internal PathGuide(Window_TMGrimoire grimoire)
             {
                 this.grimoire = grimoire;
-                if (!ClassProgressionFeature.Enabled) SelectSection(GuideSection.Bestiary);
+                if (!ClassProgressionFeature.Enabled) SelectSection(WikiSection.Classes, pushHistory: false);
                 doCloseX = true;
                 absorbInputAroundWindow = true;
+                closeOnCancel = true;
             }
 
-            public override Vector2 InitialSize => FitGrimoireDialog(760f,760f);
+            public override Vector2 InitialSize => FitGrimoireDialog(1040f, 740f);
 
-            private IEnumerable<(string text, bool heading)> Entries()
+            private void DrawPathDashboard(Rect area)
             {
                 var pawn = grimoire.pawn;
                 var enrolled = ClassIdentity.TryGetState(pawn, out var state);
+                float w = area.width - 20f;
+
+                // Measure total height cleanly
+                float totalH = 0f;
+                var blocks = new List<(float height, System.Action<Rect> draw)>();
+
+                void AddCard(float contentH, System.Action<Rect> drawInner)
+                {
+                    float cardH = contentH + 20f;
+                    blocks.Add((cardH, r =>
+                    {
+                        Utils.TMIsekaiUI.Panel(r);
+                        drawInner(r.ContractedBy(10f));
+                    }));
+                    totalH += cardH + 10f;
+                }
+
+                // Quick navigation jump bar at the top of My Path
+                AddCard(34f, inner =>
+                {
+                    float bw = (inner.width - 12f) / 4f;
+                    if (Widgets.ButtonText(new Rect(inner.x, inner.y, bw, 30f), "TM_WikiTab_Classes".Translate()))
+                        NavigateTo(WikiSection.Classes, null);
+                    if (Widgets.ButtonText(new Rect(inner.x + bw + 4f, inner.y, bw, 30f), "TM_WikiTab_Spells".Translate()))
+                        NavigateTo(WikiSection.Spells, null);
+                    if (Widgets.ButtonText(new Rect(inner.x + (bw + 4f) * 2f, inner.y, bw, 30f), "TM_WikiTab_Martial".Translate()))
+                        NavigateTo(WikiSection.Martial, null);
+                    if (Widgets.ButtonText(new Rect(inner.x + (bw + 4f) * 3f, inner.y, bw, 30f), "TM_WikiTab_Mechanics".Translate()))
+                        NavigateTo(WikiSection.Mechanics, "mech:hardmode_healing");
+                });
+
                 if (!enrolled || state.Disciplines.Count == 0)
                 {
-                    yield return ("TM_PathGuideStartTitle".Translate(), true);
-                    yield return ("TM_PathGuideStart".Translate(), false);
+                    string startTitle = "TM_PathGuideStartTitle".Translate();
+                    string startBody = "TM_PathGuideStart".Translate();
+                    float bodyH = Text.CalcHeight(startBody, w - 20f);
+                    AddCard(28f + bodyH, inner =>
+                    {
+                        Text.Font = GameFont.Medium;
+                        GUI.color = Utils.TMIsekaiUI.HeaderGold;
+                        Widgets.Label(new Rect(inner.x, inner.y, inner.width, 26f), startTitle);
+                        Text.Font = GameFont.Small;
+                        GUI.color = Color.white;
+                        Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, bodyH + 4f), startBody);
+                    });
                 }
+
                 if (enrolled)
+                {
                     foreach (var path in state.Disciplines)
                     {
-                        yield return (ClassIdentity.DisciplineLabel(path.ClassId), true);
-                        var profile = ClassIdentity.Profile(path.ClassId);
-                        var last = path.ClassId switch
+                        var capturedPath = path;
+                        var profile = ClassIdentity.Profile(capturedPath.ClassId);
+                        string discLabel = ClassIdentity.DisciplineLabel(capturedPath.ClassId);
+                        var last = capturedPath.ClassId switch
                         {
                             "rwom.shadow" => InitiationStage.Adept,
                             "rwom.wanderer" => InitiationStage.Master,
                             _ => InitiationStage.Ascended
                         };
-                        for (var stage = InitiationStage.Foundation; stage <= last; stage++)
+
+                        var stages = new List<(InitiationStage stage, ThingDef book, List<TMAbilityDef> spells)>();
+                        for (var st = InitiationStage.Foundation; st <= last; st++)
                         {
-                            string status = stage < path.Stage ? "TM_PathGuideDone" : stage == path.Stage ? "TM_PathGuideCurrent" : "TM_PathGuideLater";
-                            string row = status.Translate(("TM_ProgressionStage_" + stage).Translate());
-                            var book = stage == InitiationStage.Foundation ? profile?.foundationBook : stage == InitiationStage.Adept ? profile?.adeptBook : stage == InitiationStage.Master ? profile?.masterBook : null;
-                            if (book != null) row += "\n" + "TM_PathGuideBook".Translate(book.LabelCap);
-                            var spells = profile?.spells?.Where(s => s?.stage == stage && s.ability != null)
-                                .Select(s => s.ability.LabelCap.ToString()).Distinct().ToList();
-                            if (path.ClassId == "rwom.wanderer" && stage == InitiationStage.Foundation &&
-                                (path.Domain & DisciplineDomain.Might) != 0)
+                            var book = st == InitiationStage.Foundation ? profile?.foundationBook
+                                : st == InitiationStage.Adept ? profile?.adeptBook
+                                : st == InitiationStage.Master ? profile?.masterBook : null;
+                            var stageSpells = profile?.spells?.Where(s => s?.stage == st && s.ability != null)
+                                .Select(s => s.ability).Distinct().ToList() ?? new List<TMAbilityDef>();
+                            if (capturedPath.ClassId == "rwom.wanderer" && st == InitiationStage.Foundation &&
+                                (capturedPath.Domain & DisciplineDomain.Might) != 0)
                             {
-                                if (path.Domain == DisciplineDomain.Might) spells = new List<string>();
-                                spells ??= new List<string>();
-                                foreach (var ability in new[] { TorannMagicDefOf.TM_WayfarerCraft, TorannMagicDefOf.TM_FieldTraining })
-                                    if (ability != null) spells.Add(ability.LabelCap);
+                                if (capturedPath.Domain == DisciplineDomain.Might) stageSpells.Clear();
+                                foreach (var ab in new[] { TorannMagicDefOf.TM_WayfarerCraft, TorannMagicDefOf.TM_FieldTraining })
+                                    if (ab != null && !stageSpells.Contains(ab)) stageSpells.Add(ab);
                             }
-                            if (spells?.Count > 0) row += "\n" + string.Join(", ", spells);
-                            yield return (row, false);
+                            stages.Add((st, book, stageSpells));
                         }
+
+                        float innerH = 34f;
+                        var stageHeights = new List<float>();
+                        foreach (var st in stages)
+                        {
+                            float sh = 26f;
+                            if (st.book != null) sh += 26f;
+                            if (st.spells.Count > 0) sh += MeasureChipsHeight(st.spells.Select(s => s.LabelCap.ToString()), w - 32f) + 6f;
+                            stageHeights.Add(sh + 8f);
+                            innerH += sh + 12f;
+                        }
+
+                        AddCard(innerH, inner =>
+                        {
+                            Text.Font = GameFont.Medium;
+                            GUI.color = Utils.TMIsekaiUI.HeaderGold;
+                            Widgets.Label(new Rect(inner.x, inner.y, inner.width - 150f, 28f), discLabel);
+                            Text.Font = GameFont.Small;
+                            GUI.color = Color.white;
+                            if (Widgets.ButtonText(new Rect(inner.xMax - 144f, inner.y, 144f, 26f), "TM_WikiTab_Classes".Translate() + " →"))
+                                NavigateTo(WikiSection.Classes, "class:" + capturedPath.ClassId);
+
+                            float sy = inner.y + 34f;
+                            for (int idx = 0; idx < stages.Count; idx++)
+                            {
+                                var st = stages[idx];
+                                float sh = stageHeights[idx];
+                                var sRect = new Rect(inner.x, sy, inner.width, sh);
+                                bool isCurrent = st.stage == capturedPath.Stage;
+                                bool isDone = st.stage < capturedPath.Stage;
+                                Color bg = isCurrent ? new Color(0.16f, 0.24f, 0.34f, 0.75f)
+                                    : isDone ? new Color(0.11f, 0.22f, 0.14f, 0.55f)
+                                    : new Color(0.09f, 0.09f, 0.12f, 0.6f);
+                                Widgets.DrawBoxSolid(sRect, bg);
+
+                                float cy = sRect.y + 4f;
+                                string statusKey = isDone ? "TM_PathGuideDone" : isCurrent ? "TM_PathGuideCurrent" : "TM_PathGuideLater";
+                                GUI.color = isCurrent ? Utils.TMIsekaiUI.LabelGold : isDone ? new Color(0.55f, 0.90f, 0.58f) : new Color(0.75f, 0.75f, 0.80f);
+                                Widgets.Label(new Rect(sRect.x + 8f, cy, sRect.width - 16f, 22f), statusKey.Translate(("TM_ProgressionStage_" + st.stage).Translate()));
+                                GUI.color = Color.white;
+                                cy += 24f;
+
+                                if (st.book != null)
+                                {
+                                    Widgets.Label(new Rect(sRect.x + 12f, cy, sRect.width - 130f, 22f), "TM_PathGuideBook".Translate(st.book.LabelCap));
+                                    if (Widgets.ButtonText(new Rect(sRect.xMax - 112f, cy - 1f, 104f, 22f), "ⓘ " + "TM_WikiInfoCard".Translate()))
+                                        Find.WindowStack.Add(new Dialog_InfoCard(st.book));
+                                    cy += 26f;
+                                }
+
+                                if (st.spells.Count > 0)
+                                {
+                                    var targetSec = (capturedPath.Domain == DisciplineDomain.Might) ? WikiSection.Martial : WikiSection.Spells;
+                                    string prefix = targetSec == WikiSection.Martial ? "martial:" : "spell:";
+                                    var chips = st.spells.Select(ab => new WikiLink(ab.LabelCap, targetSec, prefix + ab.defName)).ToList();
+                                    DrawLinkChips(new Rect(sRect.x + 8f, cy, sRect.width - 16f, sh - (cy - sRect.y)), chips);
+                                }
+                                sy += sh + 4f;
+                            }
+                        });
                     }
-                if (enrolled)
-                {
-                    yield return ("TM_PathGuideNext".Translate(), true);
-                    yield return (grimoire.InitiationRequirements(), false);
+
+                    string nextTitle = "TM_PathGuideNext".Translate();
+                    string nextBody = grimoire.InitiationRequirements();
+                    if (!string.IsNullOrWhiteSpace(nextBody))
+                    {
+                        float nh = Text.CalcHeight(nextBody, w - 20f);
+                        AddCard(28f + nh, inner =>
+                        {
+                            Text.Font = GameFont.Medium;
+                            GUI.color = Utils.TMIsekaiUI.HeaderGold;
+                            Widgets.Label(new Rect(inner.x, inner.y, inner.width, 26f), nextTitle);
+                            Text.Font = GameFont.Small;
+                            GUI.color = Color.white;
+                            Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, nh + 4f), nextBody);
+                        });
+                    }
                 }
-                if (!enrolled || state.Disciplines.Count == 0 || state.Disciplines.Any(path =>
-                    path.ClassId == "rwom.wanderer" || ClassIdentity.Profile(path.ClassId)?.masterBook != null))
+
+                // Tome & Old Saves info card
+                string extraText = string.Join("\n\n", new string[]
                 {
-                    yield return ("TM_PathGuideTomeTitle".Translate(), true);
-                    yield return ("TM_PathGuideTomes".Translate(), false);
-                }
-                yield return ("TM_PathGuideOldTitle".Translate(), true);
-                yield return ("TM_PathGuideOld".Translate(), false);
-                yield return ("TM_WikiConversionHelp".Translate(), false);
+                    "TM_PathGuideTomes".Translate(),
+                    "TM_PathGuideOld".Translate(),
+                    "TM_WikiConversionHelp".Translate()
+                });
                 if (!enrolled && !ClassEnrollment.CanEnrollMage(pawn) && !ClassEnrollment.UnenrolledWarrior(pawn))
-                    yield return ("TM_GrimoireClassicRequirements".Translate(), false);
+                    extraText += "\n\n" + "TM_GrimoireClassicRequirements".Translate();
+                float extraH = Text.CalcHeight(extraText, w - 20f);
+                AddCard(28f + extraH, inner =>
+                {
+                    Text.Font = GameFont.Medium;
+                    GUI.color = Utils.TMIsekaiUI.HeaderGold;
+                    Widgets.Label(new Rect(inner.x, inner.y, inner.width, 26f), "TM_PathGuideTomeTitle".Translate());
+                    Text.Font = GameFont.Small;
+                    GUI.color = Color.white;
+                    Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, extraH + 4f), extraText);
+                });
+
+                Widgets.BeginScrollView(area, ref scroll, new Rect(0f, 0f, w, totalH + 8f));
+                try
+                {
+                    float y = 0f;
+                    foreach (var b in blocks)
+                    {
+                        b.draw(new Rect(0f, y, w, b.height));
+                        y += b.height + 10f;
+                    }
+                }
+                finally { Widgets.EndScrollView(); }
             }
 
             public override void DoWindowContents(Rect rect)
@@ -94,35 +232,47 @@ namespace TorannMagic
                     SpiritHostActivities.GrimoireOwner(grimoire.possessionHost) != pawn)) { Close(); return; }
                 try
                 {
+                    // Top header bar with Back/Forward history navigation
+                    float x = 0f;
+                    var backRect = new Rect(x, 2f, 30f, 30f);
+                    GUI.enabled = backStack.Count > 0;
+                    if (Widgets.ButtonText(backRect, "◀")) GoBack();
+                    TooltipHandler.TipRegion(backRect, "TM_WikiBackTooltip".Translate());
+                    x += 34f;
+
+                    var fwdRect = new Rect(x, 2f, 30f, 30f);
+                    GUI.enabled = forwardStack.Count > 0;
+                    if (Widgets.ButtonText(fwdRect, "▶")) GoForward();
+                    TooltipHandler.TipRegion(fwdRect, "TM_WikiForwardTooltip".Translate());
+                    GUI.enabled = true;
+                    x += 40f;
+
                     Text.Font = GameFont.Medium;
-                    Widgets.Label(new Rect(0f, 0f, rect.width - 32f, 38f), "TM_WikiTitle".Translate() + " — " + pawn.LabelShortCap);
+                    GUI.color = Utils.TMIsekaiUI.HeaderGold;
+                    Widgets.Label(new Rect(x, 0f, rect.width - x - 36f, 34f),
+                        "TM_WikiTitle".Translate() + " — " + pawn.LabelShortCap);
+                    GUI.color = Color.white;
                     Text.Font = GameFont.Small;
-                    DrawSections(new Rect(0f, 40f, rect.width, 32f));
-                    var area = new Rect(0f, 80f, rect.width, rect.height - 80f);
-                    if (section != GuideSection.Path) { DrawCatalog(area); return; }
-                    float width = area.width - 20f;
-                    var entries = Entries().ToList();
-                    var heights = new List<float>(entries.Count);
-                    foreach (var entry in entries)
+
+                    DrawSections(new Rect(0f, 38f, rect.width, 32f));
+                    Widgets.DrawBoxSolid(new Rect(0f, 72f, rect.width, 1f), Utils.TMIsekaiUI.Divider);
+
+                    var area = new Rect(0f, 78f, rect.width, rect.height - 78f);
+                    if (section == WikiSection.Path)
                     {
-                        Text.Font = entry.heading ? GameFont.Medium : GameFont.Small;
-                        heights.Add(Text.CalcHeight(entry.text, width) + (entry.heading ? 4f : 12f));
+                        DrawPathDashboard(area);
                     }
-                    Widgets.BeginScrollView(area, ref scroll, new Rect(0f, 0f, width, heights.Sum()));
-                    try
+                    else
                     {
-                        float y = 0f;
-                        for (int i = 0; i < entries.Count; i++)
-                        {
-                            Text.Font = entries[i].heading ? GameFont.Medium : GameFont.Small;
-                            GUI.color = entries[i].heading ? Utils.TMIsekaiUI.HeaderGold : Color.white;
-                            Widgets.Label(new Rect(0f, y, width, heights[i]), entries[i].text);
-                            y += heights[i];
-                        }
+                        DrawCatalog(area);
                     }
-                    finally { Widgets.EndScrollView(); }
                 }
-                finally { Text.Font = GameFont.Small; GUI.color = Color.white; }
+                finally
+                {
+                    GUI.enabled = true;
+                    Text.Font = GameFont.Small;
+                    GUI.color = Color.white;
+                }
             }
         }
     }

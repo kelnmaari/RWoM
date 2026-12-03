@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <GeneDef>
+    <defName>TM_ManaAllergyGene</defName>
+    <forcedTraits>
+      <li>
+        <def>TM_ManaAllergyTD</def>
+        <degree>0</degree>
+      </li>
+    </forcedTraits>
+    <label>mana allergy</label>
+    <description>Carriers of this gene inherently reject arcane mana. They can never awaken as mages, learn magic classes, or be resurrected by magical means, gaining slight physical agility and resilience instead.</description>
+    <iconPath>UI/arcanebarrier</iconPath>
+    <iconColor>(0.85, 0.35, 0.35)</iconColor>
+    <displayCategory>TM_ClassGifts</displayCategory>
+    <displayOrderInCategory>11</displayOrderInCategory>
+    <biostatMet>1</biostatMet>
+    <biostatCpx>1</biostatCpx>
+    <exclusionTags>
+      <li>TM_ManaBloodGene</li>
+    </exclusionTags>
+  </GeneDef>
+</Defs>

@@ -13,6 +13,7 @@ namespace TorannMagic
         CompAbilityUserMagic comp;
         private bool canCastLightning = false;
         private int nextLightningTick = 0;
+        private int appliedPower = -1;
 
         public ColorInt glowColor = new ColorInt(255, 255, 204, 1);
 
@@ -44,13 +45,28 @@ namespace TorannMagic
                 glower.parent = this.Pawn;
                 glower.Initialize(gProps);
                 comp = base.Pawn.GetCompAbilityUserMagic();
+                ApplyPower();
                 this.nextLightningTick = Find.TickManager.TicksGame + Rand.Range(400, 800);
             }
+        }
+
+        private static float GlowRadius(CompAbilityUserMagic comp)
+            => 7f + (comp?.MagicData?.GetSkill_Power(TorannMagicDefOf.TM_MageLight)?.level ?? 0);
+
+        private void ApplyPower()
+        {
+            if (comp?.MagicData == null || glower?.parent == null) return;
+            int level = comp.MagicData.GetSkill_Power(TorannMagicDefOf.TM_MageLight)?.level ?? 0;
+            if (level == appliedPower) return;
+            appliedPower = level;
+            glower.GlowRadius = GlowRadius(comp);
+            glower.GlowColor = new ColorInt(255, 255, 204, 1) * (1f + .1f * level);
         }
 
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
+            ApplyPower();
             bool flag = base.Pawn != null;
             if (flag)
             {

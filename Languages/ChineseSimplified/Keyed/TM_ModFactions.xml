@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ModFactionOptions>模组阵营科技等级</TM_ModFactionOptions>
+  <TM_ModFactionOptionsDesc>选择 A RimWorld of Magic 阵营的科技等级（适用于中世纪开局或 World Tech Level 等模组）。</TM_ModFactionOptionsDesc>
+  <TM_ModFactionTechInfo>覆盖 A RimWorld of Magic 阵营的科技等级。更改会立即生效，适用于新世界生成和科技等级模组。</TM_ModFactionTechInfo>
+  <TM_ModFactionTechDefault>默认 ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAllMedieval>全部可见阵营设为中世纪</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechHidden>隐藏</TM_ModFactionTechHidden>
+</LanguageData>

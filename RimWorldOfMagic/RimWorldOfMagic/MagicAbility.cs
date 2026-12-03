@@ -101,6 +101,8 @@ namespace TorannMagic
                 float multiplier = MagicUser.coolDown;
                 if (magicDef == TorannMagicDefOf.TM_SpiritDrain && Verb_SpiritDrain.UsesTimedExhaustion)
                     multiplier *= 1f - .1f * Mathf.Clamp(TM_Calc.GetSkillPowerLevel(Pawn, magicDef), 0, 3);
+                if (magicDef == TorannMagicDefOf.TM_MageLight || magicDef == TorannMagicDefOf.TM_Cooler)
+                    multiplier *= 1f - .1f * Mathf.Clamp(MagicUser.MagicData.GetSkill_Versatility(magicDef)?.level ?? 0, 0, 3);
                 return multiplier;
             }
         }

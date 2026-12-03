@@ -61,4 +61,6 @@
   <TM_Flesh_BiteRules>Fuera del Festín, los ataques cuerpo a cuerpo de los no muertos tienen un 10% de probabilidad de convertirse en mordiscos críticos (+50% de daño). Los mordiscos acertados añaden un 1% de acumulación tóxica, reducida por la resistencia tóxica.</TM_Flesh_BiteRules>
   <TM_Flesh_AutoDevour>Devorar cadáveres automáticamente</TM_Flesh_AutoDevour>
   <TM_Flesh_AutoDevourDesc>Usa Devorar carne automáticamente en cadáveres aptos cercanos al alcanzar el 50 % de sed. También puedes usarlo manualmente cuando esté disponible.</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>Autoequipar armas</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>Recoger y equipar automáticamente un arma adecuada cercana cuando esté desarmado.</TM_Flesh_AutoEquipDesc>
 </LanguageData>

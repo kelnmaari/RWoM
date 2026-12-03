@@ -58,5 +58,20 @@ internal static class ClassSpellRestoreTests
             Check.Equal(1, p.magic.AbilityData.Powers.Count(a => a.Def == TorannMagicDefOf.TM_Resurrection), "explicit prior ultimate ownership preserved");
             Check.Equal(2, blink.level, "rank not rewritten");
         });
+        yield return new("ClassSpellRestore.ClassicScrollBlinkRestoresSavedRank", f =>
+        {
+            GrimoireProgressionTests.LoadBaseDefinitions(f);
+            foreach (var ability in DefDatabase<TMAbilityDef>.AllDefsListForReading)
+            { ability.abilityClass = typeof(AbilityUser.PawnAbility); ability.shouldInitialize = true; }
+            var p = GrimoireProgressionTests.PawnWithComps(true, false);
+            var blink = p.magic.MagicData.MagicPowersA.Single(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Blink));
+            blink.learned = true;
+            blink.level = 2;
+            p.magic.spell_Blink = true;
+            p.magic.InitializeSpell();
+            Check.Equal(1, p.magic.AbilityData.Powers.Count(a => a.Def == TorannMagicDefOf.TM_Blink_II), "scroll-owned Blink restores its saved rank");
+            Check.Equal(false, p.magic.AbilityData.Powers.Any(a => a.Def == TorannMagicDefOf.TM_Blink), "base Blink does not replace the saved rank");
+            Check.Equal(2, blink.level, "saved Blink rank remains unchanged");
+        });
     }
 }

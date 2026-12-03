@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaAllergyTD.degreeDatas.0.label>аллергия на ману</TM_ManaAllergyTD.degreeDatas.0.label>
+  <TM_ManaAllergyTD.degreeDatas.0.description>Организм [PAWN_nameDef] яростно отторгает тайную ману. [PAWN_pronoun] никогда не сможет пробудить магический дар, освоить магические классы или быть воскрешённым магией, но взамен обладает чуть более высокой физической ловкостью и стойкостью.</TM_ManaAllergyTD.degreeDatas.0.description>
+</LanguageData>

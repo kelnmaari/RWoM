@@ -20,6 +20,7 @@ namespace TorannMagic.Integrations
         {
             if (!ModsConfig.IsActive("Evyatar108.DistinctNeedBars")) return false;
             var owner = AccessTools.TypeByName("DistinctNeedBars.Drawing.NeedBarDrawer");
+            if (owner == null) return false;
             var fill = AccessTools.Method(owner, "DrawFill", new[] { typeof(Rect), typeof(float), typeof(Need) });
             var place = AccessTools.Method(owner, "LayOutBar", new[] { typeof(Need), typeof(Rect), typeof(Rect).MakeByRefType() });
             if (fill == null || place == null) return false;
@@ -40,11 +41,18 @@ namespace TorannMagic.Integrations
             var codes = instructions.ToList();
             var fill = AccessTools.Method(typeof(Widgets), "FillableBar", new[] { typeof(Rect), typeof(float) });
             var matches = Enumerable.Range(0, codes.Count).Where(i => codes[i].Calls(fill)).ToList();
-            if (matches.Count != 1) throw new InvalidOperationException("RWoM need bar: expected one native fill.");
+            if (matches.Count != 1)
+            {
+                Log.Warning("[RWoM Integrations] RWoM need bar: expected one native fill; skipping DistinctNeedBars transpiler.");
+                return codes;
+            }
             int at = matches[0], bar = at - 3;
             if (bar < 0 || !codes[bar].IsLdloc() || codes[bar + 1].opcode != OpCodes.Ldarg_0 ||
                 !(codes[bar + 2].operand is MethodInfo getter) || getter.Name != "get_CurLevelPercentage")
-                throw new InvalidOperationException("RWoM need bar: unsupported native fill layout.");
+            {
+                Log.Warning("[RWoM Integrations] RWoM need bar: unsupported native fill layout; skipping DistinctNeedBars transpiler.");
+                return codes;
+            }
             // Adjust the very same local used by threshold/instant-marker drawing.
             var start = new CodeInstruction(OpCodes.Ldarg_0);
             codes[bar].MoveLabelsTo(start); codes[bar].MoveBlocksTo(start);

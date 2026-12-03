@@ -3,6 +3,7 @@ using AbilityUser;
 using RimWorld;
 using TorannMagic;
 using TorannMagic.TMDefs;
+using TorannMagic.ClassProgression;
 using Verse;
 using static RWoM.RegressionTests.GrimoireProgressionTests;
 using AbilityDef = AbilityUser.AbilityDef;
@@ -22,6 +23,7 @@ internal static class ClassStateTests
         yield return new("ClassState.CustomToCustomPreservesOverlapAndStandalone", CustomToCustom);
         yield return new("ClassState.UnrelatedTraitsPreserveSavedInvestments", UnrelatedTraits);
         yield return new("ClassState.GenerationDoesNotGrantOrReroll", Generation);
+        yield return new("ClassState.StartingPawnRerollDoesNotAccumulateClasses", StartingPawnReroll);
         yield return new("ClassState.MagicResetRemovesDuplicatesChildrenAndUnlocks", MagicReset);
         yield return new("ClassState.MightResetPreservesHybridMagic", MightReset);
         yield return new("ClassState.SuperSoldierResetKeepsSpecializationsLocked", SuperSoldierReset);
@@ -138,6 +140,39 @@ internal static class ClassStateTests
         ordinary.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Necromancer));
         TM_ClassState.RestoreCurrentMagicRuntime(ordinary.magic);
         Check.Equal(false, ordinary.magic.AbilityData.Powers.Any(ability => family.Contains(ability.Def)), "no Death Bolt granted to an untrained necromancer");
+    }
+
+    static void StartingPawnReroll(RuntimeFixture f)
+    {
+        Prepare(f);
+        var previousSettings = TorannMagic.ModOptions.Settings.Instance;
+        var previousEnabled = ClassProgressionFeature.Enabled;
+        const BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+        var patch = typeof(TorannMagicMod).GetNestedType("PawnGenerator_Patch", flags)!.GetMethod("Postfix", flags)!;
+        try
+        {
+            ClassProgressionFeature.Enabled = true;
+            TorannMagic.ModOptions.Settings.Instance = new TorannMagic.ModOptions.Settings
+            {
+                baseMageChance = 0f, advMageChance = 0f, baseFighterChance = 0f, advFighterChance = 0f, supportTraitChance = 0f
+            };
+            var p = PawnWithComps(true, false);
+            var progression = new CompClassProgression { parent = p.pawn };
+            p.pawn.AllComps.Add(progression);
+            progression.BeginNewProgression(Vocation.Mage);
+            progression.State.TryAddFoundation("rwom.geomancer", DisciplineDomain.Magic);
+            p.magic.MagicData.MagicPowersG[0].learned = true;
+            p.magic.MagicData.MagicPowersIF.First(power => power.TMabilityDefs.Contains(TorannMagicDefOf.TM_Firebolt)).learned = true;
+            p.pawn.story.traits = new TraitSet(p.pawn);
+            patch.Invoke(null, new object[] { p.pawn });
+            Check.Same(null!, progression.State, "a no-class reroll does not retain the previous progression state");
+            Check.Same(null!, typeof(CompAbilityUserMagic).GetField("magicData", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(p.magic), "a no-class reroll drops all previous magic owners");
+        }
+        finally
+        {
+            TorannMagic.ModOptions.Settings.Instance = previousSettings;
+            ClassProgressionFeature.Enabled = previousEnabled;
+        }
     }
 
     static TM_CustomClass Custom(string name, bool mage = true, bool fighter = false, params TMAbilityDef[] abilities)

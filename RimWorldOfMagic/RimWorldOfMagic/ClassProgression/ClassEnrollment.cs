@@ -26,6 +26,7 @@ namespace TorannMagic.ClassProgression
 
         private static bool FreshPotential(Pawn pawn, TraitDef potential)
         {
+            if (potential == TorannMagicDefOf.TM_Gifted && ManaAllergy.HasManaAllergy(pawn)) return false;
             if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || pawn.RaceProps?.Humanlike != true
                 || pawn.story?.traits == null || !pawn.IsColonistPlayerControlled
                 || pawn.IsShambler || pawn.IsGhoul || pawn.health == null || pawn.needs == null
@@ -67,6 +68,7 @@ namespace TorannMagic.ClassProgression
 
         internal static bool CanBestow(Pawn pawn, bool magic)
         {
+            if (magic && ManaAllergy.HasManaAllergy(pawn)) return false;
             if (pawn?.story?.traits == null || pawn.Dead || HasChosenClass(pawn)) return false;
             var traits = pawn.story.traits;
             var gift = magic ? TorannMagicDefOf.TM_Gifted : TorannMagicDefOf.PhysicalProdigy;

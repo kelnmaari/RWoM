@@ -134,6 +134,13 @@ namespace TorannMagic
             SafePatch(harmonyInstance, AccessTools.Method(typeof(WindManager), "get_WindSpeed", null, null), new HarmonyMethod(typeof(TorannMagicMod), "Get_WindSpeed", null), null);
             //SafePatch(harmonyInstance, AccessTools.Method(typeof(VerbProperties), "get_CausesExplosion", null, null), null, new HarmonyMethod(typeof(TorannMagicMod), "Get_CausesExplosion", null), null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(Pawn), "get_IsFreeNonSlaveColonist", null, null), null, new HarmonyMethod(typeof(TorannMagicMod), "Get_IsFreeNonSlaveColonist_Golem", null));
+            var addPawnsSections = AccessTools.Method(typeof(CaravanUIUtility), "AddPawnsSections");
+            if (addPawnsSections != null)
+            {
+                harmonyInstance.Patch(addPawnsSections,
+                    prefix: new HarmonyMethod(typeof(TorannMagicMod), nameof(AddPawnsSections_Enter)),
+                    finalizer: new HarmonyMethod(typeof(TorannMagicMod), nameof(AddPawnsSections_Exit)));
+            }
             SafePatch(harmonyInstance, AccessTools.Method(typeof(MainTabWindow_Animals), "get_Pawns", null, null), null, new HarmonyMethod(typeof(TorannMagicMod), "Get_GolemsAsAnimals", null), null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(RecipeDef), "get_AvailableNow", null, null), null, new HarmonyMethod(typeof(TorannMagicMod), "Get_GolemsRecipeAvailable", null), null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(Pawn), "get_ShouldAvoidFences", null, null), new HarmonyMethod(typeof(TorannMagicMod), "Get_GolemShouldAvoidFences"), null, null);
@@ -1077,19 +1084,20 @@ namespace TorannMagic
             }
         }       
 
+        [ThreadStatic]
+        private static int addPawnsSectionsDepth;
+
+        private static void AddPawnsSections_Enter() => addPawnsSectionsDepth++;
+        private static void AddPawnsSections_Exit()
+        {
+            if (addPawnsSectionsDepth > 0) addPawnsSectionsDepth--;
+        }
+
         public static void Get_IsFreeNonSlaveColonist_Golem(Pawn __instance, ref bool __result)
         {
-            if (__instance is TMPawnGolem)
+            if (__instance is TMPawnGolem && addPawnsSectionsDepth > 0)
             {
-                try
-                {
-                    StackFrame sf = (new System.Diagnostics.StackTrace()).GetFrame(2);
-                    if (sf != null && sf.ToString().StartsWith("<AddPawnsSections>"))
-                    {
-                        __result = true;
-                    }
-                }
-                catch { }
+                __result = true;
             }
         }
 
@@ -2239,12 +2247,18 @@ namespace TorannMagic
         [HarmonyPriority(2000)] //Go first to make sure the right verb is copied
         private static void TryStartCastOn_Prefix(Verb __instance)
         {
-            transferVerb = __instance;
+            transferVerbRef = __instance != null ? new System.WeakReference<Verb>(__instance) : null;
         }
-        public static Verb transferVerb = null;
+        private static System.WeakReference<Verb> transferVerbRef = null;
+        public static Verb transferVerb
+        {
+            get => transferVerbRef != null && transferVerbRef.TryGetTarget(out Verb v) ? v : null;
+            set => transferVerbRef = value != null ? new System.WeakReference<Verb>(value) : null;
+        }
         public static bool TM_DualWield_NotForCasting(Verb __instance, LocalTargetInfo castTarg)
         {
-            if (transferVerb != null && (transferVerb.GetType().ToString().StartsWith("TorannMagic") || transferVerb.GetType().ToString().StartsWith("AbilityUser")))
+            Verb current = transferVerb;
+            if (current != null && (current.GetType().ToString().StartsWith("TorannMagic") || current.GetType().ToString().StartsWith("AbilityUser")))
             {
                 return false;
             }
@@ -4265,6 +4279,7 @@ namespace TorannMagic
                     ClassProgression.SpiritHostedWard.Commands(ClassProgression.SpiritBloodSacrifice.Commands(__result, __instance), __instance), __instance);
                 __result = ClassProgression.SpiritHostedMartial.Commands(__result, __instance);
             }
+            __result = AbilityBarLoadouts.FilterAndAppend(__result, __instance).ToList();
             //if (!(__instance != null && __result != null))
             //{
             //    return;
@@ -6525,10 +6540,51 @@ namespace TorannMagic
                 pawn.story.traits.GainTrait(new Trait(selected.classTrait, selected.traitDegree, false));
             }
 
+            private static void ResetPreviousRoll(Pawn pawn)
+            {
+                if (pawn == null || Scribe.mode != LoadSaveMode.Inactive) return;
+                var progression = ClassProgression.ClassIdentity.StoredComponent(pawn);
+                var magic = pawn.GetCompAbilityUserMagic();
+                var might = pawn.GetCompAbilityUserMight();
+                if (progression?.State == null && magic?.ExistingMagicData == null && might?.ExistingMightData == null) return;
+
+                if (progression != null) AccessTools.Field(typeof(ClassProgression.CompClassProgression), "state").SetValue(progression, null);
+                if (magic != null)
+                {
+                    AccessTools.Field(typeof(CompAbilityUserMagic), "magicData").SetValue(magic, null);
+                    magic.magicPowersInitialized = false;
+                }
+                if (might != null)
+                {
+                    AccessTools.Field(typeof(CompAbilityUserMight), "mightData").SetValue(might, null);
+                    might.mightPowersInitialized = false;
+                }
+                var runtimeField = AccessTools.Field(typeof(CompAbilityUser), "abilityData");
+                foreach (object comp in new object[] { magic, might })
+                {
+                    if (comp == null) continue;
+                    runtimeField.SetValue(comp, null);
+                    foreach (var flag in comp.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public)
+                        .Where(field => field.FieldType == typeof(bool) && (field.Name.StartsWith("spell_") || field.Name.StartsWith("skill_") || field.Name == "recallSpell" || field.Name == "recallSet")))
+                        flag.SetValue(comp, false);
+                }
+                var knowledge = pawn.TryGetComp<AbilityKnowledgeComp>();
+                if (knowledge != null)
+                {
+                    knowledge.ReplaceForEditor(new List<SpellKnowledge>());
+                    AccessTools.Field(typeof(AbilityKnowledgeComp), "legacyImported").SetValue(knowledge, false);
+                    AccessTools.Field(typeof(AbilityKnowledgeComp), "pendingReconcile").SetValue(knowledge, false);
+                }
+                magic?.SetIsMagicUser();
+                might?.SetIsMightUser();
+            }
+
             private static void Postfix(Pawn pawn)
             {
                 if (ModOptions.DebugClassRoster.Generating) return;
                 if (Factions.FactionClassAssignment.HasExplicitRole(pawn)) return;
+                // Fast rerollers reuse the pawn and replace only vanilla traits/skills.
+                ResetPreviousRoll(pawn);
                 if (pawn.IsShambler) goto TraitEnd;
                 if (pawn.IsGhoul) goto TraitEnd;
 

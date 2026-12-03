@@ -12,7 +12,7 @@ namespace TorannMagic.Integrations
         private static readonly ConditionalWeakTable<Thing, object> Returned = new();
         private static readonly object ReflectionMarker = new();
         [ThreadStatic] private static bool returningImpact;
-        private static Type projectile;
+        private static Type projectile, propsType;
         private static MethodInfo launch;
         private static ConstructorInfo collision;
         private static FieldInfo shotHeight;
@@ -28,6 +28,7 @@ namespace TorannMagic.Integrations
             var vertical = AccessTools.TypeByName("CombatExtended.CollisionVertical");
             var utility = AccessTools.TypeByName("CombatExtended.CE_Utility");
             var props = AccessTools.TypeByName("CombatExtended.ProjectilePropertiesCE");
+            propsType = props;
             if (projectile == null || bullet == null || vertical == null || utility == null || props == null) return;
             launch = AccessTools.DeclaredMethod(projectile, "Launch",
                 new[] { typeof(Thing), typeof(Vector2), typeof(float), typeof(float), typeof(float), typeof(float), typeof(Thing), typeof(float) });
@@ -107,7 +108,9 @@ namespace TorannMagic.Integrations
             var to = collision.Invoke(new object[] { target });
             float start = Math.Max(.1f, (float)shotHeight.GetValue(from));
             float end = ((float)minHeight.GetValue(to) + (float)maxHeight.GetValue(to)) * .5f;
-            float g = Convert.ToSingle(gravity.GetValue(round.projectile));
+            float g = propsType != null && propsType.IsInstanceOfType(round.projectile)
+                ? Convert.ToSingle(gravity.GetValue(round.projectile))
+                : 0f;
             float range = offset.magnitude;
             float angle = g > 0f ? shotAngle(round.projectile.speed, range, end - start, round.projectile.flyOverhead, g)
                 : Mathf.Atan2(end - start, range);

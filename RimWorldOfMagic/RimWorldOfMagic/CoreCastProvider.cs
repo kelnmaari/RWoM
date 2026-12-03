@@ -12,12 +12,12 @@ namespace TorannMagic
             if (!(verb is Verb_UseAbility cast) || !(cast.Ability?.Def is TMAbilityDef def)) return "UnsupportedAbility";
             if (!(verb.caster is Pawn pawn) || !pawn.Spawned || pawn.Map == null) return "OffMap";
             if (pawn.Dead || pawn.Downed || !AbilityCastSafety.AllowsCaster(verb)) return "CasterRestricted";
-            if (verb.state != VerbState.Idle || TM_ExternalCastOwnership.IsCasting(pawn)
+            if (verb.state != VerbState.Idle || (automatic && TM_ExternalCastOwnership.IsCasting(pawn))
                 || pawn.stances?.curStance is Stance_Warmup || TM_AutocastCombat.IsAbilityJob(pawn.CurJob)) return "Busy";
             if (def.MainVerb == null || verb.verbProps == null) return "UnsupportedAbility";
             if (def.MainVerb.isViolent && pawn.WorkTagIsDisabled(WorkTags.Violent)) return "ViolenceDisabled";
             if (!target.IsValid || !target.Cell.InBounds(pawn.Map)
-                || (target.HasThing && (!target.Thing.Spawned || target.Thing.Map != pawn.Map))
+                || (target.HasThing && (target.Thing.Destroyed || !target.Thing.Spawned || target.Thing.Map != pawn.Map))
                 || !AbilityCastSafety.AllowsSelfTarget(pawn, def, target)) return "InvalidTarget";
             if (automatic)
             {

@@ -582,7 +582,7 @@ internal static class ClassGeneTests
         Check.Equal((80, 1, .25d, 0d), Yield(true, false, 0, 0), "latent donors offer one scroll skill, no class passive");
         var trained = Yield(true, true, 30, 10);
         Check.Equal(240, trained.xp, "class donor grants the most XP");
-        Check.Equal(2, trained.picks, "class donor offers two picks on success");
+        Check.Equal(1, trained.picks, "class donor offers one pick on success");
         Check.Equal(.85d, trained.activeChance, "rank ten increases capped donor odds by 25 percentage points");
         Check.Equal(.425d, trained.passiveChance, "the independent passive roll has half the active chance");
         Check.Equal(trained, Yield(true, true, int.MaxValue, int.MaxValue), "the probabilities stay bounded");

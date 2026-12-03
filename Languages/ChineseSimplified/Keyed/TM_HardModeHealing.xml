@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HardModeHealing>困难模式：魔法治疗</TM_HardModeHealing>
+  <TM_HardModeHealingDesc>降低直接魔法治疗效果（基础 45%），并在重复治疗时施加具有递减效应（最低 10%）的魔法治疗疲劳，以保留医生和药品的作用。</TM_HardModeHealingDesc>
+</LanguageData>

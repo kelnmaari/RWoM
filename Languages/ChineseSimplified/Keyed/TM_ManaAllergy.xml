@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaAllergyBlocksMagic>{0} 对魔力过敏，无法学习魔法。</TM_ManaAllergyBlocksMagic>
+  <TM_ManaAllergyBlocksResurrection>{0} 的魔力过敏排斥了魔法复活。</TM_ManaAllergyBlocksResurrection>
+</LanguageData>

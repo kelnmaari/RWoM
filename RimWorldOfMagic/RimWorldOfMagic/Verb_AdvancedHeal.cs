@@ -65,6 +65,7 @@ namespace TorannMagic
                 int timesHealed = 0;
                 float baseHealAmount = caster.IsColonist ? 30.0f : 14.0f;
                 float healAmount = baseHealAmount + pwrVal * 3f;
+                if (injuries.Any()) healAmount = HardModeHealing.AdjustHealAmount(pawn, healAmount, 0.30f);
 
                 // First go through any naturally healing injuries
                 foreach (Hediff_Injury injury in injuries)

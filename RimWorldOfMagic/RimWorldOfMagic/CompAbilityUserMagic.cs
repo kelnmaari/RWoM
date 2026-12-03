@@ -2541,10 +2541,12 @@ namespace TorannMagic
                     }
                     if (this.spell_Blink == true && !abilityUser.story.traits.HasTrait(TorannMagicDefOf.Arcanist))
                     {
+                        var currentBlink = this.MagicData.MagicPowersA.FirstOrDefault(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Blink))?.abilityDef
+                            ?? TorannMagicDefOf.TM_Blink;
                         if (!abilityUser.story.traits.HasTrait(TorannMagicDefOf.ChaosMage))
                         {
-                            this.RemovePawnAbility(TorannMagicDefOf.TM_Blink);
-                            this.AddPawnAbility(TorannMagicDefOf.TM_Blink);
+                            this.RemovePawnAbility(currentBlink);
+                            this.AddPawnAbility(currentBlink);
                         }
                         else
                         {
@@ -2558,8 +2560,8 @@ namespace TorannMagic
                             }
                             if (!hasAbility)
                             {
-                                this.RemovePawnAbility(TorannMagicDefOf.TM_Blink);
-                                this.AddPawnAbility(TorannMagicDefOf.TM_Blink);
+                                this.RemovePawnAbility(currentBlink);
+                                this.AddPawnAbility(currentBlink);
                             }
                         }
                     }
@@ -3561,6 +3563,15 @@ namespace TorannMagic
             base.Initialized = false;
             this.isMagicUser = false;
         }     
+
+        internal (float Energy, float Regen) SustainedUpkeep(TMAbilityDef ability, bool applyOriginalBody)
+        {
+            int level = applyOriginalBody
+                ? this.MagicData.GetSkill_Efficiency(ability)?.level ?? 0
+                : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, ability, "_eff");
+            float multiplier = 1f - ability.upkeepEfficiencyPercent * level;
+            return (ability.upkeepEnergyCost * multiplier, ability.upkeepRegenCost * multiplier);
+        }
 
         public float ActualManaCost(TMAbilityDef magicDef)
             => CalculateManaCost(magicDef, false, false);
@@ -6508,7 +6519,9 @@ namespace TorannMagic
             }
             if (this.summonedCoolers.Count > 0)
             {
-                _maxMPUpkeep += (this.summonedCoolers.Count * TorannMagicDefOf.TM_Cooler.upkeepEnergyCost);
+                var upkeep = SustainedUpkeep(TorannMagicDefOf.TM_Cooler, applyOriginalBody);
+                _maxMPUpkeep += this.summonedCoolers.Count * upkeep.Energy;
+                _mpRegenRateUpkeep += this.summonedCoolers.Count * upkeep.Regen;
             }
             if (this.summonedPowerNodes.Count > 0)
             {
@@ -6640,24 +6653,16 @@ namespace TorannMagic
                     TMAbilityDef ability = applyOriginalBody ? this.MagicData.GetHediffAbility(rec) : ClassProgression.SpiritRebirthRuntime.SavedHediffAbility(this.MagicData, rec);
                     if (ability != null)
                     {
-                        MagicPowerSkill skill = applyOriginalBody ? this.MagicData.GetSkill_Efficiency(ability) : null;
-                        int level = applyOriginalBody ? 0 : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, ability, "_eff");
-                        if (skill != null)
-                        {
-                            level = skill.level;
-                        }
+                        var upkeep = SustainedUpkeep(ability, applyOriginalBody);
                         if (ability == TorannMagicDefOf.TM_EnchantedAura || ability == TorannMagicDefOf.TM_EnchantedBody)
                         {
-                            level = (applyOriginalBody ? this.MagicData.GetSkill_Efficiency(TorannMagicDefOf.TM_EnchantedBody).level : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, TorannMagicDefOf.TM_EnchantedBody, "_eff"));
+                            int level = applyOriginalBody
+                                ? this.MagicData.GetSkill_Versatility(TorannMagicDefOf.TM_EnchantedBody).level
+                                : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, TorannMagicDefOf.TM_EnchantedBody, "_ver");
+                            upkeep.Regen = ability.upkeepRegenCost * (1f - ability.upkeepEfficiencyPercent * level);
                         }
-
-                        _maxMPUpkeep += (ability.upkeepEnergyCost * (1f - (ability.upkeepEfficiencyPercent * level)) * ClassProgression.FiniteSkillEffects.Reserve(Pawn, ability.defName));
-
-                        if (ability == TorannMagicDefOf.TM_EnchantedAura || ability == TorannMagicDefOf.TM_EnchantedBody)
-                        {
-                            level = (applyOriginalBody ? this.MagicData.GetSkill_Versatility(TorannMagicDefOf.TM_EnchantedBody).level : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, TorannMagicDefOf.TM_EnchantedBody, "_ver"));
-                        }
-                        _mpRegenRateUpkeep += (ability.upkeepRegenCost * (1f - (ability.upkeepEfficiencyPercent * level)));
+                        _maxMPUpkeep += upkeep.Energy * ClassProgression.FiniteSkillEffects.Reserve(Pawn, ability.defName);
+                        _mpRegenRateUpkeep += upkeep.Regen;
                     }
                     //else
                     //{
@@ -6887,8 +6892,12 @@ namespace TorannMagic
             spiritRuntimeClock?.ClearCooldownsForEditor();
         }
 
+        public AbilityBarProfile abilityBarProfile;
+
         public override void PostExposeData()
         {
+            if (Scribe.mode != LoadSaveMode.Saving || (abilityBarProfile != null && !abilityBarProfile.IsEmpty))
+                Scribe_Deep.Look(ref abilityBarProfile, "TM_abilityBarProfile");
             Scribe_Values.Look(ref nextEntertainTick, "TM_nextEntertainTick", -1);
             if (Scribe.mode == LoadSaveMode.Saving && ClassProgression.SpiritRuntimeClock.TracksCooldowns(Pawn))
                 spiritRuntimeClock.CaptureCooldowns(this);
@@ -7046,6 +7055,7 @@ namespace TorannMagic
                 if (enchanterStones?.Count > 0) LongEventHandler.ExecuteWhenFinished(SyncEnchanterStoneControl);
                 TM_ClassState.RestoreSharedMagicProgression(this);
                 Pawn abilityUser = base.Pawn;
+                if (abilityUser?.story?.traits == null) return;
                 int index = TM_ClassUtility.CustomClassIndexOfBaseMageClass(abilityUser.story.traits.allTraits);
                 if (index >= 0)
                 {                   

@@ -13,6 +13,7 @@ namespace TorannMagic.FleshDevelopment
         public int EmpowerUntil, HardenUntil, FeastUntil;
         public int NextScavengeTick;
         public bool AutoDevour = true;
+        public bool AutoEquip = false;
         public bool FeastRage;
         private Dictionary<FleshSkill, int> ranks = new Dictionary<FleshSkill, int>();
         private Dictionary<FleshSkill, int> readyTicks = new Dictionary<FleshSkill, int>();
@@ -86,6 +87,7 @@ namespace TorannMagic.FleshDevelopment
             Scribe_Values.Look(ref LastTick, "lastTick");
             Scribe_Values.Look(ref NextScavengeTick, "nextScavengeTick");
             Scribe_Values.Look(ref AutoDevour, "autoDevour", true);
+            Scribe_Values.Look(ref AutoEquip, "autoEquip", false);
             Scribe_Values.Look(ref EmpowerUntil, "empowerUntil");
             Scribe_Values.Look(ref HardenUntil, "hardenUntil");
             Scribe_Values.Look(ref FeastUntil, "feastUntil");

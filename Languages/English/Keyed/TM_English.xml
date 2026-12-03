@@ -2558,7 +2558,7 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_ArcaneBolt_ver_desc>Increases the number of Arcane Bolt casts before cooldown scales.</TM_ArcaneBolt_ver_desc>
   <TM_MageLight_pwr_desc>Increases Mage Light radius and brightness.</TM_MageLight_pwr_desc>
   <TM_MageLight_eff_desc>Reduces the mana upkeep of Mage Light.</TM_MageLight_eff_desc>
-  <TM_MageLight_ver_desc>Extends Mage Light duration.</TM_MageLight_ver_desc>
+  <TM_MageLight_ver_desc>Reduces Mage Light cooldown by 10% per level.</TM_MageLight_ver_desc>
   <TM_Extinguish_pwr_desc>Increases the extinguish area.</TM_Extinguish_pwr_desc>
   <TM_Extinguish_eff_desc>Reduces the mana cost of Extinguish.</TM_Extinguish_eff_desc>
   <TM_Extinguish_ver_desc>Increases Extinguish effectiveness.</TM_Extinguish_ver_desc>
@@ -2567,7 +2567,7 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_Heater_ver_desc>Extends Heater duration.</TM_Heater_ver_desc>
   <TM_Cooler_pwr_desc>Increases Cooler cooling output.</TM_Cooler_pwr_desc>
   <TM_Cooler_eff_desc>Reduces the mana upkeep of Cooler.</TM_Cooler_eff_desc>
-  <TM_Cooler_ver_desc>Extends Cooler duration.</TM_Cooler_ver_desc>
+  <TM_Cooler_ver_desc>Reduces Cooler cooldown by 10% per level.</TM_Cooler_ver_desc>
   <TM_SmokeCloud_pwr_desc>Increases Smoke Cloud size.</TM_SmokeCloud_pwr_desc>
   <TM_SmokeCloud_eff_desc>Reduces the mana cost of Smoke Cloud.</TM_SmokeCloud_eff_desc>
   <TM_SmokeCloud_ver_desc>Extends Smoke Cloud duration.</TM_SmokeCloud_ver_desc>

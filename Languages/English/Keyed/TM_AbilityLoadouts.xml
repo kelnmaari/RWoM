@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityBar_Button>Ability Bar</TM_AbilityBar_Button>
+  <TM_AbilityBar_Desc>Hide learned RWoM abilities or switch between ability loadouts. Shift-click to cycle loadouts.</TM_AbilityBar_Desc>
+  <TM_AbilityBar_Title>Ability Bar — {0}</TM_AbilityBar_Title>
+  <TM_AbilityBar_All>All</TM_AbilityBar_All>
+  <TM_AbilityBar_New>New</TM_AbilityBar_New>
+  <TM_AbilityBar_DefaultName>Loadout {0}</TM_AbilityBar_DefaultName>
+  <TM_AbilityBar_Configure>Configure...</TM_AbilityBar_Configure>
+  <TM_AbilityBar_UseAll>Show All Mode</TM_AbilityBar_UseAll>
+  <TM_AbilityBar_ShowAll>Unhide All</TM_AbilityBar_ShowAll>
+  <TM_AbilityBar_Active>Active</TM_AbilityBar_Active>
+  <TM_AbilityBar_Activate>Activate</TM_AbilityBar_Activate>
+  <TM_AbilityBar_Delete>Delete</TM_AbilityBar_Delete>
+</LanguageData>

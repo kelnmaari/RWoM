@@ -35,9 +35,9 @@ namespace TorannMagic
             
             IntVec3 curCell;
             IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(center, this.def.projectile.explosionRadius, true);
-            for (int i = 0; i < targets.Count(); i++)
+            foreach (IntVec3 targetCell in targets)
             {
-                curCell = targets.ToArray<IntVec3>()[i];
+                curCell = targetCell;
 
                 TM_MoteMaker.ThrowPoisonMote(curCell.ToVector3Shifted(), map, Rand.Range(.3f, .6f));
                 if (curCell.InBoundsWithNullCheck(map))
@@ -82,12 +82,12 @@ namespace TorannMagic
                                 { 
                                     bool wasVampire = false;
 
-                                    IEnumerable<ThingDef> enumerable = from hd in DefDatabase<HediffDef>.AllDefs
-                                                                       where (def.defName == "ROM_Vampirism")
-                                                                       select def;
-                                    if (enumerable.Count() > 0)
+                                    if (DefDatabase<HediffDef>.GetNamedSilentFail("ROM_Vampirism") != null)
                                     {
-                                        bool hasVampHediff = undeadPawn.health.hediffSet.HasHediff(HediffDef.Named("ROM_Vampirism")) || undeadPawn.health.hediffSet.HasHediff(HediffDef.Named("ROM_GhoulHediff"));
+                                        HediffDef vampDef = DefDatabase<HediffDef>.GetNamedSilentFail("ROM_Vampirism");
+                                        HediffDef ghoulDef = DefDatabase<HediffDef>.GetNamedSilentFail("ROM_GhoulHediff");
+                                        bool hasVampHediff = (vampDef != null && undeadPawn.health.hediffSet.HasHediff(vampDef))
+                                            || (ghoulDef != null && undeadPawn.health.hediffSet.HasHediff(ghoulDef));
                                         if (hasVampHediff)
                                         {
                                             wasVampire = true;
@@ -169,7 +169,6 @@ namespace TorannMagic
                                             {
                                                 undeadPawn.playerSettings.medCare = MedicalCareCategory.NoMeds;
                                             }
-                                            undeadPawn.def.tradeability = Tradeability.None;
                                         }
                                         else if (undeadPawn.story != null && undeadPawn.story.traits != null && undeadPawn.needs != null)
                                         {
@@ -206,7 +205,7 @@ namespace TorannMagic
                                             SetOutfitRestrictions(undeadPawn);
                                             if (undeadPawn.story.traits.HasTrait(TorannMagicDefOf.ChaosMage))
                                             {
-                                                compMagic.RemovePawnAbility(TorannMagicDefOf.TM_ChaosTradition);
+                                                compMagic?.RemovePawnAbility(TorannMagicDefOf.TM_ChaosTradition);
                                             }
                                             RemoveTraits(undeadPawn, undeadPawn.story.traits.allTraits);
                                             undeadPawn.story.traits.GainTrait(new Trait(TraitDef.Named("Undead"), 0, false));
@@ -280,7 +279,7 @@ namespace TorannMagic
                 }
                 if (raisedPawns > pwrVal + 1)
                 {
-                    i = targets.Count();
+                    break;
                 }
             }
         }
@@ -693,10 +692,7 @@ namespace TorannMagic
                     {
                         pGenes.Add(g);
                     }
-                    else
-                    {
-                        continue;
-                    }
+                    continue;
                 }
 
                 pGenes.Add(g);                
@@ -720,14 +716,10 @@ namespace TorannMagic
         {
             if (pawn.health != null && pawn.health.hediffSet != null && pawn.health.hediffSet.hediffs != null && pawn.health.hediffSet.hediffs.Count > 0)
             {
-                for (int i = 0; i < pawn.health.hediffSet.hediffs.Count; i++)
+                for (int i = pawn.health.hediffSet.hediffs.Count - 1; i >= 0; i--)
                 {
                     Hediff hediff = pawn.health.hediffSet.hediffs[i];
-                    if(hediff.def == TorannMagicDefOf.TM_MagicUserHD)
-                    {
-                        pawn.health.RemoveHediff(hediff);
-                    }
-                    if(hediff.def == TorannMagicDefOf.TM_MightUserHD)
+                    if (hediff.def == TorannMagicDefOf.TM_MagicUserHD || hediff.def == TorannMagicDefOf.TM_MightUserHD)
                     {
                         pawn.health.RemoveHediff(hediff);
                     }
@@ -814,6 +806,7 @@ namespace TorannMagic
                         missingPart = missingPartsCommonAncestor;
                     }
                 }
+                if (missingPart == null) break;
                 pawn.health.RemoveHediff(missingPart);
                 partCountCap++;                
             }

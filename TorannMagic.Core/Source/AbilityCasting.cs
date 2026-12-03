@@ -19,6 +19,7 @@ namespace TorannMagic.Core
             if (verb == null || (mode != CastMode.Manual && mode != CastMode.Automatic)) return CastAdmission.InvalidRequest;
             if (HostReader == null) return CastAdmission.ProviderUnavailable;
             return Enum.TryParse<CastAdmission>(HostReader(verb, target, mode == CastMode.Automatic), out var result)
+                && Enum.IsDefined(typeof(CastAdmission), result)
                 ? result : CastAdmission.ProviderUnavailable;
         }
     }

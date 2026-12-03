@@ -70,9 +70,10 @@ namespace TorannMagic.SpellItems
                     Hediff_Injury[] injuries = HealingTargets(patient);
                     if (injuries.Length == 0) return false;
                     float[] severities = injuries.Select(injury => injury.Severity).ToArray();
+                    float healAmount = HardModeHealing.AdjustHealAmount(patient, 8f, 0.2f);
                     try
                     {
-                        foreach (Hediff_Injury injury in injuries) injury.Heal(8f);
+                        foreach (Hediff_Injury injury in injuries) injury.Heal(healAmount);
                     }
                     catch (Exception exception)
                     {

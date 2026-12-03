@@ -147,6 +147,7 @@
     <manaCost>0.25</manaCost>
 	<learnItem>SpellOf_Cooler</learnItem>
 	<upkeepEnergyCost>.25</upkeepEnergyCost>
+	<upkeepEfficiencyPercent>.10</upkeepEfficiencyPercent>
 	<MainVerb Class="AbilityUser.VerbProperties_Ability">
         <verbClass>TorannMagic.Verb_SB</verbClass>
 			<tooltipShowProjectileDamage>false</tooltipShowProjectileDamage>
@@ -1623,6 +1624,7 @@ AoE effects are only applied when the primary target is not a friendly pawn. Fri
 Arcane Bolt is inefficient because of the unrefined nature of the spell, but it can be learned and cast by any mage capable of violence.</description>
 	<uiIconPath>UI/arcanebolt</uiIconPath>
     <manaCost>0.25</manaCost>
+	<efficiencyReductionPercent>.10</efficiencyReductionPercent>
 	<learnItem>SpellOf_ArcaneBolt</learnItem>
 	<MainVerb Class="AbilityUser.VerbProperties_Ability">
         <verbClass>TorannMagic.Verb_ArcaneBolt</verbClass>
@@ -1986,6 +1988,7 @@ Magelight can be dispelled by using this ability on the caster.</description>
 	<learnItem>SpellOf_MageLight</learnItem>
 	<upkeepEnergyCost>.1</upkeepEnergyCost>
 	<upkeepRegenCost>.05</upkeepRegenCost>
+	<upkeepEfficiencyPercent>.10</upkeepEfficiencyPercent>
 	<abilityHediff>TM_MageLightHD</abilityHediff>
 	<MainVerb Class="AbilityUser.VerbProperties_Ability">
         <verbClass>TorannMagic.Verb_MageLight</verbClass>

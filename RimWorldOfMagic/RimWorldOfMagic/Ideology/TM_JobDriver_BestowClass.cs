@@ -27,7 +27,8 @@ namespace TorannMagic.Ideology
 
         public static void BestowClass(Pawn pawn, Pawn doer)
         {
-            if (ClassProgression.ClassEnrollment.HasChosenClass(pawn)
+            if (ManaAllergy.HasManaAllergy(pawn)
+                || ClassProgression.ClassEnrollment.HasChosenClass(pawn)
                 || !(pawn?.Inspiration is Thoughts.TM_Inspiration_ArcanePathway inspiration)) return;
 
             TraitDef td = TM_Data.EnabledMagicTraits[inspiration.mageIndex];

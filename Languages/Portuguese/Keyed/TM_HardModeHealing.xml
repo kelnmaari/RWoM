@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HardModeHealing>Modo difícil: cura mágica</TM_HardModeHealing>
+  <TM_HardModeHealingDesc>Reduz a eficácia da cura mágica direta (45% base) e aplica Fadiga de cura mágica com retornos decrescentes (até 10%) em curas repetidas, preservando o papel dos médicos e medicamentos.</TM_HardModeHealingDesc>
+</LanguageData>

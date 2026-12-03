@@ -151,13 +151,15 @@ namespace TorannMagic
                     {
                         if (!p.Dead && !TM_Calc.IsUndead(p))
                         {
-                            IEnumerable<Hediff_Injury> injuries = p.health.hediffSet.hediffs
+                            List<Hediff_Injury> injuries = p.health.hediffSet.hediffs
                                 .OfType<Hediff_Injury>()
                                 .Where(injury => injury.CanHealNaturally())
                                 .DistinctBy(injury => injury.Part)
-                                .Take(3);
+                                .Take(3)
+                                .ToList();
 
                             float healAmount = caster.IsColonist ? 5.0f * arcaneDmg : 20.0f;
+                            if (injuries.Count > 0) healAmount = HardModeHealing.AdjustHealAmount(p, healAmount, 0.12f);
                             foreach (Hediff_Injury injury in injuries)
                             {
                                 injury.Heal(healAmount);

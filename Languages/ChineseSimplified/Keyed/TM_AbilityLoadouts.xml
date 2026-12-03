@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityBar_Button>技能栏</TM_AbilityBar_Button>
+  <TM_AbilityBar_Desc>隐藏已学会的 RWoM 技能或切换技能配置。按住 Shift 点击可快速切换配置。</TM_AbilityBar_Desc>
+  <TM_AbilityBar_Title>技能栏 — {0}</TM_AbilityBar_Title>
+  <TM_AbilityBar_All>全部</TM_AbilityBar_All>
+  <TM_AbilityBar_New>新建</TM_AbilityBar_New>
+  <TM_AbilityBar_DefaultName>配置 {0}</TM_AbilityBar_DefaultName>
+  <TM_AbilityBar_Configure>设置...</TM_AbilityBar_Configure>
+  <TM_AbilityBar_UseAll>全部模式</TM_AbilityBar_UseAll>
+  <TM_AbilityBar_ShowAll>全部显示</TM_AbilityBar_ShowAll>
+  <TM_AbilityBar_Active>已启用</TM_AbilityBar_Active>
+  <TM_AbilityBar_Activate>启用</TM_AbilityBar_Activate>
+  <TM_AbilityBar_Delete>删除</TM_AbilityBar_Delete>
+</LanguageData>

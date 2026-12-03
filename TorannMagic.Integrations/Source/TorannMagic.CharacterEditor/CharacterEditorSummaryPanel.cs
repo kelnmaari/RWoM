@@ -23,7 +23,16 @@ namespace TorannMagic.Integrations.CharacterEditorCompat
             harmony.Patch(draw,prefix:new HarmonyMethod(typeof(CharacterEditorSummaryPanel),nameof(Before)),
                 postfix:new HarmonyMethod(typeof(CharacterEditorSummaryPanel),nameof(After)));
         }
-        private static Pawn SelectedPawn => pawnProperty?.GetValue(api?.GetValue(null)) as Pawn;
+        private static Pawn SelectedPawn
+        {
+            get
+            {
+                if (pawnProperty == null) return null;
+                var apiObj = api?.GetValue(null);
+                if (apiObj == null && pawnProperty.GetMethod?.IsStatic == false) return null;
+                return pawnProperty.GetValue(apiObj) as Pawn;
+            }
+        }
         public static Rect[] Layout(int x,int y,int h,int count)
         {
             float top=y+28;
