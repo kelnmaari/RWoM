@@ -17,6 +17,14 @@ namespace TorannMagic.ClassProgression
                 foreach (var power in data.MagicPowersCM) if (!result.Contains(power)) result.Add(power);
             foreach (var direction in state.Disciplines)
             {
+                if (CustomClassProgression.IsCustomProfileId(direction?.ClassId))
+                {
+                    var customClass = CustomClassProgression.FindClassByProfileId(direction.ClassId);
+                    if (customClass != null && customClass.isMage)
+                        foreach (var owner in CustomClassProgression.ResolveMagicPowers(data, customClass))
+                            if (!result.Contains(owner)) result.Add(owner);
+                    continue;
+                }
                 var profile = ClassIdentity.Profile(direction?.ClassId);
                 if (profile?.profileId == "rwom.empath")
                 {
@@ -61,6 +69,8 @@ namespace TorannMagic.ClassProgression
             if (EmpathOwners.IsFade(power)) return EmpathOwners.CanLearnFade(pawn, power);
             if (GolemancerBrands.IsBrand(power)) return GolemancerBrands.CanLearn(pawn, power);
             if (power.TMabilityDefs.Contains(TorannMagicDefOf.TM_DeathBolt) && !ClassIdentity.IsLich(pawn)) return false;
+            bool customAllowed = CustomClassProgression.CanLearnCustomPower(pawn, state, power, out bool customHandled);
+            if (customHandled) return customAllowed;
             bool profiled = false;
             foreach (var profile in DefDatabase<ClassDisciplineDef>.AllDefsListForReading)
                 foreach (var spell in profile.spells ?? new List<DisciplineSpell>())

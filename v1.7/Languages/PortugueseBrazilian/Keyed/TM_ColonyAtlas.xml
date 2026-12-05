@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Atlas_Title>Atlas da Colônia</TM_Atlas_Title>
+  <TM_Atlas_StatPartLabel>Atlas da Colônia</TM_Atlas_StatPartLabel>
+  <TM_Atlas_NotesAvail>Notas</TM_Atlas_NotesAvail>
+  <TM_Atlas_HideStats>Ocultar atributos</TM_Atlas_HideStats>
+  <TM_Atlas_ShowStats>Atributos</TM_Atlas_ShowStats>
+  <TM_Atlas_FitAll>Ajustar tudo</TM_Atlas_FitAll>
+  <TM_Atlas_Center>Centralizar</TM_Atlas_Center>
+  <TM_Atlas_SearchHint>Buscar bônus...</TM_Atlas_SearchHint>
+  <TM_Atlas_ControlsHint>Arrastar: Mover  |  Roda do mouse: Zoom  |  Clique esquerdo: Desbloquear nó</TM_Atlas_ControlsHint>
+  <TM_Atlas_Origin>Coração da Colônia</TM_Atlas_Origin>
+  <TM_Atlas_OriginDesc>Centro inicial do Atlas da Colônia.</TM_Atlas_OriginDesc>
+  <TM_Atlas_ActiveBonuses>Bônus Ativos da Colônia</TM_Atlas_ActiveBonuses>
+  <TM_Atlas_NoBonusesYet>Desbloqueie nós conectados ao Coração da Colônia usando Notas de Desenvolvimento criadas na mesa de escrita ou obtidas como recompensas de missões.</TM_Atlas_NoBonusesYet>
+  <TM_Atlas_Cost>Custo</TM_Atlas_Cost>
+  <TM_Atlas_ClickUnlock>Clique para desbloquear</TM_Atlas_ClickUnlock>
+  <TM_Atlas_NeedNotes>Notas insuficientes</TM_Atlas_NeedNotes>
+  <TM_Atlas_NeedAdjacent>Requer nó adjacente</TM_Atlas_NeedAdjacent>
+  <TM_Atlas_Status_Unlocked>Desbloqueado</TM_Atlas_Status_Unlocked>
+
+  <TM_Atlas_Tier_Origin>Origem</TM_Atlas_Tier_Origin>
+  <TM_Atlas_Tier_Minor>Nó Menor</TM_Atlas_Tier_Minor>
+  <TM_Atlas_Tier_Notable>Nó Notável</TM_Atlas_Tier_Notable>
+  <TM_Atlas_Tier_Keystone>Pedra Angular</TM_Atlas_Tier_Keystone>
+
+  <TM_Atlas_Branch_Origin>Coração da Colônia</TM_Atlas_Branch_Origin>
+  <TM_Atlas_Branch_Warfare>Guerra</TM_Atlas_Branch_Warfare>
+  <TM_Atlas_Branch_Craft>Ofício</TM_Atlas_Branch_Craft>
+  <TM_Atlas_Branch_Arcane>Arcano &amp; Ciência</TM_Atlas_Branch_Arcane>
+  <TM_Atlas_Branch_Vitality>Vitalidade</TM_Atlas_Branch_Vitality>
+  <TM_Atlas_Branch_Nature>Natureza</TM_Atlas_Branch_Nature>
+  <TM_Atlas_Branch_Medicine>Medicina</TM_Atlas_Branch_Medicine>
+
+  <TM_Atlas_Stat_MeleeDamage>Dano Corpo a Corpo</TM_Atlas_Stat_MeleeDamage>
+  <TM_Atlas_Stat_RangedDamage>Dano à Distância</TM_Atlas_Stat_RangedDamage>
+  <TM_Atlas_Stat_MeleeHitChance>Chance de Acerto Corpo a Corpo</TM_Atlas_Stat_MeleeHitChance>
+  <TM_Atlas_Stat_MeleeDodgeChance>Chance de Esquiva Corpo a Corpo</TM_Atlas_Stat_MeleeDodgeChance>
+  <TM_Atlas_Stat_ShootingAccuracy>Precisão de Tiro</TM_Atlas_Stat_ShootingAccuracy>
+  <TM_Atlas_Stat_AimingSpeed>Velocidade de Mira</TM_Atlas_Stat_AimingSpeed>
+  <TM_Atlas_Stat_RangedCooldown>Velocidade de Recarga à Distância</TM_Atlas_Stat_RangedCooldown>
+  <TM_Atlas_Stat_ArmorSharp>Armadura (Cortante)</TM_Atlas_Stat_ArmorSharp>
+  <TM_Atlas_Stat_ArmorBlunt>Armadura (Contundente)</TM_Atlas_Stat_ArmorBlunt>
+  <TM_Atlas_Stat_WorkSpeedGlobal>Velocidade Global de Trabalho</TM_Atlas_Stat_WorkSpeedGlobal>
+  <TM_Atlas_Stat_GeneralLaborSpeed>Velocidade de Produção &amp; Trabalho</TM_Atlas_Stat_GeneralLaborSpeed>
+  <TM_Atlas_Stat_ConstructionSpeed>Velocidade de Construção</TM_Atlas_Stat_ConstructionSpeed>
+  <TM_Atlas_Stat_ConstructSuccessChance>Chance de Sucesso em Construção</TM_Atlas_Stat_ConstructSuccessChance>
+  <TM_Atlas_Stat_MiningSpeed>Velocidade de Mineração</TM_Atlas_Stat_MiningSpeed>
+  <TM_Atlas_Stat_MiningYield>Rendimento de Mineração</TM_Atlas_Stat_MiningYield>
+  <TM_Atlas_Stat_SmeltingSpeed>Velocidade de Fundição</TM_Atlas_Stat_SmeltingSpeed>
+  <TM_Atlas_Stat_TailoringSpeed>Velocidade de Costura</TM_Atlas_Stat_TailoringSpeed>
+  <TM_Atlas_Stat_ResearchSpeed>Velocidade de Pesquisa</TM_Atlas_Stat_ResearchSpeed>
+  <TM_Atlas_Stat_GlobalLearningFactor>Velocidade de Aprendizado</TM_Atlas_Stat_GlobalLearningFactor>
+  <TM_Atlas_Stat_ManaRegen>Regeneração de Mana</TM_Atlas_Stat_ManaRegen>
+  <TM_Atlas_Stat_MaxMana>Mana Máxima</TM_Atlas_Stat_MaxMana>
+  <TM_Atlas_Stat_StaminaRegen>Regeneração de Vigor</TM_Atlas_Stat_StaminaRegen>
+  <TM_Atlas_Stat_MaxStamina>Vigor Máximo</TM_Atlas_Stat_MaxStamina>
+  <TM_Atlas_Stat_ClassXpGain>Ganho de Experiência de Classe</TM_Atlas_Stat_ClassXpGain>
+  <TM_Atlas_Stat_PsychicSensitivity>Ressonância Psíquica</TM_Atlas_Stat_PsychicSensitivity>
+  <TM_Atlas_Stat_SleepFallReduction>Redução da Perda de Sono</TM_Atlas_Stat_SleepFallReduction>
+  <TM_Atlas_Stat_SleepRecoverySpeed>Recuperação de Sono Acelerada</TM_Atlas_Stat_SleepRecoverySpeed>
+  <TM_Atlas_Stat_HungerRateReduction>Redução da Fome</TM_Atlas_Stat_HungerRateReduction>
+  <TM_Atlas_Stat_MoveSpeed>Velocidade de Movimento</TM_Atlas_Stat_MoveSpeed>
+  <TM_Atlas_Stat_CarryingCapacity>Capacidade de Carga</TM_Atlas_Stat_CarryingCapacity>
+  <TM_Atlas_Stat_ColdTolerance>Tolerância ao Frio</TM_Atlas_Stat_ColdTolerance>
+  <TM_Atlas_Stat_HeatTolerance>Tolerância ao Calor</TM_Atlas_Stat_HeatTolerance>
+  <TM_Atlas_Stat_PlantGrowthSpeed>Velocidade de Crescimento de Plantas</TM_Atlas_Stat_PlantGrowthSpeed>
+  <TM_Atlas_Stat_PlantWorkSpeed>Velocidade de Trabalho Agrícola</TM_Atlas_Stat_PlantWorkSpeed>
+  <TM_Atlas_Stat_PlantHarvestYield>Rendimento de Colheita</TM_Atlas_Stat_PlantHarvestYield>
+  <TM_Atlas_Stat_TameAnimalChance>Chance de Domar Animais</TM_Atlas_Stat_TameAnimalChance>
+  <TM_Atlas_Stat_TrainAnimalChance>Chance de Treinar Animais</TM_Atlas_Stat_TrainAnimalChance>
+  <TM_Atlas_Stat_AnimalGatherYield>Rendimento de Coleta Animal</TM_Atlas_Stat_AnimalGatherYield>
+  <TM_Atlas_Stat_ButcheryEfficiency>Eficiência de Açougue</TM_Atlas_Stat_ButcheryEfficiency>
+  <TM_Atlas_Stat_MedicalTendSpeed>Velocidade de Tratamento Médico</TM_Atlas_Stat_MedicalTendSpeed>
+  <TM_Atlas_Stat_MedicalTendQuality>Qualidade de Tratamento Médico</TM_Atlas_Stat_MedicalTendQuality>
+  <TM_Atlas_Stat_ImmunityGainSpeed>Velocidade de Ganho de Imunidade</TM_Atlas_Stat_ImmunityGainSpeed>
+  <TM_Atlas_Stat_InjuryHealingFactor>Velocidade de Cura Natural</TM_Atlas_Stat_InjuryHealingFactor>
+  <TM_Atlas_Stat_SurgerySuccessChance>Chance de Sucesso em Cirurgia</TM_Atlas_Stat_SurgerySuccessChance>
+  <TM_Atlas_Stat_MentalBreakThreshold>Estabilidade Mental</TM_Atlas_Stat_MentalBreakThreshold>
+  <TM_Atlas_Stat_ToxicResistance>Resistência a Toxinas</TM_Atlas_Stat_ToxicResistance>
+
+  <TM_Atlas_Keystone_war_0>Soberano das Lâminas</TM_Atlas_Keystone_war_0>
+  <TM_Atlas_Keystone_war_1>Balística Arcana</TM_Atlas_Keystone_war_1>
+  <TM_Atlas_Keystone_war_2>Cidadela da Guerra</TM_Atlas_Keystone_war_2>
+  <TM_Atlas_Keystone_crf_0>Titãs de Pedra</TM_Atlas_Keystone_crf_0>
+  <TM_Atlas_Keystone_crf_1>Coração da Forja</TM_Atlas_Keystone_crf_1>
+  <TM_Atlas_Keystone_crf_2>Manufatura Dourada</TM_Atlas_Keystone_crf_2>
+  <TM_Atlas_Keystone_arc_0>Fonte da Eternidade</TM_Atlas_Keystone_arc_0>
+  <TM_Atlas_Keystone_arc_1>Exemplo de Poder</TM_Atlas_Keystone_arc_1>
+  <TM_Atlas_Keystone_arc_2>Arquivo Onisciente</TM_Atlas_Keystone_arc_2>
+  <TM_Atlas_Keystone_vit_0>Vigília Insonolenta</TM_Atlas_Keystone_vit_0>
+  <TM_Atlas_Keystone_vit_1>Caravana do Vento</TM_Atlas_Keystone_vit_1>
+  <TM_Atlas_Keystone_vit_2>Maestria Ascética</TM_Atlas_Keystone_vit_2>
+  <TM_Atlas_Keystone_nat_0>Milagre Verdejante</TM_Atlas_Keystone_nat_0>
+  <TM_Atlas_Keystone_nat_1>Pacto do Domador</TM_Atlas_Keystone_nat_1>
+  <TM_Atlas_Keystone_nat_2>Coração das Terras Selvagens</TM_Atlas_Keystone_nat_2>
+  <TM_Atlas_Keystone_med_0>Graça do Arquicurandeiro</TM_Atlas_Keystone_med_0>
+  <TM_Atlas_Keystone_med_1>Vitalidade Imortal</TM_Atlas_Keystone_med_1>
+  <TM_Atlas_Keystone_med_2>Bastião da Serenidade</TM_Atlas_Keystone_med_2>
+</LanguageData>

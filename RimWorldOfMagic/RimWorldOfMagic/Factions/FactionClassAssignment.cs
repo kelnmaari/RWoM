@@ -59,9 +59,12 @@ namespace TorannMagic.Factions
                     }
                 }
                 else if (ClassProgressionFeature.Enabled)
+                {
                     granted = IsMagic(role.profileId)
                         ? ClassInitiation.TryGrantStartingFoundation(pawn, trait)
                         : JobDriver_GladiatorInitiation.TryGrantRolledFoundation(pawn, trait);
+                    if (granted) RaiderBetaScaling.ApplyIfEligible(pawn);
+                }
                 else granted = GrantClassic(pawn, trait, role.profileId, IsMagic(role.profileId), false);
                 receipt.Assigned = granted;
                 if (!granted) Log.Warning("[RWoM] Could not initialize faction class " + role.profileId + " for " + pawn.ThingID);

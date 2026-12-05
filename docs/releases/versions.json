@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.64"
+      "version": "1.7.2.65"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.21"
+      "version": "1.7.2.22"
     }
   ],
   "history": [
@@ -712,6 +712,22 @@
         "integrations"
       ],
       "note": "Native Character Creator (astryl.ModernCC / 3762126187) integration with Magic tab, ISnapshotExtension Undo/Redo and trait sync; fixed Jewelry TM_HollowGolem_CoADeath XPath; hardened Multiplayer, AbilityAI, Royalty, VGE and startup isolation."
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.7.2.65",
+      "components": [
+        "content"
+      ],
+      "note": "Colony Atlas (325-node passive tree), Tree of Knowledge (5 growth stages) & Knowledge Wood stuff, 7-language translation sync, Odyssey visual & animated overhaul, ICE: Codex integration, Kure beta progression & roof/turret/servant fixes"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.7.2.22",
+      "components": [
+        "integrations"
+      ],
+      "note": "Spellbook compat patch, Kure Chef roof & ModernCC updates, SpiritGlanceRethemed SkillRow.Draw overload fix"
     }
   ]
 }

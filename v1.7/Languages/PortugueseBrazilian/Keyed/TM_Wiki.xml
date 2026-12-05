@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Title & Common -->
+  <TM_WikiTitle>Enciclopédia do Grimório</TM_WikiTitle>
+  <TM_WikiSearch>Buscar:</TM_WikiSearch>
+  <TM_WikiEmpty>Nenhum artigo correspondente encontrado.</TM_WikiEmpty>
+
+  <!-- Tabs & Navigation -->
+  <TM_WikiTab_Path>Meu Caminho</TM_WikiTab_Path>
+  <TM_WikiTab_Classes>Classes</TM_WikiTab_Classes>
+  <TM_WikiTab_Spells>Feitiços</TM_WikiTab_Spells>
+  <TM_WikiTab_Martial>Marcial</TM_WikiTab_Martial>
+  <TM_WikiTab_Bestiary>Bestiário</TM_WikiTab_Bestiary>
+  <TM_WikiTab_Mechanics>Mecânicas</TM_WikiTab_Mechanics>
+  <TM_WikiBackTooltip>Voltar</TM_WikiBackTooltip>
+  <TM_WikiForwardTooltip>Avançar</TM_WikiForwardTooltip>
+  <TM_WikiSearchPlaceholder>Buscar título, etiquetas, descrição...</TM_WikiSearchPlaceholder>
+  <TM_WikiMatchesCount>{0} / {1}</TM_WikiMatchesCount>
+  <TM_WikiInfoCard>Ficha de Informações</TM_WikiInfoCard>
+  <TM_WikiRelatedLinks>Artigos Relacionados</TM_WikiRelatedLinks>
+  <TM_WikiRelatedItems>Itens &amp; Construções</TM_WikiRelatedItems>
+  <TM_WikiOpenLoadouts>Abrir Gerenciador de Conjuntos</TM_WikiOpenLoadouts>
+
+  <!-- Filters -->
+  <TM_WikiFilter_All>Todos</TM_WikiFilter_All>
+  <TM_WikiFilter_Magic>Magia</TM_WikiFilter_Magic>
+  <TM_WikiFilter_Might>Poder</TM_WikiFilter_Might>
+  <TM_WikiFilter_Hybrid>Híbrido</TM_WikiFilter_Hybrid>
+  <TM_WikiFilter_MyPawn>Este Colono</TM_WikiFilter_MyPawn>
+  <TM_WikiFilter_Learned>Aprendidos</TM_WikiFilter_Learned>
+  <TM_WikiFilter_Scrolls>Pergaminhos</TM_WikiFilter_Scrolls>
+  <TM_WikiFilter_Novice>Novato</TM_WikiFilter_Novice>
+  <TM_WikiFilter_Odyssey>Odyssey</TM_WikiFilter_Odyssey>
+  <TM_WikiFilter_Stamina>Vigor</TM_WikiFilter_Stamina>
+  <TM_WikiFilter_Passive>Passivas</TM_WikiFilter_Passive>
+  <TM_WikiFilter_Golems>Golens</TM_WikiFilter_Golems>
+  <TM_WikiFilter_Summons>Invocações</TM_WikiFilter_Summons>
+  <TM_WikiFilter_Hostile>Hostis</TM_WikiFilter_Hostile>
+  <TM_WikiFilter_Core>Principais</TM_WikiFilter_Core>
+  <TM_WikiFilter_Crafting>Produção</TM_WikiFilter_Crafting>
+  <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
+  <TM_WikiFilter_Interactive>Interativo</TM_WikiFilter_Interactive>
+
+  <!-- Badges & Short Labels -->
+  <TM_WikiDomain_Magic>Magia</TM_WikiDomain_Magic>
+  <TM_WikiDomain_Might>Poder</TM_WikiDomain_Might>
+  <TM_WikiDomain_Hybrid>Híbrido</TM_WikiDomain_Hybrid>
+  <TM_WikiClassicTag>Clássico</TM_WikiClassicTag>
+  <TM_WikiOnPawn>Ativo no colono</TM_WikiOnPawn>
+  <TM_WikiLearnedTag>Aprendido</TM_WikiLearnedTag>
+  <TM_WikiNotLearnedTag>Não aprendido</TM_WikiNotLearnedTag>
+  <TM_WikiInteractiveTag>Exemplo Interativo</TM_WikiInteractiveTag>
+  <TM_WikiResearched>Pesquisado</TM_WikiResearched>
+  <TM_WikiLocked>Bloqueado</TM_WikiLocked>
+  <TM_WikiManaShort>{0} MP</TM_WikiManaShort>
+  <TM_WikiStaminaShort>{0} SP</TM_WikiStaminaShort>
+  <TM_WikiPassiveShort>Passiva</TM_WikiPassiveShort>
+  <TM_WikiRanksShort>{0} graus</TM_WikiRanksShort>
+  <TM_WikiClassCurrentStage>Etapa atual do colono selecionado: {0}.</TM_WikiClassCurrentStage>
+  <TM_WikiMartialClasses>Disponível para as classes: {0}.</TM_WikiMartialClasses>
+  <TM_WikiWeaponReq>Equipamento necessário: {0}.</TM_WikiWeaponReq>
+  <TM_WikiPassiveNote>Habilidade passiva: ativa-se automaticamente assim que aprendida e não ocupa um espaço de conjuração ativa.</TM_WikiPassiveNote>
+
+  <!-- Ability Inspector -->
+  <TM_WikiRankInspector>Inspetor Interativo de Graus</TM_WikiRankInspector>
+  <TM_WikiRankBase>Base</TM_WikiRankBase>
+  <TM_WikiStat_Mana>Mana</TM_WikiStat_Mana>
+  <TM_WikiStat_Stamina>Vigor</TM_WikiStat_Stamina>
+  <TM_WikiStat_Cooldown>Recarga</TM_WikiStat_Cooldown>
+  <TM_WikiStat_Warmup>Preparação</TM_WikiStat_Warmup>
+  <TM_WikiStat_Range>Alcance</TM_WikiStat_Range>
+  <TM_WikiStat_Radius>Raio</TM_WikiStat_Radius>
+  <TM_WikiStat_Violent>Violento</TM_WikiStat_Violent>
+  <TM_WikiYes>Sim</TM_WikiYes>
+  <TM_WikiNo>Não</TM_WikiNo>
+  <TM_WikiSeconds>{0}s</TM_WikiSeconds>
+  <TM_WikiCells>{0} células</TM_WikiCells>
+  <TM_WikiSelf>Próprio</TM_WikiSelf>
+  <TM_WikiBlockedByManaAllergy>Bloqueado para este colono por Alergia à Mana</TM_WikiBlockedByManaAllergy>
+
+  <!-- Class Stage Stepper -->
+  <TM_WikiStageStepper>Etapas Interativas de Progressão</TM_WikiStageStepper>
+  <TM_WikiStageBook>Livro Necessário: {0}</TM_WikiStageBook>
+  <TM_WikiStageOffering>Oferenda de Ascensão: {0}</TM_WikiStageOffering>
+  <TM_WikiStageSpells>Feitiços desbloqueados nesta etapa:</TM_WikiStageSpells>
+  <TM_WikiStageNoSpells>Nenhum novo feitiço ativo listado nesta etapa (veja as passivas / provas da classe).</TM_WikiStageNoSpells>
+
+  <!-- Bestiary -->
+  <TM_WikiBestiaryCat_Golems>Golem</TM_WikiBestiaryCat_Golems>
+  <TM_WikiBestiaryCat_Summons>Invocação</TM_WikiBestiaryCat_Summons>
+  <TM_WikiBestiaryCat_Hostile>Hostil</TM_WikiBestiaryCat_Hostile>
+  <TM_WikiBestiaryQuickStat>PV x{0} · Vel {1}</TM_WikiBestiaryQuickStat>
+  <TM_WikiBestiaryStatsTitle>Atributos de Combate Atuais</TM_WikiBestiaryStatsTitle>
+  <TM_WikiStat_HPScale>Escala de Saúde</TM_WikiStat_HPScale>
+  <TM_WikiStat_MoveSpeed>Velocidade de Movimento</TM_WikiStat_MoveSpeed>
+  <TM_WikiStat_BodySize>Tamanho Corporal</TM_WikiStat_BodySize>
+  <TM_WikiStat_ArmorSharp>Armadura (Cortante)</TM_WikiStat_ArmorSharp>
+  <TM_WikiStat_ArmorBlunt>Armadura (Contundente)</TM_WikiStat_ArmorBlunt>
+  <TM_WikiStat_MarketValue>Valor de Mercado</TM_WikiStat_MarketValue>
+
+  <!-- Mechanics Categories & Guides -->
+  <TM_WikiMechCat_Core>Mecânicas Principais</TM_WikiMechCat_Core>
+  <TM_WikiMechCat_Crafting>Produção Arcana</TM_WikiMechCat_Crafting>
+  <TM_WikiMechCat_Odyssey>Magia Espacial de Odyssey</TM_WikiMechCat_Odyssey>
+  <TM_WikiMechCat_DLC>Recurso de DLC</TM_WikiMechCat_DLC>
+  <TM_WikiGuide_Network>Rede de Energia de Combustível Mágico</TM_WikiGuide_Network>
+  <TM_WikiGuide_SpaceSupport>Suporte Orbital &amp; Espacial</TM_WikiGuide_SpaceSupport>
+  <TM_WikiGuide_SpaceSpells>Feitiços Espaciais Orbitais</TM_WikiGuide_SpaceSpells>
+  <TM_WikiResearchStatus>Pesquisa Necessária</TM_WikiResearchStatus>
+
+  <!-- Hard Mode Healing Guide & Interactive Simulator -->
+  <TM_WikiMech_HardModeHealing_Title>Cura Mágica no Modo Difícil</TM_WikiMech_HardModeHealing_Title>
+  <TM_WikiMech_HardModeHealing_Body>Modo de dificuldade opcional nas Configurações do Mod que impede a recuperação total instantânea em combate por meio de magia.\n\nQuando ativado, a cura mágica começa com 45% de eficácia e aplica Fadiga de Cura Arcana ao paciente. Curas mágicas repetidas diminuem até um piso de 10% até que a fadiga decaia com o tempo. Aplica-se a Cura, Cura Avançada, Círculo de Cura, Regeneração, Totem de Cura, Bálsamo Calmante, Ira Sagrada, Cura Interior e Itens de Feitiço de Cura.</TM_WikiMech_HardModeHealing_Body>
+  <TM_WikiSim_HardHeal_Title>Simulador Interativo de Fadiga de Cura</TM_WikiSim_HardHeal_Title>
+  <TM_WikiSim_HardHeal_Setting>Configuração Atual do Mod: {0}</TM_WikiSim_HardHeal_Setting>
+  <TM_WikiSim_Enabled>ATIVADO</TM_WikiSim_Enabled>
+  <TM_WikiSim_Disabled>DESATIVADO (100% de cura)</TM_WikiSim_Disabled>
+  <TM_WikiSim_BaseHeal>Cura Base: {0} PV</TM_WikiSim_BaseHeal>
+  <TM_WikiSim_CastHeal>Conjurar Cura (+25% fadiga)</TM_WikiSim_CastHeal>
+  <TM_WikiSim_CastRegen>Pulso de Regen (+4%)</TM_WikiSim_CastRegen>
+  <TM_WikiSim_Reset>Redefinir</TM_WikiSim_Reset>
+  <TM_WikiSim_FatigueBar>Fadiga de Cura Arcana: {0}% · Próximo Multiplicador de Cura: {1}% ({2} PV)</TM_WikiSim_FatigueBar>
+  <TM_WikiSim_LastCast>Última conjuração curou {0} PV de {1} PV ({2}%). Total curado em {3} conjurações: {4} PV.</TM_WikiSim_LastCast>
+
+  <!-- Mana Allergy Guide & Interactive Checker -->
+  <TM_WikiMech_ManaAllergy_Title>Alergia à Mana (Traço &amp; Gene de Biotech)</TM_WikiMech_ManaAllergy_Title>
+  <TM_WikiMech_ManaAllergy_Body>Um colono com o traço ou gene de Biotech Alergia à Mana rejeita fisicamente a energia arcana.\n\nRestrições: Não pode despertar como mago, não pode ler livros de classes mágicas, Pedras da Perspicácia (Magia) ou pergaminhos de feitiço, não pode receber concessão mágica de Ideologia e não pode ser ressuscitado via Ressuscitação, Reverter Tempo ou Itens de Feitiço de Ressuscitação.\n\nBenefícios: +0,15 Velocidade de Movimento, +4 Chance de Esquiva Corpo a Corpo, +15% Resistência a Toxinas, -25% Sensibilidade Psíquica e acesso completo a todas as classes de Poder (Marciais).</TM_WikiMech_ManaAllergy_Body>
+  <TM_WikiSim_Allergy_Title>Verificador Interativo de Compatibilidade</TM_WikiSim_Allergy_Title>
+  <TM_WikiSim_Allergy_Live>Colono selecionado ({0}): {1}</TM_WikiSim_Allergy_Live>
+  <TM_WikiSim_Allergy_Has>TEM ALERGIA À MANA</TM_WikiSim_Allergy_Has>
+  <TM_WikiSim_Allergy_None>Sem Alergia à Mana</TM_WikiSim_Allergy_None>
+  <TM_WikiSim_Allergy_Toggle>Simular Alergia à Mana: {0}</TM_WikiSim_Allergy_Toggle>
+  <TM_WikiSim_Allergy_RowMagic>Livros de Magia, Pergaminhos &amp; Pedra da Perspicácia (Magia)</TM_WikiSim_Allergy_RowMagic>
+  <TM_WikiSim_Allergy_RowRes>Ressuscitação Mágica &amp; Reverter Tempo</TM_WikiSim_Allergy_RowRes>
+  <TM_WikiSim_Allergy_RowMight>Classes de Poder / Marciais &amp; Manuais de Combate</TM_WikiSim_Allergy_RowMight>
+  <TM_WikiSim_Allowed>PERMITIDO</TM_WikiSim_Allowed>
+  <TM_WikiSim_Blocked>BLOQUEADO</TM_WikiSim_Blocked>
+
+  <!-- Ability Bar & Loadouts -->
+  <TM_WikiMech_AbilityBar_Title>Barra de Habilidades &amp; Conjuntos</TM_WikiMech_AbilityBar_Title>
+  <TM_WikiMech_AbilityBar_Body>Mantenha sua barra de comandos organizada em magos e híbridos de nível alto.\n\nClique no botão da Barra de Habilidades para ocultar todas as habilidades do RWoM ou criar até 6 conjuntos personalizados (ex.: Combate, Cura, Utilidade). Segure Shift e clique no botão para alternar rapidamente entre conjuntos sem abrir o menu. Os conjuntos correspondem automaticamente aos feitiços em todos os níveis de melhoria e são salvos no seu jogo.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiSim_Bar_Title>Status Interativo de Conjuntos</TM_WikiSim_Bar_Title>
+  <TM_WikiSim_Bar_State>Modo atual em {0}: {1} ({2} conjuntos salvos)</TM_WikiSim_Bar_State>
+  <TM_WikiSim_Bar_Hidden>Todas as habilidades do RWoM ocultas</TM_WikiSim_Bar_Hidden>
+  <TM_WikiSim_Bar_All>Mostrando todas as habilidades</TM_WikiSim_Bar_All>
+
+  <!-- Arcane Growth Vat -->
+  <TM_WikiMech_ArcaneVat_Title>Tanque de Crescimento Arcano (Biotech Medieval)</TM_WikiMech_ArcaneVat_Title>
+  <TM_WikiMech_ArcaneVat_Body>Um tanque de crescimento medieval e independente de energia elétrica para Biotech, alimentado diretamente por Magicita Bruta em vez de eletricidade e componentes industriais.\n\nNão requer cabos de energia, ignora Erupções Solares e consome 4 unidades de Magicita Bruta por dia apenas enquanto desenvolve ativamente um colono ou embrião. Desbloqueado por meio de Forja Arcana.</TM_WikiMech_ArcaneVat_Body>
+  <TM_WikiSim_Vat_Title>Calculadora Interativa de Combustível de Magicita Bruta</TM_WikiSim_Vat_Title>
+  <TM_WikiSim_Vat_Days>Duração do Crescimento: {0} dias</TM_WikiSim_Vat_Days>
+  <TM_WikiSim_Vat_Result>Magicita Bruta estimada necessária: {0} unidades (a 4/dia, capacidade 60 = 15 dias por recarga completa). Eletricidade necessária: 0 W.</TM_WikiSim_Vat_Result>
+
+  <!-- Other Mechanics -->
+  <TM_WikiMech_Progression_Title>Progressão de Classes &amp; Disciplinas</TM_WikiMech_Progression_Title>
+  <TM_WikiMech_FleshDev_Title>Desenvolvimento de Carne (Servos Mortos-Vivos)</TM_WikiMech_FleshDev_Title>
+  <TM_WikiMech_FleshDev_Body>Mortos-vivos erguidos podem evoluir através do Desenvolvimento de Carne, desbloqueando Devorar e traços especializados de combate e trabalho.\n\nO equipamento automático de armas vem DESATIVADO por padrão para cada servo morto-vivo para que eles não peguem equipamentos da colônia, a menos que você ative a opção de Equipamento Automático na barra de comandos deles.</TM_WikiMech_FleshDev_Body>
+  <TM_ShowClassAura>Mostrar aura de classe ao redor de magos &amp; combatentes</TM_ShowClassAura>
+  <TM_ShowClassAuraDesc>Desenha uma aura colorida sutil sob colonos mágicos e marciais. Colonos do jogador mostram a aura apenas quando recrutados para combate; peões hostis e neutros sempre a mostram.</TM_ShowClassAuraDesc>
+</LanguageData>

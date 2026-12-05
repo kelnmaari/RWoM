@@ -67,6 +67,12 @@ namespace TorannMagic.ClassProgression
             return true;
         }
 
+        public override void PostDraw()
+        {
+            base.PostDraw();
+            Visuals.ClassAuraRenderer.DrawFor(parent as Pawn);
+        }
+
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
             var pawn = parent as Pawn;

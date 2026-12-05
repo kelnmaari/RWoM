@@ -35,7 +35,7 @@
     <researchPrerequisites><li>TM_MagofuelRefining</li><li>OrbitalTech</li></researchPrerequisites>
     <placeWorkers>
       <li>PlaceWorker_TurretTop</li>
-      <li>PlaceWorker_ShowTurretRadius</li>
+      <li>TorannMagic.Odyssey.PlaceWorker_ShowManaTurretRadius</li>
       <li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li>
     </placeWorkers>
     <building>

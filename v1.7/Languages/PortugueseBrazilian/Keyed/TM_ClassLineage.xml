@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_LineageMagic>Linhagem mágica</TM_LineageMagic>
+  <TM_LineageMight>Linhagem marcial</TM_LineageMight>
+  <TM_LineageActive>{0}, geração {1}\nDano de habilidades: +{2}. Recuperação de recursos: +{3}.</TM_LineageActive>
+  <TM_LineageDormant>{0}, geração {1} (adormecida)</TM_LineageDormant>
+</LanguageData>

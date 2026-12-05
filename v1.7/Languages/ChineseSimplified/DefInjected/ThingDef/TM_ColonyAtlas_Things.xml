@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TreeOfKnowledge.label>知识之树</TM_TreeOfKnowledge.label>
+  <TM_TreeOfKnowledge.description>一种稀有的古老奥术硬木，长着淡银色的树皮与散发微光的蓝紫色树冠。其生长速度与橡树相仿（30天），砍伐后可获得知识之木——浸透共鸣记忆的珍贵木材，供抄写员装订成殖民地图谱所需的发展手记。</TM_TreeOfKnowledge.description>
+
+  <TM_KnowledgeWood.label>知识之木</TM_KnowledgeWood.label>
+    <TM_KnowledgeWood.stuffProps.stuffAdjective>知识之木</TM_KnowledgeWood.stuffProps.stuffAdjective>
+<TM_KnowledgeWood.description>从知识之树上砍伐所得的淡银灰色木材。木纹间隐约流淌着紫蓝色的心材年轮，蕴含着微妙的奥术共鸣，非常适合在抄写台制作发展手记。</TM_KnowledgeWood.description>
+
+  <TM_DevelopmentNotes.label>发展手记</TM_DevelopmentNotes.label>
+  <TM_DevelopmentNotes.description>以知识之木压制的纸页与魔晶墨水精心抄录装订而成的册卷，记录着殖民地纲领、奥术图谱与实地研究。可在殖民地图谱标签页中直接消耗，以永久解锁面向整个殖民地的被动加成。\n\n可在抄写台制作，或作为任务奖励获得。</TM_DevelopmentNotes.description>
+</LanguageData>
+

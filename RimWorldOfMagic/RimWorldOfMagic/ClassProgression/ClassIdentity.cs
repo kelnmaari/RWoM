@@ -327,7 +327,8 @@ namespace TorannMagic.ClassProgression
             => DemonEffect(pawn, false, pawn?.story?.traits?.HasTrait(TorannMagicDefOf.Succubus) == true);
 
         public static ClassDisciplineDef Profile(string id)
-            => DefDatabase<ClassDisciplineDef>.AllDefsListForReading.FirstOrDefault(d => d.profileId == id);
+            => DefDatabase<ClassDisciplineDef>.AllDefsListForReading.FirstOrDefault(d => d.profileId == id)
+                ?? CustomClassProgression.Profile(id);
 
         public static string DisciplineLabel(string id)
         {

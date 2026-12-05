@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CraftDevelopmentNotes.label>escribir notas de desarrollo</TM_CraftDevelopmentNotes.label>
+  <TM_CraftDevelopmentNotes.description>Prensa madera del conocimiento en finos folios e inscríbelos con tinta de magicita para producir notas de desarrollo para el Atlas de la colonia.</TM_CraftDevelopmentNotes.description>
+  <TM_CraftDevelopmentNotes.jobString>Escribiendo notas de desarrollo.</TM_CraftDevelopmentNotes.jobString>
+
+  <TM_CraftDevelopmentNotesBulk.label>escribir notas de desarrollo x4</TM_CraftDevelopmentNotesBulk.label>
+  <TM_CraftDevelopmentNotesBulk.description>Prensa un lote de madera del conocimiento y tinta de magicita en cuatro cuadernos encuadernados de notas de desarrollo.</TM_CraftDevelopmentNotesBulk.description>
+  <TM_CraftDevelopmentNotesBulk.jobString>Escribiendo notas de desarrollo (x4).</TM_CraftDevelopmentNotesBulk.jobString>
+</LanguageData>

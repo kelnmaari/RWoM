@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion_pwr_desc>每级使灵魂汲取的冷却时间缩短 10%。</TM_SpiritExhaustion_pwr_desc>
+  <TM_SpiritExhaustion_eff_desc>每级降低施法消耗，并使从其他来源获得的灵能提高 10%。</TM_SpiritExhaustion_eff_desc>
+  <TM_SpiritExhaustion_ver_desc>每级使引导时间缩短 15%。</TM_SpiritExhaustion_ver_desc>
+</LanguageData>

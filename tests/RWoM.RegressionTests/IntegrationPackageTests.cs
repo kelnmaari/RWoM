@@ -227,7 +227,7 @@ internal static class IntegrationPackageTests
         Check.Equal("1.7", string.Join(",", about.Element("supportedVersions")!.Elements().Select(x => x.Value)), "no accidental v1.6 migration");
         Check.Equal("huginn.rwom.core,Torann.ARimworldOfMagic", string.Join(",", about.Element("modDependencies")!.Elements().Select(x => x.Element("packageId")!.Value)), "Core contract and Content required; vendor mods stay optional");
         var folders = XDocument.Load(Path.Combine(Root(f), "LoadFolders.xml"));
-        Check.Equal("v1.7,v1.7/RoyaltyCompat,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/AbilityAICompat,v1.7/CECompat,v1.7/CombatExtendedCompat,v1.7/KindredCompat,v1.7/DiscordPresenceCompat,v1.7/NeedBarsCompat,v1.7/NeedBarsAnimatedCompat,v1.7/JewelryCompat,v1.7/AchievementsCompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
+        Check.Equal("v1.7,v1.7/RoyaltyCompat,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/AbilityAICompat,v1.7/CECompat,v1.7/ModernCCCompat,v1.7/CombatExtendedCompat,v1.7/KindredCompat,v1.7/DiscordPresenceCompat,v1.7/NeedBarsCompat,v1.7/NeedBarsAnimatedCompat,v1.7/JewelryCompat,v1.7/AchievementsCompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
         var royalty = folders.Root.Element("v1.7")!.Elements().Single(x => x.Value == "v1.7/RoyaltyCompat");
         Check.Equal("ludeon.rimworld.royalty", royalty.Attribute("IfModActive")?.Value, "faction titles and contracts require Royalty");
         var combatExtended = folders.Root!.Element("v1.7")!.Elements().Single(x => x.Value == "v1.7/CombatExtendedCompat");

@@ -14,10 +14,13 @@ internal static class CommunityIdeasTests
     public static IEnumerable<TestCase> Cases()
     {
         yield return new("CommunityIdeas.CorpseChildClassedDonorOffersSinglePick", CorpseChildClassedDonorOffersSinglePick);
+        yield return new("CommunityIdeas.CorpseChildClassicTraitHostileDonorFallback", CorpseChildClassicTraitHostileDonorFallback);
         yield return new("CommunityIdeas.AbilityBarHideLoadoutsCycleAndPersist", AbilityBarHideLoadoutsCycleAndPersist);
         yield return new("CommunityIdeas.ManaAllergyBlocksMagicLearningAndResurrection", ManaAllergyBlocksMagicLearningAndResurrection);
         yield return new("CommunityIdeas.HardModeHealingDiminishingReturnsAndToggle", HardModeHealingDiminishingReturnsAndToggle);
         yield return new("CommunityIdeas.ArcaneGrowthVatRunsOnRawMagicyteWithoutPowerGrid", ArcaneGrowthVatRunsOnRawMagicyteWithoutPowerGrid);
+        yield return new("CommunityIdeas.IndoorInfrastructureAndTargetSelfWorkUnderThickRoof", IndoorInfrastructureAndTargetSelfWorkUnderThickRoof);
+        yield return new("CommunityIdeas.RaiderBetaScalingFollowsColonyStageAndCombatPower", RaiderBetaScalingFollowsColonyStageAndCombatPower);
     }
 
     private static void CorpseChildClassedDonorOffersSinglePick(RuntimeFixture f)
@@ -29,6 +32,71 @@ internal static class CommunityIdeasTests
         Check.Equal(1, low.picks, "classed donor grants at most one active pick");
         Check.Equal(0.25d, low.activeChance, "base chance remains 25%");
         Check.Equal(0.125d, low.passiveChance, "passive chance remains half of active");
+    }
+
+    private static void CorpseChildClassicTraitHostileDonorFallback(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+        TorannMagicDefOf.TM_Firebolt.shouldInitialize = true;
+        TorannMagicDefOf.TM_Firebolt.canCopy = true;
+        var corpseChild = GrimoireProgressionTests.PawnWithComps(true, false);
+        var ccComp = new CompClassProgression { parent = corpseChild.pawn };
+        corpseChild.pawn.AllComps.Add(ccComp);
+        ccComp.BeginNewProgression(Vocation.Mage);
+        typeof(ClassProgressionState).GetMethod("ChooseCorpseChild", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(ccComp.State, [Vocation.Mage]);
+        var ccPath = ccComp.State.Find("rwom.wanderer");
+
+        // Classic-trait hostile donor with uninitialized MagicData (no learned flags set)
+        var donor = GrimoireProgressionTests.PawnWithComps(true, false);
+        donor.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.InnerFire, 2));
+        foreach (var p in donor.magic.MagicData.AllMagicPowersWithSkills) p.learned = false;
+
+        var ccType = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.CorpseChild", true)!;
+        var candMethod = ccType.GetMethod("Candidates", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var candidates = ((IEnumerable<string>)candMethod.Invoke(null, [corpseChild.pawn, ccPath, donor.pawn, true, true])!).ToList();
+        Check.Equal(true, candidates.Contains("M/TM_Firebolt"), "classic-trait hostile donor still offers its class spells to Corpse Child");
+    }
+
+    private static void IndoorInfrastructureAndTargetSelfWorkUnderThickRoof(RuntimeFixture f)
+    {
+        var policyType = typeof(TMAbilityDef).Assembly.GetType("TorannMagic.Compatibility.AbilityImpactRoofPolicy", true)!;
+        var isIndoor = policyType.GetMethod("IsIndoorEffect", BindingFlags.Static | BindingFlags.NonPublic)!;
+
+        foreach (var projType in new[] { typeof(Projectile_Heater), typeof(Projectile_Cooler), typeof(Projectile_PowerNode), typeof(Projectile_ChargeBattery) })
+        {
+            var proj = (AbilityUser.Projectile_AbilityBase)RuntimeHelpers.GetUninitializedObject(projType);
+            Check.Equal(true, (bool)isIndoor.Invoke(null, [proj])!, projType.Name + " must work under overhead mountain roof");
+        }
+
+        var beltPouch = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+        beltPouch.defName = "TM_BeltPouch";
+        beltPouch.MainVerb = new AbilityUser.VerbProperties_Ability { AbilityTargetCategory = AbilityUser.AbilityTargetCategory.TargetSelf };
+        var defaultProj = (AbilityUser.Projectile_Ability)RuntimeHelpers.GetUninitializedObject(typeof(AbilityUser.Projectile_Ability));
+        var def = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        def.defName = "Projectile_Default";
+        defaultProj.def = def;
+        defaultProj.localAbilityDef = beltPouch;
+        Check.Equal(true, (bool)isIndoor.Invoke(null, [defaultProj])!, "TargetSelf Projectile_Default (TM_BeltPouch) must work under overhead mountain roof");
+    }
+
+    private static void RaiderBetaScalingFollowsColonyStageAndCombatPower(RuntimeFixture f)
+    {
+        var scaleType = typeof(RaiderBetaScaling);
+        var rollMethod = scaleType.GetMethod("RollTargetStage", BindingFlags.Static | BindingFlags.NonPublic)!;
+        InitiationStage Roll(InitiationStage colony, float cp, float r) => (InitiationStage)rollMethod.Invoke(null, [colony, cp, r])!;
+
+        // Foundation colony keeps all raiders at Foundation
+        Check.Equal(InitiationStage.Foundation, Roll(InitiationStage.Foundation, 200f, 0.99f), "early colony keeps raiders at Foundation");
+        // Adept colony rolls Foundation or Adept
+        Check.Equal(InitiationStage.Foundation, Roll(InitiationStage.Adept, 75f, 0.2f), "adept colony low roll -> Foundation");
+        Check.Equal(InitiationStage.Adept, Roll(InitiationStage.Adept, 75f, 0.8f), "adept colony high roll -> Adept");
+        // Master colony rolls up to Master; weak combatPower caps at Adept; elite nudges up
+        Check.Equal(InitiationStage.Master, Roll(InitiationStage.Master, 75f, 0.9f), "master colony high roll -> Master");
+        Check.Equal(InitiationStage.Adept, Roll(InitiationStage.Master, 40f, 0.99f), "weak raider caps at Adept");
+        Check.Equal(InitiationStage.Master, Roll(InitiationStage.Master, 150f, 0.5f), "elite raider nudges Adept -> Master");
+        // Ascended colony can spawn Ascended raiders
+        Check.Equal(InitiationStage.Ascended, Roll(InitiationStage.Ascended, 150f, 0.8f), "ascended colony elite -> Ascended");
     }
 
     private static void AbilityBarHideLoadoutsCycleAndPersist(RuntimeFixture f)

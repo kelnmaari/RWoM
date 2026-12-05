@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ==================== FOLDERS ==================== -->
+  <ICE.CodexFolderDef>
+    <defName>RWoM_Codex_GettingStarted</defName>
+    <label>Getting Started</label>
+    <glyph>Book</glyph>
+    <order>10</order>
+  </ICE.CodexFolderDef>
+
+  <ICE.CodexFolderDef>
+    <defName>RWoM_Codex_Progression</defName>
+    <label>Classes &amp; Progression</label>
+    <glyph>Star</glyph>
+    <order>20</order>
+  </ICE.CodexFolderDef>
+
+  <ICE.CodexFolderDef>
+    <defName>RWoM_Codex_Crafting</defName>
+    <label>Arcane Crafting &amp; Stations</label>
+    <glyph>Tools</glyph>
+    <order>30</order>
+  </ICE.CodexFolderDef>
+
+  <ICE.CodexFolderDef>
+    <defName>RWoM_Codex_Golems</defName>
+    <label>Golems, Portals &amp; Spirits</label>
+    <glyph>Power</glyph>
+    <order>40</order>
+  </ICE.CodexFolderDef>
+
+  <!-- ==================== GETTING STARTED ==================== -->
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_Overview</defName>
+    <label>Welcome to RimWorld of Magic</label>
+    <folder>RWoM_Codex_GettingStarted</folder>
+    <order>10</order>
+    <icon>BookOfInnerFire</icon>
+    <text>Arcane spellcasters, martial fighters, runic crafting, and sentient golems — all integrated into your colony.</text>
+    <points>
+      <li><glyph>Star</glyph><text>Open any classed pawn's Grimoire to level abilities, inspect the interactive Wiki, and advance stages.</text></li>
+      <li><glyph>Swords</glyph><text>Magic classes draw on Mana; Martial classes draw on Stamina (plus unique resources like Chi, Hate, or Herbs).</text></li>
+      <li><glyph>Eye</glyph><text>Drafted colonists display a subtle class aura; hostile and neutral mages/fighters always show theirs.</text></li>
+    </points>
+    <tip>You can toggle Beta Class Progression, class auras, and ability bar layouts anytime in Mod Settings.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_Awakening</li>
+      <li>RWoM_Codex_BetaStages</li>
+      <li>RWoM_Codex_Magicyte</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_Awakening</defName>
+    <label>Awakening a Mage or Fighter</label>
+    <folder>RWoM_Codex_GettingStarted</folder>
+    <order>20</order>
+    <glyph>Chain</glyph>
+    <text>Pawns with magical or physical potential can awaken into a full discipline using a class tome or training.</text>
+    <steps>
+      <li>
+        <things><li>RawMagicyte</li></things>
+        <label>Potential</label>
+        <arrow>study</arrow>
+      </li>
+      <li>
+        <things>
+          <li>BookOfInnerFire</li>
+          <li>BookOfGladiator</li>
+        </things>
+        <join>/</join>
+        <label>Class Tome</label>
+        <arrow>awaken</arrow>
+        <at>TableMagicPrinter</at>
+      </li>
+      <li>
+        <things><li>TableMagicCircle</li></things>
+        <label>Ascension</label>
+      </li>
+    </steps>
+    <points>
+      <li><glyph>Info</glyph><text>In Beta Progression, gifted pawns first enroll as a Mage, Warrior, or Warrior-Mage, then specialize via books or trials.</text></li>
+      <li><glyph>Attention</glyph><text>Pawns with the Mana Allergy gene or trait cannot learn magic or be resurrected by arcane spells.</text></li>
+    </points>
+    <seeAlso>
+      <li>RWoM_Codex_BetaStages</li>
+      <li>RWoM_Codex_Stations</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <!-- ==================== CLASSES & PROGRESSION ==================== -->
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_BetaStages</defName>
+    <label>Beta Progression Stages</label>
+    <folder>RWoM_Codex_Progression</folder>
+    <order>10</order>
+    <glyph>Order</glyph>
+    <text>Beta Progression replaces instant full-kit unlocks with four structured tiers and scales enemy raiders to match your colony.</text>
+    <table>
+      <caption>Progression Tiers</caption>
+      <sortable>true</sortable>
+      <header>
+        <li>Stage</li>
+        <li>How to Unlock</li>
+        <li>What You Gain</li>
+      </header>
+      <rows>
+        <li>
+          <li><glyph>Book</glyph><text>Foundation</text></li>
+          <li>Read a foundation tome or complete starting initiation</li>
+          <li>Core class identity, resource pool, and starter abilities</li>
+        </li>
+        <li>
+          <li><glyph>Star</glyph><text>Adept</text></li>
+          <li>Complete foundation trial + adept tome (or Lv 5 for custom classes)</li>
+          <li>Mid-tier spells/techniques and class specialization choices</li>
+        </li>
+        <li>
+          <li><glyph>Swords</glyph><text>Master</text></li>
+          <li>Complete mastery trial + master tome (or Lv 12 for custom classes)</li>
+          <li>High-tier abilities and branch mastery passives</li>
+        </li>
+        <li>
+          <li><glyph>Meteor</glyph><text>Ascended</text></li>
+          <li>Magic Circle Ascension ritual (or Lv 20 for custom classes)</li>
+          <li>Ultimate ability and peak class power</li>
+        </li>
+      </rows>
+    </table>
+    <tabs>
+      <li>
+        <label>Raider Scaling</label>
+        <text>Enemy mages and fighters in Beta mode scale to your colony's highest progression stage.</text>
+        <points>
+          <li><glyph>Bullet</glyph><text>Foundation colony: raiders stay at Foundation (fair early game).</text></li>
+          <li><glyph>Bullet</glyph><text>Adept / Master / Ascended colony: weighted rolls spawn Adept, Master, and Ascended raiders with leveled abilities.</text></li>
+          <li><glyph>Bullet</glyph><text>Elite pawn kinds (high combat power) shift +1 tier; weak pawn kinds cap at Adept.</text></li>
+        </points>
+      </li>
+      <li>
+        <label>Custom &amp; Kure Classes</label>
+        <text>Third-party custom classes (including Kure's AROM 1.7) automatically receive full Beta stages.</text>
+        <points>
+          <li><glyph>Check</glyph><text>Advance Foundation → Adept → Master → Ascended directly from the Grimoire at levels 5, 12, and 20.</text></li>
+          <li><glyph>Check</glyph><text>Existing classic Kure pawns import safely without losing learned spells or ranks.</text></li>
+        </points>
+      </li>
+    </tabs>
+    <seeAlso>
+      <li>RWoM_Codex_MagicOverview</li>
+      <li>RWoM_Codex_MightOverview</li>
+      <li>RWoM_Codex_MagicCircle</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_MagicOverview</defName>
+    <label>Magic Disciplines</label>
+    <folder>RWoM_Codex_Progression</folder>
+    <order>20</order>
+    <icon>BookOfArcanist</icon>
+    <about>
+      <li>BookOfInnerFire</li>
+      <li>BookOfHeartOfFrost</li>
+      <li>BookOfStormBorn</li>
+      <li>BookOfPriest</li>
+      <li>BookOfNecromancer</li>
+      <li>BookOfDruid</li>
+      <li>BookOfChronomancer</li>
+      <li>BookOfEnchanter</li>
+      <li>BookOfEarth</li>
+      <li>BookOfSummoner</li>
+      <li>BookOfBard</li>
+      <li>BookOfChaos</li>
+      <li>BookOfWeather</li>
+    </about>
+    <text>Arcane disciplines channel Mana into elemental devastation, healing, time control, summoning, and colony utility.</text>
+    <table>
+      <caption>Core Magic Schools</caption>
+      <sortable>true</sortable>
+      <header>
+        <li>Discipline</li>
+        <li>Focus</li>
+        <li>Signature Tome</li>
+      </header>
+      <rows>
+        <li>
+          <li>Fire / Ice / Lightning</li>
+          <li>Elemental burst, crowd control, storms</li>
+          <li><thing>BookOfInnerFire</thing><text>Elemental Tomes</text></li>
+        </li>
+        <li>
+          <li>Priest / Druid / Bard</li>
+          <li>Healing, limb regrowth, colony morale &amp; buffs</li>
+          <li><thing>BookOfPriest</thing><text>Support Tomes</text></li>
+        </li>
+        <li>
+          <li>Arcanist / Chronomancer / Enchanter</li>
+          <li>Teleportation, time reversal, item enchanting</li>
+          <li><thing>BookOfArcanist</thing><text>Arcane Tomes</text></li>
+        </li>
+        <li>
+          <li>Necromancer / Summoner / Geomancer</li>
+          <li>Undead armies, minions, stone &amp; meteor magic</li>
+          <li><thing>BookOfNecromancer</thing><text>Conjuration Tomes</text></li>
+        </li>
+        <li>
+          <li>Chaos / Weather Mage</li>
+          <li>Unpredictable borrowed spells &amp; battlefield weather</li>
+          <li><thing>BookOfChaos</thing><text>Wild Tomes</text></li>
+        </li>
+      </rows>
+    </table>
+    <tip>Open the Grimoire Encyclopedia (Classes &amp; Spells tabs) to inspect every rank and stat of all spells.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_MightOverview</li>
+      <li>RWoM_Codex_HybridAndWanderer</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_MightOverview</defName>
+    <label>Martial Disciplines</label>
+    <folder>RWoM_Codex_Progression</folder>
+    <order>30</order>
+    <icon>BookOfGladiator</icon>
+    <about>
+      <li>BookOfBladedancer</li>
+      <li>BookOfSniper</li>
+      <li>BookOfRanger</li>
+      <li>BookOfCommander</li>
+      <li>BookOfDeathKnight</li>
+      <li>BookOfPsionic</li>
+      <li>BookOfMonk</li>
+      <li>BookOfFaceless</li>
+      <li>BookOfSuperSoldier</li>
+      <li>BookOfApothecary</li>
+    </about>
+    <text>Martial classes spend Stamina and specialized combat resources to dominate melee, ranged, and tactical warfare.</text>
+    <table>
+      <caption>Core Martial Schools</caption>
+      <sortable>true</sortable>
+      <header>
+        <li>Discipline</li>
+        <li>Focus</li>
+        <li>Training Book</li>
+      </header>
+      <rows>
+        <li>
+          <li>Gladiator / Bladedancer / Monk</li>
+          <li>Frontline cleave, phase strikes, Chi martial arts</li>
+          <li><thing>BookOfGladiator</thing><text>Melee Books</text></li>
+        </li>
+        <li>
+          <li>Sniper / Ranger / Super Soldier</li>
+          <li>Armor breach, traps, live weapon specialization</li>
+          <li><thing>BookOfSniper</thing><text>Ranged Books</text></li>
+        </li>
+        <li>
+          <li>Commander / Apothecary</li>
+          <li>Squad orders, battlefield triage, herbal stocks</li>
+          <li><thing>BookOfCommander</thing><text>Tactical Books</text></li>
+        </li>
+        <li>
+          <li>Death Knight / Psionic / Faceless</li>
+          <li>Hate-fueled strikes, psychic blasts, mimicry</li>
+          <li><thing>BookOfDeathKnight</thing><text>Exotic Books</text></li>
+        </li>
+      </rows>
+    </table>
+    <tip>Super Soldier weapon specializations dynamically boost equipped weapon accuracy, range, warmup, burst count, and fire rate.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_MagicOverview</li>
+      <li>RWoM_Codex_HybridAndWanderer</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_HybridAndWanderer</defName>
+    <label>Hybrids, Wanderer &amp; Corpse Child</label>
+    <folder>RWoM_Codex_Progression</folder>
+    <order>40</order>
+    <icon>BookOfShadow</icon>
+    <text>Unconventional paths blend Magic and Might or let a pawn assemble a custom kit from across the world.</text>
+    <tabs>
+      <li>
+        <label>Shadow &amp; Hybrids</label>
+        <text>The Shadow combines arcane stealth with lethal martial strikes; Fire + Ice can also form an Elemental Pair.</text>
+        <points>
+          <li><thing>BookOfShadow</thing><text>Grants both Shadow magic and Shadow Walker martial progression.</text></li>
+        </points>
+      </li>
+      <li>
+        <label>Wanderer</label>
+        <text>Choose Mage, Warrior, or Warrior-Mage Wanderer to learn random abilities from books and field surveys.</text>
+      </li>
+      <li>
+        <label>Corpse Child</label>
+        <text>A dark Wanderer variant that consumes fallen humanlike corpses to gain XP, abilities, and portable passives.</text>
+        <points>
+          <li><glyph>Attention</glyph><text>Classed corpses award 240 XP and offer abilities from the fallen donor's class.</text></li>
+        </points>
+      </li>
+    </tabs>
+    <secret>A fallen mage or warrior bound to a Soul Stone can undergo Spirit Rebirth and possess a living host.</secret>
+    <seeAlso>
+      <li>RWoM_Codex_Portals</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <!-- ==================== ARCANE CRAFTING & STATIONS ==================== -->
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_Magicyte</defName>
+    <label>Magicyte, Manaweave &amp; Arcalleum</label>
+    <folder>RWoM_Codex_Crafting</folder>
+    <order>10</order>
+    <icon>RawMagicyte</icon>
+    <about>
+      <li>TM_Manaweave</li>
+      <li>TM_Arcalleum</li>
+    </about>
+    <text>Raw Magicyte is the core reagent of RimWorld of Magic — mined from veins, refined into fabrics, alloys, and potions.</text>
+    <steps>
+      <li>
+        <things><li>RawMagicyte</li></things>
+        <label>Raw Magicyte</label>
+        <arrow>refine</arrow>
+        <at>TableGemcutting</at>
+      </li>
+      <li>
+        <things>
+          <li>TM_Manaweave</li>
+          <li>TM_Arcalleum</li>
+        </things>
+        <join>/</join>
+        <label>Arcane Materials</label>
+        <arrow>forge</arrow>
+        <at>TableArcaneForge</at>
+      </li>
+    </steps>
+    <points>
+      <li><thing>TM_Manaweave</thing><text>Arcane textile used for mage robes, cloaks, and enchantable apparel.</text></li>
+      <li><thing>TM_Arcalleum</thing><text>Arcane alloy used for enchanted weapons, staffs, and high-tier golems.</text></li>
+    </points>
+    <tip>Check the folded "More" section below to see every recipe that uses Raw Magicyte in your mod list.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_Stations</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_Stations</defName>
+    <label>Arcane Workbenches</label>
+    <folder>RWoM_Codex_Crafting</folder>
+    <order>20</order>
+    <icon>TableArcaneForge</icon>
+    <about>
+      <li>TableGemcutting</li>
+      <li>TableMagicPrinter</li>
+      <li>TableSmallMagicCircle</li>
+    </about>
+    <text>Four specialized workbenches power your colony's magical economy: Gemcutting, Scribing, Forging, and Circles.</text>
+    <tabs>
+      <li>
+        <label>Gemcutting</label>
+        <text>Cuts raw magicyte and gemstones into enchantment gems and refined arcane reagents.</text>
+        <points><li><thing>TableGemcutting</thing><text>Essential first station for any magical colony.</text></li></points>
+      </li>
+      <li>
+        <label>Scribing Table</label>
+        <text>Allows mages and fighters to transcribe class tomes and spell scrolls for other colonists.</text>
+        <points><li><thing>TableMagicPrinter</thing><text>Requires a pawn who already knows the class or spell.</text></li></points>
+      </li>
+      <li>
+        <label>Arcane Forge</label>
+        <text>Forges magical weapons, staffs, robes, and artifacts using Manaweave and Arcalleum.</text>
+        <points><li><thing>TableArcaneForge</thing><text>Worked by mages; supports crafting and enchanting gear.</text></li></points>
+      </li>
+    </tabs>
+    <seeAlso>
+      <li>RWoM_Codex_Magicyte</li>
+      <li>RWoM_Codex_MagicCircle</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_MagicCircle</defName>
+    <label>Magic Circles &amp; Rituals</label>
+    <folder>RWoM_Codex_Crafting</folder>
+    <order>30</order>
+    <icon>TableMagicCircle</icon>
+    <text>Magic Circles channel multiple mages together for Ascension rituals, group spells, and high-tier crafting.</text>
+    <points>
+      <li><thing>TableSmallMagicCircle</thing><text>Small Magic Circle: compact ritual spot for early arcane rituals.</text></li>
+      <li><thing>TableMagicCircle</thing><text>Full Magic Circle: required for Beta Ascension rituals and grand colony spells.</text></li>
+      <li><glyph>Tip</glyph><text>Keep a clear room around your Magic Circle so ritual participants can stand around the perimeter.</text></li>
+    </points>
+    <seeAlso>
+      <li>RWoM_Codex_BetaStages</li>
+      <li>RWoM_Codex_Stations</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <!-- ==================== GOLEMS, PORTALS & SPIRITS ==================== -->
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_Golems</defName>
+    <label>Golems &amp; Workstations</label>
+    <folder>RWoM_Codex_Golems</folder>
+    <order>10</order>
+    <icon>TM_StoneGolem_Workstation</icon>
+    <about>
+      <li>TM_MechaGolem_Workstation</li>
+      <li>TM_FleshGolem_Workstation</li>
+      <li>TM_HollowGolem_Workstation</li>
+    </about>
+    <text>Construct tireless arcane servants at dedicated workstations — from Stone and Wood haulers to Mecha and Hollow combat golems.</text>
+    <points>
+      <li><thing>TM_StoneGolem_Workstation</thing><text>Stone Golems excel at mining, hauling, and soaking heavy melee damage.</text></li>
+      <li><thing>TM_MechaGolem_Workstation</thing><text>Mecha Golems mount heavy energy weaponry and defensive shields.</text></li>
+      <li><thing>TM_FleshGolem_Workstation</thing><text>Flesh Golems grow stronger through grafted upgrades and regeneration.</text></li>
+      <li><thing>TM_HollowGolem_Workstation</thing><text>Hollow Golems channel void/necrotic energy for elite late-game defense.</text></li>
+    </points>
+    <tip>Golems return to their workstation to recharge energy and repair damage automatically.</tip>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_Portals</defName>
+    <label>Arcane Portals &amp; Soul Stones</label>
+    <folder>RWoM_Codex_Golems</folder>
+    <order>20</order>
+    <icon>TM_Portal</icon>
+    <about>
+      <li>TM_SoulStone</li>
+    </about>
+    <text>Arcane Portals link distant world tiles for instant travel, while Soul Stones preserve a pawn's essence beyond death.</text>
+    <points>
+      <li><thing>TM_Portal</thing><text>Build and charge a Portal to teleport colonists, animals, and supplies across the world map.</text></li>
+      <li><thing>TM_SoulStone</thing><text>Implant or bind a Soul Stone to safeguard a prized mage or warrior.</text></li>
+    </points>
+    <secret>A Spirit trapped in a Soul Stone can be reborn into a host body, carrying its disciplines and skills across lifetimes.</secret>
+    <seeAlso>
+      <li>RWoM_Codex_HybridAndWanderer</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+</Defs>

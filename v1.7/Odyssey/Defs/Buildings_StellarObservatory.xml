@@ -8,9 +8,12 @@
     <graphicData>
       <texPath>Things/Building/StellarObservatory/StellarObservatory</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2.4,2.4)</drawSize>
+      <drawSize>(2.5,2.6)</drawSize>
       <allowFlip>false</allowFlip>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+          <drawRotated>false</drawRotated>
     </graphicData>
+    <uiIconPath>Things/Building/StellarObservatory/StellarObservatory_MenuIcon</uiIconPath>
     <size>(2,2)</size>
     <rotatable>false</rotatable>
     <hasInteractionCell>true</hasInteractionCell>
@@ -31,6 +34,16 @@
     <costList><Steel>200</Steel><RawMagicyte>200</RawMagicyte><ComponentIndustrial>4</ComponentIndustrial></costList>
     <researchPrerequisites><li>TM_MagofuelRefining</li><li>OrbitalTech</li></researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Things/Building/StellarObservatory/StellarObservatory_Core</texPath>
+        <drawSize>(1.88,1.88)</drawSize>
+        <offset>(0,0,0.24)</offset>
+        <altitudeOffset>0.06</altitudeOffset>
+        <bobAmplitude>0.08</bobAmplitude>
+        <bobSpeed>1.8</bobSpeed>
+        <idleHeightOffset>0</idleHeightOffset>
+        <alwaysActive>true</alwaysActive>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_StellarObservatory"><ritualTicks>3600</ritualTicks></li>
       <li Class="TorannMagic.Visuals.CompProperties_StellarObservatoryEffects" />
       <li Class="TorannMagic.Odyssey.CompProperties_ManaNetworkEndpoint"><directConsumer>true</directConsumer><supportsMana>true</supportsMana><supportsFuel>true</supportsFuel><defaultManaMode>Receive</defaultManaMode><defaultFuelMode>Receive</defaultFuelMode></li>

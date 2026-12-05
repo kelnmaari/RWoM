@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>成功施放晴空万里和丰饶之雨，然后阅读完整的气象法师典籍。</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>成功施放暖锋和冷锋，然后阅读大师典籍。</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>当前地图条件无法施放此法术。</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>已成功施放法术 {0}/2</TM_ProgressionWeatherTrialProgress>
+</LanguageData>

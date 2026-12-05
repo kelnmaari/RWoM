@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunterQuarry>Мисливці полюють на {PAWN_labelShort}.</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>Мисливці розгорнули польовий пригнічувач.</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>Поле пригнічення пульсує.</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>Поле пригнічення між імпульсами.</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>Польовий пригнічувач блокує тут магію.</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>Полоненого мага знайдено</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>Розвідники помітили {PAWN_labelShort} у таборі утримання мисливців. Ви можете вирушити туди й звільнити свого колоніста.</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>Звільнити {PAWN_labelShort}</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>Неможливо дістатися до полоненого.</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort} на волі.</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>Полонений перейшов на бік ворога</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort} приєднався до мисливців. Захопіть і завербуйте цього ж персонажа, щоб повернути його.</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>Прихований табір мисливців</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>Розвідники повідомляють про мисливців на магів біля {0} краю мапи. Вони надсилатимуть підкріплення хвилями. Відправте когось на розвідку, перш ніж табір зможе викликати ще більше мисливців.</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>північного</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>східного</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>південного</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>західного</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>Прихований табір виявлено. Він більше не може викликати підкріплення.</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>Прибуло підкріплення мисливців ({0}/{1}).</TM_MageHunterCampWave>
+</LanguageData>

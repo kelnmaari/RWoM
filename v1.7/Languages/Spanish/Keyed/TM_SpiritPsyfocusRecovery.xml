@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPsyfocusRecovery>Sustento psíquico</TM_SpiritPsyfocusRecovery>
+  <TM_SpiritPsyfocusRecoveryDesc>Gasta 30 puntos porcentuales de psicofoco del espíritu para restaurar el 25% de su energía espiritual máxima. Esta acción tarda seis horas en recargarse.</TM_SpiritPsyfocusRecoveryDesc>
+  <TM_SpiritPsyfocusRecoveryDepleted>El espíritu está demasiado agotado para recurrir a su psicofoco.</TM_SpiritPsyfocusRecoveryDepleted>
+  <TM_SpiritPsyfocusRecoveryCooldown>Disponible en {0}.</TM_SpiritPsyfocusRecoveryCooldown>
+  <TM_SpiritPsyfocusRecoveryFull>La energía espiritual ya está al máximo.</TM_SpiritPsyfocusRecoveryFull>
+  <TM_SpiritPsyfocusRecoveryLowFocus>El espíritu necesita al menos un 30% de psicofoco.</TM_SpiritPsyfocusRecoveryLowFocus>
+</LanguageData>

@@ -8,9 +8,11 @@
     <graphicData>
       <texPath>Buildings/ManaSiphon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.8,1.8)</drawSize>
+      <drawSize>(1.85,1.85)</drawSize>
       <allowFlip>false</allowFlip>
+          <drawRotated>false</drawRotated>
     </graphicData>
+    <uiIconPath>Buildings/ManaSiphon_MenuIcon</uiIconPath>
     <placeWorkers><li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li></placeWorkers>
     <size>(1,1)</size>
     <rotatable>false</rotatable>
@@ -33,6 +35,17 @@
     <costList><Steel>80</Steel><RawMagicyte>60</RawMagicyte><ComponentIndustrial>2</ComponentIndustrial></costList>
     <researchPrerequisites><li>TM_MagofuelRefining</li></researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Buildings/ManaSiphon_Vortex</texPath>
+        <drawSize>(1.24,1.24)</drawSize>
+        <offset>(0,0,0.08)</offset>
+        <altitudeOffset>0.05</altitudeOffset>
+        <spinSpeed>-42</spinSpeed>
+        <pulseScale>0.03</pulseScale>
+        <idleHeightOffset>0</idleHeightOffset>
+        <dimWhenIdle>true</dimWhenIdle>
+        <idleBrightness>0.62</idleBrightness>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Service</state><diameter>0.85</diameter><north>(0.5,0.5)</north><east>(0.5,0.5)</east><south>(0.5,0.5)</south><west>(0.5,0.5)</west></li>
       <li Class="TorannMagic.Odyssey.CompProperties_ManaSiphon" />
       <li Class="TorannMagic.Odyssey.CompProperties_ManaNetworkEndpoint"><supportsMana>false</supportsMana><supportsFuel>false</supportsFuel></li>

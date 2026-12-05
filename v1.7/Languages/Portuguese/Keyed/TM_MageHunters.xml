@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunterQuarry>Os caçadores estão atrás de {PAWN_labelShort}.</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>Os caçadores instalaram um supressor de campo.</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>O campo de supressão está a pulsar.</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>O campo de supressão está entre impulsos.</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>O supressor de campo está a bloquear a magia aqui.</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>Mago capturado localizado</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>Os batedores avistaram {PAWN_labelShort} num acampamento de detenção dos caçadores. Podes viajar até lá e libertar o teu colono.</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>Libertar {PAWN_labelShort}</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>Não é possível chegar ao prisioneiro.</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort} está livre.</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>Cativo virou-se contra ti</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort} juntou-se aos caçadores. Captura e recruta o mesmo colono para o trazer de volta.</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>Acampamento oculto dos caçadores</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>Os batedores relatam caçadores de magos perto da margem {0} do mapa. Eles enviarão reforços em vagas. Envia alguém para explorar a área antes que o acampamento chame mais caçadores.</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>norte</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>este</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>sul</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>oeste</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>O acampamento oculto foi descoberto. Já não pode chamar reforços.</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>Chegaram reforços dos caçadores ({0}/{1}).</TM_MageHunterCampWave>
+</LanguageData>

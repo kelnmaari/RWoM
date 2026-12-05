@@ -84,6 +84,10 @@ namespace TorannMagic.ModOptions
             Rect rowRect4 = UIHelper.GetRowRect(rect1, rowHeight, num);
             Widgets.CheckboxLabeled(rowRect4, "showClassIconOnColonistBar".Translate(), ref Settings.Instance.showClassIconOnColonistBar, false);
             num++;
+            Rect rowRectAura = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Widgets.CheckboxLabeled(rowRectAura, "TM_ShowClassAura".Translate(), ref Settings.Instance.showClassAura, false);
+            TooltipHandler.TipRegion(rowRectAura, "TM_ShowClassAuraDesc".Translate());
+            num++;
             Rect rowRect4ShiftRight = UIHelper.GetRowRect(rowRect4, rowHeight, num);
             if (Settings.Instance.showClassIconOnColonistBar)
             {

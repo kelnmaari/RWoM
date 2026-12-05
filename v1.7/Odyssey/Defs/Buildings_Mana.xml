@@ -7,11 +7,13 @@
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Buildings/MagofuelReservoir</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <graphicClass>Graphic_Single</graphicClass>
       <!-- Source PNGs include transparent margins; visible body fits the 2x2 footprint. -->
-      <drawSize>(2.6,2.6)</drawSize>
+      <drawSize>(2.5,2.5)</drawSize>
       <allowFlip>false</allowFlip>
+          <drawRotated>false</drawRotated>
     </graphicData>
+    <uiIconPath>Buildings/MagofuelReservoir_MenuIcon</uiIconPath>
     <placeWorkers>
       <li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li>
     </placeWorkers>
@@ -47,6 +49,19 @@
       <li>TM_MagofuelRefining</li>
     </researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Buildings/MagofuelReservoir_Core</texPath>
+        <drawSize>(0.94,0.94)</drawSize>
+        <offset>(0,0,0.44)</offset>
+        <altitudeOffset>0.06</altitudeOffset>
+        <bobAmplitude>0.06</bobAmplitude>
+        <bobSpeed>2.1</bobSpeed>
+        <pulseScale>0.03</pulseScale>
+        <idleBobScale>0.15</idleBobScale>
+        <idleHeightOffset>0</idleHeightOffset>
+        <dimWhenIdle>true</dimWhenIdle>
+        <idleBrightness>0.70</idleBrightness>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Reservoir</state><diameter>0.48</diameter><north>(0.4996,0.3369)</north><east>(0.4996,0.3369)</east><south>(0.4996,0.3369)</south><west>(0.4996,0.3369)</west></li>
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>500</fuelCapacity>

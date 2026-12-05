@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CorpseChild>噬尸者</TM_CorpseChild>
+  <TM_CorpseChildConsume>吸收尸体</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>吸收类人尸体以获取职业经验。拥有天赋或职业的尸体还可能提供能力。该路线通过吸收尸体而非阅读职业典籍来推进。</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} 经验 • 主动 {2} • 被动 {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>已习得被动能力：{0}。</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>已吸收尸体。{1} 获得了 {0} 点经验。</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>目前无法吸收这具尸体。</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>请先在魔典中选择或放弃待定的能力。</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>该路线仅通过吸收尸体来学习新能力。</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>放弃剩余选项</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>吸收训练 {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>每级提高 2.5 个百分点的能力获取几率。阶段里程碑需要 3 具尸体、2 具天赋尸体和 3 具已训练职业的尸体。当前进度：{0}、{1}、{2}。</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>从 {0} 消耗 5 点职业点数</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>无法使用所选分支购买此等级。</TM_CorpseChildCannotTrain>
+</LanguageData>

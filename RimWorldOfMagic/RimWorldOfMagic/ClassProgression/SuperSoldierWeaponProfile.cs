@@ -21,6 +21,31 @@ namespace TorannMagic
                __instance==StatDefOf.AccuracyMedium || __instance==StatDefOf.AccuracyLong) __result=false;
         }
     }
+
+    // StatDef.SetImmutability() can execute before Harmony patches StatDef.IsImmutable,
+    // leaving accuracy/cooldown/damage stats permanently cached in immutableStatCache.
+    // Explicitly mark them mutable once all defs are loaded.
+    [StaticConstructorOnStartup]
+    internal static class SuperSoldierWeaponStatMutabilityInit
+    {
+        static SuperSoldierWeaponStatMutabilityInit()
+        {
+            foreach (var stat in new[]
+            {
+                StatDefOf.RangedWeapon_DamageMultiplier,
+                StatDefOf.RangedWeapon_Cooldown,
+                StatDefOf.AccuracyTouch,
+                StatDefOf.AccuracyShort,
+                StatDefOf.AccuracyMedium,
+                StatDefOf.AccuracyLong
+            })
+            {
+                if (stat == null) continue;
+                stat.immutable = false;
+                stat.Worker?.SetCacheability(false);
+            }
+        }
+    }
 }
 
 namespace TorannMagic.ClassProgression
@@ -140,6 +165,20 @@ namespace TorannMagic.ClassProgression
         private static void Postfix(StatRequest req,StatDef ___stat,ref float __result)
         {
             if(req.Thing is ThingWithComps weapon) __result*=SuperSoldierWeaponProfile.Factor(weapon,___stat);
+        }
+    }
+    [HarmonyPatch(typeof(StatWorker),nameof(StatWorker.GetExplanationUnfinalized))]
+    internal static class SuperSoldierWeaponStatExplanationPatch
+    {
+        private static void Postfix(StatRequest req,StatDef ___stat,ref string __result)
+        {
+            if(req.Thing is not ThingWithComps weapon) return;
+            float factor=SuperSoldierWeaponProfile.Factor(weapon,___stat);
+            if(Math.Abs(factor-1f)<0.0001f) return;
+            if(!SuperSoldierWeaponProfile.TryGet(weapon,out string school,out _)) return;
+            string label=DefDatabase<TMAbilityDef>.GetNamedSilentFail(school)?.LabelCap.ToString() ?? school;
+            string line=label+": x"+factor.ToStringPercent();
+            __result=string.IsNullOrEmpty(__result)?line:__result+"\n"+line;
         }
     }
 }

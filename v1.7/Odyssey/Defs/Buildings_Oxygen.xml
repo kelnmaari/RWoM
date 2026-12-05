@@ -7,10 +7,12 @@
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Buildings/MagicalOxygen</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2.2,2.2)</drawSize>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.25,2.25)</drawSize>
       <allowFlip>false</allowFlip>
+          <drawRotated>false</drawRotated>
     </graphicData>
+    <uiIconPath>Buildings/MagicalOxygen_MenuIcon</uiIconPath>
     <placeWorkers>
       <li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li>
     </placeWorkers>
@@ -47,6 +49,19 @@
       <li>OrbitalTech</li>
     </researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Buildings/MagicalOxygen_Core</texPath>
+        <drawSize>(0.84,0.84)</drawSize>
+        <offset>(0,0,-0.04)</offset>
+        <altitudeOffset>0.06</altitudeOffset>
+        <bobAmplitude>0.06</bobAmplitude>
+        <bobSpeed>2.3</bobSpeed>
+        <pulseScale>0.03</pulseScale>
+        <idleBobScale>0.15</idleBobScale>
+        <idleHeightOffset>0</idleHeightOffset>
+        <dimWhenIdle>true</dimWhenIdle>
+        <idleBrightness>0.70</idleBrightness>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Service</state><diameter>0.81</diameter><north>(0.498,0.2747)</north><east>(0.7125,0.4226)</east><south>(0.504,0.6228)</south><west>(0.2819,0.4127)</west></li>
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>50</fuelCapacity>

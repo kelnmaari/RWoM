@@ -237,6 +237,20 @@ internal static class GrimoireKureTests
 
     static void VerifyRows(Loaded loaded, List<TM_CustomClass> classes, bool leveled)
     {
+        var previousCustomClasses = TM_ClassUtility.CustomClasses;
+        TM_ClassUtility.CustomClasses = loaded.Native.Concat(loaded.Kure).ToList();
+        try
+        {
+            VerifyRowsCore(loaded, classes, leveled);
+        }
+        finally
+        {
+            TM_ClassUtility.CustomClasses = previousCustomClasses;
+        }
+    }
+
+    static void VerifyRowsCore(Loaded loaded, List<TM_CustomClass> classes, bool leveled)
+    {
         string context = string.Join("+", classes.Select(c => c.classTrait.defName));
         var p = PawnWithComps(classes.Any(c => c.isMage), classes.Any(c => c.isFighter));
         foreach (var cls in classes)
@@ -276,8 +290,9 @@ internal static class GrimoireKureTests
             var import = typeof(MagicData).Assembly.GetType("TorannMagic.ClassProgression.LegacyClassConversion")!
                 .GetMethod("TryImport", BindingFlags.Static | BindingFlags.NonPublic)!;
             Check.Equal(true, TorannMagic.ClassProgression.ClassProgressionFeature.Enabled, "exercise beta-on import");
-            Check.Equal(false, (bool)import.Invoke(null, [p.pawn])!, context + " addon remains classic on load");
-            Check.Equal(true, progression.UsesClassicProgression, context + " no hidden imported discipline");
+            bool expectImport = classes.Count == 1 && !classes[0].isAdvancedClass;
+            Check.Equal(expectImport, (bool)import.Invoke(null, [p.pawn])!, context + " beta import expectation");
+            Check.Equal(!expectImport, progression.UsesClassicProgression, context + " beta progression state");
         }
         if (leveled && magicFamilies.Concat(mightFamilies).Any(family => family.Abilities.Count > 1))
             Check.Equal(true, savedMagic.Any(x => x.Level > 0) || savedMight.Any(x => x.Level > 0), context + " actually exercises a later rank");

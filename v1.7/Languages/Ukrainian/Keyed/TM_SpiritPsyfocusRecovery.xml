@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPsyfocusRecovery>Психічне живлення</TM_SpiritPsyfocusRecovery>
+  <TM_SpiritPsyfocusRecoveryDesc>Витратьте 30 відсоткових пунктів псифокусу духа, щоб відновити 25% його максимальної енергії духу. Перезаряджання цієї дії триває шість годин.</TM_SpiritPsyfocusRecoveryDesc>
+  <TM_SpiritPsyfocusRecoveryDepleted>Дух занадто виснажений, щоб черпати сили зі свого псифокусу.</TM_SpiritPsyfocusRecoveryDepleted>
+  <TM_SpiritPsyfocusRecoveryCooldown>Доступно через {0}.</TM_SpiritPsyfocusRecoveryCooldown>
+  <TM_SpiritPsyfocusRecoveryFull>Енергія духу вже повна.</TM_SpiritPsyfocusRecoveryFull>
+  <TM_SpiritPsyfocusRecoveryLowFocus>Духу потрібно щонайменше 30% псифокусу.</TM_SpiritPsyfocusRecoveryLowFocus>
+</LanguageData>

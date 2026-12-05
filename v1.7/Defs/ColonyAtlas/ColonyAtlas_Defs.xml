@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== Tree of Knowledge ==================== -->
+  <ThingDef ParentName="DeciduousTreeBase">
+    <defName>TM_TreeOfKnowledge</defName>
+    <thingClass>TorannMagic.ColonyAtlas.Plant_TreeOfKnowledge</thingClass>
+    <label>tree of knowledge</label>
+    <description>A rare, ancient arcane hardwood with pale silver bark and luminous sapphire-violet foliage. It grows at the same stately pace as an oak tree (30 days), and when felled yields Wood of Knowledge — timber steeped in resonant memory that scribes can bind into Notes of Development for the Colony Atlas.</description>
+    <graphicData>
+      <texPath>Things/Plant/TreeOfKnowledge</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shadowData>
+        <volume>(0.2, 0.35, 0.13)</volume>
+        <offset>(-0.03,0,-0.44)</offset>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <Beauty>4</Beauty>
+      <BeautyOutdoors>4</BeautyOutdoors>
+    </statBases>
+    <plant>
+      <growDays>30</growDays>
+      <visualSizeRange>2.0~3.2</visualSizeRange>
+      <harvestWork>1400</harvestWork>
+      <harvestYield>40</harvestYield>
+      <harvestedThingDef>TM_KnowledgeWood</harvestedThingDef>
+      <immatureGraphicPath>Things/Plant/TreeOfKnowledge_Immature</immatureGraphicPath>
+      <leaflessGraphicPath>Things/Plant/TreeOfKnowledge_Leafless</leaflessGraphicPath>
+      <leaflessImmatureGraphicPath>Things/Plant/TreeOfKnowledge_Leafless</leaflessImmatureGraphicPath>
+      <sowTags>
+        <li>Ground</li>
+      </sowTags>
+      <sowMinSkill>6</sowMinSkill>
+      <sowResearchPrerequisites>
+        <li>TM_TreeOfKnowledge</li>
+      </sowResearchPrerequisites>
+      <mustBeWildToSow>false</mustBeWildToSow>
+      <wildClusterWeight>4</wildClusterWeight>
+      <wildClusterRadius>3</wildClusterRadius>
+    </plant>
+  </ThingDef>
+
+  <!-- ==================== Wood of Knowledge ==================== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_KnowledgeWood</defName>
+    <label>wood of knowledge</label>
+    <description>Pale silver-ash timber harvested from a Tree of Knowledge. Faint violet-blue heartwood rings run through its grain, holding subtle arcane resonance ideal for crafting Notes of Development at a scribing table, as well as carving luminous sculptures and building refined arcane furniture, walls, and doors.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/KnowledgeWood</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Wood_Drop</soundInteract>
+    <soundDrop>Wood_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>6.5</MarketValue>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Mass>0.4</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <StuffPower_Armor_Sharp>0.72</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.72</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.55</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>10</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>6</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>0.55</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.05</BluntDamageMultiplier>
+    </statBases>
+    <stuffProps>
+      <stuffAdjective>knowledge wood</stuffAdjective>
+      <categories>
+        <li>Woody</li>
+      </categories>
+      <commonality>0.01</commonality>
+      <color>(166,158,208)</color>
+      <constructEffect>ConstructWood</constructEffect>
+      <appearance>Planks</appearance>
+      <soundImpactBullet>BulletImpact_Wood</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Wood</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Wood</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Wood</soundImpactMelee>
+      <statOffsets>
+        <Beauty>3</Beauty>
+      </statOffsets>
+      <statFactors>
+        <MaxHitPoints>1.15</MaxHitPoints>
+        <Beauty>1.45</Beauty>
+        <Flammability>0.5</Flammability>
+        <WorkToMake>0.95</WorkToMake>
+        <WorkToBuild>0.95</WorkToBuild>
+        <DoorOpenSpeed>1.2</DoorOpenSpeed>
+      </statFactors>
+      <canSuggestUseDefaultStuff>false</canSuggestUseDefaultStuff>
+    </stuffProps>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+  </ThingDef>
+
+  <!-- ==================== Notes of Development ==================== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_DevelopmentNotes</defName>
+    <label>notes of development</label>
+    <description>A carefully bound folio of colony doctrines, arcane diagrams, and field studies scribed on pages pressed from Wood of Knowledge and magicyte ink. Spent directly in the Colony Atlas tab to permanently unlock colony-wide passive bonuses.\n\nCan be crafted at a Scribing Table or earned as quest rewards.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/DevelopmentNotes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>85</MarketValue>
+      <Mass>0.08</Mass>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <thingSetMakerTags>
+      <li>RewardStandardMidFreq</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <!-- ==================== Research Project ==================== -->
+  <ResearchProjectDef>
+    <defName>TM_TreeOfKnowledge</defName>
+    <label>tree of knowledge</label>
+    <tab>TMagic</tab>
+    <description>Learn to cultivate the ancient Tree of Knowledge and bind its resonant timber with magicyte ink at a Scribing Table to produce Notes of Development for the Colony Atlas.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <researchViewX>2.0</researchViewX>
+    <researchViewY>0.0</researchViewY>
+    <prerequisites>
+      <li>TM_PlantCultivation</li>
+      <li>TM_MagicScribing</li>
+    </prerequisites>
+  </ResearchProjectDef>
+
+  <!-- ==================== Scribing Table Recipes ==================== -->
+  <RecipeDef>
+    <defName>TM_CraftDevelopmentNotes</defName>
+    <label>scribe notes of development</label>
+    <description>Press Wood of Knowledge into fine folios and inscribe them with magicyte ink to produce Notes of Development for the Colony Atlas.</description>
+    <jobString>Scribing notes of development.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
+    <workAmount>1200</workAmount>
+    <workSkill>Intellectual</workSkill>
+    <skillRequirements>
+      <Intellectual>5</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_KnowledgeWood</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_KnowledgeWood</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_DevelopmentNotes>1</TM_DevelopmentNotes>
+    </products>
+    <recipeUsers>
+      <li>TableMagicPrinter</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_TreeOfKnowledge</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_CraftDevelopmentNotesBulk</defName>
+    <label>scribe notes of development x4</label>
+    <description>Press a batch of Wood of Knowledge and magicyte ink into four bound folios of Notes of Development.</description>
+    <jobString>Scribing notes of development (x4).</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
+    <workAmount>4400</workAmount>
+    <workSkill>Intellectual</workSkill>
+    <skillRequirements>
+      <Intellectual>7</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_KnowledgeWood</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_KnowledgeWood</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_DevelopmentNotes>4</TM_DevelopmentNotes>
+    </products>
+    <recipeUsers>
+      <li>TableMagicPrinter</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_TreeOfKnowledge</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- ==================== Main Tab Button ==================== -->
+  <MainButtonDef>
+    <defName>TM_ColonyAtlasTab</defName>
+    <label>atlas</label>
+    <description>Open the Colony Atlas — a vast passive development tree that permanently empowers your entire colony using Notes of Development.</description>
+    <tabWindowClass>TorannMagic.ColonyAtlas.MainTabWindow_ColonyAtlas</tabWindowClass>
+    <order>66</order>
+  </MainButtonDef>
+
+</Defs>

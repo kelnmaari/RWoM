@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunterQuarry>Los cazadores van tras {PAWN_labelShort}.</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>Los cazadores han desplegado un supresor de campo.</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>El campo de supresión está emitiendo pulsos.</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>El campo de supresión está entre pulsos.</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>El supresor de campo está bloqueando la magia aquí.</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>Mago capturado localizado</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>Los exploradores han avistado a {PAWN_labelShort} en un campamento de detención de los cazadores. Puedes viajar allí y liberar a tu colono.</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>Liberar a {PAWN_labelShort}</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>No se puede llegar hasta el prisionero.</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort} ha sido liberado.</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>Cautivo vuelto en tu contra</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort} se ha unido a los cazadores. Captura y recluta al mismo personaje para traerlo de vuelta.</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>Campamento oculto de cazadores</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>Los exploradores informan de cazadores de magos cerca del borde {0} del mapa. Enviarán refuerzos en oleadas. Envía a alguien a explorar la zona antes de que el campamento pueda pedir más cazadores.</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>norte</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>este</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>sur</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>oeste</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>El campamento oculto ha sido descubierto. Ya no puede pedir refuerzos.</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>Han llegado refuerzos de cazadores ({0}/{1}).</TM_MageHunterCampWave>
+</LanguageData>

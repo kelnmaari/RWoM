@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Title & Common -->
+  <TM_WikiTitle>Enciclopedia del grimorio</TM_WikiTitle>
+  <TM_WikiSearch>Buscar:</TM_WikiSearch>
+  <TM_WikiEmpty>No se encontraron artículos coincidentes.</TM_WikiEmpty>
+
+  <!-- Tabs & Navigation -->
+  <TM_WikiTab_Path>Mi vía</TM_WikiTab_Path>
+  <TM_WikiTab_Classes>Clases</TM_WikiTab_Classes>
+  <TM_WikiTab_Spells>Hechizos</TM_WikiTab_Spells>
+  <TM_WikiTab_Martial>Marcial</TM_WikiTab_Martial>
+  <TM_WikiTab_Bestiary>Bestiario</TM_WikiTab_Bestiary>
+  <TM_WikiTab_Mechanics>Mecánicas</TM_WikiTab_Mechanics>
+  <TM_WikiBackTooltip>Atrás</TM_WikiBackTooltip>
+  <TM_WikiForwardTooltip>Adelante</TM_WikiForwardTooltip>
+  <TM_WikiSearchPlaceholder>Buscar título, etiquetas, descripción...</TM_WikiSearchPlaceholder>
+  <TM_WikiMatchesCount>{0} / {1}</TM_WikiMatchesCount>
+  <TM_WikiInfoCard>Ficha informativa</TM_WikiInfoCard>
+  <TM_WikiRelatedLinks>Artículos relacionados</TM_WikiRelatedLinks>
+  <TM_WikiRelatedItems>Objetos y edificios</TM_WikiRelatedItems>
+  <TM_WikiOpenLoadouts>Abrir gestor de configuraciones</TM_WikiOpenLoadouts>
+
+  <!-- Filters -->
+  <TM_WikiFilter_All>Todo</TM_WikiFilter_All>
+  <TM_WikiFilter_Magic>Magia</TM_WikiFilter_Magic>
+  <TM_WikiFilter_Might>Marcial</TM_WikiFilter_Might>
+  <TM_WikiFilter_Hybrid>Híbrido</TM_WikiFilter_Hybrid>
+  <TM_WikiFilter_MyPawn>Este personaje</TM_WikiFilter_MyPawn>
+  <TM_WikiFilter_Learned>Aprendido</TM_WikiFilter_Learned>
+  <TM_WikiFilter_Scrolls>Pergaminos</TM_WikiFilter_Scrolls>
+  <TM_WikiFilter_Novice>Novato</TM_WikiFilter_Novice>
+  <TM_WikiFilter_Odyssey>Odyssey</TM_WikiFilter_Odyssey>
+  <TM_WikiFilter_Stamina>Aguante</TM_WikiFilter_Stamina>
+  <TM_WikiFilter_Passive>Pasiva</TM_WikiFilter_Passive>
+  <TM_WikiFilter_Golems>Gólems</TM_WikiFilter_Golems>
+  <TM_WikiFilter_Summons>Invocaciones</TM_WikiFilter_Summons>
+  <TM_WikiFilter_Hostile>Hostil</TM_WikiFilter_Hostile>
+  <TM_WikiFilter_Core>Básico</TM_WikiFilter_Core>
+  <TM_WikiFilter_Crafting>Fabricación</TM_WikiFilter_Crafting>
+  <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
+  <TM_WikiFilter_Interactive>Interactivo</TM_WikiFilter_Interactive>
+
+  <!-- Badges & Short Labels -->
+  <TM_WikiDomain_Magic>Magia</TM_WikiDomain_Magic>
+  <TM_WikiDomain_Might>Marcial</TM_WikiDomain_Might>
+  <TM_WikiDomain_Hybrid>Híbrido</TM_WikiDomain_Hybrid>
+  <TM_WikiClassicTag>Clásico</TM_WikiClassicTag>
+  <TM_WikiOnPawn>Activo en el personaje</TM_WikiOnPawn>
+  <TM_WikiLearnedTag>Aprendido</TM_WikiLearnedTag>
+  <TM_WikiNotLearnedTag>No aprendido</TM_WikiNotLearnedTag>
+  <TM_WikiInteractiveTag>Ejemplo interactivo</TM_WikiInteractiveTag>
+  <TM_WikiResearched>Investigado</TM_WikiResearched>
+  <TM_WikiLocked>Bloqueado</TM_WikiLocked>
+  <TM_WikiManaShort>{0} PM</TM_WikiManaShort>
+  <TM_WikiStaminaShort>{0} PA</TM_WikiStaminaShort>
+  <TM_WikiPassiveShort>Pasiva</TM_WikiPassiveShort>
+  <TM_WikiRanksShort>{0} rangos</TM_WikiRanksShort>
+  <TM_WikiClassCurrentStage>Etapa actual del personaje seleccionado: {0}.</TM_WikiClassCurrentStage>
+  <TM_WikiMartialClasses>Disponible para las clases: {0}.</TM_WikiMartialClasses>
+  <TM_WikiWeaponReq>Equipo requerido: {0}.</TM_WikiWeaponReq>
+  <TM_WikiPassiveNote>Habilidad pasiva: se activa automáticamente una vez aprendida y no ocupa un espacio de lanzamiento activo.</TM_WikiPassiveNote>
+
+  <!-- Ability Inspector -->
+  <TM_WikiRankInspector>Inspector interactivo de rangos</TM_WikiRankInspector>
+  <TM_WikiRankBase>Base</TM_WikiRankBase>
+  <TM_WikiStat_Mana>Maná</TM_WikiStat_Mana>
+  <TM_WikiStat_Stamina>Aguante</TM_WikiStat_Stamina>
+  <TM_WikiStat_Cooldown>Recarga</TM_WikiStat_Cooldown>
+  <TM_WikiStat_Warmup>Preparación</TM_WikiStat_Warmup>
+  <TM_WikiStat_Range>Alcance</TM_WikiStat_Range>
+  <TM_WikiStat_Radius>Radio</TM_WikiStat_Radius>
+  <TM_WikiStat_Violent>Violento</TM_WikiStat_Violent>
+  <TM_WikiYes>Sí</TM_WikiYes>
+  <TM_WikiNo>No</TM_WikiNo>
+  <TM_WikiSeconds>{0}s</TM_WikiSeconds>
+  <TM_WikiCells>{0} casillas</TM_WikiCells>
+  <TM_WikiSelf>Uno mismo</TM_WikiSelf>
+  <TM_WikiBlockedByManaAllergy>Bloqueado para este personaje por Alergia al maná</TM_WikiBlockedByManaAllergy>
+
+  <!-- Class Stage Stepper -->
+  <TM_WikiStageStepper>Etapas de progresión interactivas</TM_WikiStageStepper>
+  <TM_WikiStageBook>Libro requerido: {0}</TM_WikiStageBook>
+  <TM_WikiStageOffering>Ofrenda de ascensión: {0}</TM_WikiStageOffering>
+  <TM_WikiStageSpells>Hechizos desbloqueados en esta etapa:</TM_WikiStageSpells>
+  <TM_WikiStageNoSpells>No hay nuevos hechizos activos listados en esta etapa (consulta las pasivas / pruebas de clase).</TM_WikiStageNoSpells>
+
+  <!-- Bestiary -->
+  <TM_WikiBestiaryCat_Golems>Gólem</TM_WikiBestiaryCat_Golems>
+  <TM_WikiBestiaryCat_Summons>Invocación</TM_WikiBestiaryCat_Summons>
+  <TM_WikiBestiaryCat_Hostile>Hostil</TM_WikiBestiaryCat_Hostile>
+  <TM_WikiBestiaryQuickStat>PS x{0} · Vel. {1}</TM_WikiBestiaryQuickStat>
+  <TM_WikiBestiaryStatsTitle>Estadísticas de combate en vivo</TM_WikiBestiaryStatsTitle>
+  <TM_WikiStat_HPScale>Escala de salud</TM_WikiStat_HPScale>
+  <TM_WikiStat_MoveSpeed>Velocidad de movimiento</TM_WikiStat_MoveSpeed>
+  <TM_WikiStat_BodySize>Tamaño corporal</TM_WikiStat_BodySize>
+  <TM_WikiStat_ArmorSharp>Armadura (Cortante)</TM_WikiStat_ArmorSharp>
+  <TM_WikiStat_ArmorBlunt>Armadura (Contundente)</TM_WikiStat_ArmorBlunt>
+  <TM_WikiStat_MarketValue>Valor de mercado</TM_WikiStat_MarketValue>
+
+  <!-- Mechanics Categories & Guides -->
+  <TM_WikiMechCat_Core>Mecánicas básicas</TM_WikiMechCat_Core>
+  <TM_WikiMechCat_Crafting>Fabricación arcana</TM_WikiMechCat_Crafting>
+  <TM_WikiMechCat_Odyssey>Magia espacial de Odyssey</TM_WikiMechCat_Odyssey>
+  <TM_WikiMechCat_DLC>Función de DLC</TM_WikiMechCat_DLC>
+  <TM_WikiGuide_Network>Red de energía de combustible mágico</TM_WikiGuide_Network>
+  <TM_WikiGuide_SpaceSupport>Soporte orbital y espacial</TM_WikiGuide_SpaceSupport>
+  <TM_WikiGuide_SpaceSpells>Hechizos espaciales orbitales</TM_WikiGuide_SpaceSpells>
+  <TM_WikiResearchStatus>Investigación requerida</TM_WikiResearchStatus>
+
+  <!-- Hard Mode Healing Guide & Interactive Simulator -->
+  <TM_WikiMech_HardModeHealing_Title>Curación mágica en modo difícil</TM_WikiMech_HardModeHealing_Title>
+  <TM_WikiMech_HardModeHealing_Body>Modo de dificultad opcional en los ajustes del mod que evita la recuperación total instantánea en combate mediante magia.\n\nCuando está activado, la curación mágica comienza con una eficacia del 45% y aplica Fatiga de curación arcana al paciente. Las curaciones mágicas repetidas disminuyen hasta un mínimo del 10% hasta que la fatiga se disipa con el tiempo. Se aplica a Curar, Curación avanzada, Círculo de curación, Regeneración, Tótem curativo, Bálsamo calmante, Ira sagrada, Curación interior y objetos de hechizos de curación.</TM_WikiMech_HardModeHealing_Body>
+  <TM_WikiSim_HardHeal_Title>Simulador interactivo de fatiga de curación</TM_WikiSim_HardHeal_Title>
+  <TM_WikiSim_HardHeal_Setting>Ajuste actual del mod: {0}</TM_WikiSim_HardHeal_Setting>
+  <TM_WikiSim_Enabled>ACTIVADO</TM_WikiSim_Enabled>
+  <TM_WikiSim_Disabled>DESACTIVADO (curación al 100%)</TM_WikiSim_Disabled>
+  <TM_WikiSim_BaseHeal>Curación base: {0} PS</TM_WikiSim_BaseHeal>
+  <TM_WikiSim_CastHeal>Lanzar Curar (+25% de fatiga)</TM_WikiSim_CastHeal>
+  <TM_WikiSim_CastRegen>Pulso de regeneración (+4%)</TM_WikiSim_CastRegen>
+  <TM_WikiSim_Reset>Reiniciar</TM_WikiSim_Reset>
+  <TM_WikiSim_FatigueBar>Fatiga de curación arcana: {0}% · Siguiente multiplicador de curación: {1}% ({2} PS)</TM_WikiSim_FatigueBar>
+  <TM_WikiSim_LastCast>El último lanzamiento curó {0} PS de {1} PS ({2}%). Total curado en {3} lanzamientos: {4} PS.</TM_WikiSim_LastCast>
+
+  <!-- Mana Allergy Guide & Interactive Checker -->
+  <TM_WikiMech_ManaAllergy_Title>Alergia al maná (rasgo y gen de Biotech)</TM_WikiMech_ManaAllergy_Title>
+  <TM_WikiMech_ManaAllergy_Body>Un personaje con el rasgo o gen de Biotech Alergia al maná rechaza físicamente la energía arcana.\n\nRestricciones: no puede despertar como mago, no puede leer libros de clase mágica, Gemas de perspicacia (Magia) ni pergaminos de hechizos, no puede recibir concesión mágica de Ideology y no puede ser resucitado mediante Resurrección, Invertir el tiempo ni objetos de hechizos de resurrección.\n\nBeneficios: +0,15 de velocidad de movimiento, +4 de probabilidad de esquiva cuerpo a cuerpo, +15% de resistencia a toxinas, -25% de sensibilidad psíquica y acceso completo a todas las clases marciales.</TM_WikiMech_ManaAllergy_Body>
+  <TM_WikiSim_Allergy_Title>Comprobador interactivo de compatibilidad</TM_WikiSim_Allergy_Title>
+  <TM_WikiSim_Allergy_Live>Personaje seleccionado ({0}): {1}</TM_WikiSim_Allergy_Live>
+  <TM_WikiSim_Allergy_Has>TIENE ALERGIA AL MANÁ</TM_WikiSim_Allergy_Has>
+  <TM_WikiSim_Allergy_None>Sin alergia al maná</TM_WikiSim_Allergy_None>
+  <TM_WikiSim_Allergy_Toggle>Simular Alergia al maná: {0}</TM_WikiSim_Allergy_Toggle>
+  <TM_WikiSim_Allergy_RowMagic>Libros mágicos, pergaminos y Gema de perspicacia (Magia)</TM_WikiSim_Allergy_RowMagic>
+  <TM_WikiSim_Allergy_RowRes>Resurrección mágica e Invertir el tiempo</TM_WikiSim_Allergy_RowRes>
+  <TM_WikiSim_Allergy_RowMight>Clases marciales y manuales de combate</TM_WikiSim_Allergy_RowMight>
+  <TM_WikiSim_Allowed>PERMITIDO</TM_WikiSim_Allowed>
+  <TM_WikiSim_Blocked>BLOQUEADO</TM_WikiSim_Blocked>
+
+  <!-- Ability Bar & Loadouts -->
+  <TM_WikiMech_AbilityBar_Title>Barra de habilidades y configuraciones</TM_WikiMech_AbilityBar_Title>
+  <TM_WikiMech_AbilityBar_Body>Mantén limpia tu barra de órdenes en magos e híbridos de alto nivel.\n\nHaz clic en el botón de la barra de habilidades para ocultar todas las habilidades de RWoM o crear hasta 6 configuraciones personalizadas (p. ej., Combate, Curación, Utilidad). Mantén pulsada la tecla Mayús y haz clic en el botón para alternar rápidamente entre configuraciones sin abrir el menú. Las configuraciones reconocen automáticamente los hechizos en todos sus niveles de mejora y se conservan en tu partida guardada.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiSim_Bar_Title>Estado interactivo de configuraciones</TM_WikiSim_Bar_Title>
+  <TM_WikiSim_Bar_State>Modo actual en {0}: {1} ({2} configuraciones guardadas)</TM_WikiSim_Bar_State>
+  <TM_WikiSim_Bar_Hidden>Todas las habilidades de RWoM ocultas</TM_WikiSim_Bar_Hidden>
+  <TM_WikiSim_Bar_All>Mostrando todas las habilidades</TM_WikiSim_Bar_All>
+
+  <!-- Arcane Growth Vat -->
+  <TM_WikiMech_ArcaneVat_Title>Cuba de crecimiento arcana (Biotech medieval)</TM_WikiMech_ArcaneVat_Title>
+  <TM_WikiMech_ArcaneVat_Body>Una cuba de crecimiento medieval de Biotech sin conexión eléctrica, alimentada directamente con magicita sin refinar en lugar de electricidad y componentes industriales.\n\nNo requiere cables eléctricos, ignora las erupciones solares y consume 4 unidades de magicita sin refinar al día solo mientras hace crecer activamente a un personaje o embrión. Se desbloquea mediante Forja arcana.</TM_WikiMech_ArcaneVat_Body>
+  <TM_WikiSim_Vat_Title>Calculadora interactiva de magicita sin refinar</TM_WikiSim_Vat_Title>
+  <TM_WikiSim_Vat_Days>Duración del crecimiento: {0} días</TM_WikiSim_Vat_Days>
+  <TM_WikiSim_Vat_Result>Magicita sin refinar estimada necesaria: {0} unidades (a 4/día, capacidad 60 = 15 días por recarga completa). Electricidad requerida: 0 W.</TM_WikiSim_Vat_Result>
+
+  <!-- Other Mechanics -->
+  <TM_WikiMech_Progression_Title>Progresión de clases y disciplinas</TM_WikiMech_Progression_Title>
+  <TM_WikiMech_FleshDev_Title>Desarrollo de carne (sirvientes no-muertos)</TM_WikiMech_FleshDev_Title>
+  <TM_WikiMech_FleshDev_Body>Los no-muertos alzados pueden evolucionar mediante el Desarrollo de carne, desbloqueando Devorar y rasgos especializados de combate o trabajo.\n\nEl autoequipado de armas está DESACTIVADO por defecto en cada sirviente no-muerto para que no robe equipo de la colonia a menos que actives la opción de Autoequipar en su barra de órdenes.</TM_WikiMech_FleshDev_Body>
+  <TM_ShowClassAura>Mostrar aura de clase alrededor de magos y luchadores</TM_ShowClassAura>
+  <TM_ShowClassAuraDesc>Muestra una sutil aura de color bajo los personajes mágicos y marciales. Los colonos del jugador solo la muestran al ser reclutados; los personajes hostiles y neutrales siempre la muestran.</TM_ShowClassAuraDesc>
+</LanguageData>

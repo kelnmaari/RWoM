@@ -6512,13 +6512,17 @@ namespace TorannMagic
             // Addon rolls and forced traits keep their own assignment rules.
             private static void GrantRolledMage(Pawn pawn, TraitDef trait, int degree)
             {
-                if (!ClassProgression.ClassInitiation.TryGrantStartingFoundation(pawn, trait))
+                if (ClassProgression.ClassInitiation.TryGrantStartingFoundation(pawn, trait))
+                    ClassProgression.RaiderBetaScaling.ApplyIfEligible(pawn);
+                else
                     pawn.story.traits.GainTrait(new Trait(trait, degree, false));
             }
 
             private static void GrantRolledWarrior(Pawn pawn, TraitDef trait, int degree)
             {
-                if (!ClassProgression.JobDriver_GladiatorInitiation.TryGrantRolledFoundation(pawn, trait))
+                if (ClassProgression.JobDriver_GladiatorInitiation.TryGrantRolledFoundation(pawn, trait))
+                    ClassProgression.RaiderBetaScaling.ApplyIfEligible(pawn);
+                else
                     pawn.story.traits.GainTrait(new Trait(trait, degree, false));
             }
 
@@ -6532,10 +6536,24 @@ namespace TorannMagic
                 {
                     if (selected.isMage && !selected.isFighter && (name == "TM_Brightmage" || name == "TM_Shaman"
                         || name == "TM_Golemancer" || name == "TM_Empath") &&
-                        ClassProgression.ClassInitiation.TryGrantStartingFoundation(pawn, selected.classTrait)) return;
+                        ClassProgression.ClassInitiation.TryGrantStartingFoundation(pawn, selected.classTrait))
+                    {
+                        ClassProgression.RaiderBetaScaling.ApplyIfEligible(pawn);
+                        return;
+                    }
                     if (selected.isFighter && !selected.isMage && name == "TM_Apothecary" &&
                         selected.fullScript?.defName == "BookOfApothecary" &&
-                        ClassProgression.JobDriver_GladiatorInitiation.TryGrantRolledFoundation(pawn, selected.classTrait)) return;
+                        ClassProgression.JobDriver_GladiatorInitiation.TryGrantRolledFoundation(pawn, selected.classTrait))
+                    {
+                        ClassProgression.RaiderBetaScaling.ApplyIfEligible(pawn);
+                        return;
+                    }
+                }
+                if (ClassProgression.ClassProgressionFeature.Enabled
+                    && ClassProgression.CustomClassProgression.TryGrantStartingFoundation(pawn, selected.classTrait))
+                {
+                    ClassProgression.RaiderBetaScaling.ApplyIfEligible(pawn);
+                    return;
                 }
                 pawn.story.traits.GainTrait(new Trait(selected.classTrait, selected.traitDegree, false));
             }

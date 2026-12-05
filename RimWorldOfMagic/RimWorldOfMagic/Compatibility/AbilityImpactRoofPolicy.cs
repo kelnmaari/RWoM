@@ -31,7 +31,8 @@ namespace TorannMagic.Compatibility
             // Local utility effects and infrastructure magic.
             typeof(Projectile_Sunlight), typeof(Projectile_DryGround), typeof(Projectile_WetGround),
             typeof(Projectile_SmokeCloud), typeof(Projectile_Extinguish), typeof(Projectile_EMP),
-            typeof(Projectile_FertileLands), typeof(Projectile_Sabotage)
+            typeof(Projectile_FertileLands), typeof(Projectile_Sabotage),
+            typeof(Projectile_Heater), typeof(Projectile_Cooler), typeof(Projectile_PowerNode), typeof(Projectile_ChargeBattery)
         };
 
         // Generic JecsLite classes also carry unrelated abilities, so these entries
@@ -50,9 +51,10 @@ namespace TorannMagic.Compatibility
             => IndoorEffects.Contains(projectile.GetType())
                 || (projectile.localAbilityDef is TMAbilityDef ability && projectile.def != null &&
                     (IndoorGenericDefs.Contains(projectile.def.defName) ||
-                     // Contact herbal doses share a carrier with unrelated spells.
+                     // Contact herbal doses and self-targeted local effects (e.g. Kure Belt Pouch) share a generic carrier.
                      projectile.def.defName == "Projectile_Default" &&
-                     (ability.defName == "TM_HerbalClarity" || ability.defName == "TM_HerbalBliss")));
+                     (ability.defName == "TM_HerbalClarity" || ability.defName == "TM_HerbalBliss"
+                      || ability.MainVerb?.AbilityTargetCategory == AbilityTargetCategory.TargetSelf)));
     }
 }
 #endif

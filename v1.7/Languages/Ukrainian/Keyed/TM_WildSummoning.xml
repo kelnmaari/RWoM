@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>Для цього сувою потрібен доступний маг і вільна сусідня клітина на мапі з атмосферою.</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>Сувій закликав: {0}.</TM_WildSummoningResult>
+</LanguageData>

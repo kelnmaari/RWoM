@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CorpseChild>Hijo de cadáveres</TM_CorpseChild>
+  <TM_CorpseChildConsume>Absorber cadáver</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>Absorbe cadáveres humanoides para obtener experiencia de clase. Los cuerpos con un don o una clase también pueden ofrecer habilidades. Esta vía progresa mediante la absorción en lugar de tomos de clase.</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} EXP • Activa {2} • Pasiva {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>Habilidad pasiva aprendida: {0}.</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>Cadáver absorbido. {1} obtiene {0} EXP.</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>Este cuerpo no se puede absorber ahora mismo.</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>Elige o descarta primero las habilidades pendientes en el grimorio.</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>Esta vía aprende nuevas habilidades absorbiendo cadáveres.</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>Descartar las opciones restantes</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>Entrenamiento de absorción {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>Cada rango añade 2,5 puntos porcentuales a la probabilidad de obtener habilidades. Los hitos de etapa requieren 3 cuerpos, 2 cuerpos con don y 3 cuerpos entrenados. Progreso: {0}, {1}, {2}.</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>Gastar 5 puntos de clase de {0}</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>Este rango no se puede adquirir con la rama seleccionada.</TM_CorpseChildCannotTrain>
+</LanguageData>

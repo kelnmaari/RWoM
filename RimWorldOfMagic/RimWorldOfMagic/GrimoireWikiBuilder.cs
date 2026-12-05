@@ -28,6 +28,7 @@ namespace TorannMagic
             var mightData = new MightData();
 
             foreach (var profile in DefDatabase<ClassDisciplineDef>.AllDefsListForReading
+                .Concat(CustomClassProgression.AllProfiles())
                 .Where(p => p != null && !string.IsNullOrEmpty(p.profileId))
                 .OrderBy(p => ClassIdentity.DisciplineLabel(p.profileId), StringComparer.CurrentCultureIgnoreCase))
             {
@@ -58,7 +59,7 @@ namespace TorannMagic
                 if (profile.foundationBook != null) relatedThings.Add(profile.foundationBook);
                 if (profile.adeptBook != null && !relatedThings.Contains(profile.adeptBook)) relatedThings.Add(profile.adeptBook);
                 if (profile.masterBook != null && !relatedThings.Contains(profile.masterBook)) relatedThings.Add(profile.masterBook);
-                var offeringName = ClassAscension.OfferingDefName(profile.profileId);
+                var offeringName = CustomClassProgression.IsCustomProfileId(profile.profileId) ? null : ClassAscension.OfferingDefName(profile.profileId);
                 if (!string.IsNullOrEmpty(offeringName))
                 {
                     var offering = DefDatabase<ThingDef>.GetNamedSilentFail(offeringName);
@@ -68,11 +69,15 @@ namespace TorannMagic
                 var links = new List<WikiLink>();
                 if (profile.spells != null)
                 {
+                    var customCls = CustomClassProgression.FindClassByProfileId(profile.profileId);
                     var seenSpells = new HashSet<string>(StringComparer.Ordinal);
                     foreach (var s in profile.spells)
                     {
                         if (s?.ability == null || !seenSpells.Add(s.ability.defName)) continue;
-                        var sec = profile.domain == DisciplineDomain.Might ? WikiSection.Martial : WikiSection.Spells;
+                        bool isMartial = profile.domain == DisciplineDomain.Might
+                            || (customCls != null && customCls.isFighter && customCls.classFighterAbilities?.Contains(s.ability) == true
+                                && !(customCls.isMage && customCls.classMageAbilities?.Contains(s.ability) == true));
+                        var sec = isMartial ? WikiSection.Martial : WikiSection.Spells;
                         string prefix = sec == WikiSection.Martial ? "martial:" : "spell:";
                         links.Add(new WikiLink(s.ability.LabelCap, sec, prefix + s.ability.defName));
                     }
@@ -168,17 +173,20 @@ namespace TorannMagic
         internal static List<WikiEntry> BuildSpells(Pawn pawn)
         {
             var baseEntries = SpellWiki.Entries(pawn).ToList();
+            var content = TorannMagicDefOf.TM_Firebolt?.modContentPack;
             var data = new MagicData();
             var byLabel = new Dictionary<string, (TMAbilityDef root, List<TMAbilityDef> ranks)>(StringComparer.CurrentCultureIgnoreCase);
             foreach (var power in data.AllMagicPowers)
             {
                 if (!(power?.GetAbilityDef(0) is TMAbilityDef root)) continue;
+                if (content != null && root.modContentPack != content) continue;
                 var ranks = power.TMabilityDefs.OfType<TMAbilityDef>().Distinct().ToList();
                 if (ranks.Count == 0) ranks.Add(root);
                 if (!byLabel.ContainsKey(root.LabelCap)) byLabel[root.LabelCap] = (root, ranks);
             }
             foreach (var ab in DefDatabase<TMAbilityDef>.AllDefsListForReading)
             {
+                if (content != null && ab.modContentPack != content) continue;
                 if (ab.abilityClass != null && typeof(MagicAbility).IsAssignableFrom(ab.abilityClass) && !byLabel.ContainsKey(ab.LabelCap))
                     byLabel[ab.LabelCap] = (ab, new List<TMAbilityDef> { ab });
             }
@@ -200,7 +208,7 @@ namespace TorannMagic
 
             // Map ability -> disciplines for cross-links
             var abilityToDisciplines = new Dictionary<TMAbilityDef, List<ClassDisciplineDef>>();
-            foreach (var profile in DefDatabase<ClassDisciplineDef>.AllDefsListForReading)
+            foreach (var profile in DefDatabase<ClassDisciplineDef>.AllDefsListForReading.Concat(CustomClassProgression.AllProfiles()))
             {
                 if (profile?.spells == null) continue;
                 foreach (var sp in profile.spells)
@@ -259,6 +267,53 @@ namespace TorannMagic
                 entry.Tags = tags;
             }
 
+            // Append custom-class (e.g. Kure) magic spells without altering SpellWiki.Entries
+            var seenSpellDefs = new HashSet<TMAbilityDef>(baseEntries.Where(e => e.Ability != null).Select(e => e.Ability));
+            foreach (var profile in CustomClassProgression.AllProfiles())
+            {
+                var customCls = CustomClassProgression.FindClassByProfileId(profile.profileId);
+                if (customCls == null || !customCls.isMage) continue;
+                foreach (var power in CustomClassProgression.ResolveMagicPowers(data, customCls))
+                {
+                    if (!(power?.GetAbilityDef(0) is TMAbilityDef root) || !seenSpellDefs.Add(root)) continue;
+                    var ranks = power.TMabilityDefs.OfType<TMAbilityDef>().Distinct().ToList();
+                    if (ranks.Count == 0) ranks.Add(root);
+                    bool learned = ranks.Any(r => learnedDefs.Contains(r));
+                    var tags = new List<string>();
+                    if (root.learnItem != null) tags.Add("Scrolls");
+                    if (learned) tags.Add("Learned");
+                    var subParts = new List<string>();
+                    if (root.manaCost > 0f) subParts.Add("TM_WikiManaShort".Translate(Mathf.RoundToInt(root.manaCost * 100f)));
+                    if (ranks.Count > 1) subParts.Add("TM_WikiRanksShort".Translate(ranks.Count));
+                    if (learned) subParts.Add("✓ " + "TM_WikiLearnedTag".Translate());
+                    var links = new List<WikiLink>();
+                    if (abilityToDisciplines.TryGetValue(root, out var discs))
+                    {
+                        foreach (var d in discs)
+                            links.Add(new WikiLink(ClassIdentity.DisciplineLabel(d.profileId), WikiSection.Classes, "class:" + d.profileId));
+                    }
+                    else
+                    {
+                        links.Add(new WikiLink(ClassIdentity.DisciplineLabel(profile.profileId), WikiSection.Classes, "class:" + profile.profileId));
+                    }
+                    if (root.chainedAbility != null)
+                        links.Add(new WikiLink(root.chainedAbility.LabelCap, WikiSection.Spells, "spell:" + root.chainedAbility.defName));
+                    var body = !string.IsNullOrWhiteSpace(root.description) ? root.description : root.LabelCap.ToString();
+                    var entry = new WikiEntry(root.LabelCap, body, root.learnItem ?? customCls.fullScript)
+                    {
+                        Id = "spell:" + root.defName,
+                        Subtitle = string.Join(" · ", subParts),
+                        Ability = root,
+                        Ranks = ranks,
+                        LearnedByPawn = learned,
+                        RelatedThings = root.learnItem != null ? new List<ThingDef> { root.learnItem } : new List<ThingDef>(),
+                        Links = links,
+                        Tags = tags
+                    };
+                    baseEntries.Add(entry);
+                }
+            }
+
             return baseEntries.OrderBy(e => e.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
@@ -308,10 +363,26 @@ namespace TorannMagic
                 }
             }
 
+            foreach (var profile in CustomClassProgression.AllProfiles())
+            {
+                var customCls = CustomClassProgression.FindClassByProfileId(profile.profileId);
+                if (customCls == null || !customCls.isFighter) continue;
+                string classLabel = ClassIdentity.DisciplineLabel(profile.profileId);
+                string targetId = "class:" + profile.profileId;
+                foreach (var power in CustomClassProgression.ResolveMightPowers(data, customCls))
+                {
+                    if (!(power?.GetAbilityDef(0) is TMAbilityDef root)) continue;
+                    if (!abilityClasses.TryGetValue(root, out var owners))
+                        abilityClasses[root] = owners = new List<(string, string)>();
+                    if (!owners.Any(o => o.targetId == targetId)) owners.Add((classLabel, targetId));
+                }
+            }
+
             var seen = new HashSet<TMAbilityDef>();
             foreach (var power in data.AllMightPowers)
             {
-                if (!(power?.GetAbilityDef(0) is TMAbilityDef root) || root.modContentPack != content) continue;
+                if (!(power?.GetAbilityDef(0) is TMAbilityDef root)) continue;
+                if (root.modContentPack != content && !abilityClasses.ContainsKey(root)) continue;
                 if (!seen.Add(root)) continue;
                 var ranks = power.TMabilityDefs.OfType<TMAbilityDef>().Distinct().ToList();
                 if (ranks.Count == 0) ranks.Add(root);
@@ -558,12 +629,21 @@ namespace TorannMagic
         private static string FormatTraitDesc(string raw, Pawn pawn)
         {
             if (string.IsNullOrWhiteSpace(raw)) return "";
+            string s = raw;
             if (pawn != null)
             {
-                try { return raw.Formatted(pawn.Named("PAWN")).Resolve(); }
+                s = s.Replace("[PAWN_nameDef]", pawn.LabelShort ?? "The pawn")
+                     .Replace("[PAWN_pronoun]", pawn.gender.GetPronoun())
+                     .Replace("[PAWN_possessive]", pawn.gender.GetPossessive())
+                     .Replace("[PAWN_objective]", pawn.gender.GetObjective());
+                try { return s.Formatted(pawn.Named("PAWN")).Resolve(); }
                 catch { }
+                return s;
             }
-            return raw.Replace("[PAWN_nameDef]", "The pawn").Replace("[PAWN_pronoun]", "they");
+            return s.Replace("[PAWN_nameDef]", "The pawn")
+                    .Replace("[PAWN_pronoun]", "they")
+                    .Replace("[PAWN_possessive]", "their")
+                    .Replace("[PAWN_objective]", "them");
         }
     }
 }

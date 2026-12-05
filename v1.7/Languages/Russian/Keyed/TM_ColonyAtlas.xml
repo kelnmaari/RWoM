@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Atlas_Title>Атлас Развития</TM_Atlas_Title>
+  <TM_Atlas_StatPartLabel>Атлас Развития</TM_Atlas_StatPartLabel>
+  <TM_Atlas_NotesAvail>Заметки</TM_Atlas_NotesAvail>
+  <TM_Atlas_HideStats>Скрыть итог</TM_Atlas_HideStats>
+  <TM_Atlas_ShowStats>Бонусы</TM_Atlas_ShowStats>
+  <TM_Atlas_FitAll>Всё дерево</TM_Atlas_FitAll>
+  <TM_Atlas_Center>Центр</TM_Atlas_Center>
+  <TM_Atlas_SearchHint>Поиск бонуса...</TM_Atlas_SearchHint>
+  <TM_Atlas_ControlsHint>Перетаскивание: обзор  |  Колёсико: масштаб  |  ЛКМ: открыть узел</TM_Atlas_ControlsHint>
+  <TM_Atlas_Origin>Сердце Колонии</TM_Atlas_Origin>
+  <TM_Atlas_OriginDesc>Стартовый центр Атласа Развития колонии.</TM_Atlas_OriginDesc>
+  <TM_Atlas_ActiveBonuses>Активные бонусы колонии</TM_Atlas_ActiveBonuses>
+  <TM_Atlas_NoBonusesYet>Открывайте узлы от Сердца Колонии с помощью «Заметок о развитии», создаваемых на столе переписчика или получаемых за задания.</TM_Atlas_NoBonusesYet>
+  <TM_Atlas_ResetAll>Сбросить Атлас (вернуть Заметки)</TM_Atlas_ResetAll>
+  <TM_Atlas_ResetConfirm>Сбросить все открытые узлы Атласа Развития и вернуть потраченные «Заметки о развитии»?</TM_Atlas_ResetConfirm>
+  <TM_Atlas_Cost>Цена</TM_Atlas_Cost>
+  <TM_Atlas_ClickUnlock>ЛКМ — открыть</TM_Atlas_ClickUnlock>
+  <TM_Atlas_NeedNotes>Недостаточно Заметок</TM_Atlas_NeedNotes>
+  <TM_Atlas_NeedAdjacent>Нужен соседний узел</TM_Atlas_NeedAdjacent>
+  <TM_Atlas_Status_Unlocked>Открыто</TM_Atlas_Status_Unlocked>
+  <TM_Atlas_Status_RefundHint>Открыто (ПКМ — вернуть Заметки)</TM_Atlas_Status_RefundHint>
+
+  <TM_Atlas_Tier_Origin>Исток</TM_Atlas_Tier_Origin>
+  <TM_Atlas_Tier_Minor>Малый узел</TM_Atlas_Tier_Minor>
+  <TM_Atlas_Tier_Notable>Значимый узел</TM_Atlas_Tier_Notable>
+  <TM_Atlas_Tier_Keystone>Ключевая веха</TM_Atlas_Tier_Keystone>
+
+  <TM_Atlas_Branch_Origin>Сердце Колонии</TM_Atlas_Branch_Origin>
+  <TM_Atlas_Branch_Warfare>Война и Мощь</TM_Atlas_Branch_Warfare>
+  <TM_Atlas_Branch_Craft>Ремесло</TM_Atlas_Branch_Craft>
+  <TM_Atlas_Branch_Arcane>Наука и Магия</TM_Atlas_Branch_Arcane>
+  <TM_Atlas_Branch_Vitality>Выносливость</TM_Atlas_Branch_Vitality>
+  <TM_Atlas_Branch_Nature>Природа</TM_Atlas_Branch_Nature>
+  <TM_Atlas_Branch_Medicine>Медицина</TM_Atlas_Branch_Medicine>
+
+  <!-- Stat labels -->
+  <TM_Atlas_Stat_MeleeDamage>урон в ближнем бою</TM_Atlas_Stat_MeleeDamage>
+  <TM_Atlas_Stat_RangedDamage>урон в дальнем бою</TM_Atlas_Stat_RangedDamage>
+  <TM_Atlas_Stat_MeleeHitChance>точность ближнего боя</TM_Atlas_Stat_MeleeHitChance>
+  <TM_Atlas_Stat_MeleeDodgeChance>уклонение в ближнем бою</TM_Atlas_Stat_MeleeDodgeChance>
+  <TM_Atlas_Stat_ShootingAccuracy>точность стрельбы</TM_Atlas_Stat_ShootingAccuracy>
+  <TM_Atlas_Stat_AimingSpeed>скорость прицеливания</TM_Atlas_Stat_AimingSpeed>
+  <TM_Atlas_Stat_RangedCooldown>скорость перезарядки стрельбы</TM_Atlas_Stat_RangedCooldown>
+  <TM_Atlas_Stat_ArmorSharp>защита от режущего</TM_Atlas_Stat_ArmorSharp>
+  <TM_Atlas_Stat_ArmorBlunt>защита от дробящего</TM_Atlas_Stat_ArmorBlunt>
+  <TM_Atlas_Stat_WorkSpeedGlobal>общая скорость работы</TM_Atlas_Stat_WorkSpeedGlobal>
+  <TM_Atlas_Stat_GeneralLaborSpeed>скорость крафта и ремесла</TM_Atlas_Stat_GeneralLaborSpeed>
+  <TM_Atlas_Stat_ConstructionSpeed>скорость строительства</TM_Atlas_Stat_ConstructionSpeed>
+  <TM_Atlas_Stat_ConstructSuccessChance>шанс успешного строительства</TM_Atlas_Stat_ConstructSuccessChance>
+  <TM_Atlas_Stat_MiningSpeed>скорость добычи</TM_Atlas_Stat_MiningSpeed>
+  <TM_Atlas_Stat_MiningYield>выход ресурсов при добыче</TM_Atlas_Stat_MiningYield>
+  <TM_Atlas_Stat_SmeltingSpeed>скорость плавки</TM_Atlas_Stat_SmeltingSpeed>
+  <TM_Atlas_Stat_TailoringSpeed>скорость шитья</TM_Atlas_Stat_TailoringSpeed>
+  <TM_Atlas_Stat_ResearchSpeed>скорость исследований</TM_Atlas_Stat_ResearchSpeed>
+  <TM_Atlas_Stat_GlobalLearningFactor>скорость обучения</TM_Atlas_Stat_GlobalLearningFactor>
+  <TM_Atlas_Stat_ManaRegen>восстановление маны</TM_Atlas_Stat_ManaRegen>
+  <TM_Atlas_Stat_MaxMana>максимум маны</TM_Atlas_Stat_MaxMana>
+  <TM_Atlas_Stat_StaminaRegen>восстановление выносливости</TM_Atlas_Stat_StaminaRegen>
+  <TM_Atlas_Stat_MaxStamina>максимум выносливости</TM_Atlas_Stat_MaxStamina>
+  <TM_Atlas_Stat_ClassXpGain>получение опыта классов</TM_Atlas_Stat_ClassXpGain>
+  <TM_Atlas_Stat_PsychicSensitivity>психический резонанс</TM_Atlas_Stat_PsychicSensitivity>
+  <TM_Atlas_Stat_SleepFallReduction>уменьшение роста усталости (сна)</TM_Atlas_Stat_SleepFallReduction>
+  <TM_Atlas_Stat_SleepRecoverySpeed>ускорение сна</TM_Atlas_Stat_SleepRecoverySpeed>
+  <TM_Atlas_Stat_HungerRateReduction>уменьшение роста голода</TM_Atlas_Stat_HungerRateReduction>
+  <TM_Atlas_Stat_MoveSpeed>скорость передвижения</TM_Atlas_Stat_MoveSpeed>
+  <TM_Atlas_Stat_CarryingCapacity>переносимый вес</TM_Atlas_Stat_CarryingCapacity>
+  <TM_Atlas_Stat_ColdTolerance>стойкость к холоду</TM_Atlas_Stat_ColdTolerance>
+  <TM_Atlas_Stat_HeatTolerance>стойкость к жаре</TM_Atlas_Stat_HeatTolerance>
+  <TM_Atlas_Stat_PlantGrowthSpeed>скорость роста растений колонии</TM_Atlas_Stat_PlantGrowthSpeed>
+  <TM_Atlas_Stat_PlantWorkSpeed>скорость работы с растениями</TM_Atlas_Stat_PlantWorkSpeed>
+  <TM_Atlas_Stat_PlantHarvestYield>урожайность растений</TM_Atlas_Stat_PlantHarvestYield>
+  <TM_Atlas_Stat_TameAnimalChance>шанс приручения животных</TM_Atlas_Stat_TameAnimalChance>
+  <TM_Atlas_Stat_TrainAnimalChance>шанс обучения животных</TM_Atlas_Stat_TrainAnimalChance>
+  <TM_Atlas_Stat_AnimalGatherYield>сбор с животных (молоко/шерсть)</TM_Atlas_Stat_AnimalGatherYield>
+  <TM_Atlas_Stat_ButcheryEfficiency>эффективность разделки</TM_Atlas_Stat_ButcheryEfficiency>
+  <TM_Atlas_Stat_MedicalTendSpeed>скорость лечения</TM_Atlas_Stat_MedicalTendSpeed>
+  <TM_Atlas_Stat_MedicalTendQuality>качество лечения</TM_Atlas_Stat_MedicalTendQuality>
+  <TM_Atlas_Stat_ImmunityGainSpeed>скорость роста иммунитета</TM_Atlas_Stat_ImmunityGainSpeed>
+  <TM_Atlas_Stat_InjuryHealingFactor>скорость заживления ран</TM_Atlas_Stat_InjuryHealingFactor>
+  <TM_Atlas_Stat_SurgerySuccessChance>шанс успеха операций</TM_Atlas_Stat_SurgerySuccessChance>
+  <TM_Atlas_Stat_MentalBreakThreshold>психическая устойчивость</TM_Atlas_Stat_MentalBreakThreshold>
+  <TM_Atlas_Stat_ToxicResistance>стойкость к токсинам</TM_Atlas_Stat_ToxicResistance>
+
+  <!-- Keystones RU -->
+  <TM_Atlas_Keystone_war_0>Владыка Клинков</TM_Atlas_Keystone_war_0>
+  <TM_Atlas_Keystone_war_1>Тайная Баллистика</TM_Atlas_Keystone_war_1>
+  <TM_Atlas_Keystone_war_2>Цитадель Войны</TM_Atlas_Keystone_war_2>
+  <TM_Atlas_Keystone_crf_0>Титаны Камня</TM_Atlas_Keystone_crf_0>
+  <TM_Atlas_Keystone_crf_1>Сердце Кузницы</TM_Atlas_Keystone_crf_1>
+  <TM_Atlas_Keystone_crf_2>Золотая Мануфактура</TM_Atlas_Keystone_crf_2>
+  <TM_Atlas_Keystone_arc_0>Источник Вечности</TM_Atlas_Keystone_arc_0>
+  <TM_Atlas_Keystone_arc_1>Эталон Мощи</TM_Atlas_Keystone_arc_1>
+  <TM_Atlas_Keystone_arc_2>Всеведущий Архив</TM_Atlas_Keystone_arc_2>
+  <TM_Atlas_Keystone_vit_0>Неусыпная Стража</TM_Atlas_Keystone_vit_0>
+  <TM_Atlas_Keystone_vit_1>Караван Ветра</TM_Atlas_Keystone_vit_1>
+  <TM_Atlas_Keystone_vit_2>Мастерство Аскета</TM_Atlas_Keystone_vit_2>
+  <TM_Atlas_Keystone_nat_0>Изумрудное Чудо</TM_Atlas_Keystone_nat_0>
+  <TM_Atlas_Keystone_nat_1>Завет Повелителя Зверей</TM_Atlas_Keystone_nat_1>
+  <TM_Atlas_Keystone_nat_2>Сердце Дикой Природы</TM_Atlas_Keystone_nat_2>
+  <TM_Atlas_Keystone_med_0>Милость Архицелителя</TM_Atlas_Keystone_med_0>
+  <TM_Atlas_Keystone_med_1>Бессмертная Живучесть</TM_Atlas_Keystone_med_1>
+  <TM_Atlas_Keystone_med_2>Бастион Покоя</TM_Atlas_Keystone_med_2>
+</LanguageData>

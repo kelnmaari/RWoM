@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="TemperateForest"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="TemperateForest"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.012</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="TemperateSwamp"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="TemperateSwamp"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.010</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="BorealForest"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="BorealForest"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.008</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="TropicalRainforest"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="TropicalRainforest"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.008</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

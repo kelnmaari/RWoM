@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TreeOfKnowledge.label>árbol del conocimiento</TM_TreeOfKnowledge.label>
+  <TM_TreeOfKnowledge.description>Un raro y antiguo árbol arcano de madera noble, con corteza plateada pálida y un follaje luminoso de tonos zafiro y violeta. Crece al mismo ritmo pausado que un roble (30 días) y, al talarlo, produce madera del conocimiento: una madera impregnada de memoria resonante que los escribas pueden encuadernar en notas de desarrollo para el Atlas de la colonia.</TM_TreeOfKnowledge.description>
+
+  <TM_KnowledgeWood.label>madera del conocimiento</TM_KnowledgeWood.label>
+    <TM_KnowledgeWood.stuffProps.stuffAdjective>de madera del conocimiento</TM_KnowledgeWood.stuffProps.stuffAdjective>
+<TM_KnowledgeWood.description>Madera pálida de tono ceniza plateado obtenida de un árbol del conocimiento. Tenues anillos de duramen azul violáceo recorren sus vetas, conservando una sutil resonancia arcana ideal para elaborar notas de desarrollo en una mesa de escritura.</TM_KnowledgeWood.description>
+
+  <TM_DevelopmentNotes.label>notas de desarrollo</TM_DevelopmentNotes.label>
+  <TM_DevelopmentNotes.description>Un cuaderno cuidadosamente encuadernado de doctrinas de la colonia, diagramas arcanos y estudios de campo escritos sobre páginas prensadas de madera del conocimiento con tinta de magicita. Se gastan directamente en la pestaña del Atlas de la colonia para desbloquear de forma permanente bonificaciones pasivas para toda la colonia.\n\nSe pueden fabricar en una mesa de escritura o conseguir como recompensa de misiones.</TM_DevelopmentNotes.description>
+</LanguageData>
+

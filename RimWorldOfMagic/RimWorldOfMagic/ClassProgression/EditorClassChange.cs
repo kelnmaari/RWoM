@@ -82,7 +82,8 @@ namespace TorannMagic.ClassProgression
             }
             if (!before.ForceModeChange && target != null && progression?.State != null && added.Contains(target))
             {
-                string id = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.FirstOrDefault(p => p.legacyTrait == target.def)?.profileId;
+                string id = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.FirstOrDefault(p => p.legacyTrait == target.def)?.profileId
+                    ?? CustomClassProgression.ProfileForTrait(target.def)?.profileId;
                 if (id == null && TM_ClassGroups.MightEntriesField.Any(e => e.trait == target.def.defName))
                     id = target.def.defName == "Bladedancer" ? BladeCareer.Id : target.def.defName == "TM_Wayfarer" ? "rwom.wanderer" : "rwom." + target.def.defName.Replace("TM_", "").ToLowerInvariant();
                 if (id != null && progression.State.Find(id) != null)
@@ -137,11 +138,12 @@ namespace TorannMagic.ClassProgression
                 else if (beta && target != null)
                 {
                     if (!ClassGrantTool.TryGrant(pawn, target.def.defName, out var reason)) throw new InvalidOperationException(reason);
-                    // Keep an editable source trait in CE; it represents this foundation.
-                    foreach (var path in progression.State.Disciplines)
-                        path.ImportLegacyStage(target.def.defName, InitiationStage.Foundation);
                 }
-                if (target != null) { target.pawn = pawn; pawn.story.traits.allTraits.Add(target); }
+                if (target != null && (!beta || requestedVocation != Vocation.None))
+                {
+                    target.pawn = pawn;
+                    pawn.story.traits.allTraits.Add(target);
+                }
                 Utils.TM_PawnTracker.ResolveComps(pawn);
                 if (magic.ExistingMagicData == null) MagicDataField.SetValue(magic, new MagicData(magic) { MagicUserXP = 0 });
                 if (might.ExistingMightData == null) MightDataField.SetValue(might, new MightData(might) { MightUserXP = 0 });

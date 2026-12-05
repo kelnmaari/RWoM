@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>此卷轴需要一名可用的法师，以及位于拥有大气层的地图上的空闲相邻格。</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>卷轴召唤了 {0}。</TM_WildSummoningResult>
+</LanguageData>

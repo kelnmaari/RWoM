@@ -24,6 +24,7 @@ namespace TorannMagic
         private static readonly Texture2D FullBrightmageTex = SolidColorMaterials.NewSolidColorTexture(new Color(1f, .95f, .9f));
         private static readonly Texture2D FullSoLTex = SolidColorMaterials.NewSolidColorTexture(new Color(.9f, .8f, .2f));
         private static readonly Texture2D FullSpiritTex = SolidColorMaterials.NewSolidColorTexture(new Color(0f, 0.5f, .5f));
+        private static readonly Texture2D FullHerbsTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.25f, 0.72f, 0.25f));
 
         private static Texture2D CustomTex;
 
@@ -55,6 +56,11 @@ namespace TorannMagic
                 bool isEnchantedItem = this.iComp != null;
                 bool isCustom = customHediff != null ? true : false;
 
+                if (customHediff != null && !pawn.health.hediffSet.hediffs.Contains(customHediff))
+                {
+                    customHediff = null;
+                    isCustom = false;
+                }
                 if (customHediff == null || Find.TickManager.TicksGame % 303 == 0)
                 {
                     if (isMage && compMagic.customClass != null && compMagic.customClass.classHediff != null && compMagic.customClass.showHediffOnGizmo)
@@ -68,6 +74,13 @@ namespace TorannMagic
                         isCustom = true;
                         customHediff = pawn.health.hediffSet.GetFirstHediffOfDef(compMight.customClass.classHediff) as HediffWithCompsExtra;
                         CustomTex = SolidColorMaterials.NewSolidColorTexture(compMight.customClass.classIconColor);
+                    }
+                    else if (isFighter && TorannMagicDefOf.TM_ApothecaryHerbsHD != null
+                        && pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ApothecaryHerbsHD) is HediffWithCompsExtra herbs)
+                    {
+                        isCustom = true;
+                        customHediff = herbs;
+                        CustomTex = FullHerbsTex;
                     }
                 }
                 

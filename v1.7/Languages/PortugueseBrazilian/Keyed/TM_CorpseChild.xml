@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CorpseChild>Filho de Cadáveres</TM_CorpseChild>
+  <TM_CorpseChildConsume>Absorver cadáver</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>Absorva cadáveres humanoides para ganhar experiência de classe. Corpos com um dom ou classe também podem oferecer habilidades. Este caminho avança por meio de absorção em vez de tomos de classe.</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} XP • Ativa {2} • Passiva {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>Habilidade passiva aprendida: {0}.</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>Cadáver absorvido. {1} ganha {0} de XP.</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>Este corpo não pode ser absorvido agora.</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>Escolha ou descarte primeiro as habilidades pendentes no grimório.</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>Este caminho aprende novas habilidades absorvendo cadáveres.</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>Descartar as opções restantes</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>Treinamento de absorção {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>Cada grau adiciona 2,5 pontos percentuais à chance de obter habilidades. Os marcos de etapa exigem 3 corpos, 2 corpos com dom e 3 corpos treinados. Progresso: {0}, {1}, {2}.</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>Gastar 5 pontos de classe de {0}</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>Este grau não pode ser comprado com o ramo selecionado.</TM_CorpseChildCannotTrain>
+</LanguageData>

@@ -7,10 +7,12 @@
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Buildings/ThermalShield</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2.2,2.2)</drawSize>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
       <allowFlip>false</allowFlip>
+          <drawRotated>false</drawRotated>
     </graphicData>
+    <uiIconPath>Buildings/ThermalShield_MenuIcon</uiIconPath>
     <placeWorkers>
       <li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li>
     </placeWorkers>
@@ -47,6 +49,19 @@
       <li>OrbitalTech</li>
     </researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Buildings/ThermalShield_Core</texPath>
+        <drawSize>(1.22,1.22)</drawSize>
+        <offset>(0,0,0.26)</offset>
+        <altitudeOffset>0.06</altitudeOffset>
+        <bobAmplitude>0.08</bobAmplitude>
+        <bobSpeed>2.2</bobSpeed>
+        <pulseScale>0.035</pulseScale>
+        <idleBobScale>0.2</idleBobScale>
+        <idleHeightOffset>0</idleHeightOffset>
+        <dimWhenIdle>true</dimWhenIdle>
+        <idleBrightness>0.70</idleBrightness>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Service</state><diameter>0.8</diameter><north>(0.58,0.32)</north><east>(0.52,0.32)</east><south>(0.5,0.32)</south><west>(0.5,0.33)</west></li>
       <li Class="TorannMagic.Odyssey.CompProperties_MagicalThermal">
         <manaPerCellSecond>0.001</manaPerCellSecond>

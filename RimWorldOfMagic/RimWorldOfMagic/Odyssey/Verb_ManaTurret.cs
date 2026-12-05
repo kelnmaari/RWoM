@@ -1,8 +1,23 @@
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace TorannMagic.Odyssey
 {
+    public sealed class PlaceWorker_ShowManaTurretRadius : PlaceWorker
+    {
+        public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
+        {
+            var gunDef = def?.building?.turretGunDef;
+            var verb = gunDef?.Verbs?.Find(v => v?.verbClass != null && typeof(Verb_Shoot).IsAssignableFrom(v.verbClass));
+            if (verb == null) return;
+            if (verb.range > 0f)
+                GenDraw.DrawRadiusRing(center, verb.range);
+            if (verb.minRange > 0f)
+                GenDraw.DrawRadiusRing(center, verb.minRange);
+        }
+    }
+
     public sealed class Verb_ManaTurret : Verb_Shoot
     {
         private const float ManaPerBolt = 3f;

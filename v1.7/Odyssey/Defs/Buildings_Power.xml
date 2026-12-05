@@ -7,11 +7,13 @@
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Buildings/MagofuelGenerator</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <graphicClass>Graphic_Single</graphicClass>
       <!-- Source PNGs include transparent margins; visible body fits the 2x2 footprint. -->
       <drawSize>(2.4,2.4)</drawSize>
       <allowFlip>false</allowFlip>
+          <drawRotated>false</drawRotated>
     </graphicData>
+    <uiIconPath>Buildings/MagofuelGenerator_MenuIcon</uiIconPath>
     <placeWorkers>
       <li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li>
     </placeWorkers>
@@ -46,6 +48,16 @@
       <li>Electricity</li>
     </researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Buildings/MagofuelGenerator_Core</texPath>
+        <drawSize>(1.28,1.28)</drawSize>
+        <offset>(0,0,0.18)</offset>
+        <altitudeOffset>0.06</altitudeOffset>
+        <spinSpeed>55</spinSpeed>
+        <idleHeightOffset>0</idleHeightOffset>
+        <dimWhenIdle>true</dimWhenIdle>
+        <idleBrightness>0.70</idleBrightness>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Power</state><diameter>0.7</diameter><north>(0.4992,0.4011)</north><east>(0.4992,0.4011)</east><south>(0.4992,0.4011)</south><west>(0.4992,0.4011)</west></li>
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>50</fuelCapacity>

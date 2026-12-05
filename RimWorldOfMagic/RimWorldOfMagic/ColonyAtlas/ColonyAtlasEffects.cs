@@ -1,0 +1,406 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace TorannMagic.ColonyAtlas
+{
+    public enum AtlasStatApplyMode
+    {
+        FactorAdd,       // val *= (1 + bonus)
+        FactorInverse,   // val /= (1 + bonus)  (e.g. AimingDelayFactor, RangedCooldownFactor)
+        OffsetAdd,       // val += bonus        (e.g. Armor, CarryingCapacity, HeatTolerance)
+        OffsetSubtract   // val -= bonus        (e.g. ColdTolerance, MentalBreakThreshold)
+    }
+
+    public sealed class StatPart_ColonyAtlas : StatPart
+    {
+        public AtlasStatType atlasStat;
+        public AtlasStatApplyMode mode;
+
+        public StatPart_ColonyAtlas() { }
+
+        public StatPart_ColonyAtlas(AtlasStatType stat, AtlasStatApplyMode applyMode)
+        {
+            atlasStat = stat;
+            mode = applyMode;
+        }
+
+        internal static bool IsEligibleColonist(Pawn p)
+        {
+            return p != null
+                && p.Faction == Faction.OfPlayer
+                && p.RaceProps != null
+                && p.RaceProps.Humanlike
+                && !p.IsPrisoner
+                && !p.IsQuestLodger();
+        }
+
+        private static bool AppliesTo(StatRequest req)
+        {
+            return req.HasThing && req.Thing is Pawn p && IsEligibleColonist(p);
+        }
+
+        public override void TransformValue(StatRequest req, ref float val)
+        {
+            if (!AppliesTo(req)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(atlasStat);
+            if (bonus <= 0.0001f) return;
+
+            switch (mode)
+            {
+                case AtlasStatApplyMode.FactorAdd:
+                    val *= (1f + bonus);
+                    break;
+                case AtlasStatApplyMode.FactorInverse:
+                    val /= (1f + bonus);
+                    break;
+                case AtlasStatApplyMode.OffsetAdd:
+                    val += bonus;
+                    break;
+                case AtlasStatApplyMode.OffsetSubtract:
+                    val -= bonus;
+                    break;
+            }
+        }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            if (!AppliesTo(req)) return null;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return null;
+            float bonus = atlas.GetBonus(atlasStat);
+            if (bonus <= 0.0001f) return null;
+
+            string title = "TM_Atlas_StatPartLabel".CanTranslate()
+                ? "TM_Atlas_StatPartLabel".Translate().Resolve()
+                : "Colony Atlas";
+
+            switch (mode)
+            {
+                case AtlasStatApplyMode.FactorAdd:
+                    return $"{title}: x{(1f + bonus):P0}";
+                case AtlasStatApplyMode.FactorInverse:
+                    return $"{title}: x{(1f / (1f + bonus)):P0}";
+                case AtlasStatApplyMode.OffsetAdd:
+                    if (atlasStat == AtlasStatType.HeatTolerance)
+                        return $"{title}: +{bonus:0.#}°C";
+                    if (atlasStat == AtlasStatType.CarryingCapacity)
+                        return $"{title}: +{bonus:0.#}";
+                    return $"{title}: +{bonus:P1}";
+                case AtlasStatApplyMode.OffsetSubtract:
+                    if (atlasStat == AtlasStatType.ColdTolerance)
+                        return $"{title}: -{bonus:0.#}°C";
+                    return $"{title}: -{bonus:P1}";
+                default:
+                    return null;
+            }
+        }
+    }
+
+    public sealed class StatPart_ColonyAtlasWealth : StatPart
+    {
+        public const float SilverPerNoteSpent = 12f;
+
+        public override void TransformValue(StatRequest req, ref float val)
+        {
+            if (!req.HasThing || !(req.Thing is Pawn p) || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null || atlas.TotalNotesSpent <= 0) return;
+            val += atlas.TotalNotesSpent * SilverPerNoteSpent;
+        }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            if (!req.HasThing || !(req.Thing is Pawn p) || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return null;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null || atlas.TotalNotesSpent <= 0) return null;
+            string title = "TM_Atlas_StatPartLabel".CanTranslate()
+                ? "TM_Atlas_StatPartLabel".Translate().Resolve()
+                : "Colony Atlas";
+            return $"{title}: +{(atlas.TotalNotesSpent * SilverPerNoteSpent):0}";
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class ColonyAtlasStartup
+    {
+        static ColonyAtlasStartup()
+        {
+            try
+            {
+                ColonyAtlasGraph.EnsureInitialized();
+                InjectStatParts();
+                ApplyHarmonyPatches();
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[RWoM ColonyAtlas] Initialization failed: {ex}");
+            }
+        }
+
+        private static void AddPart(StatDef statDef, AtlasStatType atlasStat, AtlasStatApplyMode mode)
+        {
+            if (statDef == null) return;
+            if (statDef.parts == null) statDef.parts = new List<StatPart>();
+            for (int i = 0; i < statDef.parts.Count; i++)
+                if (statDef.parts[i] is StatPart_ColonyAtlas existing && existing.atlasStat == atlasStat)
+                    return;
+            statDef.parts.Add(new StatPart_ColonyAtlas(atlasStat, mode));
+        }
+
+        private static void InjectStatParts()
+        {
+            // Warfare
+            AddPart(StatDefOf.MeleeHitChance, AtlasStatType.MeleeHitChance, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.MeleeDodgeChance, AtlasStatType.MeleeDodgeChance, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.ShootingAccuracyPawn, AtlasStatType.ShootingAccuracy, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.AimingDelayFactor, AtlasStatType.AimingSpeed, AtlasStatApplyMode.FactorInverse);
+            AddPart(StatDefOf.RangedCooldownFactor, AtlasStatType.RangedCooldown, AtlasStatApplyMode.FactorInverse);
+            AddPart(StatDefOf.ArmorRating_Sharp, AtlasStatType.ArmorSharp, AtlasStatApplyMode.OffsetAdd);
+            AddPart(StatDefOf.ArmorRating_Blunt, AtlasStatType.ArmorBlunt, AtlasStatApplyMode.OffsetAdd);
+
+            // Craft & Industry
+            AddPart(StatDefOf.WorkSpeedGlobal, AtlasStatType.WorkSpeedGlobal, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.GeneralLaborSpeed, AtlasStatType.GeneralLaborSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.ConstructionSpeed, AtlasStatType.ConstructionSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.ConstructSuccessChance, AtlasStatType.ConstructSuccessChance, AtlasStatApplyMode.OffsetAdd);
+            AddPart(StatDefOf.MiningSpeed, AtlasStatType.MiningSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.MiningYield, AtlasStatType.MiningYield, AtlasStatApplyMode.FactorAdd);
+            AddPart(DefDatabase<StatDef>.GetNamedSilentFail("SmeltingSpeed") ?? StatDefOf.GeneralLaborSpeed, AtlasStatType.SmeltingSpeed, AtlasStatApplyMode.FactorAdd);
+            var tailoring = DefDatabase<StatDef>.GetNamedSilentFail("TailoringSpeed") ?? StatDefOf.GeneralLaborSpeed;
+            AddPart(tailoring, AtlasStatType.TailoringSpeed, AtlasStatApplyMode.FactorAdd);
+
+            // Arcane & Science
+            AddPart(StatDefOf.ResearchSpeed, AtlasStatType.ResearchSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.GlobalLearningFactor, AtlasStatType.GlobalLearningFactor, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.PsychicSensitivity, AtlasStatType.PsychicSensitivity, AtlasStatApplyMode.FactorAdd);
+
+            // Vitality & Sustenance
+            AddPart(StatDefOf.RestRateMultiplier, AtlasStatType.SleepRecoverySpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.MoveSpeed, AtlasStatType.MoveSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.CarryingCapacity, AtlasStatType.CarryingCapacity, AtlasStatApplyMode.OffsetAdd);
+            AddPart(StatDefOf.ComfyTemperatureMin, AtlasStatType.ColdTolerance, AtlasStatApplyMode.OffsetSubtract);
+            AddPart(StatDefOf.ComfyTemperatureMax, AtlasStatType.HeatTolerance, AtlasStatApplyMode.OffsetAdd);
+
+            // Nature & Harvest
+            AddPart(StatDefOf.PlantWorkSpeed, AtlasStatType.PlantWorkSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.PlantHarvestYield, AtlasStatType.PlantHarvestYield, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.TameAnimalChance, AtlasStatType.TameAnimalChance, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.TrainAnimalChance, AtlasStatType.TrainAnimalChance, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.AnimalGatherYield, AtlasStatType.AnimalGatherYield, AtlasStatApplyMode.FactorAdd);
+            AddPart(DefDatabase<StatDef>.GetNamedSilentFail("ButcheryFleshEfficiency"), AtlasStatType.ButcheryEfficiency, AtlasStatApplyMode.FactorAdd);
+
+            // Medicine & Sanctuary
+            AddPart(StatDefOf.MedicalTendSpeed, AtlasStatType.MedicalTendSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.MedicalTendQuality, AtlasStatType.MedicalTendQuality, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.ImmunityGainSpeed, AtlasStatType.ImmunityGainSpeed, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.InjuryHealingFactor, AtlasStatType.InjuryHealingFactor, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.MedicalSurgerySuccessChance, AtlasStatType.SurgerySuccessChance, AtlasStatApplyMode.FactorAdd);
+            AddPart(StatDefOf.MentalBreakThreshold, AtlasStatType.MentalBreakThreshold, AtlasStatApplyMode.OffsetSubtract);
+            AddPart(StatDefOf.ToxicResistance, AtlasStatType.ToxicResistance, AtlasStatApplyMode.OffsetAdd);
+
+            // Colony Wealth contribution via colonist MarketValue
+            if (StatDefOf.MarketValue != null)
+            {
+                if (StatDefOf.MarketValue.parts == null) StatDefOf.MarketValue.parts = new List<StatPart>();
+                if (!StatDefOf.MarketValue.parts.Exists(p => p is StatPart_ColonyAtlasWealth))
+                    StatDefOf.MarketValue.parts.Add(new StatPart_ColonyAtlasWealth());
+            }
+        }
+
+        private static void ApplyHarmonyPatches()
+        {
+            var harmony = new Harmony("torann.rwom.colonyatlas");
+
+            TryPatch(harmony, AccessTools.PropertyGetter(typeof(Need_Rest), "RestFallPerTick"),
+                postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.RestFallPerTick_Postfix)));
+
+            TryPatch(harmony, AccessTools.Method(typeof(Need_Food), nameof(Need_Food.FoodFallPerTickAssumingCategory)),
+                postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.FoodFallPerTick_Postfix)));
+
+            TryPatch(harmony, AccessTools.PropertyGetter(typeof(Plant), nameof(Plant.GrowthRate)),
+                postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.PlantGrowthRate_Postfix)));
+
+            TryPatch(harmony, AccessTools.Method(typeof(VerbProperties), nameof(VerbProperties.GetDamageFactorFor),
+                    new[] { typeof(Tool), typeof(Pawn), typeof(HediffComp_VerbGiver) }),
+                postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.MeleeDamageFactor_Postfix)));
+
+            TryPatch(harmony, AccessTools.PropertyGetter(typeof(Projectile), nameof(Projectile.DamageAmount)),
+                postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.RangedDamageAmount_Postfix)));
+
+            // RWoM Mana, Stamina & Class XP hooks
+            TryPatch(harmony, AccessTools.PropertyGetter(typeof(Need_Mana), nameof(Need_Mana.MaxLevel)),
+                postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.MaxMana_Postfix)));
+
+            TryPatch(harmony, AccessTools.Method(typeof(Need_Mana), nameof(Need_Mana.GainNeed), new[] { typeof(float) }),
+                prefix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.ManaGainNeed_Prefix)));
+
+            TryPatch(harmony, AccessTools.PropertyGetter(typeof(Need_Stamina), nameof(Need_Stamina.MaxLevel)),
+                postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.MaxStamina_Postfix)));
+
+            TryPatch(harmony, AccessTools.Method(typeof(Need_Stamina), nameof(Need_Stamina.GainNeed), new[] { typeof(float) }),
+                prefix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.StaminaGainNeed_Prefix)));
+
+            TryPatch(harmony, AccessTools.PropertySetter(typeof(CompAbilityUserMagic), nameof(CompAbilityUserMagic.MagicUserXP)),
+                prefix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.MagicXp_Prefix)));
+
+            TryPatch(harmony, AccessTools.PropertySetter(typeof(CompAbilityUserMight), nameof(CompAbilityUserMight.MightUserXP)),
+                prefix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.MightXp_Prefix)));
+        }
+
+        private static void TryPatch(Harmony harmony, MethodBase target, HarmonyMethod prefix = null, HarmonyMethod postfix = null)
+        {
+            if (target == null) return;
+            try { harmony.Patch(target, prefix: prefix, postfix: postfix); }
+            catch (Exception ex) { Log.Warning($"[RWoM ColonyAtlas] Failed to patch {target.DeclaringType?.Name}.{target.Name}: {ex.Message}"); }
+        }
+    }
+
+    internal static class ColonyAtlasPatches
+    {
+        private static readonly FieldInfo NeedPawnField = AccessTools.Field(typeof(Need), "pawn");
+        private static readonly FieldInfo ProjectileLauncherField = AccessTools.Field(typeof(Projectile), "launcher");
+
+        private static bool IsPlayerColonist(Pawn p)
+            => StatPart_ColonyAtlas.IsEligibleColonist(p);
+
+        public static void RestFallPerTick_Postfix(Need_Rest __instance, ref float __result)
+        {
+            if (__result <= 0f) return;
+            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
+            if (!IsPlayerColonist(pawn)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float red = atlas.GetBonus(AtlasStatType.SleepFallReduction);
+            if (red > 0.0001f)
+                __result *= Mathf.Max(0.25f, 1f - red);
+        }
+
+        public static void FoodFallPerTick_Postfix(Need_Food __instance, ref float __result)
+        {
+            if (__result <= 0f) return;
+            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
+            if (!IsPlayerColonist(pawn)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float red = atlas.GetBonus(AtlasStatType.HungerRateReduction);
+            if (red > 0.0001f)
+                __result *= Mathf.Max(0.25f, 1f - red);
+        }
+
+        public static void PlantGrowthRate_Postfix(Plant __instance, ref float __result)
+        {
+            if (__result <= 0f || __instance == null || !__instance.Spawned) return;
+            var map = __instance.Map;
+            if (map == null || !map.IsPlayerHome) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.PlantGrowthSpeed);
+            if (bonus <= 0.0001f) return;
+
+            bool isColonyPlant = __instance.sown
+                || map.zoneManager?.ZoneAt(__instance.Position) is Zone_Growing
+                || __instance.Position.GetEdifice(map) is Building_PlantGrower;
+            if (isColonyPlant)
+                __result *= (1f + bonus);
+        }
+
+        public static void MeleeDamageFactor_Postfix(Pawn attacker, ref float __result)
+        {
+            if (!IsPlayerColonist(attacker)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.MeleeDamage);
+            if (bonus > 0.0001f)
+                __result *= (1f + bonus);
+        }
+
+        public static void RangedDamageAmount_Postfix(Projectile __instance, ref int __result)
+        {
+            if (__result <= 0 || __instance == null) return;
+            var launcher = ProjectileLauncherField?.GetValue(__instance) as Pawn;
+            if (!IsPlayerColonist(launcher)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.RangedDamage);
+            if (bonus > 0.0001f)
+                __result = Mathf.Max(1, Mathf.RoundToInt(__result * (1f + bonus)));
+        }
+
+        public static void MaxMana_Postfix(Need_Mana __instance, ref float __result)
+        {
+            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
+            if (!IsPlayerColonist(pawn)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.MaxMana);
+            if (bonus > 0.0001f)
+                __result *= (1f + bonus);
+        }
+
+        public static void ManaGainNeed_Prefix(Need_Mana __instance, ref float amount)
+        {
+            if (amount <= 0f) return;
+            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
+            if (!IsPlayerColonist(pawn)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.ManaRegen);
+            if (bonus > 0.0001f)
+                amount *= (1f + bonus);
+        }
+
+        public static void MaxStamina_Postfix(Need_Stamina __instance, ref float __result)
+        {
+            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
+            if (!IsPlayerColonist(pawn)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.MaxStamina);
+            if (bonus > 0.0001f)
+                __result *= (1f + bonus);
+        }
+
+        public static void StaminaGainNeed_Prefix(Need_Stamina __instance, ref float amount)
+        {
+            if (amount <= 0f) return;
+            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
+            if (!IsPlayerColonist(pawn)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.StaminaRegen);
+            if (bonus > 0.0001f)
+                amount *= (1f + bonus);
+        }
+
+        public static void MagicXp_Prefix(CompAbilityUserMagic __instance, ref int value)
+        {
+            if (__instance?.MagicData == null || !IsPlayerColonist(__instance.Pawn)) return;
+            int delta = value - __instance.MagicData.MagicUserXP;
+            if (delta <= 0) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain);
+            if (bonus > 0.0001f)
+                value = __instance.MagicData.MagicUserXP + Mathf.Max(delta, Mathf.RoundToInt(delta * (1f + bonus)));
+        }
+
+        public static void MightXp_Prefix(CompAbilityUserMight __instance, ref int value)
+        {
+            if (__instance?.MightData == null || !IsPlayerColonist(__instance.Pawn)) return;
+            int delta = value - __instance.MightData.MightUserXP;
+            if (delta <= 0) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain);
+            if (bonus > 0.0001f)
+                value = __instance.MightData.MightUserXP + Mathf.Max(delta, Mathf.RoundToInt(delta * (1f + bonus)));
+        }
+    }
+}

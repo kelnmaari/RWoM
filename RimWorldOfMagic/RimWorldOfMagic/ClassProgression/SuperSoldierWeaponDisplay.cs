@@ -23,6 +23,8 @@ namespace TorannMagic
             var source=instructions.ToList();
             var range=AccessTools.Field(typeof(VerbProperties),nameof(VerbProperties.range));
             var warmup=AccessTools.Field(typeof(VerbProperties),nameof(VerbProperties.warmupTime));
+            var burstCount=AccessTools.Field(typeof(VerbProperties),nameof(VerbProperties.burstShotCount));
+            var burstTicks=AccessTools.Field(typeof(VerbProperties),nameof(VerbProperties.ticksBetweenBurstShots));
             // The working request is read by MoveNext but never assigned there.
             // This excludes both the enumerable's initial copy and nested turret
             // requests without depending on compiler-generated field/local names.
@@ -38,20 +40,26 @@ namespace TorannMagic
             var result=new List<CodeInstruction>();
             foreach(var instruction in source)
             {
-                if(!instruction.LoadsField(range) && !instruction.LoadsField(warmup)) {result.Add(instruction);continue;}
+                string helper = instruction.LoadsField(range) ? nameof(Range)
+                    : instruction.LoadsField(warmup) ? nameof(Warmup)
+                    : instruction.LoadsField(burstCount) ? nameof(BurstShotCount)
+                    : instruction.LoadsField(burstTicks) ? nameof(TicksBetweenBurstShots)
+                    : null;
+                if(helper==null) {result.Add(instruction);continue;}
                 // The VerbProperties receiver is already on the evaluation stack.
                 var load=new CodeInstruction(OpCodes.Ldarg_0);
                 load.labels.AddRange(instruction.labels);load.blocks.AddRange(instruction.blocks);
                 result.Add(load);
                 result.Add(new CodeInstruction(OpCodes.Ldfld,requests[0]));
-                result.Add(new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(SuperSoldierWeaponDisplayPatch),
-                    instruction.LoadsField(range)?nameof(Range):nameof(Warmup))));
+                result.Add(new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(SuperSoldierWeaponDisplayPatch),helper)));
             }
             return result;
         }
 
         private static float Range(VerbProperties definition,StatRequest request) => Live(definition,request)?.range??definition.range;
         private static float Warmup(VerbProperties definition,StatRequest request) => Live(definition,request)?.warmupTime??definition.warmupTime;
+        private static int BurstShotCount(VerbProperties definition,StatRequest request) => Live(definition,request)?.burstShotCount??definition.burstShotCount;
+        private static int TicksBetweenBurstShots(VerbProperties definition,StatRequest request) => Live(definition,request)?.ticksBetweenBurstShots??definition.ticksBetweenBurstShots;
 
         private static VerbProperties Live(VerbProperties definition,StatRequest request)
         {

@@ -47,6 +47,7 @@ namespace TorannMagic.ModOptions
         public bool changeUndeadPawnAppearance = true;
         public bool changeUndeadAnimalAppearance = true;
         public bool showClassIconOnColonistBar = true;
+        public bool showClassAura = true;
         public float classIconSize = 1f;
         public bool shrinkIcons = false;
         public Vector2 iconPosition = Vector2.zero;
@@ -172,6 +173,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.changeUndeadPawnAppearance, "changeUndeadPawnAppearance", true, false);
             Scribe_Values.Look<bool>(ref this.changeUndeadAnimalAppearance, "changeUndeadAnimalAppearance", true, false);
             Scribe_Values.Look<bool>(ref this.showClassIconOnColonistBar, "showClassIconOnColonistBar", true, false);
+            Scribe_Values.Look<bool>(ref this.showClassAura, "showClassAura", true, false);
             Scribe_Values.Look<float>(ref this.classIconSize, "classIconSize", 1f, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedBloodTypes, "unrestrictedBloodTypes", true, false);
             Scribe_Values.Look<float>(ref this.paracyteSoftCap, "paracyteSoftCap", 1f, false);

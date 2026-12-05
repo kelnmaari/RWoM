@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Title & Common -->
+  <TM_WikiTitle>Енциклопедія гримуара</TM_WikiTitle>
+  <TM_WikiSearch>Пошук:</TM_WikiSearch>
+  <TM_WikiEmpty>Відповідних статей не знайдено.</TM_WikiEmpty>
+
+  <!-- Tabs & Navigation -->
+  <TM_WikiTab_Path>Мій шлях</TM_WikiTab_Path>
+  <TM_WikiTab_Classes>Класи</TM_WikiTab_Classes>
+  <TM_WikiTab_Spells>Закляття</TM_WikiTab_Spells>
+  <TM_WikiTab_Martial>Бойові</TM_WikiTab_Martial>
+  <TM_WikiTab_Bestiary>Бестіарій</TM_WikiTab_Bestiary>
+  <TM_WikiTab_Mechanics>Механіки</TM_WikiTab_Mechanics>
+  <TM_WikiBackTooltip>Назад</TM_WikiBackTooltip>
+  <TM_WikiForwardTooltip>Уперед</TM_WikiForwardTooltip>
+  <TM_WikiSearchPlaceholder>Пошук за назвою, тегами, описом...</TM_WikiSearchPlaceholder>
+  <TM_WikiMatchesCount>{0} / {1}</TM_WikiMatchesCount>
+  <TM_WikiInfoCard>Інфокартка</TM_WikiInfoCard>
+  <TM_WikiRelatedLinks>Пов’язані статті</TM_WikiRelatedLinks>
+  <TM_WikiRelatedItems>Предмети &amp; Споруди</TM_WikiRelatedItems>
+  <TM_WikiOpenLoadouts>Відкрити менеджер наборів</TM_WikiOpenLoadouts>
+
+  <!-- Filters -->
+  <TM_WikiFilter_All>Усі</TM_WikiFilter_All>
+  <TM_WikiFilter_Magic>Магія</TM_WikiFilter_Magic>
+  <TM_WikiFilter_Might>Міць</TM_WikiFilter_Might>
+  <TM_WikiFilter_Hybrid>Гібрид</TM_WikiFilter_Hybrid>
+  <TM_WikiFilter_MyPawn>Цей персонаж</TM_WikiFilter_MyPawn>
+  <TM_WikiFilter_Learned>Вивчені</TM_WikiFilter_Learned>
+  <TM_WikiFilter_Scrolls>Сувої</TM_WikiFilter_Scrolls>
+  <TM_WikiFilter_Novice>Початкові</TM_WikiFilter_Novice>
+  <TM_WikiFilter_Odyssey>Odyssey</TM_WikiFilter_Odyssey>
+  <TM_WikiFilter_Stamina>Витривалість</TM_WikiFilter_Stamina>
+  <TM_WikiFilter_Passive>Пасивні</TM_WikiFilter_Passive>
+  <TM_WikiFilter_Golems>Големи</TM_WikiFilter_Golems>
+  <TM_WikiFilter_Summons>Заклики</TM_WikiFilter_Summons>
+  <TM_WikiFilter_Hostile>Ворожі</TM_WikiFilter_Hostile>
+  <TM_WikiFilter_Core>Основи</TM_WikiFilter_Core>
+  <TM_WikiFilter_Crafting>Ремесло</TM_WikiFilter_Crafting>
+  <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
+  <TM_WikiFilter_Interactive>Інтерактивні</TM_WikiFilter_Interactive>
+
+  <!-- Badges & Short Labels -->
+  <TM_WikiDomain_Magic>Магія</TM_WikiDomain_Magic>
+  <TM_WikiDomain_Might>Міць</TM_WikiDomain_Might>
+  <TM_WikiDomain_Hybrid>Гібрид</TM_WikiDomain_Hybrid>
+  <TM_WikiClassicTag>Класика</TM_WikiClassicTag>
+  <TM_WikiOnPawn>Активно на персонажі</TM_WikiOnPawn>
+  <TM_WikiLearnedTag>Вивчено</TM_WikiLearnedTag>
+  <TM_WikiNotLearnedTag>Не вивчено</TM_WikiNotLearnedTag>
+  <TM_WikiInteractiveTag>Інтерактивний приклад</TM_WikiInteractiveTag>
+  <TM_WikiResearched>Досліджено</TM_WikiResearched>
+  <TM_WikiLocked>Заблоковано</TM_WikiLocked>
+  <TM_WikiManaShort>{0} MP</TM_WikiManaShort>
+  <TM_WikiStaminaShort>{0} SP</TM_WikiStaminaShort>
+  <TM_WikiPassiveShort>Пасивна</TM_WikiPassiveShort>
+  <TM_WikiRanksShort>{0} рангів</TM_WikiRanksShort>
+  <TM_WikiClassCurrentStage>Поточний ступінь обраного персонажа: {0}.</TM_WikiClassCurrentStage>
+  <TM_WikiMartialClasses>Доступно для класів: {0}.</TM_WikiMartialClasses>
+  <TM_WikiWeaponReq>Необхідне спорядження: {0}.</TM_WikiWeaponReq>
+  <TM_WikiPassiveNote>Пасивна здібність: діє автоматично після вивчення й не займає слот активного застосування.</TM_WikiPassiveNote>
+
+  <!-- Ability Inspector -->
+  <TM_WikiRankInspector>Інтерактивний інспектор рангів</TM_WikiRankInspector>
+  <TM_WikiRankBase>База</TM_WikiRankBase>
+  <TM_WikiStat_Mana>Мана</TM_WikiStat_Mana>
+  <TM_WikiStat_Stamina>Витривалість</TM_WikiStat_Stamina>
+  <TM_WikiStat_Cooldown>Перезаряджання</TM_WikiStat_Cooldown>
+  <TM_WikiStat_Warmup>Підготовка</TM_WikiStat_Warmup>
+  <TM_WikiStat_Range>Дальність</TM_WikiStat_Range>
+  <TM_WikiStat_Radius>Радіус</TM_WikiStat_Radius>
+  <TM_WikiStat_Violent>Насильницька</TM_WikiStat_Violent>
+  <TM_WikiYes>Так</TM_WikiYes>
+  <TM_WikiNo>Ні</TM_WikiNo>
+  <TM_WikiSeconds>{0} с</TM_WikiSeconds>
+  <TM_WikiCells>{0} кл.</TM_WikiCells>
+  <TM_WikiSelf>На себе</TM_WikiSelf>
+  <TM_WikiBlockedByManaAllergy>Заблоковано для цього персонажа через алергію на ману</TM_WikiBlockedByManaAllergy>
+
+  <!-- Class Stage Stepper -->
+  <TM_WikiStageStepper>Інтерактивні ступені прогресії</TM_WikiStageStepper>
+  <TM_WikiStageBook>Необхідна книга: {0}</TM_WikiStageBook>
+  <TM_WikiStageOffering>Підношення для вознесіння: {0}</TM_WikiStageOffering>
+  <TM_WikiStageSpells>Закляття, що відкриваються на цьому ступені:</TM_WikiStageSpells>
+  <TM_WikiStageNoSpells>На цьому ступені немає нових активних заклять (див. пасиви класу / випробування).</TM_WikiStageNoSpells>
+
+  <!-- Bestiary -->
+  <TM_WikiBestiaryCat_Golems>Голем</TM_WikiBestiaryCat_Golems>
+  <TM_WikiBestiaryCat_Summons>Заклик</TM_WikiBestiaryCat_Summons>
+  <TM_WikiBestiaryCat_Hostile>Ворожа істота</TM_WikiBestiaryCat_Hostile>
+  <TM_WikiBestiaryQuickStat>ОЗ x{0} · Швидк. {1}</TM_WikiBestiaryQuickStat>
+  <TM_WikiBestiaryStatsTitle>Бойові характеристики</TM_WikiBestiaryStatsTitle>
+  <TM_WikiStat_HPScale>Множник здоров’я</TM_WikiStat_HPScale>
+  <TM_WikiStat_MoveSpeed>Швидкість руху</TM_WikiStat_MoveSpeed>
+  <TM_WikiStat_BodySize>Розмір тіла</TM_WikiStat_BodySize>
+  <TM_WikiStat_ArmorSharp>Броня (гостре)</TM_WikiStat_ArmorSharp>
+  <TM_WikiStat_ArmorBlunt>Броня (тупе)</TM_WikiStat_ArmorBlunt>
+  <TM_WikiStat_MarketValue>Ринкова вартість</TM_WikiStat_MarketValue>
+
+  <!-- Mechanics Categories & Guides -->
+  <TM_WikiMechCat_Core>Основні механіки</TM_WikiMechCat_Core>
+  <TM_WikiMechCat_Crafting>Арканне ремесло</TM_WikiMechCat_Crafting>
+  <TM_WikiMechCat_Odyssey>Космічна магія Odyssey</TM_WikiMechCat_Odyssey>
+  <TM_WikiMechCat_DLC>Особливість DLC</TM_WikiMechCat_DLC>
+  <TM_WikiGuide_Network>Енергомережа на магопаливі</TM_WikiGuide_Network>
+  <TM_WikiGuide_SpaceSupport>Орбітальна &amp; космічна підтримка</TM_WikiGuide_SpaceSupport>
+  <TM_WikiGuide_SpaceSpells>Орбітальні космічні закляття</TM_WikiGuide_SpaceSpells>
+  <TM_WikiResearchStatus>Необхідне дослідження</TM_WikiResearchStatus>
+
+  <!-- Hard Mode Healing Guide & Interactive Simulator -->
+  <TM_WikiMech_HardModeHealing_Title>Ускладнене магічне зцілення</TM_WikiMech_HardModeHealing_Title>
+  <TM_WikiMech_HardModeHealing_Body>Необов’язковий режим складності в налаштуваннях моду, що запобігає миттєвому повному відновленню в бою за допомогою магії.\n\nКоли режим увімкнено, магічне зцілення починається з 45% ефективності й накладає на пацієнта «Втому від арканного зцілення». Повторні магічні зцілення слабшають аж до мінімуму в 10%, доки втома не спаде з часом. Діє на Зцілення, Просунуте зцілення, Коло зцілення, Регенерацію, Тотем зцілення, Заспокійливий бальзам, Святий гнів, Внутрішнє зцілення та предмети із закляттями зцілення.</TM_WikiMech_HardModeHealing_Body>
+  <TM_WikiSim_HardHeal_Title>Інтерактивний симулятор втоми від зцілення</TM_WikiSim_HardHeal_Title>
+  <TM_WikiSim_HardHeal_Setting>Поточне налаштування моду: {0}</TM_WikiSim_HardHeal_Setting>
+  <TM_WikiSim_Enabled>УВІМКНЕНО</TM_WikiSim_Enabled>
+  <TM_WikiSim_Disabled>ВИМКНЕНО (100% зцілення)</TM_WikiSim_Disabled>
+  <TM_WikiSim_BaseHeal>Базове зцілення: {0} ОЗ</TM_WikiSim_BaseHeal>
+  <TM_WikiSim_CastHeal>Застосувати зцілення (+25% втоми)</TM_WikiSim_CastHeal>
+  <TM_WikiSim_CastRegen>Імпульс регенерації (+4%)</TM_WikiSim_CastRegen>
+  <TM_WikiSim_Reset>Скинути</TM_WikiSim_Reset>
+  <TM_WikiSim_FatigueBar>Втома від арканного зцілення: {0}% · Множник наступного зцілення: {1}% ({2} ОЗ)</TM_WikiSim_FatigueBar>
+  <TM_WikiSim_LastCast>Останнє застосування відновило {0} ОЗ із {1} ОЗ ({2}%). Усього відновлено за {3} застосувань: {4} ОЗ.</TM_WikiSim_LastCast>
+
+  <!-- Mana Allergy Guide & Interactive Checker -->
+  <TM_WikiMech_ManaAllergy_Title>Алергія на ману (риса &amp; ген Biotech)</TM_WikiMech_ManaAllergy_Title>
+  <TM_WikiMech_ManaAllergy_Body>Персонаж із рисою або геном Biotech «Алергія на ману» фізично відторгає арканну енергію.\n\nОбмеження: не може пробудитися як маг, не може читати книги магічних класів, Самоцвіти прозріння (магія) або сувої заклять, не може отримати магічне дарування Ideology та не може бути воскрешений за допомогою Воскресіння, Обернення часу або предметів із закляттям воскресіння.\n\nПереваги: +0,15 до швидкості пересування, +4 до шансу ухилення в ближньому бою, +15% до стійкості до токсинів, -25% до психічної чутливості та повний доступ до всіх класів Міці (бойових).</TM_WikiMech_ManaAllergy_Body>
+  <TM_WikiSim_Allergy_Title>Інтерактивна перевірка сумісності</TM_WikiSim_Allergy_Title>
+  <TM_WikiSim_Allergy_Live>Обраний персонаж ({0}): {1}</TM_WikiSim_Allergy_Live>
+  <TM_WikiSim_Allergy_Has>МАЄ АЛЕРГІЮ НА МАНУ</TM_WikiSim_Allergy_Has>
+  <TM_WikiSim_Allergy_None>Без алергії на ману</TM_WikiSim_Allergy_None>
+  <TM_WikiSim_Allergy_Toggle>Симулювати алергію на ману: {0}</TM_WikiSim_Allergy_Toggle>
+  <TM_WikiSim_Allergy_RowMagic>Магічні книги, сувої &amp; Самоцвіт прозріння (магія)</TM_WikiSim_Allergy_RowMagic>
+  <TM_WikiSim_Allergy_RowRes>Магічне воскресіння &amp; Обернення часу</TM_WikiSim_Allergy_RowRes>
+  <TM_WikiSim_Allergy_RowMight>Класи Міці / бойові класи &amp; бойові посібники</TM_WikiSim_Allergy_RowMight>
+  <TM_WikiSim_Allowed>ДОЗВОЛЕНО</TM_WikiSim_Allowed>
+  <TM_WikiSim_Blocked>ЗАБЛОКОВАНО</TM_WikiSim_Blocked>
+
+  <!-- Ability Bar & Loadouts -->
+  <TM_WikiMech_AbilityBar_Title>Панель здібностей &amp; набори</TM_WikiMech_AbilityBar_Title>
+  <TM_WikiMech_AbilityBar_Body>Тримайте панель команд охайною на високорівневих магах і гібридах.\n\nНатисніть кнопку панелі здібностей, щоб сховати всі здібності RWoM або створити до 6 власних наборів (наприклад, Бій, Зцілення, Підтримка). Утримуйте Shift і натисніть кнопку, щоб швидко перемикати набори без відкриття меню. Набори автоматично підхоплюють закляття всіх рівнів покращення й зберігаються у вашому збереженні.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiSim_Bar_Title>Інтерактивний стан наборів</TM_WikiSim_Bar_Title>
+  <TM_WikiSim_Bar_State>Поточний режим на {0}: {1} (збережених наборів: {2})</TM_WikiSim_Bar_State>
+  <TM_WikiSim_Bar_Hidden>Усі здібності RWoM сховано</TM_WikiSim_Bar_Hidden>
+  <TM_WikiSim_Bar_All>Показано всі здібності</TM_WikiSim_Bar_All>
+
+  <!-- Arcane Growth Vat -->
+  <TM_WikiMech_ArcaneVat_Title>Арканна ростова капсула (середньовічний Biotech)</TM_WikiMech_ArcaneVat_Title>
+  <TM_WikiMech_ArcaneVat_Body>Середньовічна автономна ростова капсула Biotech, що працює безпосередньо на сирому магіциті замість електрики та промислових компонентів.\n\nНе потребує електромережі, ігнорує сонячні спалахи й споживає 4 одиниці сирого магіциту на добу лише під час активного вирощування персонажа чи ембріона. Відкривається через «Арканне кування».</TM_WikiMech_ArcaneVat_Body>
+  <TM_WikiSim_Vat_Title>Інтерактивний калькулятор сирого магіциту</TM_WikiSim_Vat_Title>
+  <TM_WikiSim_Vat_Days>Тривалість вирощування: {0} дн.</TM_WikiSim_Vat_Days>
+  <TM_WikiSim_Vat_Result>Орієнтовна потреба в сирому магіциті: {0} од. (по 4/добу, місткість 60 = 15 діб на повній заправці). Потрібно електрики: 0 Вт.</TM_WikiSim_Vat_Result>
+
+  <!-- Other Mechanics -->
+  <TM_WikiMech_Progression_Title>Прогресія класів &amp; дисципліни</TM_WikiMech_Progression_Title>
+  <TM_WikiMech_FleshDev_Title>Розвиток плоті (слуги-нежить)</TM_WikiMech_FleshDev_Title>
+  <TM_WikiMech_FleshDev_Body>Піднята нежить може еволюціонувати через «Розвиток плоті», відкриваючи «Поглинання» та спеціалізовані бойові й трудові риси.\n\nАвтоспорядження зброї за замовчуванням ВИМКНЕНО для кожного слуги-нежиті, щоб вони не забирали спорядження колонії, доки ви не ввімкнете перемикач автоспорядження на їхній панелі команд.</TM_WikiMech_FleshDev_Body>
+  <TM_ShowClassAura>Показувати класову ауру навколо магів &amp; бійців</TM_ShowClassAura>
+  <TM_ShowClassAuraDesc>Відображає легку кольорову ауру під магічними й бойовими персонажами. Колоністи гравця показують її лише в режимі призову; ворожі та нейтральні персонажі — завжди.</TM_ShowClassAuraDesc>
+</LanguageData>

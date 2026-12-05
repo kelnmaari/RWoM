@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TreeOfKnowledge.label>дерево знань</TM_TreeOfKnowledge.label>
+  <TM_TreeOfKnowledge.description>Рідкісне давнє магічне дерево зі світлою сріблястою корою та сяйливою синьо-фіолетовою кроною. Росте з тією самою швидкістю, що й звичайний дуб (30 днів), а під час рубання дає Деревину Знань — основу для створення «Нотаток про розвиток».</TM_TreeOfKnowledge.description>
+
+  <TM_KnowledgeWood.label>деревина знань</TM_KnowledgeWood.label>
+    <TM_KnowledgeWood.stuffProps.stuffAdjective>з деревини знань</TM_KnowledgeWood.stuffProps.stuffAdjective>
+<TM_KnowledgeWood.description>Світлі сріблясто-попелясті колоди Дерева Знань із м’якими фіолетово-синіми прожилками. Використовується на магічному друкарському верстаті разом із магіцитом для створення «Нотаток про розвиток».</TM_KnowledgeWood.description>
+
+  <TM_DevelopmentNotes.label>нотатки про розвиток</TM_DevelopmentNotes.label>
+  <TM_DevelopmentNotes.description>Переплетена стопка трактатів, схем і спостережень колонії, надрукована на папері з Деревини Знань чорнилом із магіциту. Витрачається безпосередньо у вкладці «Атлас» для відкриття загальноколоніальних пасивних бонусів.\n\nСтворюється за столом писаря або видається як нагорода за завдання.</TM_DevelopmentNotes.description>
+</LanguageData>
+

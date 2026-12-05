@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>Успішно застосуйте «Ясне небо» та «Благодатний дощ», а потім прочитайте повний том мага погоди.</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>Успішно застосуйте «Теплий фронт» і «Холодний фронт», а потім прочитайте том майстерності.</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>Поточні умови на мапі заважають застосувати це закляття.</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>Успішно застосовано заклять: {0}/2</TM_ProgressionWeatherTrialProgress>
+</LanguageData>

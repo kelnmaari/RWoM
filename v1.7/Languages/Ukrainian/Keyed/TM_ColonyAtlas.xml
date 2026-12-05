@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Atlas_Title>Атлас колонії</TM_Atlas_Title>
+  <TM_Atlas_StatPartLabel>Атлас колонії</TM_Atlas_StatPartLabel>
+  <TM_Atlas_NotesAvail>Нотатки</TM_Atlas_NotesAvail>
+  <TM_Atlas_HideStats>Сховати бонуси</TM_Atlas_HideStats>
+  <TM_Atlas_ShowStats>Бонуси</TM_Atlas_ShowStats>
+  <TM_Atlas_FitAll>Показати все</TM_Atlas_FitAll>
+  <TM_Atlas_Center>У центр</TM_Atlas_Center>
+  <TM_Atlas_SearchHint>Пошук бонусу...</TM_Atlas_SearchHint>
+  <TM_Atlas_ControlsHint>Перетягування: огляд  |  Коліщатко: масштаб  |  ЛКМ: відкрити вузол</TM_Atlas_ControlsHint>
+  <TM_Atlas_Origin>Серце колонії</TM_Atlas_Origin>
+  <TM_Atlas_OriginDesc>Початковий центр Атласу колонії.</TM_Atlas_OriginDesc>
+  <TM_Atlas_ActiveBonuses>Активні бонуси колонії</TM_Atlas_ActiveBonuses>
+  <TM_Atlas_NoBonusesYet>Відкривайте вузли, пов’язані із Серцем колонії, за допомогою Нотаток про розвиток, створених за столом писаря або отриманих за завдання.</TM_Atlas_NoBonusesYet>
+  <TM_Atlas_Cost>Вартість</TM_Atlas_Cost>
+  <TM_Atlas_ClickUnlock>Натисніть, щоб відкрити</TM_Atlas_ClickUnlock>
+  <TM_Atlas_NeedNotes>Недостатньо нотаток</TM_Atlas_NeedNotes>
+  <TM_Atlas_NeedAdjacent>Потрібен суміжний вузол</TM_Atlas_NeedAdjacent>
+  <TM_Atlas_Status_Unlocked>Відкрито</TM_Atlas_Status_Unlocked>
+
+  <TM_Atlas_Tier_Origin>Витік</TM_Atlas_Tier_Origin>
+  <TM_Atlas_Tier_Minor>Малий вузол</TM_Atlas_Tier_Minor>
+  <TM_Atlas_Tier_Notable>Значний вузол</TM_Atlas_Tier_Notable>
+  <TM_Atlas_Tier_Keystone>Ключовий вузол</TM_Atlas_Tier_Keystone>
+
+  <TM_Atlas_Branch_Origin>Серце колонії</TM_Atlas_Branch_Origin>
+  <TM_Atlas_Branch_Warfare>Війна</TM_Atlas_Branch_Warfare>
+  <TM_Atlas_Branch_Craft>Ремесло</TM_Atlas_Branch_Craft>
+  <TM_Atlas_Branch_Arcane>Магія &amp; Наука</TM_Atlas_Branch_Arcane>
+  <TM_Atlas_Branch_Vitality>Життєстійкість</TM_Atlas_Branch_Vitality>
+  <TM_Atlas_Branch_Nature>Природа</TM_Atlas_Branch_Nature>
+  <TM_Atlas_Branch_Medicine>Медицина</TM_Atlas_Branch_Medicine>
+
+  <TM_Atlas_Stat_MeleeDamage>Шкода в ближньому бою</TM_Atlas_Stat_MeleeDamage>
+  <TM_Atlas_Stat_RangedDamage>Шкода в дальньому бою</TM_Atlas_Stat_RangedDamage>
+  <TM_Atlas_Stat_MeleeHitChance>Шанс влучання в ближньому бою</TM_Atlas_Stat_MeleeHitChance>
+  <TM_Atlas_Stat_MeleeDodgeChance>Шанс ухилення в ближньому бою</TM_Atlas_Stat_MeleeDodgeChance>
+  <TM_Atlas_Stat_ShootingAccuracy>Влучність стрільби</TM_Atlas_Stat_ShootingAccuracy>
+  <TM_Atlas_Stat_AimingSpeed>Швидкість прицілювання</TM_Atlas_Stat_AimingSpeed>
+  <TM_Atlas_Stat_RangedCooldown>Швидкість перезаряджання</TM_Atlas_Stat_RangedCooldown>
+  <TM_Atlas_Stat_ArmorSharp>Захист від гострого</TM_Atlas_Stat_ArmorSharp>
+  <TM_Atlas_Stat_ArmorBlunt>Захист від тупого</TM_Atlas_Stat_ArmorBlunt>
+  <TM_Atlas_Stat_WorkSpeedGlobal>Загальна швидкість роботи</TM_Atlas_Stat_WorkSpeedGlobal>
+  <TM_Atlas_Stat_GeneralLaborSpeed>Швидкість ремесла &amp; праці</TM_Atlas_Stat_GeneralLaborSpeed>
+  <TM_Atlas_Stat_ConstructionSpeed>Швидкість будівництва</TM_Atlas_Stat_ConstructionSpeed>
+  <TM_Atlas_Stat_ConstructSuccessChance>Успішність будівництва</TM_Atlas_Stat_ConstructSuccessChance>
+  <TM_Atlas_Stat_MiningSpeed>Швидкість гірництва</TM_Atlas_Stat_MiningSpeed>
+  <TM_Atlas_Stat_MiningYield>Видобуток руди</TM_Atlas_Stat_MiningYield>
+  <TM_Atlas_Stat_SmeltingSpeed>Швидкість плавлення</TM_Atlas_Stat_SmeltingSpeed>
+  <TM_Atlas_Stat_TailoringSpeed>Швидкість кравецтва</TM_Atlas_Stat_TailoringSpeed>
+  <TM_Atlas_Stat_ResearchSpeed>Швидкість досліджень</TM_Atlas_Stat_ResearchSpeed>
+  <TM_Atlas_Stat_GlobalLearningFactor>Швидкість навчання</TM_Atlas_Stat_GlobalLearningFactor>
+  <TM_Atlas_Stat_ManaRegen>Відновлення мани</TM_Atlas_Stat_ManaRegen>
+  <TM_Atlas_Stat_MaxMana>Максимум мани</TM_Atlas_Stat_MaxMana>
+  <TM_Atlas_Stat_StaminaRegen>Відновлення витривалості</TM_Atlas_Stat_StaminaRegen>
+  <TM_Atlas_Stat_MaxStamina>Максимум витривалості</TM_Atlas_Stat_MaxStamina>
+  <TM_Atlas_Stat_ClassXpGain>Отримання класового досвіду</TM_Atlas_Stat_ClassXpGain>
+  <TM_Atlas_Stat_PsychicSensitivity>Психічний резонанс</TM_Atlas_Stat_PsychicSensitivity>
+  <TM_Atlas_Stat_SleepFallReduction>Повільніша втома</TM_Atlas_Stat_SleepFallReduction>
+  <TM_Atlas_Stat_SleepRecoverySpeed>Швидший відпочинок уві сні</TM_Atlas_Stat_SleepRecoverySpeed>
+  <TM_Atlas_Stat_HungerRateReduction>Повільніший голод</TM_Atlas_Stat_HungerRateReduction>
+  <TM_Atlas_Stat_MoveSpeed>Швидкість пересування</TM_Atlas_Stat_MoveSpeed>
+  <TM_Atlas_Stat_CarryingCapacity>Вантажопідйомність</TM_Atlas_Stat_CarryingCapacity>
+  <TM_Atlas_Stat_ColdTolerance>Стійкість до холоду</TM_Atlas_Stat_ColdTolerance>
+  <TM_Atlas_Stat_HeatTolerance>Стійкість до спеки</TM_Atlas_Stat_HeatTolerance>
+  <TM_Atlas_Stat_PlantGrowthSpeed>Швидкість росту рослин колонії</TM_Atlas_Stat_PlantGrowthSpeed>
+  <TM_Atlas_Stat_PlantWorkSpeed>Швидкість рослинництва</TM_Atlas_Stat_PlantWorkSpeed>
+  <TM_Atlas_Stat_PlantHarvestYield>Урожайність рослин</TM_Atlas_Stat_PlantHarvestYield>
+  <TM_Atlas_Stat_TameAnimalChance>Шанс приручення тварин</TM_Atlas_Stat_TameAnimalChance>
+  <TM_Atlas_Stat_TrainAnimalChance>Шанс тренування тварин</TM_Atlas_Stat_TrainAnimalChance>
+  <TM_Atlas_Stat_AnimalGatherYield>Збір продуктів тваринництва</TM_Atlas_Stat_AnimalGatherYield>
+  <TM_Atlas_Stat_ButcheryEfficiency>Ефективність оброблення туш</TM_Atlas_Stat_ButcheryEfficiency>
+  <TM_Atlas_Stat_MedicalTendSpeed>Швидкість лікування</TM_Atlas_Stat_MedicalTendSpeed>
+  <TM_Atlas_Stat_MedicalTendQuality>Якість лікування</TM_Atlas_Stat_MedicalTendQuality>
+  <TM_Atlas_Stat_ImmunityGainSpeed>Швидкість вироблення імунітету</TM_Atlas_Stat_ImmunityGainSpeed>
+  <TM_Atlas_Stat_InjuryHealingFactor>Швидкість природного загоєння</TM_Atlas_Stat_InjuryHealingFactor>
+  <TM_Atlas_Stat_SurgerySuccessChance>Шанс успішної операції</TM_Atlas_Stat_SurgerySuccessChance>
+  <TM_Atlas_Stat_MentalBreakThreshold>Душевна рівновага</TM_Atlas_Stat_MentalBreakThreshold>
+  <TM_Atlas_Stat_ToxicResistance>Стійкість до токсинів</TM_Atlas_Stat_ToxicResistance>
+
+  <TM_Atlas_Keystone_war_0>Володар клинка</TM_Atlas_Keystone_war_0>
+  <TM_Atlas_Keystone_war_1>Арканна балістика</TM_Atlas_Keystone_war_1>
+  <TM_Atlas_Keystone_war_2>Цитадель війни</TM_Atlas_Keystone_war_2>
+  <TM_Atlas_Keystone_crf_0>Титани каменю</TM_Atlas_Keystone_crf_0>
+  <TM_Atlas_Keystone_crf_1>Серце кузні</TM_Atlas_Keystone_crf_1>
+  <TM_Atlas_Keystone_crf_2>Золота мануфактура</TM_Atlas_Keystone_crf_2>
+  <TM_Atlas_Keystone_arc_0>Джерело вічності</TM_Atlas_Keystone_arc_0>
+  <TM_Atlas_Keystone_arc_1>Взірець могутності</TM_Atlas_Keystone_arc_1>
+  <TM_Atlas_Keystone_arc_2>Всезнаючий архів</TM_Atlas_Keystone_arc_2>
+  <TM_Atlas_Keystone_vit_0>Безсонна варта</TM_Atlas_Keystone_vit_0>
+  <TM_Atlas_Keystone_vit_1>Караван вітрогонів</TM_Atlas_Keystone_vit_1>
+  <TM_Atlas_Keystone_vit_2>Майстерність аскета</TM_Atlas_Keystone_vit_2>
+  <TM_Atlas_Keystone_nat_0>Смарагдове диво</TM_Atlas_Keystone_nat_0>
+  <TM_Atlas_Keystone_nat_1>Заповіт звіролова</TM_Atlas_Keystone_nat_1>
+  <TM_Atlas_Keystone_nat_2>Серце дикої природи</TM_Atlas_Keystone_nat_2>
+  <TM_Atlas_Keystone_med_0>Благодать архіцілителя</TM_Atlas_Keystone_med_0>
+  <TM_Atlas_Keystone_med_1>Безсмертна життєсила</TM_Atlas_Keystone_med_1>
+  <TM_Atlas_Keystone_med_2>Бастіон спокою</TM_Atlas_Keystone_med_2>
+</LanguageData>

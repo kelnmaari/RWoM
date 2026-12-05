@@ -155,4 +155,6 @@
   <TM_WikiMech_Progression_Title>Class Progression &amp; Disciplines</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Flesh Development (Undead Servants)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Raised undead can evolve through Flesh Development, unlocking Devour and specialized combat/labor traits.\n\nWeapon auto-equipping is OFF by default per undead servant so they will not steal colony gear unless you enable the Auto-Equip toggle on their gizmo bar.</TM_WikiMech_FleshDev_Body>
+  <TM_ShowClassAura>Show class aura around mages &amp; fighters</TM_ShowClassAura>
+  <TM_ShowClassAuraDesc>Draws a subtle colored aura beneath magical and martial pawns. Player colonists show it only while drafted; hostile and neutral pawns always show it.</TM_ShowClassAuraDesc>
 </LanguageData>

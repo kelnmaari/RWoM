@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>Este pergaminho requer um mago disponível e uma célula adjacente livre em um mapa com atmosfera.</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>O pergaminho invocou {0}.</TM_WildSummoningResult>
+</LanguageData>

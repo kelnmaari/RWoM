@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CorpseChild>Дитя трупів</TM_CorpseChild>
+  <TM_CorpseChildConsume>Поглинути труп</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>Поглинайте трупи гуманоїдів, щоб отримувати класовий досвід. Тіла з даром або класом також можуть запропонувати здібності. Цей шлях розвивається через поглинання, а не через класові томи.</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} досв. • Активна {2} • Пасивна {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>Вивчено пасивну здібність: {0}.</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>Труп поглинуто. {1} отримує {0} досвіду.</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>Це тіло зараз неможливо поглинути.</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>Спочатку оберіть або відхиліть запропоновані здібності у гримуарі.</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>Цей шлях вивчає нові здібності шляхом поглинання трупів.</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>Відхилити решту варіантів</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>Тренування поглинання {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>Кожен ранг додає 2,5 відсоткових пункти до шансу отримати здібність. Для етапів потрібні 3 тіла, 2 обдаровані тіла та 3 треновані тіла. Прогрес: {0}, {1}, {2}.</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>Витратити 5 класових очок із {0}</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>Цей ранг не можна придбати за обрану гілку.</TM_CorpseChildCannotTrain>
+</LanguageData>

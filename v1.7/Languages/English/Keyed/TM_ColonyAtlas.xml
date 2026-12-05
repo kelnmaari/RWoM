@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Atlas_Title>Colony Atlas</TM_Atlas_Title>
+  <TM_Atlas_StatPartLabel>Colony Atlas</TM_Atlas_StatPartLabel>
+  <TM_Atlas_NotesAvail>Notes</TM_Atlas_NotesAvail>
+  <TM_Atlas_HideStats>Hide Stats</TM_Atlas_HideStats>
+  <TM_Atlas_ShowStats>Stats</TM_Atlas_ShowStats>
+  <TM_Atlas_FitAll>Fit All</TM_Atlas_FitAll>
+  <TM_Atlas_Center>Center</TM_Atlas_Center>
+  <TM_Atlas_SearchHint>Search bonus...</TM_Atlas_SearchHint>
+  <TM_Atlas_ControlsHint>Drag: Pan  |  Scroll: Zoom  |  Left-Click: Unlock node</TM_Atlas_ControlsHint>
+  <TM_Atlas_Origin>Colony Heart</TM_Atlas_Origin>
+  <TM_Atlas_OriginDesc>Starting center of the Colony Atlas.</TM_Atlas_OriginDesc>
+  <TM_Atlas_ActiveBonuses>Active Colony Bonuses</TM_Atlas_ActiveBonuses>
+  <TM_Atlas_NoBonusesYet>Unlock nodes connected to the Colony Heart using Notes of Development crafted at a Scribing Table or earned from quests.</TM_Atlas_NoBonusesYet>
+  <TM_Atlas_Cost>Cost</TM_Atlas_Cost>
+  <TM_Atlas_ClickUnlock>Click to unlock</TM_Atlas_ClickUnlock>
+  <TM_Atlas_NeedNotes>Not enough Notes</TM_Atlas_NeedNotes>
+  <TM_Atlas_NeedAdjacent>Requires adjacent node</TM_Atlas_NeedAdjacent>
+  <TM_Atlas_Status_Unlocked>Unlocked</TM_Atlas_Status_Unlocked>
+
+  <TM_Atlas_Tier_Origin>Origin</TM_Atlas_Tier_Origin>
+  <TM_Atlas_Tier_Minor>Minor Node</TM_Atlas_Tier_Minor>
+  <TM_Atlas_Tier_Notable>Notable Node</TM_Atlas_Tier_Notable>
+  <TM_Atlas_Tier_Keystone>Keystone</TM_Atlas_Tier_Keystone>
+
+  <TM_Atlas_Branch_Origin>Colony Heart</TM_Atlas_Branch_Origin>
+  <TM_Atlas_Branch_Warfare>Warfare</TM_Atlas_Branch_Warfare>
+  <TM_Atlas_Branch_Craft>Craft</TM_Atlas_Branch_Craft>
+  <TM_Atlas_Branch_Arcane>Arcane &amp; Science</TM_Atlas_Branch_Arcane>
+  <TM_Atlas_Branch_Vitality>Vitality</TM_Atlas_Branch_Vitality>
+  <TM_Atlas_Branch_Nature>Nature</TM_Atlas_Branch_Nature>
+  <TM_Atlas_Branch_Medicine>Medicine</TM_Atlas_Branch_Medicine>
+
+  <TM_Atlas_Stat_MeleeDamage>Melee Damage</TM_Atlas_Stat_MeleeDamage>
+  <TM_Atlas_Stat_RangedDamage>Ranged Damage</TM_Atlas_Stat_RangedDamage>
+  <TM_Atlas_Stat_MeleeHitChance>Melee Hit Chance</TM_Atlas_Stat_MeleeHitChance>
+  <TM_Atlas_Stat_MeleeDodgeChance>Melee Dodge Chance</TM_Atlas_Stat_MeleeDodgeChance>
+  <TM_Atlas_Stat_ShootingAccuracy>Shooting Accuracy</TM_Atlas_Stat_ShootingAccuracy>
+  <TM_Atlas_Stat_AimingSpeed>Aiming Speed</TM_Atlas_Stat_AimingSpeed>
+  <TM_Atlas_Stat_RangedCooldown>Ranged Cooldown Speed</TM_Atlas_Stat_RangedCooldown>
+  <TM_Atlas_Stat_ArmorSharp>Sharp Armor</TM_Atlas_Stat_ArmorSharp>
+  <TM_Atlas_Stat_ArmorBlunt>Blunt Armor</TM_Atlas_Stat_ArmorBlunt>
+  <TM_Atlas_Stat_WorkSpeedGlobal>Global Work Speed</TM_Atlas_Stat_WorkSpeedGlobal>
+  <TM_Atlas_Stat_GeneralLaborSpeed>Crafting &amp; Labor Speed</TM_Atlas_Stat_GeneralLaborSpeed>
+  <TM_Atlas_Stat_ConstructionSpeed>Construction Speed</TM_Atlas_Stat_ConstructionSpeed>
+  <TM_Atlas_Stat_ConstructSuccessChance>Construction Success</TM_Atlas_Stat_ConstructSuccessChance>
+  <TM_Atlas_Stat_MiningSpeed>Mining Speed</TM_Atlas_Stat_MiningSpeed>
+  <TM_Atlas_Stat_MiningYield>Mining Yield</TM_Atlas_Stat_MiningYield>
+  <TM_Atlas_Stat_SmeltingSpeed>Smelting Speed</TM_Atlas_Stat_SmeltingSpeed>
+  <TM_Atlas_Stat_TailoringSpeed>Tailoring Speed</TM_Atlas_Stat_TailoringSpeed>
+  <TM_Atlas_Stat_ResearchSpeed>Research Speed</TM_Atlas_Stat_ResearchSpeed>
+  <TM_Atlas_Stat_GlobalLearningFactor>Learning Speed</TM_Atlas_Stat_GlobalLearningFactor>
+  <TM_Atlas_Stat_ManaRegen>Mana Regeneration</TM_Atlas_Stat_ManaRegen>
+  <TM_Atlas_Stat_MaxMana>Maximum Mana</TM_Atlas_Stat_MaxMana>
+  <TM_Atlas_Stat_StaminaRegen>Stamina Regeneration</TM_Atlas_Stat_StaminaRegen>
+  <TM_Atlas_Stat_MaxStamina>Maximum Stamina</TM_Atlas_Stat_MaxStamina>
+  <TM_Atlas_Stat_ClassXpGain>Class Experience Gain</TM_Atlas_Stat_ClassXpGain>
+  <TM_Atlas_Stat_PsychicSensitivity>Psychic Resonance</TM_Atlas_Stat_PsychicSensitivity>
+  <TM_Atlas_Stat_SleepFallReduction>Slower Sleep Drain</TM_Atlas_Stat_SleepFallReduction>
+  <TM_Atlas_Stat_SleepRecoverySpeed>Faster Sleep Recovery</TM_Atlas_Stat_SleepRecoverySpeed>
+  <TM_Atlas_Stat_HungerRateReduction>Slower Hunger Drain</TM_Atlas_Stat_HungerRateReduction>
+  <TM_Atlas_Stat_MoveSpeed>Movement Speed</TM_Atlas_Stat_MoveSpeed>
+  <TM_Atlas_Stat_CarryingCapacity>Carry Capacity</TM_Atlas_Stat_CarryingCapacity>
+  <TM_Atlas_Stat_ColdTolerance>Cold Tolerance</TM_Atlas_Stat_ColdTolerance>
+  <TM_Atlas_Stat_HeatTolerance>Heat Tolerance</TM_Atlas_Stat_HeatTolerance>
+  <TM_Atlas_Stat_PlantGrowthSpeed>Colony Plant Growth Speed</TM_Atlas_Stat_PlantGrowthSpeed>
+  <TM_Atlas_Stat_PlantWorkSpeed>Plant Work Speed</TM_Atlas_Stat_PlantWorkSpeed>
+  <TM_Atlas_Stat_PlantHarvestYield>Plant Harvest Yield</TM_Atlas_Stat_PlantHarvestYield>
+  <TM_Atlas_Stat_TameAnimalChance>Animal Taming Chance</TM_Atlas_Stat_TameAnimalChance>
+  <TM_Atlas_Stat_TrainAnimalChance>Animal Training Chance</TM_Atlas_Stat_TrainAnimalChance>
+  <TM_Atlas_Stat_AnimalGatherYield>Animal Gather Yield</TM_Atlas_Stat_AnimalGatherYield>
+  <TM_Atlas_Stat_ButcheryEfficiency>Butchery Yield</TM_Atlas_Stat_ButcheryEfficiency>
+  <TM_Atlas_Stat_MedicalTendSpeed>Medical Tend Speed</TM_Atlas_Stat_MedicalTendSpeed>
+  <TM_Atlas_Stat_MedicalTendQuality>Medical Tend Quality</TM_Atlas_Stat_MedicalTendQuality>
+  <TM_Atlas_Stat_ImmunityGainSpeed>Immunity Gain Speed</TM_Atlas_Stat_ImmunityGainSpeed>
+  <TM_Atlas_Stat_InjuryHealingFactor>Natural Healing Speed</TM_Atlas_Stat_InjuryHealingFactor>
+  <TM_Atlas_Stat_SurgerySuccessChance>Surgery Success Chance</TM_Atlas_Stat_SurgerySuccessChance>
+  <TM_Atlas_Stat_MentalBreakThreshold>Mental Composure</TM_Atlas_Stat_MentalBreakThreshold>
+  <TM_Atlas_Stat_ToxicResistance>Toxic Resistance</TM_Atlas_Stat_ToxicResistance>
+
+  <TM_Atlas_Keystone_war_0>Blade Sovereign</TM_Atlas_Keystone_war_0>
+  <TM_Atlas_Keystone_war_1>Arcane Ballistics</TM_Atlas_Keystone_war_1>
+  <TM_Atlas_Keystone_war_2>Citadel of War</TM_Atlas_Keystone_war_2>
+  <TM_Atlas_Keystone_crf_0>Titans of Stone</TM_Atlas_Keystone_crf_0>
+  <TM_Atlas_Keystone_crf_1>Heart of the Forge</TM_Atlas_Keystone_crf_1>
+  <TM_Atlas_Keystone_crf_2>Golden Manufactory</TM_Atlas_Keystone_crf_2>
+  <TM_Atlas_Keystone_arc_0>Font of Eternity</TM_Atlas_Keystone_arc_0>
+  <TM_Atlas_Keystone_arc_1>Paragon of Might</TM_Atlas_Keystone_arc_1>
+  <TM_Atlas_Keystone_arc_2>Omniscient Archive</TM_Atlas_Keystone_arc_2>
+  <TM_Atlas_Keystone_vit_0>Sleepless Vigil</TM_Atlas_Keystone_vit_0>
+  <TM_Atlas_Keystone_vit_1>Windrunner's Caravan</TM_Atlas_Keystone_vit_1>
+  <TM_Atlas_Keystone_vit_2>Ascetic Mastery</TM_Atlas_Keystone_vit_2>
+  <TM_Atlas_Keystone_nat_0>Verdant Miracle</TM_Atlas_Keystone_nat_0>
+  <TM_Atlas_Keystone_nat_1>Beastmaster's Covenant</TM_Atlas_Keystone_nat_1>
+  <TM_Atlas_Keystone_nat_2>Heart of the Wilds</TM_Atlas_Keystone_nat_2>
+  <TM_Atlas_Keystone_med_0>Arch-Healer's Grace</TM_Atlas_Keystone_med_0>
+  <TM_Atlas_Keystone_med_1>Immortal Vitality</TM_Atlas_Keystone_med_1>
+  <TM_Atlas_Keystone_med_2>Bastion of Serenity</TM_Atlas_Keystone_med_2>
+</LanguageData>

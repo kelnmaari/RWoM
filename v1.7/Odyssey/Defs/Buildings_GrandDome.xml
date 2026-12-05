@@ -8,9 +8,12 @@
     <graphicData>
       <texPath>Buildings/GrandAtmosphereDome</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(4.4,4.4)</drawSize>
+      <drawSize>(4.5,4.6)</drawSize>
       <allowFlip>false</allowFlip>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+          <drawRotated>false</drawRotated>
     </graphicData>
+    <uiIconPath>Buildings/GrandAtmosphereDome_MenuIcon</uiIconPath>
     <size>(4,4)</size>
     <rotatable>false</rotatable>
     <hasInteractionCell>true</hasInteractionCell>
@@ -31,6 +34,19 @@
     <costList><Steel>400</Steel><RawMagicyte>500</RawMagicyte><ComponentIndustrial>8</ComponentIndustrial><GravlitePanel>100</GravlitePanel></costList>
     <researchPrerequisites><li>TM_GrandAtmosphereDomes</li></researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Buildings/GrandAtmosphereDome_Core</texPath>
+        <drawSize>(3.05,3.05)</drawSize>
+        <offset>(0,0,0)</offset>
+        <altitudeOffset>0.06</altitudeOffset>
+        <bobAmplitude>0.07</bobAmplitude>
+        <bobSpeed>1.6</bobSpeed>
+        <pulseScale>0.03</pulseScale>
+        <idleBobScale>0.15</idleBobScale>
+        <idleHeightOffset>0</idleHeightOffset>
+        <dimWhenIdle>true</dimWhenIdle>
+        <idleBrightness>0.70</idleBrightness>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_CrystalGlow"><state>Dome</state><diameter>1.4</diameter><north>(0.5,0.46)</north><east>(0.5,0.46)</east><south>(0.5,0.46)</south><west>(0.5,0.46)</west></li>
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>200</fuelCapacity><initialFuelPercent>0</initialFuelPercent><fuelConsumptionRate>0</fuelConsumptionRate>

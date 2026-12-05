@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>Lanza con éxito Cielos despejados y Lluvia fértil, y luego lee el tomo completo de mago climático.</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>Lanza con éxito Frente cálido y Frente frío, y luego lee el tomo de maestro.</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>Las condiciones actuales del mapa impiden este hechizo.</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>Hechizos lanzados con éxito {0}/2</TM_ProgressionWeatherTrialProgress>
+</LanguageData>

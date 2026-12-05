@@ -101,8 +101,9 @@ namespace TorannMagic.ClassProgression
             if (version != CurrentVersion || string.IsNullOrWhiteSpace(classId)
                 || classId != classId.Trim() || Find(classId) != null) return false;
             Vocation required = domain == DisciplineDomain.Magic ? Vocation.Mage
-                : domain == DisciplineDomain.Might ? Vocation.Warrior : Vocation.None;
-            if (required == Vocation.None || (vocation & required) == 0) return false;
+                : domain == DisciplineDomain.Might ? Vocation.Warrior
+                : domain == DisciplineDomain.WarriorMage ? Vocation.WarriorMage : Vocation.None;
+            if (required == Vocation.None || (vocation & required) != required) return false;
             disciplines.Add(new DisciplineProgress(classId, domain));
             revision++;
             return true;

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTomeNoProject>未选择研究项目。</TM_SelfWritingTomeNoProject>
+  <TM_SelfWritingTomeProjectUnavailable>所选研究项目仍有未满足的前置条件。</TM_SelfWritingTomeProjectUnavailable>
+  <TM_SelfWritingTomeSwitchedOff>讲台已关闭。</TM_SelfWritingTomeSwitchedOff>
+  <TM_SelfWritingTomeNoFuel>讲台需要原始魔晶。</TM_SelfWritingTomeNoFuel>
+  <TM_SelfWritingTomeNeedsBench>需要在同一封闭房间内放置合适的研究台。</TM_SelfWritingTomeNeedsBench>
+  <TM_SelfWritingTomeAnotherActive>另一座讲台正在进行研究。</TM_SelfWritingTomeAnotherActive>
+  <TM_SelfWritingTomeActive>正在研究 {0}\n藏书数量 {1}/{2}。研究速率 {3}。</TM_SelfWritingTomeActive>
+</LanguageData>

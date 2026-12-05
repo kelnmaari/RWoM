@@ -51,6 +51,20 @@ namespace TorannMagic.ClassProgression
                 if (trait != null)
                     result.Add(new GrantOption { Id = traitName, Label = DisplayName(trait), Domain = "Might", LegacyTrait = trait });
             }
+            var seen = new HashSet<string>(result.Select(o => o.Id), StringComparer.Ordinal);
+            foreach (var custom in CustomClassProgression.AllProfiles())
+            {
+                if (custom?.legacyTrait == null || !seen.Add(custom.legacyTrait.defName)) continue;
+                string domain = custom.domain == DisciplineDomain.WarriorMage ? "Hybrid"
+                    : custom.domain == DisciplineDomain.Magic ? "Magic" : "Might";
+                result.Add(new GrantOption
+                {
+                    Id = custom.legacyTrait.defName,
+                    Label = custom.label ?? DisplayName(custom.legacyTrait),
+                    Domain = domain,
+                    LegacyTrait = custom.legacyTrait
+                });
+            }
             return result;
         }
 
@@ -79,6 +93,13 @@ namespace TorannMagic.ClassProgression
             if (!ClassEnrollment.HasNoPriorOwnership(pawn))
             {
                 error = "pawn already owns class data";
+                return false;
+            }
+            if (CustomClassProgression.FindClassByTrait(option.LegacyTrait) != null)
+            {
+                if (CustomClassProgression.TryGrantStartingFoundation(pawn, option.LegacyTrait))
+                    return true;
+                error = "the " + option.Label + " foundation refused this pawn";
                 return false;
             }
             if (option.Domain == "Magic" &&

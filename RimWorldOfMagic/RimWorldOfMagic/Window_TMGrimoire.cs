@@ -516,6 +516,8 @@ namespace TorannMagic
             if (might != null && might.IsMightUser && ClassProgression.ClassIdentity.TryGetState(pawn, out var extraState) &&
                 ClassProgression.AdditionalMartialRegistry.Current(extraState, out _) is ClassProgression.AdditionalMartialPath extra)
                 return extra.Powers(might).Where(power => power.learned).ToList();
+            if (might != null && might.IsMightUser && ClassProgression.CustomClassProgression.ActiveMightPowers(pawn, might.MightData) is List<MightPower> customMight)
+                return customMight;
             if (might != null && might.IsMightUser && ClassProgression.RangerCareer.Path(pawn) != null) return might.MightData.MightPowersR.Where(p => p.learned).ToList();
             if (might != null && might.IsMightUser && ClassProgression.BladeCareer.Path(pawn) != null) return might.MightData.MightPowersB.Where(p => p.learned).ToList();
             if (might != null && might.IsMightUser && ClassProgression.ClassIdentity.TryGetState(pawn, out var sniper)

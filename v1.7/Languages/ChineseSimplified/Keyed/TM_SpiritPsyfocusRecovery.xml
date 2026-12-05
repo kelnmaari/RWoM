@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPsyfocusRecovery>心灵滋养</TM_SpiritPsyfocusRecovery>
+  <TM_SpiritPsyfocusRecoveryDesc>消耗灵体 30 个百分点的心灵专注，恢复其最大灵能的 25%。该能力需要 6 小时充能。</TM_SpiritPsyfocusRecoveryDesc>
+  <TM_SpiritPsyfocusRecoveryDepleted>灵体过于虚弱，无法汲取心灵专注。</TM_SpiritPsyfocusRecoveryDepleted>
+  <TM_SpiritPsyfocusRecoveryCooldown>{0} 后可用。</TM_SpiritPsyfocusRecoveryCooldown>
+  <TM_SpiritPsyfocusRecoveryFull>灵能已满。</TM_SpiritPsyfocusRecoveryFull>
+  <TM_SpiritPsyfocusRecoveryLowFocus>灵体至少需要 30% 的心灵专注。</TM_SpiritPsyfocusRecoveryLowFocus>
+</LanguageData>

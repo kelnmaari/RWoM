@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RWoM_Codex_Overview.label>Добро пожаловать в RimWorld of Magic</RWoM_Codex_Overview.label>
+  <RWoM_Codex_Overview.text>Маги, бойцы, рунное ремесло и разумные големы — всё это вплетено в жизнь вашей колонии.</RWoM_Codex_Overview.text>
+  <RWoM_Codex_Overview.points.0.text>Откройте Гримуар любого мага или бойца, чтобы прокачивать умения, читать интерактивную Вики и повышать стадии.</RWoM_Codex_Overview.points.0.text>
+  <RWoM_Codex_Overview.points.1.text>Магические классы расходуют Ману, боевые — Выносливость (а также особые ресурсы: Ци, Ненависть, Травы и др.).</RWoM_Codex_Overview.points.1.text>
+  <RWoM_Codex_Overview.points.2.text>У призванных колонистов горит мягкая классовая аура; у врагов и нейтралов она видна постоянно.</RWoM_Codex_Overview.points.2.text>
+  <RWoM_Codex_Overview.tip>В настройках мода можно в любой момент переключать Beta-прогрессию, классовые ауры и отображение панели умений.</RWoM_Codex_Overview.tip>
+
+  <RWoM_Codex_Awakening.label>Пробуждение мага или бойца</RWoM_Codex_Awakening.label>
+  <RWoM_Codex_Awakening.text>Пешки с магическим или боевым даром могут пробудить полноценный класс с помощью тома или обучения.</RWoM_Codex_Awakening.text>
+  <RWoM_Codex_Awakening.steps.0.label>Дар</RWoM_Codex_Awakening.steps.0.label>
+  <RWoM_Codex_Awakening.steps.0.arrow>обучение</RWoM_Codex_Awakening.steps.0.arrow>
+  <RWoM_Codex_Awakening.steps.1.label>Том класса</RWoM_Codex_Awakening.steps.1.label>
+  <RWoM_Codex_Awakening.steps.1.arrow>пробуждение</RWoM_Codex_Awakening.steps.1.arrow>
+  <RWoM_Codex_Awakening.steps.2.label>Вознесение</RWoM_Codex_Awakening.steps.2.label>
+  <RWoM_Codex_Awakening.points.0.text>В Beta-прогрессии одарённая пешка сначала выбирает призвание (Маг, Воин или Воин-маг), а затем открывает дисциплину книгами и испытаниями.</RWoM_Codex_Awakening.points.0.text>
+  <RWoM_Codex_Awakening.points.1.text>Пешки с аллергией на ману (Mana Allergy) не могут изучать магию и не воскрешаются заклинаниями.</RWoM_Codex_Awakening.points.1.text>
+
+  <RWoM_Codex_BetaStages.label>Стадии Beta-прогрессии</RWoM_Codex_BetaStages.label>
+  <RWoM_Codex_BetaStages.text>Beta-прогрессия заменяет мгновенную выдачу всех умений четырьмя ступенями и масштабирует рейдеров под вашу колонию.</RWoM_Codex_BetaStages.text>
+  <RWoM_Codex_BetaStages.table.caption>Ступени развития</RWoM_Codex_BetaStages.table.caption>
+  <RWoM_Codex_BetaStages.table.header.0>Стадия</RWoM_Codex_BetaStages.table.header.0>
+  <RWoM_Codex_BetaStages.table.header.1>Как открыть</RWoM_Codex_BetaStages.table.header.1>
+  <RWoM_Codex_BetaStages.table.header.2>Награда</RWoM_Codex_BetaStages.table.header.2>
+  <RWoM_Codex_BetaStages.tabs.0.label>Скейлинг рейдеров</RWoM_Codex_BetaStages.tabs.0.label>
+  <RWoM_Codex_BetaStages.tabs.0.text>Вражеские маги и бойцы в Beta-режиме масштабируются от максимальной стадии вашей колонии.</RWoM_Codex_BetaStages.tabs.0.text>
+  <RWoM_Codex_BetaStages.tabs.1.label>Классы Kure и аддонов</RWoM_Codex_BetaStages.tabs.1.label>
+  <RWoM_Codex_BetaStages.tabs.1.text>Пользовательские классы (включая все 59 классов Kure's AROM 1.7) автоматически получают полную Beta-прогрессию (повышение в Гримуаре на 5, 12 и 20 уровнях).</RWoM_Codex_BetaStages.tabs.1.text>
+
+  <RWoM_Codex_MagicOverview.label>Магические дисциплины</RWoM_Codex_MagicOverview.label>
+  <RWoM_Codex_MagicOverview.text>Магические школы используют Ману для стихийного урона, исцеления, управления временем, призыва и поддержки колонии.</RWoM_Codex_MagicOverview.text>
+  <RWoM_Codex_MagicOverview.tip>Откройте Энциклопедию Гримуара (вкладки «Классы» и «Заклинания»), чтобы сравнить точные параметры всех рангов.</RWoM_Codex_MagicOverview.tip>
+
+  <RWoM_Codex_MightOverview.label>Боевые дисциплины</RWoM_Codex_MightOverview.label>
+  <RWoM_Codex_MightOverview.text>Боевые школы тратят Выносливость и уникальные боевые ресурсы для ближнего боя, стрельбы и тактики.</RWoM_Codex_MightOverview.text>
+  <RWoM_Codex_MightOverview.tip>Специализации оружия Суперсолдата динамически усиливают точность, дальность, прицеливание, длину очереди и темп стрельбы.</RWoM_Codex_MightOverview.tip>
+
+  <RWoM_Codex_HybridAndWanderer.label>Гибриды, Странник и Дитя Трупов</RWoM_Codex_HybridAndWanderer.label>
+  <RWoM_Codex_HybridAndWanderer.text>Особые пути объединяют Магию и Силу или позволяют собрать уникальный набор способностей со всего мира.</RWoM_Codex_HybridAndWanderer.text>
+  <RWoM_Codex_HybridAndWanderer.secret>Павший маг или воин, связанный с Камнем Души, может пройти Перерождение Духа и вселиться в живого носителя.</RWoM_Codex_HybridAndWanderer.secret>
+
+  <RWoM_Codex_Magicyte.label>Магицит, Манаткaнь и Аркаллеум</RWoM_Codex_Magicyte.label>
+  <RWoM_Codex_Magicyte.text>Сырой магицит — главный ресурс RimWorld of Magic: добывается из жил и перерабатывается в ткани, сплавы и зелья.</RWoM_Codex_Magicyte.text>
+  <RWoM_Codex_Magicyte.tip>Раскройте блок «Ещё» ниже, чтобы увидеть все рецепты с Сырым магицитом в вашей сборке модов.</RWoM_Codex_Magicyte.tip>
+
+  <RWoM_Codex_Stations.label>Магические станки</RWoM_Codex_Stations.label>
+  <RWoM_Codex_Stations.text>Четыре станка составляют основу магической экономики колонии: огранка, переписывание, кузница и магические круги.</RWoM_Codex_Stations.text>
+
+  <RWoM_Codex_MagicCircle.label>Магические круги и ритуалы</RWoM_Codex_MagicCircle.label>
+  <RWoM_Codex_MagicCircle.text>Магические круги объединяют силу нескольких магов для ритуалов Вознесения, групповых заклинаний и высшего крафта.</RWoM_Codex_MagicCircle.text>
+
+  <RWoM_Codex_Golems.label>Големы и станции сборки</RWoM_Codex_Golems.label>
+  <RWoM_Codex_Golems.text>Создавайте неутомимых магических слуг на специализированных станциях — от каменных носильщиков до меха- и пустотных боевых големов.</RWoM_Codex_Golems.text>
+  <RWoM_Codex_Golems.tip>Големы сами возвращаются на свою станцию для подзарядки энергии и ремонта.</RWoM_Codex_Golems.tip>
+
+  <RWoM_Codex_Portals.label>Магические порталы и Камни Души</RWoM_Codex_Portals.label>
+  <RWoM_Codex_Portals.text>Порталы соединяют удалённые клетки карты мира для мгновенных переходов, а Камни Души сохраняют сущность пешки после смерти.</RWoM_Codex_Portals.text>
+  <RWoM_Codex_Portals.secret>Дух из Камня Души может переродиться в теле носителя, перенеся свои дисциплины и навыки сквозь жизни.</RWoM_Codex_Portals.secret>
+</LanguageData>

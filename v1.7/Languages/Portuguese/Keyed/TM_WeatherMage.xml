@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>Lança Céus Limpos e Chuva Fértil com sucesso e depois lê o tomo completo de mago do clima.</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>Lança Frente Quente e Frente Fria com sucesso e depois lê o tomo de mestre.</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>As condições atuais do mapa impedem este feitiço.</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>Feitiços lançados com sucesso {0}/2</TM_ProgressionWeatherTrialProgress>
+</LanguageData>

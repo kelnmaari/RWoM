@@ -44,7 +44,12 @@ namespace TorannMagic.GrimoireEditing
             before.RequestedBeta=beta;
             before.ForceModeChange=(pawn.AllComps?.OfType<CompClassProgression>().FirstOrDefault()?.State!=null)!=beta;
             pawn.story.traits.allTraits.RemoveAll(EditorClassChange.IsClass);
-            if(option!=null)pawn.story.traits.allTraits.Add(new Trait(option.LegacyTrait));
+            if(option!=null)
+            {
+                int deg=CustomClassProgression.FindClassByTrait(option.LegacyTrait)?.traitDegree
+                    ?? option.LegacyTrait.degreeDatas?.FirstOrDefault()?.degree ?? 0;
+                pawn.story.traits.allTraits.Add(new Trait(option.LegacyTrait, deg));
+            }
             return EditorClassChange.Apply(pawn,before,out error);
         }
     }

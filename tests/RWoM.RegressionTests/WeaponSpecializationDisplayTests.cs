@@ -41,7 +41,7 @@ internal static class WeaponSpecializationDisplayTests
             var (pawn,_,might)=PawnWithComps(false,true);
             pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.TM_SuperSoldier));
             pawn.equipment=new Pawn_EquipmentTracker(pawn);
-            var baseline=new VerbProperties{verbClass=typeof(Verb_Shoot),isPrimary=true,range=37,warmupTime=1.7f,burstShotCount=1,ticksBetweenBurstShots=10};
+            var baseline=new VerbProperties{verbClass=typeof(Verb_Shoot),isPrimary=true,range=37,warmupTime=1.7f,burstShotCount=3,ticksBetweenBurstShots=10};
             var def=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
             def.defName="Gun_BoltActionRifle";def.label="rifle";def.category=ThingCategory.Item;def.equipmentType=EquipmentType.Primary;def.thingClass=typeof(ThingWithComps);
             def.statBases=new List<StatModifier>();Set(def,"verbs",new List<VerbProperties>{baseline});
@@ -57,8 +57,12 @@ internal static class WeaponSpecializationDisplayTests
             var verb=equippable.PrimaryVerb;
             Near(48.1f,verb.verbProps.range,"fixture live rifle range is enhanced");
             Near(1.445f,verb.verbProps.warmupTime,"fixture live rifle warmup is enhanced");
+            Check.Equal(4,verb.verbProps.burstShotCount,"fixture live rifle burst shot count is enhanced (3 -> 4)");
             StatDrawEntry Entry(int priority) => def.SpecialDisplayStats(StatRequest.For(weapon)).First(e=>e.DisplayPriorityWithinCategory==priority);
             var range=Entry(5390);var warmup=Entry(3555);
+            var burstEntry=def.SpecialDisplayStats(StatRequest.For(weapon)).FirstOrDefault(e=>e.ValueString=="4");
+            Check.NotNull(burstEntry,"native equipped rifle burst shot count uses enhanced verb (4)");
+            Check.Equal(3,baseline.burstShotCount,"shared definition burst shot count unchanged");
             Check.Equal("48",range.ValueString,"native equipped rifle range uses enhanced verb before native F0 formatting");
             Check.Equal<string>(1.45f.ToString("0.##")+" "+"LetterSecond".Translate(),warmup.ValueString,"native equipped rifle warmup uses enhanced verb before native formatting");
             Check.Equal<string>("Range".Translate().CapitalizeFirst(),range.LabelCap,"native translated range label retained");

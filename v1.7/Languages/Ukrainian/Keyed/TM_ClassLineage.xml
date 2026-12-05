@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_LineageMagic>Магічний родовід</TM_LineageMagic>
+  <TM_LineageMight>Бойовий родовід</TM_LineageMight>
+  <TM_LineageActive>{0}, покоління {1}\nШкода здібностей: +{2}. Відновлення ресурсів: +{3}.</TM_LineageActive>
+  <TM_LineageDormant>{0}, покоління {1} (дрімає)</TM_LineageDormant>
+</LanguageData>

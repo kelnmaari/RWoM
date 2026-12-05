@@ -1023,7 +1023,7 @@ internal static class CharacterEditorTraitTests
             Edit(()=>{});
             Check.Same(state,comp.State,"no-op retains state");Check.Same(data,p.magic.MagicData,"no-op retains owner");
             Edit(()=>p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Technomancer)));
-            Check.Equal(1,p.pawn.story.traits.allTraits.Count(t=>t.def==TorannMagicDefOf.Technomancer),"duplicate class trait normalized");
+            Check.Equal(0,p.pawn.story.traits.allTraits.Count(t=>t.def==TorannMagicDefOf.Technomancer),"beta foundation keeps only vocation trait, not legacy class trait");
             Check.Same(data,p.magic.MagicData,"reselecting same class does not reset investments");
             if (DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_GladiatorSweep") == null)
             {

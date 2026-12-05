@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>Conjure Céu Limpo e Chuva Fértil com sucesso e depois leia o tomo completo do mago do clima.</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>Conjure Frente Quente e Frente Fria com sucesso e depois leia o tomo de mestre.</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>As condições atuais do mapa impedem este feitiço.</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>Feitiços conjurados com sucesso {0}/2</TM_ProgressionWeatherTrialProgress>
+</LanguageData>

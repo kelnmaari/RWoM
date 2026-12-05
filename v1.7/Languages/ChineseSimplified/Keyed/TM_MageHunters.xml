@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunterQuarry>猎魔人正在追捕 {PAWN_labelShort}。</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>猎魔人部署了一台力场抑制器。</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>抑制力场正在脉冲激活。</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>抑制力场正处于脉冲间隔期。</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>力场抑制器正在封锁此处的魔法。</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>发现被俘法师</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>侦察员在一处猎魔人拘留营地发现了 {PAWN_labelShort}。你可以前往那里解救你的殖民者。</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>解救 {PAWN_labelShort}</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>无法到达该囚犯所在位置。</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort} 已获救。</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>俘虏已倒戈</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort} 已加入猎魔人阵营。俘虏并重新招募该角色即可将其带回。</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>隐蔽猎魔人营地</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>侦察员报告地图{0}边缘附近出现了猎魔人。他们将分波派遣增援。请尽快派人侦察该区域，阻止营地呼叫更多猎魔人。</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>北</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>东</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>南</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>西</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>隐蔽营地已被发现，无法再呼叫增援。</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>猎魔人增援已抵达（{0}/{1}）。</TM_MageHunterCampWave>
+</LanguageData>

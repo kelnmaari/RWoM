@@ -34,6 +34,8 @@ namespace TorannMagic.ClassProgression
                 return TryImportShadow(pawn, comp);
             if (traits.Any(t => t.def == TorannMagicDefOf.TM_Wanderer || t.def == TorannMagicDefOf.TM_Wayfarer))
                 return TryImportWanderer(pawn, comp);
+            if (CustomClassProgression.TryImportLegacy(pawn, comp))
+                return true;
             if (traits.Any(t => TM_ClassGroups.MightEntriesField.Any(e => e.trait == t.def.defName))) return LegacyMartialConversion.TryImport(pawn,comp);
             var magic = pawn.GetCompAbilityUserMagic();
             if (magic?.ExistingMagicData == null) return false;

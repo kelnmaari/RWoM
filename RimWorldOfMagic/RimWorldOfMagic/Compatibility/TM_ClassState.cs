@@ -54,7 +54,8 @@ namespace TorannMagic
             || ConvertedSource(pawn, name);
         private static bool HasClass(Pawn pawn, TM_CustomClass cls) => cls?.classTrait != null &&
             (pawn?.story?.traits?.allTraits.Any(t => t.def?.defName == cls.classTrait.defName && t.Degree == cls.traitDegree) == true
-             || ConvertedSource(pawn, cls.classTrait.defName, cls.traitDegree));
+             || ConvertedSource(pawn, cls.classTrait.defName, cls.traitDegree)
+             || ClassProgression.CustomClassProgression.IsActiveBetaCustomClass(pawn, cls.classTrait));
 
         public static List<TM_CustomClass> CurrentCustomClasses(Pawn pawn, bool magic) =>
             (TM_ClassUtility.CustomClasses ?? new List<TM_CustomClass>())
@@ -428,7 +429,7 @@ namespace TorannMagic
                 ClassProgression.BladeCareer.Restore(comp);
                 ClassProgression.RangerCareer.Restore(comp);
                 if (ClassProgression.ClassIdentity.TryGetState(comp.Pawn, out var martialState))
-                    ClassProgression.AdditionalMartialRegistry.Current(martialState, out var discipline)?.Restore(comp, discipline);
+                    { ClassProgression.AdditionalMartialRegistry.Current(martialState, out var discipline)?.Restore(comp, discipline); ClassProgression.CustomClassProgression.RestoreMightRuntime(comp); }
             }
             ReconcileMight(comp, newData ? new List<ClassEntry>() : classes, classes);
             foreach (var power in ClassProgression.WandererLessons.MartialPicks(comp, ClassProgression.WandererLessons.Path(comp.Pawn)))

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTomeNoProject>Nenhum projeto de pesquisa selecionado.</TM_SelfWritingTomeNoProject>
+  <TM_SelfWritingTomeProjectUnavailable>O projeto selecionado ainda possui requisitos não atendidos.</TM_SelfWritingTomeProjectUnavailable>
+  <TM_SelfWritingTomeSwitchedOff>O púlpito está desligado.</TM_SelfWritingTomeSwitchedOff>
+  <TM_SelfWritingTomeNoFuel>O púlpito precisa de magicita bruta.</TM_SelfWritingTomeNoFuel>
+  <TM_SelfWritingTomeNeedsBench>Precisa de uma bancada de pesquisa adequada no mesmo cômodo fechado.</TM_SelfWritingTomeNeedsBench>
+  <TM_SelfWritingTomeAnotherActive>Outro púlpito já está pesquisando.</TM_SelfWritingTomeAnotherActive>
+  <TM_SelfWritingTomeActive>Pesquisando {0}\nTítulos da biblioteca {1}/{2}. Taxa de trabalho {3}.</TM_SelfWritingTomeActive>
+</LanguageData>

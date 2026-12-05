@@ -77,19 +77,81 @@ namespace TorannMagic.ClassProgression
         {
             if (magic)
             {
-                var data = pawn.GetCompAbilityUserMagic()?.ExistingMagicData;
-                if (data == null) yield break;
-                foreach (var power in data.AllMagicPowersWithSkills)
-                    if ((!learnedOnly || power.learned) && power.GetAbilityDef(0) is TMAbilityDef def)
-                        yield return def;
+                var comp = pawn.GetCompAbilityUserMagic();
+                var data = comp?.ExistingMagicData;
+                var seen = new HashSet<TMAbilityDef>();
+                if (data != null)
+                {
+                    foreach (var power in data.AllMagicPowersWithSkills)
+                    {
+                        if ((!learnedOnly || power.learned) && power.GetAbilityDef(0) is TMAbilityDef def && seen.Add(def))
+                            yield return def;
+                    }
+                }
+                if (learnedOnly)
+                {
+                    if (comp?.AbilityData?.Powers != null)
+                    {
+                        foreach (var rt in comp.AbilityData.Powers)
+                        {
+                            if (!(rt?.Def is TMAbilityDef raw)) continue;
+                            var root = data?.AllMagicPowersWithSkills?.FirstOrDefault(p => p?.TMabilityDefs?.Contains(raw) == true)?.GetAbilityDef(0) as TMAbilityDef ?? raw;
+                            if (seen.Add(root)) yield return root;
+                        }
+                    }
+                    // Hostile pawns spawned with classic class traits (even while Beta
+                    // progression is enabled) can die before MagicData marks powers learned.
+                    var fallback = TM_ClassGroups.GetMagicClassGroup(pawn, data ?? new MagicData());
+                    if (fallback != null)
+                    {
+                        foreach (var power in fallback)
+                            if (power?.GetAbilityDef(0) is TMAbilityDef def && seen.Add(def)) yield return def;
+                    }
+                    foreach (var cls in TM_ClassState.CurrentCustomClasses(pawn, true))
+                    {
+                        if (cls?.classMageAbilities == null) continue;
+                        foreach (var def in cls.classMageAbilities)
+                            if (def != null && seen.Add(def)) yield return def;
+                    }
+                }
             }
             else
             {
-                var data = pawn.GetCompAbilityUserMight()?.ExistingMightData;
-                if (data == null) yield break;
-                foreach (var power in data.AllMightPowersWithSkills)
-                    if ((!learnedOnly || power.learned) && power.GetAbilityDef(0) is TMAbilityDef def)
-                        yield return def;
+                var comp = pawn.GetCompAbilityUserMight();
+                var data = comp?.ExistingMightData;
+                var seen = new HashSet<TMAbilityDef>();
+                if (data != null)
+                {
+                    foreach (var power in data.AllMightPowersWithSkills)
+                    {
+                        if ((!learnedOnly || power.learned) && power.GetAbilityDef(0) is TMAbilityDef def && seen.Add(def))
+                            yield return def;
+                    }
+                }
+                if (learnedOnly)
+                {
+                    if (comp?.AbilityData?.Powers != null)
+                    {
+                        foreach (var rt in comp.AbilityData.Powers)
+                        {
+                            if (!(rt?.Def is TMAbilityDef raw)) continue;
+                            var root = data?.AllMightPowersWithSkills?.FirstOrDefault(p => p?.TMabilityDefs?.Contains(raw) == true)?.GetAbilityDef(0) as TMAbilityDef ?? raw;
+                            if (seen.Add(root)) yield return root;
+                        }
+                    }
+                    var fallback = TM_ClassGroups.GetMightClassGroup(pawn, data ?? new MightData());
+                    if (fallback != null)
+                    {
+                        foreach (var power in fallback)
+                            if (power?.GetAbilityDef(0) is TMAbilityDef def && seen.Add(def)) yield return def;
+                    }
+                    foreach (var cls in TM_ClassState.CurrentCustomClasses(pawn, false))
+                    {
+                        if (cls?.classFighterAbilities == null) continue;
+                        foreach (var def in cls.classFighterAbilities)
+                            if (def != null && seen.Add(def)) yield return def;
+                    }
+                }
             }
         }
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTomeNoProject>Nenhum projeto de investigação selecionado.</TM_SelfWritingTomeNoProject>
+  <TM_SelfWritingTomeProjectUnavailable>O projeto selecionado ainda tem requisitos por cumprir.</TM_SelfWritingTomeProjectUnavailable>
+  <TM_SelfWritingTomeSwitchedOff>O atril está desligado.</TM_SelfWritingTomeSwitchedOff>
+  <TM_SelfWritingTomeNoFuel>O atril precisa de magicita bruta.</TM_SelfWritingTomeNoFuel>
+  <TM_SelfWritingTomeNeedsBench>Precisa de uma bancada de investigação adequada na mesma sala fechada.</TM_SelfWritingTomeNeedsBench>
+  <TM_SelfWritingTomeAnotherActive>Outro atril está a investigar.</TM_SelfWritingTomeAnotherActive>
+  <TM_SelfWritingTomeActive>A investigar {0}\nTítulos da biblioteca {1}/{2}. Taxa de trabalho {3}.</TM_SelfWritingTomeActive>
+</LanguageData>

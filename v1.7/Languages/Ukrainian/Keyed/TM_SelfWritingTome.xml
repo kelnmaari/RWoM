@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTomeNoProject>Не обрано жодного дослідницького проєкту.</TM_SelfWritingTomeNoProject>
+  <TM_SelfWritingTomeProjectUnavailable>Обраний проєкт усе ще має невиконані вимоги.</TM_SelfWritingTomeProjectUnavailable>
+  <TM_SelfWritingTomeSwitchedOff>Аналой вимкнено.</TM_SelfWritingTomeSwitchedOff>
+  <TM_SelfWritingTomeNoFuel>Аналою потрібен сирий магіцит.</TM_SelfWritingTomeNoFuel>
+  <TM_SelfWritingTomeNeedsBench>Потрібен відповідний дослідницький стіл у тому ж закритому приміщенні.</TM_SelfWritingTomeNeedsBench>
+  <TM_SelfWritingTomeAnotherActive>Дослідження вже веде інший аналой.</TM_SelfWritingTomeAnotherActive>
+  <TM_SelfWritingTomeActive>Досліджується: {0}\nКниг у бібліотеці: {1}/{2}. Швидкість роботи: {3}.</TM_SelfWritingTomeActive>
+</LanguageData>

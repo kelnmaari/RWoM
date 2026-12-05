@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion_pwr_desc>Зменшує перезаряджання «Висмоктування духу» на 10% за ранг.</TM_SpiritExhaustion_pwr_desc>
+  <TM_SpiritExhaustion_eff_desc>Зменшує вартість застосування та збільшує енергію духу, отриману з інших джерел, на 10% за ранг.</TM_SpiritExhaustion_eff_desc>
+  <TM_SpiritExhaustion_ver_desc>Скорочує тривалість підтримання закляття на 15% за ранг.</TM_SpiritExhaustion_ver_desc>
+</LanguageData>

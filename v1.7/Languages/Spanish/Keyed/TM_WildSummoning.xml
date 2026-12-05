@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>Este pergamino requiere un mago disponible y una casilla adyacente libre en un mapa con atmósfera.</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>El pergamino invocó a {0}.</TM_WildSummoningResult>
+</LanguageData>

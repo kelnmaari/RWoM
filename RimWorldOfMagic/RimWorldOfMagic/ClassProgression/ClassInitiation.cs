@@ -80,8 +80,8 @@ namespace TorannMagic.ClassProgression
         }
 
         internal static bool HasLegacyClass(Pawn pawn)
-            => TM_ClassState.CurrentCustomClasses(pawn, true).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait))
-                || TM_ClassState.CurrentCustomClasses(pawn, false).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait))
+            => TM_ClassState.CurrentCustomClasses(pawn, true).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait) && !CustomClassProgression.IsActiveBetaCustomClass(pawn, c.classTrait))
+                || TM_ClassState.CurrentCustomClasses(pawn, false).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait) && !CustomClassProgression.IsActiveBetaCustomClass(pawn, c.classTrait))
                 || pawn.story?.traits?.allTraits.Any(t =>
                     (TM_ClassGroups.MagicEntriesField.Any(e => e.trait == t.def.defName)
                     || TM_ClassGroups.MightEntriesField.Any(e => e.trait == t.def.defName))

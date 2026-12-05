@@ -8,10 +8,12 @@
     <graphicData>
       <texPath>Buildings/EtherGate</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2.4,2.4)</drawSize>
+      <drawSize>(2.5,2.5)</drawSize>
       <drawRotated>false</drawRotated>
       <allowFlip>false</allowFlip>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
     </graphicData>
+    <uiIconPath>Buildings/EtherGate_MenuIcon</uiIconPath>
     <placeWorkers><li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li></placeWorkers>
     <size>(2,2)</size>
     <rotatable>true</rotatable>
@@ -32,6 +34,16 @@
     <costList><Steel>150</Steel><RawMagicyte>100</RawMagicyte><ComponentIndustrial>4</ComponentIndustrial></costList>
     <researchPrerequisites><li>TM_MagofuelRefining</li></researchPrerequisites>
     <comps>
+      <li Class="TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer">
+        <texPath>Buildings/EtherGate_Vortex</texPath>
+        <drawSize>(1.48,1.48)</drawSize>
+        <offset>(0,0,0)</offset>
+        <altitudeOffset>0.05</altitudeOffset>
+        <spinSpeed>28</spinSpeed>
+        <pulseScale>0.025</pulseScale>
+        <idleHeightOffset>0</idleHeightOffset>
+        <alwaysActive>true</alwaysActive>
+      </li>
       <li Class="TorannMagic.Odyssey.CompProperties_EtherGate" />
       <li Class="CompProperties_Refuelable">
         <fuelCapacity>100</fuelCapacity>
@@ -124,7 +136,6 @@
           <graphicClass>Graphic_Multi</graphicClass>
           <shaderType>Cutout</shaderType>
           <drawSize>1.4</drawSize>
-          <allowFlip>false</allowFlip>
         </bodyGraphicData>
       </li>
     </lifeStages>
