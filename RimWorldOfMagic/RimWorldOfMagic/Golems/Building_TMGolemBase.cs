@@ -748,6 +748,7 @@ namespace TorannMagic.Golems
             {
                 Find.Selector.ClearSelection();
             }
+            Extended.GolemUpgradeFlag.CopyToWokenGolem(this, spawnedThing);
             return spawnedThing;
         }
 
@@ -969,6 +970,7 @@ namespace TorannMagic.Golems
                     yield return (Gizmo)command_Temperature5;
                 }
             }            
+            foreach (Gizmo g in Extended.GolemStandbyGizmos.AddWorkstationGizmos(this)) yield return g;
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
