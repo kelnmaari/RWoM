@@ -150,6 +150,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.energyCostModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.EnergyCostFactor(this);
                 return mod;
             }
         }
@@ -165,6 +166,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.durationModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.DurationFactor(this);
                 return mod;
             }
         }
@@ -180,6 +182,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.damageModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.DamageFactor(this);
                 return mod;
             }
         }
@@ -195,6 +198,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.cooldownModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.CooldownFactor(this);
                 return mod;
             }
         }
@@ -249,6 +253,7 @@ namespace TorannMagic.Golems
             Scribe_Values.Look<float>(ref this.minEnergyPctForAbilities, "minEnergyForAbilities", .2f);
             Scribe_Values.Look<float>(ref this.energyPctShouldAwaken, "energyPctShouldAwaken", 1f);
             Scribe_Deep.Look<Name>(ref this.golemName, "golemName");
+            Extended.GolemUpgradeFlag.Expose(this);
         }
 
         public bool AbilityActive => abilityTick <= abilityMaxTicks;
