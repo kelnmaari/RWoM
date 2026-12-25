@@ -4,7 +4,8 @@
     Compatibility with NMS Raiders Beware: Wall-walks & Embrasures (nms.raidersbeware.defences).
     AlertMod_Platform uses passability=Standable, fillPercent=0, isEdifice=false, linkFlags=Custom7
     (no isWall / holdsRoof) so pawns can walk and build on top, while still acting as a solid wall
-    on the ground. Shuttered embrasures dynamically sync with Building_ShutteredEmbrasure.IsOpen.
+    on the ground. Shuttered embrasures dynamically sync with Building_ShutteredEmbrasure.IsOpen
+    via NmsRaidersBewareAdapter.
   -->
   <Operation Class="PatchOperationFindMod">
     <mods>

@@ -4762,8 +4762,10 @@ internal static class AetherFlowTests
                 Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(15, 5)] - 0.82f) < 0.01f,
                     "Open NMS AlertMod_ShutteredEmbrasure opens slit (0.82)");
 
-                // Verify XML patch parses cleanly and targets AlertMod_Platform + shuttered variants.
-                string patchPath = Path.Combine(f.Repository, "v1.7/Patches/NMS_RaidersBeware_AetherFlow_Patch.xml");
+                // Verify XML patch moved to RWoM Integrations parses cleanly and targets AlertMod_Platform + shuttered variants.
+                string patchPath = Path.Combine(f.Repository, "TorannMagic.Integrations/v1.7/Patches/NMS_RaidersBeware_AetherFlow_Patch.xml");
+                Check.Equal(false, File.Exists(Path.Combine(f.Repository, "v1.7/Patches/NMS_RaidersBeware_AetherFlow_Patch.xml")),
+                    "NMS patch is no longer in main RWoM repo");
                 var patchDoc = XDocument.Load(patchPath);
                 string patchText = patchDoc.ToString();
                 Check.Equal(true, patchText.Contains("nms.raidersbeware.defences")
@@ -4839,26 +4841,33 @@ internal static class AetherFlowTests
         shamblerHd.def.race.intelligence = Intelligence.Animal;
         Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(shamblerHd), "Animal Shambler hediff recognized");
 
-        // One with Death mutants, hediffs, and summoned bone races.
-        foreach (string md in new[] { "OWD_Shambler", "OWD_Undead_Base", "OWD_Lich" })
-        {
-            var mp = MakeTestPawn("Human", mutantDefName: md);
-            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(mp), $"OWD mutant {md} recognized");
-            Check.Equal(false, TM_Calc.IsUndead(mp), $"Global TM_Calc.IsUndead unchanged for {md}");
-        }
+        // Modded undead (e.g. One with Death) are NOT hardcoded in RWoM; they register via RWoM Integrations.
+        var owdMut = MakeTestPawn("Human", mutantDefName: "OWD_Undead_Base");
+        Check.Equal(false, MapComponent_AetherFlow.IsExternalNecroticUndead(owdMut), "OWD mutant is not hardcoded in main RWoM");
 
-        foreach (string hd in new[] { "OWD_Undead", "UndeadChampion", "UndeadOverseer", "OWD_UndeadCreature", "OWD_Hediff_LesserUndead" })
+        Func<Pawn, bool> fakeModProvider = p => p?.mutant?.Def?.defName == "OWD_Undead_Base"
+            || p?.def?.defName == "OWD_LesserUndead"
+            || (p?.health?.hediffSet?.hediffs.Any(h => h?.def?.defName == "OWD_Undead") ?? false);
+        MapComponent_AetherFlow.RegisterExternalNecroticUndeadProvider(fakeModProvider);
+        try
         {
-            var hp = MakeTestPawn("Human", hediffDefName: hd);
-            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(hp), $"OWD hediff {hd} recognized");
-        }
-
-        foreach (string rd in new[] { "OWD_LesserUndead", "OWD_LesserUndead_Turret" })
-        {
-            var rp = MakeTestPawn(rd);
+            foreach (string md in new[] { "OWD_Undead_Base" })
+            {
+                var mp = MakeTestPawn("Human", mutantDefName: md);
+                Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(mp), $"External provider recognizes {md}");
+                Check.Equal(false, TM_Calc.IsUndead(mp), $"Global TM_Calc.IsUndead unchanged for {md}");
+            }
+            var hp = MakeTestPawn("Human", hediffDefName: "OWD_Undead");
+            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(hp), "External provider recognizes OWD_Undead hediff");
+            var rp = MakeTestPawn("OWD_LesserUndead");
             rp.def.race.intelligence = Intelligence.Animal;
-            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(rp), $"OWD race {rd} recognized");
+            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(rp), "External provider recognizes OWD_LesserUndead race");
         }
+        finally
+        {
+            MapComponent_AetherFlow.UnregisterExternalNecroticUndeadProvider(fakeModProvider);
+        }
+        Check.Equal(false, MapComponent_AetherFlow.IsExternalNecroticUndead(owdMut), "Unregister removes external undead provider cleanly");
 
         // Verify necrotic miasma actually heals an injured shambler and does NOT give chill.
         using var sb = new AetherSandbox(12, 12);

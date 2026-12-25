@@ -60,15 +60,24 @@ namespace TorannMagic.AetherFlow
         public static Action<Pawn, IntVec3, TMAbilityDef, float> ExternalSpellAtmosphereHook;
 
         /// <summary>
-        /// Optional hook returning whether a dynamic shuttered embrasure (e.g. NMS Raiders Beware
-        /// AlertMod.Building_ShutteredEmbrasure) is currently open (true), closed (false), or not
-        /// handled (null). Used by tests and external compatibility bridges.
+        /// Optional hook returning whether a dynamic shuttered embrasure is currently open (true),
+        /// closed (false), or not handled (null). Used by tests and external compatibility bridges
+        /// (e.g. RWoM Integrations).
         /// </summary>
         public static Func<Building, bool?> ExternalEmbrasureOpenProvider;
 
-        private static bool nmsShutterLookupDone;
-        private static Type nmsShutterType;
-        private static Func<object, bool> nmsShutterIsOpenGetter;
+        private static readonly List<Func<Building, bool?>> externalEmbrasureOpenProviders = new List<Func<Building, bool?>>();
+
+        public static void RegisterExternalEmbrasureOpenProvider(Func<Building, bool?> provider)
+        {
+            if (provider != null && !externalEmbrasureOpenProviders.Contains(provider))
+                externalEmbrasureOpenProviders.Add(provider);
+        }
+
+        public static bool UnregisterExternalEmbrasureOpenProvider(Func<Building, bool?> provider)
+        {
+            return provider != null && externalEmbrasureOpenProviders.Remove(provider);
+        }
 
         public static bool IsDynamicEmbrasureClosed(Building b)
         {
@@ -79,25 +88,10 @@ namespace TorannMagic.AetherFlow
                 bool? state = extProv(b);
                 if (state.HasValue) return !state.Value;
             }
-
-            if (!nmsShutterLookupDone)
+            for (int i = 0; i < externalEmbrasureOpenProviders.Count; i++)
             {
-                nmsShutterLookupDone = true;
-                nmsShutterType = HarmonyLib.AccessTools.TypeByName("AlertMod.Building_ShutteredEmbrasure");
-                var prop = nmsShutterType != null ? HarmonyLib.AccessTools.PropertyGetter(nmsShutterType, "IsOpen") : null;
-                if (prop != null)
-                {
-                    var targetParam = System.Linq.Expressions.Expression.Parameter(typeof(object), "b");
-                    var call = System.Linq.Expressions.Expression.Call(
-                        System.Linq.Expressions.Expression.Convert(targetParam, nmsShutterType),
-                        prop);
-                    nmsShutterIsOpenGetter = System.Linq.Expressions.Expression.Lambda<Func<object, bool>>(call, targetParam).Compile();
-                }
-            }
-
-            if (nmsShutterIsOpenGetter != null && nmsShutterType != null && nmsShutterType.IsInstanceOfType(b))
-            {
-                return !nmsShutterIsOpenGetter(b);
+                bool? state = externalEmbrasureOpenProviders[i]?.Invoke(b);
+                if (state.HasValue) return !state.Value;
             }
             return false;
         }
@@ -2717,47 +2711,41 @@ namespace TorannMagic.AetherFlow
             }
         }
 
-        private static readonly HashSet<string> ExternalUndeadHediffDefs = new HashSet<string>(StringComparer.Ordinal)
-        {
-            "Shambler",
-            "OWD_Undead",
-            "UndeadChampion",
-            "UndeadOverseer",
-            "OWD_UndeadCreature",
-            "OWD_Hediff_LesserUndead"
-        };
+        private static readonly List<Func<Pawn, bool>> externalNecroticUndeadProviders = new List<Func<Pawn, bool>>();
 
-        private static readonly HashSet<string> ExternalUndeadMutantDefs = new HashSet<string>(StringComparer.Ordinal)
+        /// <summary>
+        /// Registers a predicate identifying modded undead pawns that should receive Necrotic Aether
+        /// mending and immunity (e.g. from RWoM Integrations). Does not alter global TM_Calc.IsUndead.
+        /// </summary>
+        public static void RegisterExternalNecroticUndeadProvider(Func<Pawn, bool> provider)
         {
-            "Shambler",
-            "OWD_Shambler",
-            "OWD_Undead_Base",
-            "OWD_Lich"
-        };
+            if (provider != null && !externalNecroticUndeadProviders.Contains(provider))
+                externalNecroticUndeadProviders.Add(provider);
+        }
 
-        private static readonly HashSet<string> ExternalUndeadRaceDefs = new HashSet<string>(StringComparer.Ordinal)
+        public static bool UnregisterExternalNecroticUndeadProvider(Func<Pawn, bool> provider)
         {
-            "OWD_LesserUndead",
-            "OWD_LesserUndead_Turret"
-        };
+            return provider != null && externalNecroticUndeadProviders.Remove(provider);
+        }
 
         public static bool IsExternalNecroticUndead(Pawn pawn)
         {
             if (pawn == null) return false;
             if (pawn.IsShambler) return true;
-            string mutantDef = pawn.mutant?.Def?.defName;
-            if (mutantDef != null && ExternalUndeadMutantDefs.Contains(mutantDef)) return true;
-            string raceDef = pawn.def?.defName;
-            if (raceDef != null && ExternalUndeadRaceDefs.Contains(raceDef)) return true;
+            if (pawn.mutant?.Def?.defName == "Shambler") return true;
             var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs != null)
             {
                 for (int i = 0; i < hediffs.Count; i++)
                 {
-                    string dn = hediffs[i]?.def?.defName;
-                    if (dn != null && ExternalUndeadHediffDefs.Contains(dn))
+                    if (hediffs[i]?.def?.defName == "Shambler")
                         return true;
                 }
+            }
+            for (int i = 0; i < externalNecroticUndeadProviders.Count; i++)
+            {
+                if (externalNecroticUndeadProviders[i]?.Invoke(pawn) == true)
+                    return true;
             }
             return false;
         }
