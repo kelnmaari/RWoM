@@ -81,9 +81,7 @@
         <cellBeauty>-15</cellBeauty>
         <skullUpgrade>TM_Bone_Skull</skullUpgrade>
         <skillPerLevel>2</skillPerLevel>
-        <skillCaps>
-          <Cooking>4</Cooking>
-        </skillCaps>
+        <maxSkill>2</maxSkill>
         <skills>
           <li>Cooking</li>
           <li>Plants</li>
@@ -131,7 +129,7 @@
   <ThingDef ParentName="TM_GolemBuildingBase">
     <defName>TM_BoneGolem_Workstation</defName>
     <label>dormant bone golem</label>
-    <description>A carcass slumped over a heap of bones, a magicyte core glowing faintly in its ribcage. When activated it rises as a bone golem: a slow, dull servant that cooks and butchers, cleans, hauls and tends animals (no taming). Its skills start at 0; carving its skull raises them to 6 (cooking to 4). Fit one tool to add a job: pickaxe (mining), axe (plant cutting) or shovel (growing).
+    <description>A carcass slumped over a heap of bones, a magicyte core glowing faintly in its ribcage. When activated it rises as a bone golem: a slow, dull servant that cooks and butchers, cleans, hauls and tends animals (no taming). Its skills start at 0; carving its skull raises them to 2, never higher. Fit one tool to add a job: pickaxe (mining), axe (plant cutting) or shovel (growing).
 
 While dormant, the golem may be modified or upgraded. It recharges energy slowly on its own; its energy core cannot be upgraded. This golem takes up to 4 seconds to activate.</description>
     <castEdgeShadows>true</castEdgeShadows>
@@ -269,7 +267,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
       <li>TM_Bone_Axe</li>
       <li>TM_Bone_Shovel</li>
     </upgrades>
-    <!-- Skill levels: RoM sets each from its entry; BoneGolem.cs then sets all of them to 2 x skull level. -->
+    <!-- Skill levels: RoM sets each from its entry; BoneGolem.cs then sets all of them to 2 x skull level, capped at maxSkill (2). -->
     <golemWorkTypes>
       <li>
         <workTypeDef>Cooking</workTypeDef>
@@ -340,11 +338,11 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Skull</defName>
     <label>carved skull</label>
-    <description>Carves binding runes into the skull. Each level raises every work skill (cooking, plants, animals, mining) by 2: 0, then 2/4/6. Cooking stops at 4.</description>
+    <description>Carves binding runes into the skull. Raises every work skill (cooking, plants, animals, mining) from 0 to 2. Bone golem skills never go above 2.</description>
     <recipe>TM_Bone_Skull</recipe>
     <bodypart>TM_Wood_Focus</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
-    <maxLevel>3</maxLevel>
+    <maxLevel>1</maxLevel>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
 
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
@@ -429,7 +427,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <RecipeDef ParentName="TM_Bone_Recipe_Base">
     <defName>TM_Bone_Skull</defName>
     <label>carve skull</label>
-    <description>Carves binding runes into the bone golem's skull: +2 to every work skill (max 3 levels, skill 6; cooking max 4).</description>
+    <description>Carves binding runes into the bone golem's skull: every work skill becomes 2 (one level; bone golem skills never go above 2).</description>
     <jobString>carving skull</jobString>
     <skillRequirements>
       <Crafting>5</Crafting>

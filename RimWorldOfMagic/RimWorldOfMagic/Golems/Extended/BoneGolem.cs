@@ -9,7 +9,8 @@ namespace TorannMagic.Golems.Extended
     {
         public float cellBeauty = -15f;          // added to the beauty of the cell the golem stands on
         public string skullUpgrade = "TM_Bone_Skull";
-        public int skillPerLevel = 2;            // 0 / 2 / 4 / 6
+        public int skillPerLevel = 2;
+        public int maxSkill = 20;                // hard cap for every listed skill, also for saves with more skull levels than maxLevel
         public List<SkillDef> skills = new List<SkillDef>();
         public List<SkillRequirement> skillCaps = new List<SkillRequirement>();   // <Cooking>4</Cooking>: highest level for that skill
         public CompProperties_BoneGolem() { compClass = typeof(CompBoneGolem); }
@@ -43,7 +44,7 @@ namespace TorannMagic.Golems.Extended
             {
                 Pawn p = parent as Pawn;
                 if (p?.skills == null || Props.skills == null) return;
-                int level = Math.Min(20, Math.Max(0, BoneGolem.UpgradeLevel(p, Props.skullUpgrade) * Props.skillPerLevel));
+                int level = Math.Min(Math.Min(20, Props.maxSkill), Math.Max(0, BoneGolem.UpgradeLevel(p, Props.skullUpgrade) * Props.skillPerLevel));
                 foreach (SkillDef sd in Props.skills)
                 {
                     SkillRecord r = sd == null ? null : p.skills.GetSkill(sd);
