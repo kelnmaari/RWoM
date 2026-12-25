@@ -389,7 +389,7 @@ namespace TorannMagic
                 int displayLevel = MagicSkillDisplayLevel(ability, sk, directClassAccess) + StagedMagicSkillExtra(ability, sk, power);
                 int displayMax = MagicSkillDisplayMax(sk, directClassAccess);
                 int savedPreview = planModeActive ? 0 : SavedMagicSkillCount(power, ability, sk);
-                string txt = SkillRowText(sk.label, displayLevel, displayMax, sk.desc);
+                string txt = MagicSkillRow(ability, sk, displayLevel, displayMax);
                 if (savedPreview > 0) txt += $" [→+{savedPreview}]";
                 skillRows += SkillRowHeight(txt, view.width - 16f - 50f) + 10f;
             }
@@ -456,10 +456,12 @@ namespace TorannMagic
             {
                 int stagedExtra = StagedMagicSkillExtra(ability, skill, power);
                 int savedPreview = planModeActive ? 0 : SavedMagicSkillCount(power, ability, skill);
+                int bonusTier = IsCantripScaledClassSpell(ability) ? CantripBonusTier(skill.label) : 0;
                 int displayLevel = MagicSkillDisplayLevel(ability, skill, directClassAccess) + stagedExtra;
                 int displayMax = MagicSkillDisplayMax(skill, directClassAccess);
-                bool canUp = directClassAccess && powerLearnedNow && (skill.level + stagedExtra) < skill.levelMax && points >= skill.costToLevel;
-                string skillText = SkillRowText(skill.label, displayLevel, displayMax, skill.desc);
+                bool coveredByBonus = bonusTier > skill.level && (skill.level + stagedExtra) < bonusTier;
+                bool canUp = CanUpgradeMagicSkill(ability, skill, directClassAccess, powerLearnedNow, stagedExtra, points);
+                string skillText = MagicSkillRow(ability, skill, displayLevel, displayMax);
                 if (savedPreview > 0) skillText += $" [→+{savedPreview}]";
                 float rowH = SkillRowHeight(skillText, card.width - 16f - 50f);
                 Rect skillLabel = new Rect(card.x + 16f, sy, card.width - 16f - 50f, rowH);
@@ -473,6 +475,12 @@ namespace TorannMagic
                 else if (powerLearnedNow && displayLevel >= displayMax)
                 {
                     Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
+                }
+                else if (powerLearnedNow && directClassAccess && coveredByBonus)
+                {
+                    string srcKey = CantripBonusSourceKey(skill.label);
+                    if (srcKey != null)
+                        TooltipHandler.TipRegion(skillLabel, $"{srcKey.Translate()}: {bonusTier} ({displayLevel} / {displayMax})");
                 }
                 sy += rowH + 10f;
             }
@@ -591,17 +599,50 @@ namespace TorannMagic
         {
             if (magic?.MagicData == null || !TM_Calc.HasCantrips(pawn, magic) || string.IsNullOrEmpty(skillLabel)) return 0;
             if (skillLabel.EndsWith("_pwr", System.StringComparison.Ordinal))
-                return (magic.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_pwr")?.level ?? 0) / 5;
+                return Mathf.Clamp((magic.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_pwr")?.level ?? 0) / 5, 0, 3);
             if (skillLabel.EndsWith("_ver", System.StringComparison.Ordinal))
-                return (magic.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_ver")?.level ?? 0) / 5;
+                return Mathf.Clamp((magic.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_ver")?.level ?? 0) / 5, 0, 3);
             return 0;
+        }
+
+        private static string CantripBonusSourceKey(string skillLabel)
+        {
+            if (string.IsNullOrEmpty(skillLabel)) return null;
+            if (skillLabel.EndsWith("_pwr", System.StringComparison.Ordinal)) return "TM_Cantrips_pwr";
+            if (skillLabel.EndsWith("_ver", System.StringComparison.Ordinal)) return "TM_Cantrips_ver";
+            return null;
         }
 
         private int MagicSkillDisplayLevel(TMAbilityDef ability, MagicPowerSkill skill, bool directClassAccess)
         {
             if (skill == null) return 0;
-            if (directClassAccess || !IsCantripScaledClassSpell(ability)) return skill.level;
+            if (!IsCantripScaledClassSpell(ability)) return skill.level;
             return Mathf.Max(skill.level, CantripBonusTier(skill.label));
+        }
+
+        private bool CanUpgradeMagicSkill(TMAbilityDef ability, MagicPowerSkill skill, bool directClassAccess, bool powerLearnedNow, int stagedExtra, int points)
+        {
+            if (!directClassAccess || !powerLearnedNow || skill == null) return false;
+            int displayMax = MagicSkillDisplayMax(skill, directClassAccess);
+            int bonusTier = IsCantripScaledClassSpell(ability) ? CantripBonusTier(skill.label) : 0;
+            int effectiveLevel = Mathf.Max(skill.level, bonusTier) + stagedExtra;
+            // Cantrips/Field Training use Math.Max (non-additive), so avoid spending SP
+            // on a direct rank already matched or exceeded by the passive bonus tier.
+            if (bonusTier > skill.level && (skill.level + stagedExtra) < bonusTier) return false;
+            return (skill.level + stagedExtra) < skill.levelMax && effectiveLevel < displayMax && points >= skill.costToLevel;
+        }
+
+        private string MagicSkillRow(TMAbilityDef ability, MagicPowerSkill skill, int displayLevel, int displayMax)
+        {
+            string text = SkillRowText(skill.label, displayLevel, displayMax, skill.desc);
+            if (IsCantripScaledClassSpell(ability))
+            {
+                int bonusTier = CantripBonusTier(skill.label);
+                string srcKey = CantripBonusSourceKey(skill.label);
+                if (bonusTier > skill.level && srcKey != null)
+                    text += $" [{srcKey.Translate()}: {bonusTier}]";
+            }
+            return text;
         }
 
         private static int MagicSkillDisplayMax(MagicPowerSkill skill, bool directClassAccess)
@@ -770,10 +811,14 @@ namespace TorannMagic
             {
                 int stagedExtra = StagedMightSkillExtra(ability, skill, power);
                 int savedPreview = planModeActive ? 0 : SavedMightSkillCount(power, ability, skill);
-                bool canUp = powerLearnedNow && (skill.level + stagedExtra) < skill.levelMax && points >= skill.costToLevel;
+                int bonusTier = FieldTrainingBonusTier(ability, skill.label);
+                int displayLevel = MightSkillDisplayLevel(ability, skill) + stagedExtra;
+                bool coveredByBonus = bonusTier > skill.level && (skill.level + stagedExtra) < bonusTier;
+                bool canUp = CanUpgradeMightSkill(ability, skill, powerLearnedNow, stagedExtra, points);
+                string rowBase = MightSkillRow(ability, skill);
                 string skillText = stagedExtra > 0
-                    ? MightSkillRow(ability, skill) + $" (+{stagedExtra})"
-                    : (savedPreview > 0 ? MightSkillRow(ability, skill) + $" [→+{savedPreview}]" : MightSkillRow(ability, skill));
+                    ? rowBase + $" (+{stagedExtra})"
+                    : (savedPreview > 0 ? rowBase + $" [→+{savedPreview}]" : rowBase);
                 float rowH = SkillRowHeight(skillText, card.width - 16f - 50f);
                 Rect skillLabel = new Rect(card.x + 16f, sy, card.width - 16f - 50f, rowH);
                 Text.Font = GameFont.Tiny;
@@ -783,9 +828,15 @@ namespace TorannMagic
                     if (planModeActive) StageMightSkill(ability, power, skill);
                     else TM_SyncedCommands.UpgradeMightSkill(pawn, ability?.defName, skill.label, skill.level);
                 }
-                else if (powerLearnedNow && skill.level + stagedExtra >= skill.levelMax)
+                else if (powerLearnedNow && displayLevel >= skill.levelMax)
                 {
                     Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
+                }
+                else if (powerLearnedNow && coveredByBonus)
+                {
+                    string srcKey = FieldTrainingBonusSourceKey(skill.label);
+                    if (srcKey != null)
+                        TooltipHandler.TipRegion(skillLabel, $"{srcKey.Translate()}: {bonusTier} ({displayLevel} / {skill.levelMax})");
                 }
                 sy += rowH + 10f;
             }
@@ -1220,7 +1271,12 @@ namespace TorannMagic
         private static float SkillRowHeight(string text, float width)
         {
             Text.Font = GameFont.Tiny;
-            return Mathf.Max(20f, Text.CalcHeight(text, width) + 4f);
+            if (Event.current != null && GUI.skin?.label != null)
+            {
+                GUIStyle style = BuildLabelStyle(TextAnchor.UpperLeft);
+                return Mathf.Max(20f, style.CalcHeight(new GUIContent(text ?? string.Empty), width) + 6f);
+            }
+            return Mathf.Max(20f, Text.CalcHeight(text, width) + 6f);
         }
 
         // DoWindowContents runs every GUI frame; the measurement walks every power
@@ -1693,7 +1749,7 @@ namespace TorannMagic
             {
                 int displayLevel = MagicSkillDisplayLevel(ability, s, directClassAccess) + StagedMagicSkillExtra(ability, s);
                 int displayMax = MagicSkillDisplayMax(s, directClassAccess);
-                skillRows += SkillRowHeight(SkillRowText(s.label, displayLevel, displayMax, s.desc), width - 16f - 50f) + 10f;
+                skillRows += SkillRowHeight(MagicSkillRow(ability, s, displayLevel, displayMax), width - 16f - 50f) + 10f;
             }
             string finiteId = PrimaryAbilityDefName(power.TMabilityDefs, ability);
             int finiteLines = GetInlineFiniteSkillLineCount(finiteId, skills.Count);
@@ -1753,11 +1809,53 @@ namespace TorannMagic
             => ability == TorannMagicDefOf.TM_SniperFocus && ClassProgression.ClassIdentity.TryGetState(pawn, out var state)
                 && state.Find(ClassProgression.SniperFoundation.Id)?.SniperPatientAim == true;
 
+        private int FieldTrainingBonusTier(TMAbilityDef ability, string skillLabel)
+        {
+            if (might?.MightData == null || !TM_Calc.HasFieldTraining(pawn, might) || string.IsNullOrEmpty(skillLabel))
+                return 0;
+            if (ability != TorannMagicDefOf.TM_Legion) return 0;
+            string ftLabel = FieldTrainingBonusSourceKey(skillLabel);
+            if (ftLabel == null) return 0;
+            int ftLevel = might.MightData.MightPowerSkill_FieldTraining.FirstOrDefault(s => s.label == ftLabel)?.level ?? 0;
+            return ftLevel >= 13 ? 2 : ftLevel >= 9 ? 1 : 0;
+        }
+
+        private static string FieldTrainingBonusSourceKey(string skillLabel)
+        {
+            if (string.IsNullOrEmpty(skillLabel)) return null;
+            if (skillLabel.EndsWith("_pwr", System.StringComparison.Ordinal)) return "TM_FieldTraining_pwr";
+            if (skillLabel.EndsWith("_ver", System.StringComparison.Ordinal)) return "TM_FieldTraining_ver";
+            return null;
+        }
+
+        private int MightSkillDisplayLevel(TMAbilityDef ability, MightPowerSkill skill)
+        {
+            if (skill == null) return 0;
+            return Mathf.Max(skill.level, FieldTrainingBonusTier(ability, skill.label));
+        }
+
+        private bool CanUpgradeMightSkill(TMAbilityDef ability, MightPowerSkill skill, bool powerLearnedNow, int stagedExtra, int points)
+        {
+            if (!powerLearnedNow || skill == null) return false;
+            int bonusTier = FieldTrainingBonusTier(ability, skill.label);
+            int effectiveLevel = Mathf.Max(skill.level, bonusTier) + stagedExtra;
+            if (bonusTier > skill.level && (skill.level + stagedExtra) < bonusTier) return false;
+            return (skill.level + stagedExtra) < skill.levelMax && effectiveLevel < skill.levelMax && points >= skill.costToLevel;
+        }
+
         private string MightSkillRow(TMAbilityDef ability, MightPowerSkill skill)
-            => TrailLore(ability) ? SkillRowText("TM_TrailLoreName",skill.level,skill.levelMax,"TM_TrailLoreTraining")
-                : BladeMemory(ability) ? SkillRowText("TM_BladeMemoryName",skill.level,skill.levelMax,"TM_BladeMemoryTraining")
-                : PatientAim(ability) ? SkillRowText("TM_PatientAimName",skill.level,skill.levelMax,"TM_PatientAimTraining")
-                : SkillRowText(skill.label,skill.level,skill.levelMax,skill.desc);
+        {
+            if (TrailLore(ability)) return SkillRowText("TM_TrailLoreName", skill.level, skill.levelMax, "TM_TrailLoreTraining");
+            if (BladeMemory(ability)) return SkillRowText("TM_BladeMemoryName", skill.level, skill.levelMax, "TM_BladeMemoryTraining");
+            if (PatientAim(ability)) return SkillRowText("TM_PatientAimName", skill.level, skill.levelMax, "TM_PatientAimTraining");
+            int bonusTier = FieldTrainingBonusTier(ability, skill.label);
+            int displayLevel = Mathf.Max(skill.level, bonusTier);
+            string text = SkillRowText(skill.label, displayLevel, skill.levelMax, skill.desc);
+            string srcKey = FieldTrainingBonusSourceKey(skill.label);
+            if (bonusTier > skill.level && srcKey != null)
+                text += $" [{srcKey.Translate()}: {bonusTier}]";
+            return text;
+        }
 
         private string MightPowerDescription(MightPower power)
         {
@@ -1876,9 +1974,8 @@ namespace TorannMagic
             return null;
         }
 
-        private static void Label(Rect rect, string text, TextAnchor anchor, Color color)
+        private static GUIStyle BuildLabelStyle(TextAnchor anchor)
         {
-            GUI.color = color;
             GUIStyle style = new GUIStyle(GUI.skin.label) { alignment = anchor, wordWrap = true };
             // match vanilla font metrics, otherwise Text.CalcHeight underestimates
             // and IMGUI labels clip the text
@@ -1888,6 +1985,13 @@ namespace TorannMagic
                 case GameFont.Small: style.fontSize = 14; break;
                 case GameFont.Medium: style.fontSize = 16; break;
             }
+            return style;
+        }
+
+        private static void Label(Rect rect, string text, TextAnchor anchor, Color color)
+        {
+            GUI.color = color;
+            GUIStyle style = BuildLabelStyle(anchor);
             GUI.Label(rect, text, style);
             GUI.color = Color.white;
         }
