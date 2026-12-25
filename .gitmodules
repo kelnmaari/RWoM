@@ -34,3 +34,6 @@
 [submodule "RWOM-Aether-Relics"]
 	path = RWOM-Aether-Relics
 	url = https://github.com/kelnmaari/RWOM-Aether-Relics.git
+[submodule "RWOM-Elemental-Aether"]
+	path = RWOM-Elemental-Aether
+	url = https://github.com/kelnmaari/RWOM-Elemental-Aether.git

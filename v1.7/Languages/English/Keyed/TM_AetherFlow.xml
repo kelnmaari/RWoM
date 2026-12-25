@@ -88,6 +88,8 @@ Displays planetary Leyline rivers, Confluence nodes, and moving Mana Surge, Drai
   <TM_AetherPump_PipedInspect>Intake: {0} · Flow: {1}/s ({2} pipe nodes)</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>Selected fraction: {0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>Valve closed</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>Output: {0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>Choose which mana or miasma fraction this Pump Outlet is allowed to discharge from connected Aether Conduits into the room.</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>Valve open · Discharging: {0} ({1}/s)</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>Valve open · Connected to conduit (idle)</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>Not connected to an Aether Conduit</TM_AetherOutlet_NoPipe>

@@ -374,24 +374,58 @@ namespace TorannMagic.AetherFlow
                 intakeReservePaused = false;
                 outputPressurePaused = false;
                 float movedTotal = 0f;
-                movedTotal += solver.ConsumeDensityImmediate(inIdx, Props.transferRatePerStep * 1.45f);
-                foreach (IntVec3 adj in GenAdj.CardinalDirections)
+                bool impurityOnly = selectedFluid != AetherFluidSelection.Any && selectedFluid != AetherFluidSelection.PureManaOnly;
+                if (impurityOnly)
                 {
-                    IntVec3 rc = inCell + adj;
-                    if (rc == parent.Position || !solver.InBounds(rc.x, rc.z)) continue;
-                    int rIdx = solver.CellToIndex(rc.x, rc.z);
-                    if (solver.Permeability[rIdx] > 0.25f)
-                        movedTotal += solver.ConsumeDensityImmediate(rIdx, Props.transferRatePerStep * 0.45f);
+                    if (solver.FilterGrateMask[outIdx] == 0)
+                    {
+                        for (int c = 0; c < TMAetherImpurityRegistry.ChannelCount; c++)
+                        {
+                            if (!AetherFluidUtility.MatchesSlot(selectedFluid, c)) continue;
+                            float takenImp = solver.ConsumeImpurityImmediate(inIdx, c, Props.transferRatePerStep * 1.45f);
+                            if (takenImp > 0f)
+                            {
+                                solver.AddImpurityImmediate(outIdx, c, takenImp);
+                                movedTotal += takenImp;
+                            }
+                            foreach (IntVec3 adj in GenAdj.CardinalDirections)
+                            {
+                                IntVec3 rc = inCell + adj;
+                                if (rc == parent.Position || !solver.InBounds(rc.x, rc.z)) continue;
+                                int rIdx = solver.CellToIndex(rc.x, rc.z);
+                                if (solver.Permeability[rIdx] <= 0.25f) continue;
+                                float sideImp = solver.ConsumeImpurityImmediate(rIdx, c, Props.transferRatePerStep * 0.45f);
+                                if (sideImp > 0f)
+                                {
+                                    solver.AddImpurityImmediate(outIdx, c, sideImp);
+                                    movedTotal += sideImp;
+                                }
+                            }
+                        }
+                    }
+                    lastStepTransferred = movedTotal;
                 }
+                else
+                {
+                    movedTotal += solver.ConsumeDensityImmediate(inIdx, Props.transferRatePerStep * 1.45f);
+                    foreach (IntVec3 adj in GenAdj.CardinalDirections)
+                    {
+                        IntVec3 rc = inCell + adj;
+                        if (rc == parent.Position || !solver.InBounds(rc.x, rc.z)) continue;
+                        int rIdx = solver.CellToIndex(rc.x, rc.z);
+                        if (solver.Permeability[rIdx] > 0.25f)
+                            movedTotal += solver.ConsumeDensityImmediate(rIdx, Props.transferRatePerStep * 0.45f);
+                    }
 
-                float vacOutCap = enableOutputDensityLimit
-                    ? Mathf.Min(maxOutputManaDensity, ViscousAetherSolver.MaxDensity)
-                    : ViscousAetherSolver.MaxDensity;
-                if (movedTotal > 0f && outS.Density < vacOutCap)
-                {
-                    solver.AddDensityImmediate(outIdx, Mathf.Min(movedTotal, vacOutCap - outS.Density));
+                    float vacOutCap = enableOutputDensityLimit
+                        ? Mathf.Min(maxOutputManaDensity, ViscousAetherSolver.MaxDensity)
+                        : ViscousAetherSolver.MaxDensity;
+                    if (movedTotal > 0f && outS.Density < vacOutCap)
+                    {
+                        solver.AddDensityImmediate(outIdx, Mathf.Min(movedTotal, vacOutCap - outS.Density));
+                    }
+                    lastStepTransferred = movedTotal;
                 }
-                lastStepTransferred = movedTotal;
             }
             else
             {
@@ -912,7 +946,18 @@ namespace TorannMagic.AetherFlow
 
             if (mode == AetherReservoirMode.SiphonIn)
             {
-                doAbsorb = s.Density > 0.06f && storedAether < Props.maxStoredAether;
+                bool wantsPure = AetherFluidUtility.MatchesSlot(targetFilter, -1);
+                bool hasMatchImp = false;
+                for (int c = 0; c < TMAetherImpurityRegistry.ChannelCount; c++)
+                {
+                    if (AetherFluidUtility.MatchesSlot(targetFilter, c) && s.GetImpurity(c) > 0.04f)
+                    {
+                        hasMatchImp = true;
+                        break;
+                    }
+                }
+                doAbsorb = (wantsPure && s.Density > 0.06f && storedAether < Props.maxStoredAether)
+                    || (hasMatchImp && storedImpurityUnits < Props.maxStoredAether);
             }
             else if (mode == AetherReservoirMode.VentOut)
             {
@@ -931,22 +976,37 @@ namespace TorannMagic.AetherFlow
 
             if (doAbsorb)
             {
-                float space = Props.maxStoredAether - storedAether;
-                float want = Mathf.Min(Props.transferPerStep, space);
-                if (mode == AetherReservoirMode.AutoBuffer)
-                    want = Mathf.Min(want, (s.Density - 1.25f) * 0.6f);
-
-                float taken = solver.ConsumeDensityImmediate(idx, Mathf.Max(0f, want));
-                storedAether = Mathf.Min(Props.maxStoredAether, storedAether + taken);
-
-                if (mode == AetherReservoirMode.SiphonIn)
+                bool allowPure = mode != AetherReservoirMode.SiphonIn || AetherFluidUtility.MatchesSlot(targetFilter, -1);
+                if (allowPure && storedAether < Props.maxStoredAether)
                 {
-                    int dom = s.DominantImpurity(out float impStr);
-                    if (dom >= 0 && impStr > 0.04f && (storedImpuritySlot < 0 || storedImpuritySlot == dom || storedImpurityUnits < 0.05f))
+                    float space = Props.maxStoredAether - storedAether;
+                    float want = Mathf.Min(Props.transferPerStep, space);
+                    if (mode == AetherReservoirMode.AutoBuffer)
+                        want = Mathf.Min(want, (s.Density - 1.25f) * 0.6f);
+
+                    float taken = solver.ConsumeDensityImmediate(idx, Mathf.Max(0f, want));
+                    storedAether = Mathf.Min(Props.maxStoredAether, storedAether + taken);
+                }
+
+                if (mode == AetherReservoirMode.SiphonIn && storedImpurityUnits < Props.maxStoredAether)
+                {
+                    int bestSlot = -1;
+                    float bestStr = 0f;
+                    for (int c = 0; c < TMAetherImpurityRegistry.ChannelCount; c++)
                     {
-                        float pull = Mathf.Min(impStr * 0.35f, 0.14f);
-                        solver.AddImpurityImmediate(idx, dom, -pull);
-                        storedImpuritySlot = dom;
+                        if (!AetherFluidUtility.MatchesSlot(targetFilter, c)) continue;
+                        float val = s.GetImpurity(c);
+                        if (val > bestStr)
+                        {
+                            bestStr = val;
+                            bestSlot = c;
+                        }
+                    }
+                    if (bestSlot >= 0 && bestStr > 0.04f && (storedImpuritySlot < 0 || storedImpuritySlot == bestSlot || storedImpurityUnits < 0.05f))
+                    {
+                        float pull = Mathf.Min(bestStr * 0.35f, 0.14f);
+                        solver.AddImpurityImmediate(idx, bestSlot, -pull);
+                        storedImpuritySlot = bestSlot;
                         storedImpurityUnits = Mathf.Min(Props.maxStoredAether, storedImpurityUnits + pull * AetherFluidUtility.ImpurityToPipeUnits);
                     }
                 }

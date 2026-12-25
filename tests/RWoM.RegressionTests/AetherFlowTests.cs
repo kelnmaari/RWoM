@@ -48,6 +48,7 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.ParacyteAcceleratorTiersReservoir1500AndPumpRadius", ParacyteAcceleratorTiersReservoir1500AndPumpRadius);
         yield return new("AetherFlow.ModdedWalkableWallsEmbrasuresAndPermeabilityExtension", ModdedWalkableWallsEmbrasuresAndPermeabilityExtension);
         yield return new("AetherFlow.ShamblersAndOneWithDeathNecroticAetherMending", ShamblersAndOneWithDeathNecroticAetherMending);
+        yield return new("AetherFlow.PumpOutletAndReservoirFluidFilters", PumpOutletAndReservoirFluidFilters);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -4889,5 +4890,88 @@ internal static class AetherFlowTests
         Check.Equal(true, evalMethod != null, "ApplyPawnAetherAndImpurityExposure exists");
         evalMethod!.Invoke(sb.Flow, null);
         Check.Equal(true, injury.Severity < 10f, $"Shambler injury healed in necrotic aether (severity={injury.Severity:F2})");
+    }
+
+    private static void PumpOutletAndReservoirFluidFilters(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox(20, 20);
+
+        // 1. Outlet filter + pipe routing (non-matching outlets must not steal share or emit wrong fluid)
+        var outDef = MakeHeadlessThingDef("TM_AetherOutlet", typeof(Building));
+        var pureBldg = new Building { def = outDef };
+        pureBldg.SetPositionDirect(new IntVec3(4, 0, 5));
+        Set(pureBldg, "mapIndexOrState", (sbyte)0);
+        var pureOutlet = new CompAetherOutlet { parent = pureBldg, props = new CompProperties_AetherOutlet { maxDischargePerStep = 2.0f } };
+        pureOutlet.TargetFilter = AetherFluidSelection.PureManaOnly;
+        Set(pureBldg, "comps", new List<ThingComp> { pureOutlet });
+
+        var necroBldg = new Building { def = outDef };
+        necroBldg.SetPositionDirect(new IntVec3(12, 0, 5));
+        Set(necroBldg, "mapIndexOrState", (sbyte)0);
+        var necroOutlet = new CompAetherOutlet { parent = necroBldg, props = new CompProperties_AetherOutlet { maxDischargePerStep = 2.0f } };
+        necroOutlet.TargetFilter = AetherFluidSelection.NecroticMiasma;
+        Set(necroBldg, "comps", new List<ThingComp> { necroOutlet });
+
+        Check.Equal(false, pureOutlet.AcceptsSlot(TMAetherImpurityRegistry.SlotNecrotic), "Pure-only outlet rejects Necrotic");
+        Check.Equal(true, pureOutlet.AcceptsSlot(-1), "Pure-only outlet accepts pure mana");
+        Check.Equal(false, necroOutlet.AcceptsSlot(-1), "Necrotic outlet rejects pure mana");
+        Check.Equal(true, necroOutlet.AcceptsSlot(TMAetherImpurityRegistry.SlotNecrotic), "Necrotic outlet accepts Necrotic");
+        Check.Equal(0f, necroOutlet.DischargeFluidToAir(sb.Flow.Solver, TMAetherImpurityRegistry.SlotWildSurge, 1.0f), "Necrotic outlet rejects WildSurge discharge");
+
+        var net = new AetherPipeNetwork();
+        net.Outlets.Add(pureOutlet);
+        net.Outlets.Add(necroOutlet);
+        float pushed = net.PushFluid(sb.Flow.Solver, TMAetherImpurityRegistry.SlotNecrotic, 1.0f, null);
+        Check.Equal(true, Math.Abs(pushed - 1.0f) < 0.01f, $"Full Necrotic flow routes to matching outlet without losing share to pure outlet (pushed={pushed:F2})");
+        Check.Equal(0f, sb.Flow.SampleCell(new IntVec3(4, 0, 5)).GetImpurity(TMAetherImpurityRegistry.SlotNecrotic), "Pure-only outlet emitted zero Necrotic");
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(12, 0, 5)).GetImpurity(TMAetherImpurityRegistry.SlotNecrotic) > 0.05f, "Necrotic outlet emitted Necrotic");
+
+        // Clipboard copies TargetFilter
+        AetherAutomationClipboard.CopyFrom(necroOutlet);
+        AetherAutomationClipboard.PasteInto(pureOutlet);
+        Check.Equal(AetherFluidSelection.NecroticMiasma, pureOutlet.TargetFilter, "Outlet clipboard copies and pastes fluid filter");
+
+        // 2. Pump VacuumBehind respects selectedFluid for impurity-only selection
+        var pumpDef = MakeHeadlessThingDef("TM_AetherPump", typeof(Building));
+        pumpDef.passability = Traversability.Impassable;
+        pumpDef.fillPercent = 1f;
+        pumpDef.comps.Add(new CompProperties_AetherPump { transferRatePerStep = 0.25f, maxTargetDensity = 2.40f });
+        var pumpBldg = new Building { def = pumpDef };
+        pumpBldg.SetPositionDirect(new IntVec3(8, 0, 12));
+        pumpBldg.Rotation = Rot4.East; // Intake (7,12), Output (9,12)
+        Set(pumpBldg, "mapIndexOrState", (sbyte)0);
+        var pumpComp = new CompAetherPump { parent = pumpBldg, props = pumpDef.comps[0] };
+        pumpComp.Mode = AetherPumpMode.VacuumBehind;
+        pumpComp.SelectedFluid = AetherFluidSelection.NecroticMiasma;
+        Set(pumpBldg, "comps", new List<ThingComp> { pumpComp });
+
+        int inIdx = sb.Flow.Solver.CellToIndex(7, 12);
+        int outIdx = sb.Flow.Solver.CellToIndex(9, 12);
+        sb.Flow.Solver.AddDensityImmediate(inIdx, 1.0f);
+        sb.Flow.Solver.AddImpurityImmediate(inIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.70f);
+        sb.Flow.Solver.AddImpurityImmediate(inIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.50f);
+        pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+        Check.Equal(true, sb.Flow.Solver.SampleIndex(inIdx).GetImpurity(TMAetherImpurityRegistry.SlotNecrotic) < 0.70f, "VacuumBehind with Necrotic filter pulls Necrotic");
+        Check.Equal(true, sb.Flow.Solver.SampleIndex(outIdx).GetImpurity(TMAetherImpurityRegistry.SlotNecrotic) > 0.05f, "VacuumBehind with Necrotic filter emits Necrotic");
+        Check.Equal(0.50f, sb.Flow.Solver.SampleIndex(inIdx).GetImpurity(TMAetherImpurityRegistry.SlotWildSurge), "VacuumBehind with Necrotic filter leaves WildSurge untouched");
+        Check.Equal(true, sb.Flow.Solver.SampleIndex(inIdx).Density >= 0.99f, "VacuumBehind with Necrotic filter leaves pure mana untouched");
+
+        // 3. Reservoir SiphonIn respects TargetFilter strictly
+        var resProps = new CompProperties_AetherReservoir { maxStoredAether = 120f, transferPerStep = 0.35f };
+        var resBldg = new Building { def = MakeHeadlessThingDef("TM_AetherReservoir", typeof(Building)) };
+        resBldg.SetPositionDirect(new IntVec3(14, 0, 14));
+        Set(resBldg, "mapIndexOrState", (sbyte)0);
+        var resComp = new CompAetherReservoir { parent = resBldg, props = resProps };
+        resComp.Mode = AetherReservoirMode.SiphonIn;
+        resComp.TargetFilter = AetherFluidSelection.WildSurge;
+        Set(resBldg, "comps", new List<ThingComp> { resComp });
+
+        int rIdx = sb.Flow.Solver.CellToIndex(14, 14);
+        sb.Flow.Solver.AddImpurityImmediate(rIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.80f);
+        sb.Flow.Solver.AddImpurityImmediate(rIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.45f);
+        resComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+        Check.Equal(TMAetherImpurityRegistry.SlotWildSurge, resComp.StoredImpuritySlot, "Reservoir SiphonIn selects WildSurge matching filter even when Necrotic is stronger");
+        Check.Equal(0f, resComp.StoredAether, "Reservoir SiphonIn with WildSurge filter stores zero pure mana");
+        Check.Equal(0.80f, sb.Flow.Solver.SampleIndex(rIdx).GetImpurity(TMAetherImpurityRegistry.SlotNecrotic), "Reservoir SiphonIn with WildSurge filter leaves Necrotic untouched");
     }
 }

@@ -88,6 +88,8 @@
   <TM_AetherPump_PipedInspect>Всмоктування: {0} · Потік: {1}/с (вузлів: {2})</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>Обрана фракція: {0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>Вентиль перекрито</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>Випуск: {0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>Оберіть, яку саме ману або домішку цей вихідний клапан випускатиме з трубопроводу назовні.</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>Вентиль відкрито · Скидання: {0} ({1}/с)</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>Вентиль відкрито · Підключено до труби (очікування)</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>Не підключено до трубопроводу помпи</TM_AetherOutlet_NoPipe>

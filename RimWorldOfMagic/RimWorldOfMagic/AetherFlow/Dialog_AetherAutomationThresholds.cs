@@ -25,6 +25,7 @@ namespace TorannMagic.AetherFlow
 
         // Outlet clipboard
         private static bool hasOutlet;
+        private static AetherFluidSelection outletFluid;
         private static bool outletEnableRho;
         private static float outletMaxRho;
         private static bool outletEnableImp;
@@ -114,6 +115,7 @@ namespace TorannMagic.AetherFlow
         {
             if (outlet == null) return;
             hasOutlet = true;
+            outletFluid = outlet.TargetFilter;
             outletEnableRho = outlet.EnableDensityLimit;
             outletMaxRho = outlet.MaxTargetDensity;
             outletEnableImp = outlet.EnableImpurityLimit;
@@ -125,6 +127,7 @@ namespace TorannMagic.AetherFlow
         public static void PasteInto(CompAetherOutlet outlet)
         {
             if (outlet == null || !hasOutlet) return;
+            outlet.TargetFilter = outletFluid;
             outlet.EnableDensityLimit = outletEnableRho;
             outlet.MaxTargetDensity = outletMaxRho;
             outlet.EnableImpurityLimit = outletEnableImp;

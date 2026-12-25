@@ -88,6 +88,8 @@
   <TM_AetherPump_PipedInspect>抽取：{0} · 流量：{1}/秒（管网节点：{2}）</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>当前筛选：{0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>阀门已关闭</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>排放筛选：{0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>选择允许此排放阀从管道释放到空气中的魔力或杂质类型。</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>阀门开启 · 正在排放：{0}（{1}/秒）</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>阀门开启 · 已连接管网（待机）</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>未连接以太管道</TM_AetherOutlet_NoPipe>

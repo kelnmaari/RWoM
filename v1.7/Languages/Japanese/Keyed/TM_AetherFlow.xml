@@ -88,6 +88,8 @@
   <TM_AetherPump_PipedInspect>吸引: {0} · 流量: {1}/秒（接続機器: {2}）</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>選択中: {0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>バルブ閉鎖中</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>排出対象: {0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>この排出バルブがパイプから空間へ放出するマナや不純物の種類を選択します。</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>バルブ開放 · 放出中: {0}（{1}/秒）</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>バルブ開放 · 導管接続済み（待機中）</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>エーテル導管に未接続</TM_AetherOutlet_NoPipe>

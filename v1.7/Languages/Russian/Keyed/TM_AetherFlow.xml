@@ -88,6 +88,8 @@
   <TM_AetherPump_PipedInspect>Всасывание: {0} · Поток: {1}/с (узлов сети: {2})</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>Выбранная фракция: {0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>Вентиль перекрыт</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>Выпуск: {0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>Выберите, какую именно ману или примесь этот выходной клапан будет выпускать из трубопровода наружу.</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>Вентиль открыт · Сброс: {0} ({1}/с)</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>Вентиль открыт · Подключён к трубе (ожидание потока)</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>Не подключён к трубопроводу насоса</TM_AetherOutlet_NoPipe>

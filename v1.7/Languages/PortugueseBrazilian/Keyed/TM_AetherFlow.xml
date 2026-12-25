@@ -88,6 +88,8 @@ Mostra rios ley, nós de confluência e frentes móveis de surto, drenagem e tem
   <TM_AetherPump_PipedInspect>Extração: {0} · Fluxo: {1}/s ({2} nós)</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>Fração escolhida: {0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>Válvula fechada</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>Saída: {0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>Escolha qual fração de mana ou miasma esta válvula pode descarregar dos dutos para a sala.</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>Válvula aberta · Descarregando: {0} ({1}/s)</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>Válvula aberta · Conectado ao duto (em espera)</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>Sem conexão com duto de éter</TM_AetherOutlet_NoPipe>

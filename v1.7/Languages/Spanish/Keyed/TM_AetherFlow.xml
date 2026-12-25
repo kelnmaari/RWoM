@@ -88,6 +88,8 @@ Muestra ríos ley, nodos de confluencia y frentes móviles de oleada, drenaje y 
   <TM_AetherPump_PipedInspect>Extracción: {0} · Flujo: {1}/s ({2} nodos)</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>Fracción elegida: {0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>Válvula cerrada</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>Salida: {0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>Elige qué fracción de maná o miasma puede descargar esta válvula desde los conductos hacia la sala.</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>Válvula abierta · Descargando: {0} ({1}/s)</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>Válvula abierta · Conectado a tubería (en espera)</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>Sin conexión a tubería de éter</TM_AetherOutlet_NoPipe>

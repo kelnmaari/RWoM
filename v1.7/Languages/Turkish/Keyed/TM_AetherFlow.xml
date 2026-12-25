@@ -88,6 +88,8 @@ Gezegensel Ley Hattı nehirlerini, Yakınsama düğümlerini ve hareketli Mana D
   <TM_AetherPump_PipedInspect>Giriş: {0} · Akış: {1}/sn ({2} boru düğümü)</TM_AetherPump_PipedInspect>
   <TM_AetherPump_FilterLine>Seçili bileşen: {0}</TM_AetherPump_FilterLine>
   <TM_AetherOutlet_Closed>Vana kapalı</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_FilterBtn>Çıkış: {0}</TM_AetherOutlet_FilterBtn>
+  <TM_AetherOutlet_FilterDesc>Bu çıkış vanasının bağlı borulardan odaya hangi mana veya kirletici türünü salacağını seçin.</TM_AetherOutlet_FilterDesc>
   <TM_AetherOutlet_Active>Vana açık · Boşaltılıyor: {0} ({1}/sn)</TM_AetherOutlet_Active>
   <TM_AetherOutlet_IdleConnected>Vana açık · Boruya bağlı (boşta)</TM_AetherOutlet_IdleConnected>
   <TM_AetherOutlet_NoPipe>Bir Eter Borusuna bağlı değil</TM_AetherOutlet_NoPipe>

@@ -272,13 +272,13 @@ namespace TorannMagic.AetherFlow
                 }
             }
 
-            // 3. Discharge remaining fluid across open Pump Outlets
+            // 3. Discharge remaining fluid across open Pump Outlets matching the fluid filter
             if (allowOutlets && remaining > 0.0001f && solver != null)
             {
                 int openCount = 0;
                 for (int i = 0; i < Outlets.Count; i++)
                 {
-                    if (Outlets[i] != null && Outlets[i].parent != sender && Outlets[i].IsValveOpen)
+                    if (Outlets[i] != null && Outlets[i].parent != sender && Outlets[i].AcceptsSlot(impuritySlot))
                         openCount++;
                 }
                 if (openCount > 0)
@@ -288,7 +288,7 @@ namespace TorannMagic.AetherFlow
                     for (int i = 0; i < Outlets.Count; i++)
                     {
                         CompAetherOutlet outlet = Outlets[i];
-                        if (outlet == null || outlet.parent == sender || !outlet.IsValveOpen) continue;
+                        if (outlet == null || outlet.parent == sender || !outlet.AcceptsSlot(impuritySlot)) continue;
                         dischargedTotal += outlet.DischargeFluidToAir(solver, impuritySlot, share);
                     }
                     remaining = Mathf.Max(0f, remaining - dischargedTotal);
@@ -321,6 +321,7 @@ namespace TorannMagic.AetherFlow
         private int lastDischargeTick = -9999;
 
         // Pressure & concentration regulator thresholds
+        private AetherFluidSelection targetFilter = AetherFluidSelection.Any;
         private bool enableDensityLimit = true;
         private float maxTargetDensity = DefaultMaxTargetDensity;
         private bool enableImpurityLimit;
@@ -329,6 +330,14 @@ namespace TorannMagic.AetherFlow
         private bool impurityPaused;
 
         public CompProperties_AetherOutlet Props => (CompProperties_AetherOutlet)props;
+
+        public AetherFluidSelection TargetFilter
+        {
+            get => targetFilter;
+            set => targetFilter = value;
+        }
+
+        public bool AcceptsSlot(int impuritySlot) => IsValveOpen && AetherFluidUtility.MatchesSlot(targetFilter, impuritySlot);
 
         public bool EnableDensityLimit
         {
@@ -383,7 +392,7 @@ namespace TorannMagic.AetherFlow
 
         public float DischargeFluidToAir(ViscousAetherSolver solver, int impuritySlot, float pipeUnits)
         {
-            if (!IsValveOpen || solver == null || pipeUnits <= 0.0001f) return 0f;
+            if (!AcceptsSlot(impuritySlot) || solver == null || pipeUnits <= 0.0001f) return 0f;
             IntVec3 pos = parent.Position;
             if (!solver.InBounds(pos.x, pos.z)) return 0f;
 
@@ -511,6 +520,23 @@ namespace TorannMagic.AetherFlow
 
             yield return new Command_Action
             {
+                defaultLabel = "TM_AetherOutlet_FilterBtn".Translate(AetherFluidUtility.GetSelectionLabel(targetFilter)),
+                defaultDesc = "TM_AetherOutlet_FilterDesc".Translate(),
+                icon = AetherOverlayUI.OverlayIcon,
+                action = () =>
+                {
+                    var opts = new List<FloatMenuOption>();
+                    foreach (AetherFluidSelection sel in Enum.GetValues(typeof(AetherFluidSelection)))
+                    {
+                        AetherFluidSelection localSel = sel;
+                        opts.Add(new FloatMenuOption(AetherFluidUtility.GetSelectionLabel(localSel), () => targetFilter = localSel));
+                    }
+                    Find.WindowStack?.Add(new FloatMenu(opts));
+                }
+            };
+
+            yield return new Command_Action
+            {
                 defaultLabel = "TM_AetherAuto_Btn".Translate(),
                 defaultDesc = "TM_AetherOutlet_AutoDesc".Translate(),
                 icon = AetherAutomationClipboard.ThresholdsIcon,
@@ -546,20 +572,21 @@ namespace TorannMagic.AetherFlow
 
         public override string CompInspectStringExtra()
         {
+            string filterLine = "\n" + "TM_AetherPump_FilterLine".Translate(AetherFluidUtility.GetSelectionLabel(targetFilter));
             if (!IsValveOpen)
-                return "TM_AetherOutlet_Closed".TranslateSimple();
+                return "TM_AetherOutlet_Closed".TranslateSimple() + filterLine;
 
             if (densityPaused && enableDensityLimit)
             {
                 int capPct = Mathf.RoundToInt(maxTargetDensity * 100f);
                 int resPct = Mathf.RoundToInt(Mathf.Max(0.05f, maxTargetDensity - 0.05f) * 100f);
-                return "TM_AetherOutlet_PausedDensity".Translate(capPct, resPct);
+                return "TM_AetherOutlet_PausedDensity".Translate(capPct, resPct) + filterLine;
             }
             if (impurityPaused && enableImpurityLimit)
             {
                 int capPct = Mathf.RoundToInt(maxTargetImpurity * 100f);
                 int resPct = Mathf.RoundToInt(Mathf.Max(0.01f, maxTargetImpurity - 0.05f) * 100f);
-                return "TM_AetherOutlet_PausedImpurity".Translate(capPct, resPct);
+                return "TM_AetherOutlet_PausedImpurity".Translate(capPct, resPct) + filterLine;
             }
 
             int now = Find.TickManager?.TicksGame ?? 0;
@@ -568,16 +595,17 @@ namespace TorannMagic.AetherFlow
             {
                 return "TM_AetherOutlet_Active".Translate(
                     AetherFluidUtility.GetSlotLabel(lastDischargedSlot),
-                    (recentDischargeAmount * 4f).ToString("F2"));
+                    (recentDischargeAmount * 4f).ToString("F2")) + filterLine;
             }
-            return connected
+            return (connected
                 ? "TM_AetherOutlet_IdleConnected".TranslateSimple()
-                : "TM_AetherOutlet_NoPipe".TranslateSimple();
+                : "TM_AetherOutlet_NoPipe".TranslateSimple()) + filterLine;
         }
 
         public override void PostExposeData()
         {
             base.PostExposeData();
+            Scribe_Values.Look(ref targetFilter, "TM_outletTargetFilter", AetherFluidSelection.Any);
             Scribe_Values.Look(ref enableDensityLimit, "TM_outletEnableRhoCap", true);
             Scribe_Values.Look(ref maxTargetDensity, "TM_outletMaxRho", DefaultMaxTargetDensity);
             Scribe_Values.Look(ref enableImpurityLimit, "TM_outletEnableImpCap", false);
