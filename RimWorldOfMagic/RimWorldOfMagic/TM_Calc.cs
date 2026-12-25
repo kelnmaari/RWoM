@@ -2258,6 +2258,50 @@ namespace TorannMagic
             return transmutateArea;
         }
 
+        public static Area GetChargeBatteryArea(Map map = null, bool makeNewArea = true)
+        {
+            Area chargeArea = null;
+            if (map == null)
+            {
+                map = Find.CurrentMap;
+            }
+            if (map?.areaManager?.AllAreas is List<Area> allAreas)
+            {
+                for (int i = 0; i < allAreas.Count; i++)
+                {
+                    if (allAreas[i] != null && allAreas[i].Label == "charge battery")
+                    {
+                        chargeArea = allAreas[i];
+                        break;
+                    }
+                }
+            }
+            return chargeArea;
+        }
+
+        public static Thing GetRechargeableBatteryFromCell(IntVec3 cell, Map map)
+        {
+            if (map == null || !cell.InBounds(map)) return null;
+            var bldg = cell.GetFirstBuilding(map);
+            if (bldg != null)
+            {
+                if (bldg is Golems.Building_TMGolemBase gb && gb.Energy != null && gb.Energy.AmountCanAccept >= 50f)
+                {
+                    return gb;
+                }
+                var bat = bldg.GetComp<CompPowerBattery>();
+                if (bat != null && bat.AmountCanAccept >= 50f && bat.StoredEnergyPct < 0.90f)
+                {
+                    return bldg;
+                }
+            }
+            if (cell.GetFirstPawn(map) is Golems.TMPawnGolem pg && pg.Golem?.Energy != null && (pg.Golem.Energy.MaxLevel - pg.Golem.Energy.CurLevel) >= 50f)
+            {
+                return pg;
+            }
+            return null;
+        }
+
         public static Area GetSeedOfRegrowthArea(Map map = null, bool makeNewArea = true)
         {
             Area regrowthSeedArea = null;
@@ -2362,6 +2406,360 @@ namespace TorannMagic
                 factor = (p1R + p2R) / 100; // -2 to 2
             }
             return factor;
+        }
+
+        public readonly struct MimicCandidate
+        {
+            public readonly TMAbilityDef Ability;
+            public readonly Action ApplyLevel;
+
+            public MimicCandidate(TMAbilityDef ability, Action applyLevel = null)
+            {
+                Ability = ability;
+                ApplyLevel = applyLevel;
+            }
+        }
+
+        private static TMAbilityDef TieredDef(int level, TMAbilityDef t0, TMAbilityDef t1, TMAbilityDef t2, TMAbilityDef t3)
+        {
+            return level switch
+            {
+                1 => t1,
+                2 => t2,
+                3 => t3,
+                _ => t0
+            };
+        }
+
+        public static List<MimicCandidate> GetCopiedMightCandidates(Pawn targetPawn, Pawn caster)
+        {
+            var result = new List<MimicCandidate>();
+            CompAbilityUserMight mightPawn = targetPawn?.GetCompAbilityUserMight();
+            CompAbilityUserMight casterComp = caster?.GetCompAbilityUserMight();
+            if (mightPawn == null || casterComp == null) return result;
+
+            void Add(TMAbilityDef def, Action applyLevel = null)
+            {
+                if (def == null) return;
+                for (int i = 0; i < result.Count; i++)
+                {
+                    if (result[i].Ability == def) return;
+                }
+                result.Add(new MimicCandidate(def, applyLevel));
+            }
+
+            if (mightPawn.customClass != null && mightPawn.customClass.isFighter)
+            {
+                for (int i = 0; i < mightPawn.customClass.classFighterAbilities.Count; i++)
+                {
+                    var ab = mightPawn.customClass.classFighterAbilities[i];
+                    if (ab.canCopy && !casterComp.MightData.ReturnMatchingMightPower(ab).learned)
+                    {
+                        Add(ab);
+                    }
+                }
+                return result;
+            }
+
+            ClassProgression.ClassIdentity.TryGetState(targetPawn, out var targetState);
+            bool canViolence = caster.story?.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent;
+            if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.Gladiator) || targetState?.Find("rwom.gladiator") != null) && canViolence)
+            {
+                int lvl = mightPawn.MightData.MightPowersG[2].level;
+                Add(TieredDef(lvl, TorannMagicDefOf.TM_Grapple, TorannMagicDefOf.TM_Grapple_I, TorannMagicDefOf.TM_Grapple_II, TorannMagicDefOf.TM_Grapple_III),
+                    () => casterComp.MightData.MightPowersG[2].level = lvl);
+                Add(TorannMagicDefOf.TM_Whirlwind);
+            }
+            else if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Sniper) || targetState?.Find("rwom.sniper") != null) && canViolence)
+            {
+                int lvl = mightPawn.MightData.MightPowersS[2].level;
+                Add(TorannMagicDefOf.TM_AntiArmor);
+                Add(TieredDef(lvl, TorannMagicDefOf.TM_DisablingShot, TorannMagicDefOf.TM_DisablingShot_I, TorannMagicDefOf.TM_DisablingShot_II, TorannMagicDefOf.TM_DisablingShot_III),
+                    () => casterComp.MightData.MightPowersS[2].level = lvl);
+                Add(TorannMagicDefOf.TM_Headshot);
+            }
+            else if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer) || ClassProgression.BladeCareer.Path(targetPawn) != null) && canViolence)
+            {
+                int lvl = mightPawn.MightData.MightPowersB[4].level;
+                Add(TorannMagicDefOf.TM_SeismicSlash);
+                Add(TieredDef(lvl, TorannMagicDefOf.TM_PhaseStrike, TorannMagicDefOf.TM_PhaseStrike_I, TorannMagicDefOf.TM_PhaseStrike_II, TorannMagicDefOf.TM_PhaseStrike_III),
+                    () => casterComp.MightData.MightPowersB[4].level = lvl);
+                Add(TorannMagicDefOf.TM_BladeSpin);
+            }
+            else if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.Ranger) || targetState?.Find("rwom.ranger") != null) && canViolence)
+            {
+                int lvl = mightPawn.MightData.MightPowersR[4].level;
+                Add(TieredDef(lvl, TorannMagicDefOf.TM_ArrowStorm, TorannMagicDefOf.TM_ArrowStorm_I, TorannMagicDefOf.TM_ArrowStorm_II, TorannMagicDefOf.TM_ArrowStorm_III),
+                    () => casterComp.MightData.MightPowersR[4].level = lvl);
+                Add(TorannMagicDefOf.TM_PoisonTrap);
+            }
+            else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Psionic) || ClassProgression.PsionicMartialPath.Path(targetPawn) != null)
+            {
+                if (canViolence)
+                {
+                    int lvlB = mightPawn.MightData.MightPowersP[1].level;
+                    Add(TieredDef(lvlB, TorannMagicDefOf.TM_PsionicBlast, TorannMagicDefOf.TM_PsionicBlast_I, TorannMagicDefOf.TM_PsionicBlast_II, TorannMagicDefOf.TM_PsionicBlast_III),
+                        () => casterComp.MightData.MightPowersP[1].level = lvlB);
+                    Add(TorannMagicDefOf.TM_PsionicDash);
+                }
+                int lvlP = mightPawn.MightData.MightPowersP[3].level;
+                Add(lvlP == 1 ? TorannMagicDefOf.TM_PsionicBarrier_Projected : TorannMagicDefOf.TM_PsionicBarrier,
+                    () => casterComp.MightData.MightPowersP[3].level = lvlP);
+            }
+            else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.DeathKnight) || ClassProgression.DeathKnightMartialPath.IsKnight(targetPawn))
+            {
+                Add(TorannMagicDefOf.TM_WaveOfFear);
+                if (canViolence)
+                {
+                    int lvl = mightPawn.MightData.MightPowersDK[4].level;
+                    Add(TieredDef(lvl, TorannMagicDefOf.TM_GraveBlade, TorannMagicDefOf.TM_GraveBlade_I, TorannMagicDefOf.TM_GraveBlade_II, TorannMagicDefOf.TM_GraveBlade_III),
+                        () => casterComp.MightData.MightPowersDK[4].level = lvl);
+                }
+            }
+            else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Monk) || ClassProgression.MonkMartialPath.Path(targetPawn) != null)
+            {
+                Add(TorannMagicDefOf.TM_TigerStrike);
+                Add(TorannMagicDefOf.TM_DragonStrike);
+                Add(TorannMagicDefOf.TM_ThunderStrike);
+            }
+            else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Commander) || targetState?.Find("rwom.commander") != null)
+            {
+                int l3 = mightPawn.MightData.MightPowersC[3].level;
+                int l4 = mightPawn.MightData.MightPowersC[4].level;
+                int l5 = mightPawn.MightData.MightPowersC[5].level;
+                Add(TieredDef(l3, TorannMagicDefOf.TM_StayAlert, TorannMagicDefOf.TM_StayAlert_I, TorannMagicDefOf.TM_StayAlert_II, TorannMagicDefOf.TM_StayAlert_III),
+                    () => casterComp.MightData.MightPowersC[3].level = l3);
+                Add(TieredDef(l4, TorannMagicDefOf.TM_MoveOut, TorannMagicDefOf.TM_MoveOut_I, TorannMagicDefOf.TM_MoveOut_II, TorannMagicDefOf.TM_MoveOut_III),
+                    () => casterComp.MightData.MightPowersC[4].level = l4);
+                Add(TieredDef(l5, TorannMagicDefOf.TM_HoldTheLine, TorannMagicDefOf.TM_HoldTheLine_I, TorannMagicDefOf.TM_HoldTheLine_II, TorannMagicDefOf.TM_HoldTheLine_III),
+                    () => casterComp.MightData.MightPowersC[5].level = l5);
+            }
+            else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier) || targetState?.Find("rwom.supersoldier") != null)
+            {
+                if (canViolence) Add(TorannMagicDefOf.TM_60mmMortar);
+                Add(TorannMagicDefOf.TM_FirstAid);
+            }
+            else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
+            {
+                // Intentionally empty (matches original RWoM Faceless rule).
+            }
+
+            if (result.Count == 0 && targetState != null && mightPawn.ExistingMightData != null && casterComp.MightData != null)
+            {
+                var candidates = mightPawn.ExistingMightData.AllMightPowers.Where(p =>
+                    p?.learned == true
+                    && p.TMabilityDefs?.FirstOrDefault() is TMAbilityDef root
+                    && root.canCopy
+                    && root.shouldInitialize
+                    && (canViolence || (p.abilityDef as TMAbilityDef)?.MainVerb?.isViolent != true)
+                    && !casterComp.MightData.AllMightPowers.Any(k => k?.learned == true && k.TMabilityDefs.Contains(root))).ToList();
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    var sel = candidates[i];
+                    var root = sel.TMabilityDefs[0];
+                    int lvl = sel.level;
+                    Add(sel.abilityDef as TMAbilityDef, () =>
+                    {
+                        var recipient = casterComp.MightData.AllMightPowers.FirstOrDefault(p => p?.TMabilityDefs?.Contains(root) == true);
+                        if (recipient != null) recipient.level = lvl;
+                    });
+                }
+            }
+
+            return result;
+        }
+
+        public static List<MimicCandidate> GetCopiedMagicCandidates(Pawn targetPawn, Pawn caster)
+        {
+            var result = new List<MimicCandidate>();
+            CompAbilityUserMagic magicPawn = targetPawn?.GetCompAbilityUserMagic();
+            CompAbilityUserMagic casterComp = caster?.GetCompAbilityUserMagic();
+            if (magicPawn == null || casterComp == null) return result;
+
+            bool newModel = ClassProgression.ClassIdentity.TryGetState(targetPawn, out _);
+            if (newModel && (ClassProgression.ClassIdentity.IsGolemancer(targetPawn) || ClassProgression.ClassIdentity.IsEmpath(targetPawn)))
+                return result;
+
+            void Add(TMAbilityDef def, Action applyLevel = null)
+            {
+                if (def == null) return;
+                for (int i = 0; i < result.Count; i++)
+                {
+                    if (result[i].Ability == def) return;
+                }
+                result.Add(new MimicCandidate(def, applyLevel));
+            }
+
+            if (newModel && (ClassProgression.ClassIdentity.IsBrightmage(targetPawn) || ClassProgression.ClassIdentity.IsShaman(targetPawn)))
+            {
+                bool shaman = ClassProgression.ClassIdentity.IsShaman(targetPawn);
+                var sourcePool = shaman ? magicPawn.MagicData.MagicPowersShaman : magicPawn.MagicData.MagicPowersBrightmage;
+                var recipientPool = shaman ? casterComp.MagicData.MagicPowersShaman : casterComp.MagicData.MagicPowersBrightmage;
+                var candidates = sourcePool.Where(power => power.learned
+                    && (power.TMabilityDefs.FirstOrDefault() as TMAbilityDef)?.canCopy == true
+                    && !casterComp.MagicData.AllMagicPowers.Any(known => known.learned
+                        && known.TMabilityDefs.Contains(power.TMabilityDefs[0]))).ToList();
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    var sel = candidates[i];
+                    var root = sel.TMabilityDefs[0];
+                    int lvl = sel.level;
+                    Add(sel.abilityDef as TMAbilityDef, () =>
+                    {
+                        var recipient = recipientPool.FirstOrDefault(p => p.TMabilityDefs.Contains(root));
+                        if (recipient != null) recipient.level = lvl;
+                    });
+                }
+                return result;
+            }
+
+            if (ClassProgression.ClassIdentity.TryGetDemonBranch(targetPawn, out _))
+                TM_ClassState.RestoreSharedMagicProgression(magicPawn);
+
+            if (!newModel && magicPawn.customClass != null && magicPawn.customClass.isMage)
+            {
+                for (int i = 0; i < magicPawn.customClass.classMageAbilities.Count; i++)
+                {
+                    var ab = magicPawn.customClass.classMageAbilities[i];
+                    if (ab.canCopy && !casterComp.MagicData.ReturnMatchingMagicPower(ab).learned)
+                        Add(ab);
+                }
+                return result;
+            }
+
+            bool canViolence = caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent;
+            if (ClassProgression.ClassIdentity.IsArcanist(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersA;
+                var dst = casterComp.MagicData.MagicPowersA;
+                if (src[0].learned) { int l = src[0].level; Add(TieredDef(l, TorannMagicDefOf.TM_Shadow, TorannMagicDefOf.TM_Shadow_I, TorannMagicDefOf.TM_Shadow_II, TorannMagicDefOf.TM_Shadow_III), () => dst[0].level = l); }
+                if (src[1].learned && canViolence) { int l = src[1].level; Add(TieredDef(l, TorannMagicDefOf.TM_MagicMissile, TorannMagicDefOf.TM_MagicMissile_I, TorannMagicDefOf.TM_MagicMissile_II, TorannMagicDefOf.TM_MagicMissile_III), () => dst[1].level = l); }
+                if (src[2].learned) { int l = src[2].level; Add(TieredDef(l, TorannMagicDefOf.TM_Blink, TorannMagicDefOf.TM_Blink_I, TorannMagicDefOf.TM_Blink_II, TorannMagicDefOf.TM_Blink_III), () => dst[2].level = l); }
+                if (src[3].learned) { int l = src[3].level; Add(TieredDef(l, TorannMagicDefOf.TM_Summon, TorannMagicDefOf.TM_Summon_I, TorannMagicDefOf.TM_Summon_II, TorannMagicDefOf.TM_Summon_III), () => dst[3].level = l); }
+            }
+            else if (ClassProgression.ClassIdentity.IsLightningMage(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersSB;
+                var dst = casterComp.MagicData.MagicPowersSB;
+                if (src[0].learned) { int l = src[0].level; Add(TieredDef(l, TorannMagicDefOf.TM_AMP, TorannMagicDefOf.TM_AMP_I, TorannMagicDefOf.TM_AMP_II, TorannMagicDefOf.TM_AMP_III), () => dst[0].level = l); }
+                if (src[1].learned && canViolence) Add(TorannMagicDefOf.TM_LightningBolt);
+                if (src[2].learned && canViolence) Add(TorannMagicDefOf.TM_LightningCloud);
+                if (src[3].learned && canViolence) Add(TorannMagicDefOf.TM_LightningStorm);
+            }
+            else if (ClassProgression.ClassIdentity.IsFireMage(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersIF;
+                var dst = casterComp.MagicData.MagicPowersIF;
+                if (src[0].learned) { int l = src[0].level; Add(TieredDef(l, TorannMagicDefOf.TM_RayofHope, TorannMagicDefOf.TM_RayofHope_I, TorannMagicDefOf.TM_RayofHope_II, TorannMagicDefOf.TM_RayofHope_III), () => dst[0].level = l); }
+                if (src[1].learned && canViolence) Add(TorannMagicDefOf.TM_Firebolt);
+                if (src[2].learned && canViolence) Add(TorannMagicDefOf.TM_Fireclaw);
+                if (src[3].learned && canViolence) Add(TorannMagicDefOf.TM_Fireball);
+            }
+            else if (ClassProgression.ClassIdentity.IsIceMage(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersHoF;
+                var dst = casterComp.MagicData.MagicPowersHoF;
+                if (src[0].learned) { int l = src[0].level; Add(TieredDef(l, TorannMagicDefOf.TM_Soothe, TorannMagicDefOf.TM_Soothe_I, TorannMagicDefOf.TM_Soothe_II, TorannMagicDefOf.TM_Soothe_III), () => dst[0].level = l); }
+                if (src[1].learned) Add(TorannMagicDefOf.TM_Rainmaker);
+                if (src[2].learned && canViolence) Add(TorannMagicDefOf.TM_Icebolt);
+                if (src[3].learned && canViolence) { int l = src[3].level; Add(TieredDef(l, TorannMagicDefOf.TM_FrostRay, TorannMagicDefOf.TM_FrostRay_I, TorannMagicDefOf.TM_FrostRay_II, TorannMagicDefOf.TM_FrostRay_III), () => dst[3].level = l); }
+                if (src[4].learned && canViolence) Add(TorannMagicDefOf.TM_Snowball);
+            }
+            else if (ClassProgression.ClassIdentity.IsDruid(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersD;
+                var dst = casterComp.MagicData.MagicPowersD;
+                if (src[0].learned && canViolence) Add(TorannMagicDefOf.TM_Poison);
+                if (src[1].learned) { int l = src[1].level; Add(TieredDef(l, TorannMagicDefOf.TM_SootheAnimal, TorannMagicDefOf.TM_SootheAnimal_I, TorannMagicDefOf.TM_SootheAnimal_II, TorannMagicDefOf.TM_SootheAnimal_III), () => dst[1].level = l); }
+                if (src[2].learned) Add(TorannMagicDefOf.TM_Regenerate);
+                if (src[3].learned) Add(TorannMagicDefOf.TM_CureDisease);
+            }
+            else if (newModel ? ClassProgression.ClassIdentity.IsNecromancer(targetPawn) : targetPawn.story.traits.HasTrait(TorannMagicDefOf.Necromancer))
+            {
+                var src = magicPawn.MagicData.MagicPowersN;
+                var dst = casterComp.MagicData.MagicPowersN;
+                if (src[1].learned && canViolence) { int l = src[1].level; Add(TieredDef(l, TorannMagicDefOf.TM_DeathMark, TorannMagicDefOf.TM_DeathMark_I, TorannMagicDefOf.TM_DeathMark_II, TorannMagicDefOf.TM_DeathMark_III), () => dst[1].level = l); }
+                if (src[2].learned && canViolence) Add(TorannMagicDefOf.TM_FogOfTorment);
+                if (src[4].learned && canViolence) { int l = src[4].level; Add(TieredDef(l, TorannMagicDefOf.TM_CorpseExplosion, TorannMagicDefOf.TM_CorpseExplosion_I, TorannMagicDefOf.TM_CorpseExplosion_II, TorannMagicDefOf.TM_CorpseExplosion_III), () => dst[4].level = l); }
+            }
+            else if (ClassProgression.ClassIdentity.IsPaladin(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersP;
+                var dst = casterComp.MagicData.MagicPowersP;
+                if (src[0].learned) Add(TorannMagicDefOf.TM_Heal);
+                if (src[1].learned) { int l = src[1].level; Add(TieredDef(l, TorannMagicDefOf.TM_Shield, TorannMagicDefOf.TM_Shield_I, TorannMagicDefOf.TM_Shield_II, TorannMagicDefOf.TM_Shield_III), () => dst[1].level = l); }
+                if (src[2].learned && canViolence) Add(TorannMagicDefOf.TM_ValiantCharge);
+                if (src[3].learned && canViolence) Add(TorannMagicDefOf.TM_Overwhelm);
+            }
+            else if (ClassProgression.ClassIdentity.IsPriest(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersPR;
+                var dst = casterComp.MagicData.MagicPowersPR;
+                if (src[0].learned) Add(TorannMagicDefOf.TM_AdvancedHeal);
+                if (src[1].learned) Add(TorannMagicDefOf.TM_Purify);
+                if (src[2].learned) { int l = src[2].level; Add(TieredDef(l, TorannMagicDefOf.TM_HealingCircle, TorannMagicDefOf.TM_HealingCircle_I, TorannMagicDefOf.TM_HealingCircle_II, TorannMagicDefOf.TM_HealingCircle_III), () => dst[2].level = l); }
+                if (src[3].learned) { int l = src[3].level; Add(TieredDef(l, TorannMagicDefOf.TM_BestowMight, TorannMagicDefOf.TM_BestowMight_I, TorannMagicDefOf.TM_BestowMight_II, TorannMagicDefOf.TM_BestowMight_III), () => dst[3].level = l); }
+            }
+            else if (ClassProgression.ClassIdentity.IsSummoner(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersS;
+                if (src[1].learned) Add(TorannMagicDefOf.TM_SummonPylon);
+                if (src[2].learned) Add(TorannMagicDefOf.TM_SummonExplosive);
+                if (src[3].learned) Add(TorannMagicDefOf.TM_SummonElemental);
+            }
+            else if (ClassProgression.ClassIdentity.IsBard(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersB;
+                var dst = casterComp.MagicData.MagicPowersB;
+                if (!newModel || src[3].learned) { int l = src[3].level; Add(TieredDef(l, TorannMagicDefOf.TM_Lullaby, TorannMagicDefOf.TM_Lullaby_I, TorannMagicDefOf.TM_Lullaby_II, TorannMagicDefOf.TM_Lullaby_III), () => dst[3].level = l); }
+            }
+            else if (newModel ? (ClassProgression.ClassIdentity.TryGetDemonBranch(targetPawn, out bool isWarlock) && isWarlock) : targetPawn.story.traits.HasTrait(TorannMagicDefOf.Warlock))
+            {
+                var src = magicPawn.MagicData.MagicPowersWD;
+                var dst = casterComp.MagicData.MagicPowersWD;
+                if (src[1].learned && canViolence) { int l = src[1].level; Add(TieredDef(l, TorannMagicDefOf.TM_ShadowBolt, TorannMagicDefOf.TM_ShadowBolt_I, TorannMagicDefOf.TM_ShadowBolt_II, TorannMagicDefOf.TM_ShadowBolt_III), () => dst[1].level = l); }
+                if (src[2].learned && canViolence) Add(TorannMagicDefOf.TM_Dominate);
+                if (src[3].learned) { int l = src[3].level; Add(TieredDef(l, TorannMagicDefOf.TM_Repulsion, TorannMagicDefOf.TM_Repulsion_I, TorannMagicDefOf.TM_Repulsion_II, TorannMagicDefOf.TM_Repulsion_III), () => dst[3].level = l); }
+            }
+            else if (newModel ? (ClassProgression.ClassIdentity.TryGetDemonBranch(targetPawn, out bool isSuccubus) && !isSuccubus) : targetPawn.story.traits.HasTrait(TorannMagicDefOf.Succubus))
+            {
+                var src = magicPawn.MagicData.MagicPowersSD;
+                var dst = casterComp.MagicData.MagicPowersSD;
+                if (src[1].learned && canViolence) { int l = src[1].level; Add(TieredDef(l, TorannMagicDefOf.TM_ShadowBolt, TorannMagicDefOf.TM_ShadowBolt_I, TorannMagicDefOf.TM_ShadowBolt_II, TorannMagicDefOf.TM_ShadowBolt_III), () => dst[1].level = l); }
+                if (src[2].learned && canViolence) Add(TorannMagicDefOf.TM_Dominate);
+                if (src[3].learned) { int l = src[3].level; Add(TieredDef(l, TorannMagicDefOf.TM_Attraction, TorannMagicDefOf.TM_Attraction_I, TorannMagicDefOf.TM_Attraction_II, TorannMagicDefOf.TM_Attraction_III), () => dst[3].level = l); }
+            }
+            else if (ClassProgression.ClassIdentity.IsGeomancer(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersG;
+                var dst = casterComp.MagicData.MagicPowersG;
+                if (src[0].learned) Add(TorannMagicDefOf.TM_Stoneskin);
+                if (src[1].learned) { int l = src[1].level; Add(TieredDef(l, TorannMagicDefOf.TM_Encase, TorannMagicDefOf.TM_Encase_I, TorannMagicDefOf.TM_Encase_II, TorannMagicDefOf.TM_Encase_III), () => dst[1].level = l); }
+                if (src[3].learned && canViolence) Add(TorannMagicDefOf.TM_EarthernHammer);
+            }
+            else if (ClassProgression.ClassIdentity.IsTechnomancer(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersT;
+                if (src[3].learned) Add(TorannMagicDefOf.TM_TechnoShield);
+                if (src[4].learned) Add(TorannMagicDefOf.TM_Sabotage);
+                if (src[5].learned) Add(TorannMagicDefOf.TM_Overdrive);
+            }
+            else if (ClassProgression.ClassIdentity.IsEnchanter(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersE;
+                var dst = casterComp.MagicData.MagicPowersE;
+                if (src[4].learned) { int l = src[4].level; Add(TieredDef(l, TorannMagicDefOf.TM_Polymorph, TorannMagicDefOf.TM_Polymorph_I, TorannMagicDefOf.TM_Polymorph_II, TorannMagicDefOf.TM_Polymorph_III), () => dst[4].level = l); }
+            }
+            else if (ClassProgression.ClassIdentity.IsChronomancer(targetPawn))
+            {
+                var src = magicPawn.MagicData.MagicPowersC;
+                var dst = casterComp.MagicData.MagicPowersC;
+                if (src[2].learned) Add(TorannMagicDefOf.TM_AccelerateTime);
+                if (src[3].learned) Add(TorannMagicDefOf.TM_ReverseTime);
+                if (src[4].learned) { int l = src[4].level; Add(TieredDef(l, TorannMagicDefOf.TM_ChronostaticField, TorannMagicDefOf.TM_ChronostaticField_I, TorannMagicDefOf.TM_ChronostaticField_II, TorannMagicDefOf.TM_ChronostaticField_III), () => dst[4].level = l); }
+            }
+
+            return result;
         }
 
         public static TMAbilityDef GetCopiedMightAbility(Pawn targetPawn, Pawn caster)

@@ -4669,6 +4669,29 @@ namespace TorannMagic
                             }
                         }
                     }
+                    if (this.spell_ChargeBattery || isCustom || hasLearnedPowers)
+                    {
+                        MagicPower chargePower = legacyPowers.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_ChargeBattery);
+                        bool chargeWorkOk = true;
+                        if (this.Pawn.CurJob != null && this.Pawn.CurJob.workGiverDef != null && this.Pawn.CurJob.workGiverDef.workType != null)
+                        {
+                            chargeWorkOk = this.Pawn.workSettings.GetPriority(this.Pawn.CurJob.workGiverDef.workType) >= this.Pawn.workSettings.GetPriority(TorannMagicDefOf.TM_Magic);
+                        }
+                        if (chargePower != null && AutoCast.AutocastPolicy.EnabledForAutocast(chargePower, knowledge) && !this.Pawn.CurJob.playerForced && chargeWorkOk)
+                        {
+                            Area cArea = TM_Calc.GetChargeBatteryArea(this.Pawn.Map, false);
+                            if (TM_Calc.TryPickAutocastAreaCell(cArea, out var chargeCell))
+                            {
+                                Thing batteryTarget = TM_Calc.GetRechargeableBatteryFromCell(chargeCell, this.Pawn.Map);
+                                if (batteryTarget != null)
+                                {
+                                    PawnAbility ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => x.Def == TorannMagicDefOf.TM_ChargeBattery);
+                                    AutoCast.OnTarget_Spell.TryExecute(this, TorannMagicDefOf.TM_ChargeBattery, ability, chargePower, batteryTarget, 40, out castSuccess);
+                                    if (castSuccess) goto AutoCastExit;
+                                }
+                            }
+                        }
+                    }
                     if (this.spell_Heal && !this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Paladin) && !healAttempted)
                     {
                         MagicPower magicPower = legacyPowers.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_Heal);

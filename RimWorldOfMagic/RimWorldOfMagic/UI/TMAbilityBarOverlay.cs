@@ -166,27 +166,77 @@ namespace TorannMagic.Hud
             return new Rect(rect.xMax - w - pad, rect.y + pad, w, h);
         }
 
-        public static string GetAutocastTooltipText(bool enabled)
+        public static string GetAutocastTooltipText(bool enabled) => GetAutocastTooltipText(enabled, null);
+
+        public static string GetAutocastTooltipText(bool enabled, TMAbilityDef def)
         {
+            string baseTip;
             string folder = LanguageDatabase.activeLanguage?.folderName;
             if (!string.IsNullOrEmpty(folder) && folder.IndexOf("Japanese", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 string jpKey = enabled ? "TM_Autocast_ToggleOnTip" : "TM_Autocast_ToggleOffTip";
                 if (LanguageDatabase.activeLanguage?.keyedReplacements?.ContainsKey(jpKey) == true)
-                    return jpKey.Translate().ToString();
-                return enabled
-                    ? "自動使用: オン (このボタンを左クリック、またはアイコンを右クリックで切替)"
-                    : "自動使用: オフ (このボタンを左クリック、またはアイコンを右クリックで切替)";
+                    baseTip = jpKey.Translate().ToString();
+                else
+                    baseTip = enabled
+                        ? "自動使用: オン (このボタンを左クリック、またはアイコンを右クリックで切替)"
+                        : "自動使用: オフ (このボタンを左クリック、またはアイコンを右クリックで切替)";
             }
-            if (enabled)
+            else if (enabled)
             {
-                return "TM_Autocast_ToggleOnTip".CanTranslate()
+                baseTip = "TM_Autocast_ToggleOnTip".CanTranslate()
                     ? "TM_Autocast_ToggleOnTip".Translate().ToString()
                     : "Auto-use: ON (click [AUTO] or right-click gizmo to toggle)";
             }
-            return "TM_Autocast_ToggleOffTip".CanTranslate()
-                ? "TM_Autocast_ToggleOffTip".Translate().ToString()
-                : "Auto-use: OFF (click [AUTO] or right-click gizmo to toggle)";
+            else
+            {
+                baseTip = "TM_Autocast_ToggleOffTip".CanTranslate()
+                    ? "TM_Autocast_ToggleOffTip".Translate().ToString()
+                    : "Auto-use: OFF (click [AUTO] or right-click gizmo to toggle)";
+            }
+
+            string behaviorKey = GetAutocastBehaviorKey(def);
+            if (behaviorKey != null && behaviorKey.CanTranslate())
+            {
+                return baseTip + "\n" + behaviorKey.Translate().ToString();
+            }
+            return baseTip;
+        }
+
+        public static string GetAutocastBehaviorKey(TMAbilityDef def)
+        {
+            if (def == null || string.IsNullOrEmpty(def.defName)) return null;
+            string name = TM_Calc.BaseAbilityDefName(def.defName);
+            switch (name)
+            {
+                case "TM_ChargeBattery":
+                    return "TM_Autocast_Desc_ChargeBattery";
+                case "TM_Transmutate":
+                    return "TM_Autocast_Desc_Transmutate";
+                case "TM_Heal":
+                case "TM_AdvancedHeal":
+                case "TM_Regenerate":
+                case "TM_Purify":
+                case "TM_CauterizeWound":
+                case "TM_RegrowLimb":
+                case "TM_FirstAid":
+                case "TM_Elixir":
+                    return "TM_Autocast_Desc_Heal";
+                case "TM_Shield":
+                case "TM_SpellMending":
+                    return "TM_Autocast_Desc_Support";
+                case "TM_TransferMana":
+                case "TM_SiphonMana":
+                    return "TM_Autocast_Desc_Mana";
+                case "TM_TeachMagic":
+                case "TM_TeachMight":
+                    return "TM_Autocast_Desc_Teach";
+                case "TM_SummonMinion":
+                    return "TM_Autocast_Desc_Summon";
+                default:
+                    if (def.MainVerb?.isViolent == true) return "TM_Autocast_Desc_Combat";
+                    return "TM_Autocast_Desc_Generic";
+            }
         }
 
         public static TMGizmoBadgeKind ClassifyBadge(Pawn pawn, TMAbilityDef def, CompAbilityUserMagic compMagic, CompAbilityUserMight compMight, MagicPower magicPower, MightPower mightPower)

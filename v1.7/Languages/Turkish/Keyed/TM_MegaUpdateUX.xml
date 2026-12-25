@@ -97,4 +97,13 @@
   <TM_RunicSynergy_ImplantTip>Golemmansör Rün Rezonansı ({0}): +%{1} parça verimliliği, +%{2} güç, -%{3} bekleme</TM_RunicSynergy_ImplantTip>
   <TM_RunicSynergy_RuneResonanceTip>Arkana Protez Rezonansı: +%{0} bonus parça verimliliği, +%{1} arkana/savaş gücü, -%{2} yetenek bekleme süresi</TM_RunicSynergy_RuneResonanceTip>
   <TM_RunicSynergy_AetherModulationTip>Eter Modülasyonu: +%{0} güvenli mana aşırı yükü tavanı, -%{1} Arkana Aşırı Yükü ve Vahşi Eter yükü</TM_RunicSynergy_AetherModulationTip>
+  <TM_Autocast_Desc_ChargeBattery>Oto: boşta kaldığında "charge battery" alanındaki boş pil ve golemleri şarj eder.</TM_Autocast_Desc_ChargeBattery>
+  <TM_Autocast_Desc_Transmutate>Oto: boşta kaldığında "transmutate" alanındaki uygun eşyaları dönüştürür.</TM_Autocast_Desc_Transmutate>
+  <TM_Autocast_Desc_Heal>Oto: yaralı veya hasta müttefiklere otomatik iyileştirme uygular.</TM_Autocast_Desc_Heal>
+  <TM_Autocast_Desc_Support>Oto: müttefiklere otomatik kalkan veya destek etkisi uygular.</TM_Autocast_Desc_Support>
+  <TM_Autocast_Desc_Mana>Oto: gerektiğinde yakındaki hedefler arasında mana aktarır veya emer.</TM_Autocast_Desc_Mana>
+  <TM_Autocast_Desc_Teach>Oto: boş zamanlarda uygun kolonicilere öğretir.</TM_Autocast_Desc_Teach>
+  <TM_Autocast_Desc_Summon>Oto: gerektiğinde otomatik olarak minyon çağırır.</TM_Autocast_Desc_Summon>
+  <TM_Autocast_Desc_Combat>Oto: çatışmada veya askere alınmışken yakındaki düşmanlara kullanır.</TM_Autocast_Desc_Combat>
+  <TM_Autocast_Desc_Generic>Oto: uygun hedef ve kaynak olduğunda otomatik tetiklenir.</TM_Autocast_Desc_Generic>
 </LanguageData>

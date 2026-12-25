@@ -97,4 +97,13 @@
   <TM_RunicSynergy_ImplantTip>魔像师符文共鸣 ({0})：部位效率 +{1}%，威能 +{2}%，冷却 -{3}%</TM_RunicSynergy_ImplantTip>
   <TM_RunicSynergy_RuneResonanceTip>奥术义体共鸣：额外部位效率 +{0}%，法术/战技威能 +{1}%，技能冷却 -{2}%</TM_RunicSynergy_RuneResonanceTip>
   <TM_RunicSynergy_AetherModulationTip>以太调谐：安全魔力过载阈值 +{0}%，奥术过载与狂野以太负荷 -{1}%</TM_RunicSynergy_AetherModulationTip>
+  <TM_Autocast_Desc_ChargeBattery>自动：空闲时为 "charge battery" 区域内电量不足的电池和魔像充电。</TM_Autocast_Desc_ChargeBattery>
+  <TM_Autocast_Desc_Transmutate>自动：空闲时转换 "transmutate" 区域内的可用物品。</TM_Autocast_Desc_Transmutate>
+  <TM_Autocast_Desc_Heal>自动：对受伤或患病的盟友施放治疗。</TM_Autocast_Desc_Heal>
+  <TM_Autocast_Desc_Support>自动：自动为盟友施加护盾或增益效果。</TM_Autocast_Desc_Support>
+  <TM_Autocast_Desc_Mana>自动：需要时在附近目标间转移或吸取法力。</TM_Autocast_Desc_Mana>
+  <TM_Autocast_Desc_Teach>自动：空闲时教导符合条件的殖民者。</TM_Autocast_Desc_Teach>
+  <TM_Autocast_Desc_Summon>自动：需要时自动召唤随从。</TM_Autocast_Desc_Summon>
+  <TM_Autocast_Desc_Combat>自动：征召或战斗时对附近敌人施放。</TM_Autocast_Desc_Combat>
+  <TM_Autocast_Desc_Generic>自动：当目标和资源满足条件时自动触发。</TM_Autocast_Desc_Generic>
 </LanguageData>

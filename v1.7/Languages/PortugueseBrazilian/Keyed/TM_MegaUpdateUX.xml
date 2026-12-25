@@ -97,4 +97,13 @@
   <TM_RunicSynergy_ImplantTip>Ressonância Rúnica de Golemante ({0}): +{1}% eficiência, +{2}% poder, -{3}% recarga</TM_RunicSynergy_ImplantTip>
   <TM_RunicSynergy_RuneResonanceTip>Ressonância com Prótese Arcana: +{0}% eficiência extra, +{1}% poder arcano/marcial, -{2}% recarga</TM_RunicSynergy_RuneResonanceTip>
   <TM_RunicSynergy_AetherModulationTip>Modulação de Éter: +{0}% limite seguro de sobrecarga, -{1}% tensão de Sobrecarga Arcana e Éter Selvagem</TM_RunicSynergy_AetherModulationTip>
+  <TM_Autocast_Desc_ChargeBattery>Auto: recarrega baterias e golens descarregados na área "charge battery" quando ocioso.</TM_Autocast_Desc_ChargeBattery>
+  <TM_Autocast_Desc_Transmutate>Auto: transmuta itens válidos na área "transmutate" quando ocioso.</TM_Autocast_Desc_Transmutate>
+  <TM_Autocast_Desc_Heal>Auto: lança cura em aliados feridos ou doentes.</TM_Autocast_Desc_Heal>
+  <TM_Autocast_Desc_Support>Auto: aplica escudos ou reforços aos aliados automaticamente.</TM_Autocast_Desc_Support>
+  <TM_Autocast_Desc_Mana>Auto: transfere ou drena mana por perto quando necessário.</TM_Autocast_Desc_Mana>
+  <TM_Autocast_Desc_Teach>Auto: ensina colonos elegíveis no tempo livre.</TM_Autocast_Desc_Teach>
+  <TM_Autocast_Desc_Summon>Auto: invoca lacaios automaticamente quando necessário.</TM_Autocast_Desc_Summon>
+  <TM_Autocast_Desc_Combat>Auto: lança em inimigos próximos em combate ou recrutado.</TM_Autocast_Desc_Combat>
+  <TM_Autocast_Desc_Generic>Auto: ativa automaticamente quando há alvos e recursos válidos.</TM_Autocast_Desc_Generic>
 </LanguageData>

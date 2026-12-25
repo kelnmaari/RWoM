@@ -27,6 +27,8 @@ internal static class PlayerReportsBatchTests
         yield return new("PlayerReports.BrightmageLightTooltipPotencyAndCosts", BrightmageLightTooltipPotencyAndCosts);
         yield return new("PlayerReports.FlyingSummonJobTrackerTickIntervalGuard", FlyingSummonJobTrackerTickIntervalGuard);
         yield return new("PlayerReports.VoidseekerArcanePathwayInspiration", VoidseekerArcanePathwayInspiration);
+        yield return new("PlayerReports.ManaweaveExcludedFromNonMagicDefaultBillFilters", ManaweaveExcludedFromNonMagicDefaultBillFilters);
+        yield return new("PlayerReports.AxlabenFeedbackBatch", AxlabenFeedbackBatch);
         yield return new("PlayerReports.EightLanguageParity", EightLanguageParity);
     }
 
@@ -359,6 +361,96 @@ internal static class PlayerReportsBatchTests
             Current.Game = oldGame;
             TorannMagicDefOf.TM_Gifted = oldGifted;
             TorannMagicDefOf.TM_IdeoRole_VoidSeeker = oldVoidSeeker;
+        }
+    }
+
+    private static void ManaweaveExcludedFromNonMagicDefaultBillFilters(RuntimeFixture f)
+    {
+        ThingDef MakeDef(string name) { var d = Uninit<ThingDef>(); d.defName = name; d.virtualDefs = []; return d; }
+        var manaweave = MakeDef("TM_Manaweave");
+        var cloth = MakeDef("Cloth");
+        var wool = MakeDef("WoolSheep");
+
+        RecipeDef MakeTailorRecipe(string defName, string? producedDefName = null, bool fixedManaweave = false)
+        {
+            var r = new RecipeDef
+            {
+                defName = defName,
+                fixedIngredientFilter = new ThingFilter(),
+                defaultIngredientFilter = new ThingFilter(),
+                ingredients = [],
+                products = producedDefName != null ? [new ThingDefCountClass(MakeDef(producedDefName), 1)] : []
+            };
+            r.fixedIngredientFilter.SetAllow(cloth, true);
+            r.fixedIngredientFilter.SetAllow(wool, true);
+            r.fixedIngredientFilter.SetAllow(manaweave, true);
+            r.defaultIngredientFilter.CopyAllowancesFrom(r.fixedIngredientFilter);
+            if (fixedManaweave)
+            {
+                var ing = new IngredientCount();
+                ing.filter.SetAllow(manaweave, true);
+                r.ingredients.Add(ing);
+            }
+            return r;
+        }
+
+        var vanillaTuque = MakeTailorRecipe("Make_Apparel_Tuque", "Apparel_Tuque");
+        Check.Equal(true, ManaweaveBillDefaultFilter.ApplyToRecipe(vanillaTuque, manaweave), "Vanilla tuque recipe updated");
+        Check.Equal(false, vanillaTuque.defaultIngredientFilter.Allows(manaweave), "TM_Manaweave disabled by default on vanilla tailoring bill");
+        Check.Equal(true, vanillaTuque.fixedIngredientFilter.Allows(manaweave), "TM_Manaweave remains selectable manually in fixedIngredientFilter");
+        Check.Equal(true, vanillaTuque.defaultIngredientFilter.Allows(cloth) && vanillaTuque.defaultIngredientFilter.Allows(wool), "Normal textiles remain enabled by default");
+
+        var rwomRobe = MakeTailorRecipe("TM_MakeRobe", "TM_Robe");
+        Check.Equal(false, ManaweaveBillDefaultFilter.ApplyToRecipe(rwomRobe, manaweave), "RWoM TM_ recipe untouched");
+        Check.Equal(true, rwomRobe.defaultIngredientFilter.Allows(manaweave), "TM_Manaweave remains default-enabled on RWoM recipes");
+
+        var fixedRecipe = MakeTailorRecipe("Mod_ArcaneCloak", "Mod_ArcaneCloak", fixedManaweave: true);
+        Check.Equal(false, ManaweaveBillDefaultFilter.ApplyToRecipe(fixedRecipe, manaweave), "Recipe requiring TM_Manaweave as fixed ingredient untouched");
+        Check.Equal(true, fixedRecipe.defaultIngredientFilter.Allows(manaweave), "TM_Manaweave remains enabled when required");
+    }
+
+    private static void AxlabenFeedbackBatch(RuntimeFixture f)
+    {
+        // 1. Chain Lightning cooldown raised to 30s in both main XML and Bridge XML.
+        var shamanDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs/Abilities_TMagic_Shaman.xml"));
+        var chainDef = DefNamed(shamanDoc, "TorannMagic.TMAbilityDef", "TM_ChainLightning");
+        Check.Equal("30", chainDef.Element("MainVerb")?.Element("SecondsToRecharge")?.Value, "TM_ChainLightning cooldown is 30s");
+
+        var bridgeDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs/Bridge/Bridge_Abilities_TMagic_Shaman.xml"));
+        var bridgeCd = bridgeDoc.Root!.Descendants("abilityDef")
+            .First(e => e.Value == "TM_ChainLightning").Parent!.Element("SecondsToRecharge")?.Value;
+        Check.Equal("30", bridgeCd, "Bridge TM_ChainLightning cooldown is 30s");
+
+        // 2. Area_TMChargeBattery contract + AutocastPolicy registration.
+        var chargeArea = new Area_TMChargeBattery();
+        Check.Equal("charge battery", chargeArea.Label, "Area_TMChargeBattery label matches transmutate/earth sprites pattern");
+        Check.Equal(true, chargeArea.GetUniqueLoadID().EndsWith("_TMChargeBattery"), "Area_TMChargeBattery unique load ID");
+        var cbDef = Uninit<TMAbilityDef>();
+        cbDef.defName = "TM_ChargeBattery";
+        Check.Equal(true, TorannMagic.AutoCast.AutocastPolicy.UsesLegacyEvaluator(cbDef, might: false, drafted: false, hunting: false),
+            "TM_ChargeBattery registered in AutocastPolicy.MagicUndrafted");
+
+        // 3. Context-aware AUTO tooltip keys.
+        Check.Equal("TM_Autocast_Desc_ChargeBattery", TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastBehaviorKey(cbDef), "AUTO tooltip key for TM_ChargeBattery");
+        var transDef = Uninit<TMAbilityDef>(); transDef.defName = "TM_Transmutate";
+        Check.Equal("TM_Autocast_Desc_Transmutate", TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastBehaviorKey(transDef), "AUTO tooltip key for TM_Transmutate");
+        var healDef = Uninit<TMAbilityDef>(); healDef.defName = "TM_Heal";
+        Check.Equal("TM_Autocast_Desc_Heal", TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastBehaviorKey(healDef), "AUTO tooltip key for TM_Heal");
+        var fireDef = Uninit<TMAbilityDef>(); fireDef.defName = "TM_Firebolt"; fireDef.MainVerb = new AbilityUser.VerbProperties_Ability { isViolent = true };
+        Check.Equal("TM_Autocast_Desc_Combat", TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastBehaviorKey(fireDef), "AUTO tooltip key for combat spell");
+
+        // 4. 9-language parity for TM_MegaUpdateUX.xml (including all 9 TM_Autocast_Desc_* keys).
+        string langRoot = Path.Combine(f.Repository, "v1.7/Languages");
+        var uxDirs = Directory.GetDirectories(langRoot)
+            .Where(d => File.Exists(Path.Combine(d, "Keyed/TM_MegaUpdateUX.xml")))
+            .OrderBy(d => d).ToList();
+        Check.Equal(true, uxDirs.Count >= 9, $"Found all 9 TM_MegaUpdateUX.xml files ({uxDirs.Count})");
+        var enKeys = XDocument.Load(Path.Combine(langRoot, "English/Keyed/TM_MegaUpdateUX.xml")).Root!.Elements().Select(e => e.Name.LocalName).ToList();
+        Check.Equal(true, enKeys.Contains("TM_Autocast_Desc_ChargeBattery") && enKeys.Contains("TM_Autocast_Desc_Combat"), "English contains new AUTO desc keys");
+        foreach (string dir in uxDirs)
+        {
+            var keys = XDocument.Load(Path.Combine(dir, "Keyed/TM_MegaUpdateUX.xml")).Root!.Elements().Select(e => e.Name.LocalName).ToList();
+            Check.Equal(true, keys.SequenceEqual(enKeys), $"{Path.GetFileName(dir)} TM_MegaUpdateUX.xml key parity");
         }
     }
 

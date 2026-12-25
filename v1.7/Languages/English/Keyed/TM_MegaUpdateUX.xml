@@ -97,4 +97,13 @@
   <TM_RunicSynergy_ImplantTip>Golemancer Runic Resonance ({0}): +{1}% part efficiency, +{2}% power, -{3}% cooldown</TM_RunicSynergy_ImplantTip>
   <TM_RunicSynergy_RuneResonanceTip>Arcane Prosthetic Resonance: +{0}% bonus part efficiency, +{1}% arcane/martial power, -{2}% ability cooldown</TM_RunicSynergy_RuneResonanceTip>
   <TM_RunicSynergy_AetherModulationTip>Aether Modulation: +{0}% safe mana overload ceiling, -{1}% Arcane Overload &amp; Wild Aether strain</TM_RunicSynergy_AetherModulationTip>
+  <TM_Autocast_Desc_ChargeBattery>Auto: recharges depleted batteries and golems inside the "charge battery" area when idle.</TM_Autocast_Desc_ChargeBattery>
+  <TM_Autocast_Desc_Transmutate>Auto: transmutes eligible items inside the "transmutate" area when idle.</TM_Autocast_Desc_Transmutate>
+  <TM_Autocast_Desc_Heal>Auto: casts on injured or afflicted allies when idle or drafted.</TM_Autocast_Desc_Heal>
+  <TM_Autocast_Desc_Support>Auto: applies supportive buffs or shields to allies automatically.</TM_Autocast_Desc_Support>
+  <TM_Autocast_Desc_Mana>Auto: transfers or siphons mana between nearby pawns when needed.</TM_Autocast_Desc_Mana>
+  <TM_Autocast_Desc_Teach>Auto: teaches eligible colonists during free time.</TM_Autocast_Desc_Teach>
+  <TM_Autocast_Desc_Summon>Auto: summons minions automatically when needed.</TM_Autocast_Desc_Summon>
+  <TM_Autocast_Desc_Combat>Auto: casts at nearby hostile targets while drafted or fighting.</TM_Autocast_Desc_Combat>
+  <TM_Autocast_Desc_Generic>Auto: triggers automatically when valid targets and resources are available.</TM_Autocast_Desc_Generic>
 </LanguageData>

@@ -15,6 +15,24 @@ namespace TorannMagic.AetherFlow
     }
 
     /// <summary>
+    /// Optional DefModExtension allowing mods and compatibility patches to declare how a building
+    /// interacts with local Aether Flow currents without hardcoding defNames in C#.
+    /// </summary>
+    public class AetherPermeabilityExtension : DefModExtension
+    {
+        /// <summary>Explicit permeability in [0..1]; values &lt; 0 fall back to material/heuristic rules.</summary>
+        public float permeability = -1f;
+        /// <summary>Treat this building as a solid wall using material permeability even when passable (e.g. wall-walks).</summary>
+        public bool treatAsWall = false;
+        /// <summary>Treat this building as a permeable firing-slit embrasure (0.82f default if permeability &lt; 0).</summary>
+        public bool isEmbrasure = false;
+        /// <summary>Explicitly ignore this building for Aether Flow blocking (e.g. decorative catwalks, stairs, bridges).</summary>
+        public bool ignoreForAetherFlow = false;
+        /// <summary>Optional impurity filter level (0 = none, 1 = standard grate, 2 = full wall filter).</summary>
+        public int filterGrateLevel = 0;
+    }
+
+    /// <summary>
     /// Per-map manager for the 1:1 viscous ("кисельная") Aether Flow &amp; Impurity simulation,
     /// magical statuettes/sculptures emission, engineering ducts/pumps/reservoirs, and pawn exposure.
     /// </summary>
@@ -40,6 +58,49 @@ namespace TorannMagic.AetherFlow
         /// impulses into Atmosphere_Overhaul when Wind, Fire, or Ice spells are cast.
         /// </summary>
         public static Action<Pawn, IntVec3, TMAbilityDef, float> ExternalSpellAtmosphereHook;
+
+        /// <summary>
+        /// Optional hook returning whether a dynamic shuttered embrasure (e.g. NMS Raiders Beware
+        /// AlertMod.Building_ShutteredEmbrasure) is currently open (true), closed (false), or not
+        /// handled (null). Used by tests and external compatibility bridges.
+        /// </summary>
+        public static Func<Building, bool?> ExternalEmbrasureOpenProvider;
+
+        private static bool nmsShutterLookupDone;
+        private static Type nmsShutterType;
+        private static Func<object, bool> nmsShutterIsOpenGetter;
+
+        public static bool IsDynamicEmbrasureClosed(Building b)
+        {
+            if (b == null) return false;
+            var extProv = ExternalEmbrasureOpenProvider;
+            if (extProv != null)
+            {
+                bool? state = extProv(b);
+                if (state.HasValue) return !state.Value;
+            }
+
+            if (!nmsShutterLookupDone)
+            {
+                nmsShutterLookupDone = true;
+                nmsShutterType = HarmonyLib.AccessTools.TypeByName("AlertMod.Building_ShutteredEmbrasure");
+                var prop = nmsShutterType != null ? HarmonyLib.AccessTools.PropertyGetter(nmsShutterType, "IsOpen") : null;
+                if (prop != null)
+                {
+                    var targetParam = System.Linq.Expressions.Expression.Parameter(typeof(object), "b");
+                    var call = System.Linq.Expressions.Expression.Call(
+                        System.Linq.Expressions.Expression.Convert(targetParam, nmsShutterType),
+                        prop);
+                    nmsShutterIsOpenGetter = System.Linq.Expressions.Expression.Lambda<Func<object, bool>>(call, targetParam).Compile();
+                }
+            }
+
+            if (nmsShutterIsOpenGetter != null && nmsShutterType != null && nmsShutterType.IsInstanceOfType(b))
+            {
+                return !nmsShutterIsOpenGetter(b);
+            }
+            return false;
+        }
 
         private struct PendingImpulse
         {
@@ -326,7 +387,10 @@ namespace TorannMagic.AetherFlow
                 if (t.def.fillPercent >= 0.2f || t is Building_Door || grate != null
                     || dn == "TM_ArcaneDuct" || dn == "TM_AetherConduit" || dn == "TM_AetherConduit_Medieval" || dn == "TM_AetherConduit_Neolithic"
                     || dn == "TM_AetherConductingWall" || dn == "TM_AetherBlockingWall" || dn == "TM_AetherFilteringWall"
-                    || IsOdysseyShipHullWall(t.def))
+                    || IsOdysseyShipHullWall(t.def)
+                    || IsPermeableEmbrasure(t.def)
+                    || IsModdedSolidWall(t.def)
+                    || t.def.GetModExtension<AetherPermeabilityExtension>() != null)
                 {
                     MarkRectDirty(t.OccupiedRect());
                 }
@@ -750,10 +814,10 @@ namespace TorannMagic.AetherFlow
                 return Mathf.Lerp(1.00f, 0.25f, Mathf.Clamp01((voidHaze - 0.08f) / 0.22f));
             }
 
-            // 2. Necrotic Miasma: -50% (0.50x) for regular mages; Necromancer & Lich are immune (1.00..1.20x)
+            // 2. Necrotic Miasma: -50% (0.50x) for regular mages; Necromancer & Lich/Undead are immune (1.00..1.20x)
             if (necro >= 0.15f)
             {
-                if (pawn != null && (TM_Calc.IsNecromancer(pawn) || TM_Calc.IsUndead(pawn)))
+                if (pawn != null && (TM_Calc.IsNecromancer(pawn) || IsNecroticAetherUndead(pawn)))
                 {
                     return 1.00f + Mathf.Clamp01(necro) * 0.20f;
                 }
@@ -765,7 +829,7 @@ namespace TorannMagic.AetherFlow
             float basePurityMult = Mathf.Lerp(1.50f, 1.00f, Mathf.Clamp01(wildDominance / 0.22f));
 
             // Minor trace necrotic/void (< 15%) gently tapers the +50% pure bonus toward 1.00x
-            bool necroImmune = pawn != null && (TM_Calc.IsNecromancer(pawn) || TM_Calc.IsUndead(pawn));
+            bool necroImmune = pawn != null && (TM_Calc.IsNecromancer(pawn) || IsNecroticAetherUndead(pawn));
             float traceHarm = voidHaze + (necroImmune ? 0f : necro);
             if (traceHarm > 0.03f && basePurityMult > 1.00f)
             {
@@ -1902,6 +1966,8 @@ namespace TorannMagic.AetherFlow
             byte hasPipeConduit = 0;
             byte hasFilterGrate = 0;
             bool forceSealAll = false;
+            bool hasOpenEmbrasureSlit = false;
+            float openEmbrasurePerm = 0f;
             float perm = 1.0f;
 
             List<Thing> list = map.thingGrid?.ThingsListAtFast(c);
@@ -2037,21 +2103,60 @@ namespace TorannMagic.AetherFlow
                             continue;
                         }
 
+                        var permExt = b.def.GetModExtension<AetherPermeabilityExtension>();
+                        if (permExt != null)
+                        {
+                            if (permExt.ignoreForAetherFlow)
+                                continue;
+                            if (permExt.filterGrateLevel > 0 && hasFilterGrate < permExt.filterGrateLevel)
+                                hasFilterGrate = (byte)Mathf.Min(permExt.filterGrateLevel, 2);
+                            if (permExt.permeability >= 0f)
+                            {
+                                float clamped = Mathf.Clamp01(permExt.permeability);
+                                perm = Mathf.Min(perm, clamped);
+                                if (clamped <= 0.0001f)
+                                    forceSealAll = true;
+                                continue;
+                            }
+                        }
+
                         if (IsPermeableEmbrasure(b.def))
                         {
-                            // Embrasures (e.g. Combat Extended CE_Embrasure, VE Extra Embrasures) have open firing slits
-                            // so ambient mana & impurities stream freely through both single- and double-walled lines.
-                            perm = Mathf.Min(perm, 0.82f);
+                            // Dynamic shuttered embrasures (e.g. NMS Raiders Beware AlertMod.Building_ShutteredEmbrasure)
+                            // seal like a solid wall while shut, and open a permeable firing slit when attended/forced open.
+                            if (IsDynamicEmbrasureClosed(b))
+                            {
+                                float shutPerm = b.Stuff != null
+                                    ? EvaluateMaterialPermeability(b.Stuff, isDoor: false)
+                                    : EvaluateMaterialPermeability(b.def, isDoor: false);
+                                // For AlertMod_PlatformShutteredEmbrasure (no own Stuff, sits inside AlertMod_Platform),
+                                // leave perm to the underlying wall-walk material when present.
+                                if (b.Stuff != null || (b.def.passability == Traversability.Impassable || b.def.fillPercent >= 0.95f))
+                                    perm = Mathf.Min(perm, shutPerm);
+                                continue;
+                            }
+
+                            // Open embrasures (CE_Embrasure, VE Extra Embrasures, NMS open embrasures) let currents pass
+                            // through both single-/double-walled lines and wall-walks with a cut-out slit.
+                            hasOpenEmbrasureSlit = true;
+                            openEmbrasurePerm = Mathf.Max(openEmbrasurePerm, 0.82f);
                             continue;
                         }
 
-                        if (b.def.passability == Traversability.Impassable || b.def.fillPercent >= 0.95f)
+                        if (IsModdedSolidWall(b.def))
                         {
                             float matPerm = EvaluateMaterialPermeability(b.Stuff ?? b.def, isDoor: false);
                             perm = Mathf.Min(perm, matPerm);
                         }
                     }
                 }
+            }
+
+            if (hasOpenEmbrasureSlit && !forceSealAll)
+            {
+                // An open embrasure slit punches through its hosting wall/wall-walk (e.g. AlertMod_Platform),
+                // without ever breaching force-sealed anti-magic walls, ship hulls, or natural cliffs.
+                perm = perm >= 0.999f ? openEmbrasurePerm : Mathf.Max(perm, openEmbrasurePerm);
             }
 
             // Seal inter-band gutter rows on single-map Z-level mods (e.g. As above, So below II)
@@ -2250,6 +2355,12 @@ namespace TorannMagic.AetherFlow
         public static bool IsPermeableEmbrasure(ThingDef def)
         {
             if (def == null || def.building == null) return false;
+            var ext = def.GetModExtension<AetherPermeabilityExtension>();
+            if (ext != null)
+            {
+                if (ext.ignoreForAetherFlow || ext.treatAsWall || ext.permeability >= 0f) return false;
+                if (ext.isEmbrasure) return true;
+            }
             if (def.building.isNaturalRock || def.building.isAirtight || IsOdysseyShipHullWall(def)) return false;
 
             string dn = def.defName ?? string.Empty;
@@ -2267,6 +2378,48 @@ namespace TorannMagic.AetherFlow
                 && def.holdsRoof
                 && (def.disableImpassableShotOverConfigError
                     || (def.graphicData?.linkFlags.HasFlag(LinkFlags.Wall) == true));
+        }
+
+        /// <summary>
+        /// Returns true for solid walls including modded walkable/passable walls (e.g. wall-walks
+        /// that allow pawns to stand on top while still forming a structural wall barrier on the map)
+        /// and buildings tagged with <see cref="AetherPermeabilityExtension.treatAsWall"/>.
+        /// Excludes doors, wall attachments (canPlaceOverWall), fences, and permeable embrasures.
+        /// </summary>
+        public static bool IsModdedSolidWall(ThingDef def)
+        {
+            if (def == null) return false;
+            var ext = def.GetModExtension<AetherPermeabilityExtension>();
+            if (ext != null)
+            {
+                if (ext.ignoreForAetherFlow) return false;
+                if (ext.treatAsWall) return true;
+            }
+
+            if (def.thingClass != null && typeof(Building_Door).IsAssignableFrom(def.thingClass))
+                return false;
+
+            var bp = def.building;
+            if (bp != null && (bp.canPlaceOverWall || bp.isFence))
+                return false;
+
+            if (IsPermeableEmbrasure(def))
+                return false;
+
+            if (def.passability == Traversability.Impassable || def.fillPercent >= 0.95f)
+                return true;
+
+            if (bp != null && bp.isWall)
+                return true;
+
+            bool linksAsWall = def.graphicData != null && def.graphicData.linkFlags.HasFlag(LinkFlags.Wall);
+            if (def.holdsRoof && ((bp != null && bp.supportsWallAttachments) || linksAsWall))
+                return true;
+
+            if (linksAsWall && (def.blockLight || def.blockWind || def.fillPercent >= 0.50f))
+                return true;
+
+            return false;
         }
 
         public static float EvaluateMaterialPermeability(ThingDef stuffOrDef, bool isDoor)
@@ -2453,11 +2606,11 @@ namespace TorannMagic.AetherFlow
             {
                 Pawn p = pawns[i];
                 if (p == null || p.Dead || !p.Spawned || p.health?.hediffSet == null) continue;
-                if (!p.RaceProps.Humanlike && !TM_Calc.IsUndead(p)) continue;
+                bool isUndead = IsNecroticAetherUndead(p);
+                if (!p.RaceProps.Humanlike && !isUndead) continue;
                 if (!solver.InBounds(p.Position.x, p.Position.z)) continue;
 
                 LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(p.Position.x, p.Position.z));
-                bool isUndead = TM_Calc.IsUndead(p);
 
                 Faction playerFac = Verse.Current.Game?.World != null ? Find.FactionManager?.OfPlayer : null;
                 if ((playerFac != null && (p.Faction == playerFac || p.HostFaction == playerFac)) || isUndead)
@@ -2563,6 +2716,54 @@ namespace TorannMagic.AetherFlow
                 }
             }
         }
+
+        private static readonly HashSet<string> ExternalUndeadHediffDefs = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Shambler",
+            "OWD_Undead",
+            "UndeadChampion",
+            "UndeadOverseer",
+            "OWD_UndeadCreature",
+            "OWD_Hediff_LesserUndead"
+        };
+
+        private static readonly HashSet<string> ExternalUndeadMutantDefs = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Shambler",
+            "OWD_Shambler",
+            "OWD_Undead_Base",
+            "OWD_Lich"
+        };
+
+        private static readonly HashSet<string> ExternalUndeadRaceDefs = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "OWD_LesserUndead",
+            "OWD_LesserUndead_Turret"
+        };
+
+        public static bool IsExternalNecroticUndead(Pawn pawn)
+        {
+            if (pawn == null) return false;
+            if (pawn.IsShambler) return true;
+            string mutantDef = pawn.mutant?.Def?.defName;
+            if (mutantDef != null && ExternalUndeadMutantDefs.Contains(mutantDef)) return true;
+            string raceDef = pawn.def?.defName;
+            if (raceDef != null && ExternalUndeadRaceDefs.Contains(raceDef)) return true;
+            var hediffs = pawn.health?.hediffSet?.hediffs;
+            if (hediffs != null)
+            {
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    string dn = hediffs[i]?.def?.defName;
+                    if (dn != null && ExternalUndeadHediffDefs.Contains(dn))
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        public static bool IsNecroticAetherUndead(Pawn pawn) =>
+            pawn != null && (TM_Calc.IsUndead(pawn) || IsExternalNecroticUndead(pawn));
 
         public static bool IsDarkDisciplineCaster(Pawn p)
         {

@@ -98,6 +98,28 @@ Attach to mortar shell / projectile `ThingDef`s to inject a dissolved impurity c
 | `cloudRadius` | `float` | `4.2` | Cloud radius in cells. |
 | `centerConcentration` | `float` | `0.88` | Concentration at impact center. |
 
+### `TorannMagic.AetherFlow.AetherPermeabilityExtension`
+Attach to any building `ThingDef` (e.g. modded walkable walls, wall-walks, embrasures, shutters, or catwalks) to explicitly override how it interacts with local Aether Flow currents.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `permeability` | `float` | `-1` | Explicit permeability in `[0..1]`; values `< 0` fall back to material/heuristic rules. `0` seals the cell completely. |
+| `treatAsWall` | `bool` | `false` | Treat the building as a solid wall using material permeability even when passable (`Standable`). |
+| `isEmbrasure` | `bool` | `false` | Treat the building as a permeable firing-slit embrasure (`0.82` default if `permeability < 0`). |
+| `ignoreForAetherFlow` | `bool` | `false` | Ignore this building completely for Aether Flow blocking (e.g. stairs, bridges, decorative catwalks). |
+| `filterGrateLevel` | `int` | `0` | Optional impurity filter level (`0` = none, `1` = grate, `2` = full wall filter). |
+
+```xml
+<Operation Class="PatchOperationAddModExtension">
+  <xpath>Defs/ThingDef[defName="SomeMod_WallWalk"]</xpath>
+  <value>
+    <li Class="TorannMagic.AetherFlow.AetherPermeabilityExtension">
+      <treatAsWall>true</treatAsWall>
+    </li>
+  </value>
+</Operation>
+```
+
 ---
 
 ## 3. Classes, Abilities & Factions (`TorannMagic.dll`)

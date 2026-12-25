@@ -428,7 +428,7 @@ namespace TorannMagic
             {
                 Rect autoBtn = new Rect(prevBtn.x - 64f, card.y + 8f, 60f, 24f);
                 bool autoNow = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
-                if (DrawGrimoireAutocastButton(autoBtn, autoNow))
+                if (DrawGrimoireAutocastButton(autoBtn, autoNow, ability))
                 {
                     AutoCast.AutocastPolicy.ToggleAutocast(magic, power);
                     bool autoNext = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
@@ -742,7 +742,7 @@ namespace TorannMagic
             {
                 Rect autoBtn = new Rect(prevBtn.x - 64f, card.y + 8f, 60f, 24f);
                 bool autoNow = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
-                if (DrawGrimoireAutocastButton(autoBtn, autoNow))
+                if (DrawGrimoireAutocastButton(autoBtn, autoNow, ability))
                 {
                     AutoCast.AutocastPolicy.ToggleAutocast(might, power);
                     bool autoNext = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
@@ -1615,7 +1615,7 @@ namespace TorannMagic
                 && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(ability, power.autocasting);
         }
 
-        private static bool DrawGrimoireAutocastButton(Rect rect, bool autoOn)
+        private static bool DrawGrimoireAutocastButton(Rect rect, bool autoOn, TMAbilityDef abilityDef = null)
         {
             GameFont prevFont = Text.Font;
             TextAnchor prevAnchor = Text.Anchor;
@@ -1647,7 +1647,7 @@ namespace TorannMagic
                     GUI.DrawTexture(new Rect(rect.xMax - 18f, rect.y + 5f, 14f, 14f), checkTex);
                 }
                 MouseoverSounds.DoRegion(rect, SoundDefOf.Mouseover_Command);
-                TooltipHandler.TipRegion(rect, Hud.TMAbilityBarOverlay.GetAutocastTooltipText(autoOn));
+                TooltipHandler.TipRegion(rect, Hud.TMAbilityBarOverlay.GetAutocastTooltipText(autoOn, abilityDef));
                 return Widgets.ButtonInvisible(rect);
             }
             finally

@@ -1297,7 +1297,7 @@ namespace TorannMagic.AetherFlow
                 if (p.Position.DistanceToSquared(center) > radSq) continue;
                 if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(parent.Map, center, p.Position)) continue;
 
-                bool isUndead = TM_Calc.IsUndead(p);
+                bool isUndead = MapComponent_AetherFlow.IsNecroticAetherUndead(p);
                 if (loadedFuelMode == AetherCrucibleFuelMode.Anima && !isUndead && p.RaceProps.Humanlike && animaBuff != null)
                 {
                     HealthUtility.AdjustSeverity(p, animaBuff, 0.35f);
@@ -1695,7 +1695,7 @@ namespace TorannMagic.AetherFlow
                 if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, center, p.Position))
                     continue;
 
-                bool isUndead = TM_Calc.IsUndead(p);
+                bool isUndead = MapComponent_AetherFlow.IsNecroticAetherUndead(p);
 
                 switch (impuritySlot)
                 {

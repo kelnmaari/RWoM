@@ -97,4 +97,13 @@
   <TM_RunicSynergy_ImplantTip>ゴーレマンサー・ルーン共鳴 ({0})：部位効率 +{1}%、威力 +{2}%、クールダウン -{3}%</TM_RunicSynergy_ImplantTip>
   <TM_RunicSynergy_RuneResonanceTip>秘術義体共鳴：追加部位効率 +{0}%、魔法/武技威力 +{1}%、クールダウン -{2}%</TM_RunicSynergy_RuneResonanceTip>
   <TM_RunicSynergy_AetherModulationTip>エーテル調律：マナ過負荷安全上限 +{0}%、秘術過負荷・野生エーテル負荷 -{1}%</TM_RunicSynergy_AetherModulationTip>
+  <TM_Autocast_Desc_ChargeBattery>自動: 待機時に "charge battery" ゾーン内のバッテリーやゴーレムを充電します。</TM_Autocast_Desc_ChargeBattery>
+  <TM_Autocast_Desc_Transmutate>自動: 待機時に "transmutate" ゾーン内の対象アイテムを変換します。</TM_Autocast_Desc_Transmutate>
+  <TM_Autocast_Desc_Heal>自動: 負傷または不調の味方に自動で回復を使用します。</TM_Autocast_Desc_Heal>
+  <TM_Autocast_Desc_Support>自動: 味方にシールドや支援効果を自動で付与します。</TM_Autocast_Desc_Support>
+  <TM_Autocast_Desc_Mana>自動: 必要に応じて近くの間でマナを転送または吸収します。</TM_Autocast_Desc_Mana>
+  <TM_Autocast_Desc_Teach>自動: 空き時間に対象の入植者を指導します。</TM_Autocast_Desc_Teach>
+  <TM_Autocast_Desc_Summon>自動: 必要に応じてミニオンを自動召喚します。</TM_Autocast_Desc_Summon>
+  <TM_Autocast_Desc_Combat>自動: 徴兵中や戦闘時に近くの敵へ使用します。</TM_Autocast_Desc_Combat>
+  <TM_Autocast_Desc_Generic>自動: 有効な対象とリソースがあるときに自動発動します。</TM_Autocast_Desc_Generic>
 </LanguageData>

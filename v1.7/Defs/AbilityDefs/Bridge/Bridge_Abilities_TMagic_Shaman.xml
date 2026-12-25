@@ -150,7 +150,7 @@
       <defaultProjectile>Projectile_ChainLightning</defaultProjectile>
       <abilityDef>TM_ChainLightning</abilityDef>
       <warmupTime>.5</warmupTime>
-      <SecondsToRecharge>10</SecondsToRecharge>
+      <SecondsToRecharge>30</SecondsToRecharge>
       <range>50</range>
       <burstShotCount>1</burstShotCount>
       <soundCast>TM_Vibration</soundCast>

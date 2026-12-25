@@ -44,7 +44,7 @@ namespace TorannMagic.AetherFlow
         public static bool IsNonGiftedPawn(Pawn p)
         {
             if (p == null || p.RaceProps == null || !p.RaceProps.Humanlike) return false;
-            if (TM_Calc.IsUndead(p)) return false;
+            if (MapComponent_AetherFlow.IsNecroticAetherUndead(p)) return false;
             if (TM_Calc.IsMagicUser(p) || TM_Calc.IsMightUser(p)) return false;
             if (ClassProgression.ClassEnrollment.HasChosenClass(p)) return false;
             return true;
@@ -438,7 +438,7 @@ namespace TorannMagic.AetherFlow
 
                 LocalAetherCellSample cs = flow.SampleCell(c);
                 if (cs.Density < minDesiredDensity) continue;
-                if (cs.Impurity0 > 0.35f && !TM_Calc.IsNecromancer(mage) && !TM_Calc.IsUndead(mage)) continue;
+                if (cs.Impurity0 > 0.35f && !TM_Calc.IsNecromancer(mage) && !MapComponent_AetherFlow.IsNecroticAetherUndead(mage)) continue;
 
                 if (map.reachability != null && map.pathing != null && !mage.CanReach(c, PathEndMode.OnCell, Danger.Some))
                     continue;
@@ -644,7 +644,7 @@ namespace TorannMagic.AetherFlow
                     silencedMages++;
                 }
 
-                bool isUndead = TM_Calc.IsUndead(p);
+                bool isUndead = MapComponent_AetherFlow.IsNecroticAetherUndead(p);
                 bool isNonGifted = AetherTacticalCombatUtility.IsNonGiftedPawn(p);
 
                 if (isVoidCollapse)
@@ -1767,7 +1767,7 @@ namespace TorannMagic.AetherFlow
                     break;
 
                 case TMAetherImpurityRegistry.SlotAnimaGrace:
-                    if (hitPawn != null && !hitPawn.Dead && (TM_Calc.IsUndead(hitPawn) || MapComponent_AetherFlow.IsDarkDisciplineCaster(hitPawn)))
+                    if (hitPawn != null && !hitPawn.Dead && (MapComponent_AetherFlow.IsNecroticAetherUndead(hitPawn) || MapComponent_AetherFlow.IsDarkDisciplineCaster(hitPawn)))
                     {
                         hitPawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 14f, 0.6f, -1f, launcherThing));
                     }
@@ -2175,7 +2175,7 @@ namespace TorannMagic.AetherFlow
                 ManaNeed = manaNeed,
                 IsAnimal = pawn.RaceProps.Animal,
                 BodySize = SafeBodySize(pawn),
-                IsUndead = TM_Calc.IsUndead(pawn),
+                IsUndead = MapComponent_AetherFlow.IsNecroticAetherUndead(pawn),
                 PawnThingId = pawn.thingIDNumber
             };
         }

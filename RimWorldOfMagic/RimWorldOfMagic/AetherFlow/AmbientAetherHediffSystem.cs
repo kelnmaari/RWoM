@@ -81,7 +81,7 @@ namespace TorannMagic.AetherFlow
                 return false;
             if (!AetherFlowToggleUtility.IsEnabled)
                 return false;
-            return p.RaceProps?.Humanlike == true || TM_Calc.IsUndead(p);
+            return p.RaceProps?.Humanlike == true || MapComponent_AetherFlow.IsNecroticAetherUndead(p);
         }
 
         public static void EnsureOnPawn(Pawn p)
@@ -126,7 +126,7 @@ namespace TorannMagic.AetherFlow
             activeImpuritySlot = -1;
             activeImpurityPct = 0;
 
-            if (!ShouldTrackPawn(pawn) || TM_Calc.IsUndead(pawn))
+            if (!ShouldTrackPawn(pawn) || MapComponent_AetherFlow.IsNecroticAetherUndead(pawn))
                 return false;
 
             var flow = MapComponent_AetherFlow.For(pawn.Map);
@@ -210,7 +210,7 @@ namespace TorannMagic.AetherFlow
 
             var compMagic = pawn.GetCompAbilityUserMagic();
             r.IsMage = compMagic != null && compMagic.IsMagicUser;
-            r.IsUndead = TM_Calc.IsUndead(pawn);
+            r.IsUndead = MapComponent_AetherFlow.IsNecroticAetherUndead(pawn);
             r.IsNecromancer = TM_Calc.IsNecromancer(pawn);
             r.IsDarkCaster = MapComponent_AetherFlow.IsDarkDisciplineCaster(pawn);
             r.IsNonGifted = !r.IsUndead && AetherTacticalCombatUtility.IsNonGiftedPawn(pawn);

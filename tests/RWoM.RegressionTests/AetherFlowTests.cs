@@ -46,6 +46,8 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.AetherTrapAndCrystallizer5xCost", AetherTrapAndCrystallizer5xCost);
         yield return new("AetherFlow.ExternalPipeConsumerAndToggleRegistration", ExternalPipeConsumerAndToggleRegistration);
         yield return new("AetherFlow.ParacyteAcceleratorTiersReservoir1500AndPumpRadius", ParacyteAcceleratorTiersReservoir1500AndPumpRadius);
+        yield return new("AetherFlow.ModdedWalkableWallsEmbrasuresAndPermeabilityExtension", ModdedWalkableWallsEmbrasuresAndPermeabilityExtension);
+        yield return new("AetherFlow.ShamblersAndOneWithDeathNecroticAetherMending", ShamblersAndOneWithDeathNecroticAetherMending);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -4539,5 +4541,344 @@ internal static class AetherFlowTests
         ParacyteAcceleratorRegistry.Unregister(sb.Map, accComp);
         ParacyteAcceleratorRegistry.Unregister(sb.Map, medComp);
         ParacyteAcceleratorRegistry.Unregister(sb.Map, neoComp);
+    }
+
+    private static void ModdedWalkableWallsEmbrasuresAndPermeabilityExtension(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox(20, 20);
+
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(StuffCategoryDefOf));
+        var prevStony = StuffCategoryDefOf.Stony;
+        var prevWoody = StuffCategoryDefOf.Woody;
+        var prevMetallic = StuffCategoryDefOf.Metallic;
+        try
+        {
+            StuffCategoryDefOf.Stony ??= new StuffCategoryDef { defName = "Stony" };
+            StuffCategoryDefOf.Woody ??= new StuffCategoryDef { defName = "Woody" };
+            StuffCategoryDefOf.Metallic ??= new StuffCategoryDef { defName = "Metallic" };
+
+            ThingDef graniteStuff = MakeHeadlessThingDef("BlocksGranite");
+            graniteStuff.stuffProps = new StuffProperties { categories = [StuffCategoryDefOf.Stony] };
+            ThingDef woodStuff = MakeHeadlessThingDef("WoodLog");
+            woodStuff.stuffProps = new StuffProperties { categories = [StuffCategoryDefOf.Woody] };
+            ThingDef plasteelStuff = MakeHeadlessThingDef("Plasteel");
+            plasteelStuff.stuffProps = new StuffProperties { categories = [StuffCategoryDefOf.Metallic] };
+
+            // 1. Walkable modded wall (Standable, fillPercent=0, building.isWall=true) must block by material & mark dirty on RegisterThing.
+            ThingDef walkableWallDef = MakeHeadlessThingDef("NMS_WallWalk_Test", typeof(Building), 1, 1);
+            walkableWallDef.passability = Traversability.Standable;
+            walkableWallDef.fillPercent = 0.0f;
+            walkableWallDef.building = new BuildingProperties { isWall = true, isAirtight = false };
+            Check.Equal(true, MapComponent_AetherFlow.IsModdedSolidWall(walkableWallDef),
+                "Standable wall with isWall=true is recognized as solid wall");
+            var wGranite = SpawnSandboxBuilding(sb, walkableWallDef, new IntVec3(5, 0, 5));
+            Set(wGranite, "stuffInt", graniteStuff);
+            sb.Flow.RegisterThing(wGranite);
+            sb.Flow.StepNowSynchronously(1);
+            int wIdx = sb.Flow.Solver.CellToIndex(5, 5);
+            Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[wIdx] - 0.035f) < 0.005f,
+                $"Walkable granite wall uses stone permeability 0.035 (got {sb.Flow.Solver.Permeability[wIdx]:F3})");
+
+            var wWood = SpawnSandboxBuilding(sb, walkableWallDef, new IntVec3(6, 0, 5));
+            Set(wWood, "stuffInt", woodStuff);
+            sb.Flow.RegisterThing(wWood);
+            sb.Flow.StepNowSynchronously(1);
+            Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(6, 5)] - 0.24f) < 0.005f,
+                "Walkable wood wall uses wood permeability 0.24");
+
+            var wPlasteel = SpawnSandboxBuilding(sb, walkableWallDef, new IntVec3(7, 0, 5));
+            Set(wPlasteel, "stuffInt", plasteelStuff);
+            sb.Flow.RegisterThing(wPlasteel);
+            sb.Flow.StepNowSynchronously(1);
+            Check.Equal(0f, sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(7, 5)],
+                "Walkable plasteel wall seals 0.00");
+
+            // 2. Standable wall without isWall, but holdsRoof + LinkFlags.Wall (or blockLight/blockWind) must also block.
+            ThingDef roofLinkedWall = MakeHeadlessThingDef("Mod_WallWalkLinked", typeof(Building), 1, 1);
+            roofLinkedWall.passability = Traversability.Standable;
+            roofLinkedWall.fillPercent = 0.25f;
+            roofLinkedWall.holdsRoof = true;
+            roofLinkedWall.graphicData = new GraphicData { linkFlags = LinkFlags.Wall };
+            roofLinkedWall.building = new BuildingProperties { isWall = false };
+            Check.Equal(true, MapComponent_AetherFlow.IsModdedSolidWall(roofLinkedWall),
+                "Standable wall with holdsRoof + LinkFlags.Wall recognized as solid wall");
+
+            ThingDef windLinkedWall = MakeHeadlessThingDef("Mod_WallWalkWind", typeof(Building), 1, 1);
+            windLinkedWall.passability = Traversability.Standable;
+            windLinkedWall.fillPercent = 0.25f;
+            windLinkedWall.blockWind = true;
+            windLinkedWall.graphicData = new GraphicData { linkFlags = LinkFlags.Wall };
+            windLinkedWall.building = new BuildingProperties { isWall = false };
+            Check.Equal(true, MapComponent_AetherFlow.IsModdedSolidWall(windLinkedWall),
+                "Standable wall with LinkFlags.Wall + blockWind recognized as solid wall");
+
+            // 3. Non-wall structures must NOT false-positive as solid walls.
+            ThingDef fenceDef = MakeHeadlessThingDef("Mod_Fence", typeof(Building), 1, 1);
+            fenceDef.passability = Traversability.PassThroughOnly;
+            fenceDef.fillPercent = 0.25f;
+            fenceDef.building = new BuildingProperties { isFence = true };
+            Check.Equal(false, MapComponent_AetherFlow.IsModdedSolidWall(fenceDef), "Fence does not block Aether");
+
+            ThingDef columnDef = MakeHeadlessThingDef("Mod_Column", typeof(Building), 1, 1);
+            columnDef.passability = Traversability.PassThroughOnly;
+            columnDef.fillPercent = 0.25f;
+            columnDef.holdsRoof = true;
+            columnDef.building = new BuildingProperties { isWall = false, supportsWallAttachments = false };
+            Check.Equal(false, MapComponent_AetherFlow.IsModdedSolidWall(columnDef), "Column does not block Aether");
+
+            ThingDef lampDef = MakeHeadlessThingDef("Mod_WallLamp", typeof(Building), 1, 1);
+            lampDef.passability = Traversability.Standable;
+            lampDef.fillPercent = 0.0f;
+            lampDef.building = new BuildingProperties { isWall = true, canPlaceOverWall = true };
+            Check.Equal(false, MapComponent_AetherFlow.IsModdedSolidWall(lampDef), "Wall attachment (canPlaceOverWall) does not block Aether");
+
+            ThingDef catwalkDef = MakeHeadlessThingDef("Mod_Stairs", typeof(Building), 1, 1);
+            catwalkDef.passability = Traversability.Standable;
+            catwalkDef.fillPercent = 0.0f;
+            catwalkDef.building = new BuildingProperties { isWall = false };
+            Check.Equal(false, MapComponent_AetherFlow.IsModdedSolidWall(catwalkDef), "Plain stairs/catwalk does not block Aether");
+
+            // 4. Explicit AetherPermeabilityExtension overrides.
+            ThingDef shutteredEmb = MakeHeadlessThingDef("NMS_EmbrasureShuttered", typeof(Building), 1, 1);
+            shutteredEmb.passability = Traversability.Impassable;
+            shutteredEmb.fillPercent = 0.75f;
+            shutteredEmb.building = new BuildingProperties { isWall = true };
+            shutteredEmb.modExtensions = [new AetherPermeabilityExtension { permeability = 0.45f, filterGrateLevel = 2 }];
+            Check.Equal(false, MapComponent_AetherFlow.IsPermeableEmbrasure(shutteredEmb),
+                "Explicit permeability extension overrides Embrasure name heuristic");
+            var embInst = SpawnSandboxBuilding(sb, shutteredEmb, new IntVec3(9, 0, 5));
+            sb.Flow.RegisterThing(embInst);
+            sb.Flow.StepNowSynchronously(1);
+            int eIdx = sb.Flow.Solver.CellToIndex(9, 5);
+            Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[eIdx] - 0.45f) < 0.005f && sb.Flow.Solver.FilterGrateMask[eIdx] == 2,
+                $"Explicit extension sets perm=0.45 & filterGrateLevel=2 (got {sb.Flow.Solver.Permeability[eIdx]:F2}, {sb.Flow.Solver.FilterGrateMask[eIdx]})");
+
+            ThingDef treatAsWallDef = MakeHeadlessThingDef("Custom_FortWall", typeof(Building), 1, 1);
+            treatAsWallDef.passability = Traversability.Standable;
+            treatAsWallDef.fillPercent = 0.0f;
+            treatAsWallDef.building = new BuildingProperties { isWall = false };
+            treatAsWallDef.modExtensions = [new AetherPermeabilityExtension { treatAsWall = true }];
+            var twInst = SpawnSandboxBuilding(sb, treatAsWallDef, new IntVec3(10, 0, 5));
+            Set(twInst, "stuffInt", graniteStuff);
+            sb.Flow.RegisterThing(twInst);
+            sb.Flow.StepNowSynchronously(1);
+            Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(10, 5)] - 0.035f) < 0.005f,
+                "treatAsWall=true applies material permeability to custom building");
+
+            ThingDef customEmbDef = MakeHeadlessThingDef("Custom_ArrowSlit", typeof(Building), 1, 1);
+            customEmbDef.passability = Traversability.Standable;
+            customEmbDef.building = new BuildingProperties { isWall = false };
+            customEmbDef.modExtensions = [new AetherPermeabilityExtension { isEmbrasure = true }];
+            Check.Equal(true, MapComponent_AetherFlow.IsPermeableEmbrasure(customEmbDef),
+                "isEmbrasure=true marks custom slit wall as permeable embrasure");
+
+            ThingDef ignoreWallDef = MakeHeadlessThingDef("Custom_GhostWall", typeof(Building), 1, 1);
+            ignoreWallDef.passability = Traversability.Impassable;
+            ignoreWallDef.building = new BuildingProperties { isWall = true };
+            ignoreWallDef.modExtensions = [new AetherPermeabilityExtension { ignoreForAetherFlow = true }];
+            var igInst = SpawnSandboxBuilding(sb, ignoreWallDef, new IntVec3(11, 0, 5));
+            sb.Flow.RegisterThing(igInst);
+            sb.Flow.StepNowSynchronously(1);
+            Check.Equal(1.0f, sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(11, 5)],
+                "ignoreForAetherFlow=true keeps permeability at 1.00");
+
+            // 5. NMS Raiders Beware: Wall-walks & Embrasures exact scenarios (AlertMod_Platform + slit + shuttered).
+            var prevEmbrasureProv = MapComponent_AetherFlow.ExternalEmbrasureOpenProvider;
+            try
+            {
+                ThingDef nmsPlatformDef = MakeHeadlessThingDef("AlertMod_Platform", typeof(Building), 1, 1);
+                nmsPlatformDef.passability = Traversability.Standable;
+                nmsPlatformDef.fillPercent = 0.0f;
+                nmsPlatformDef.graphicData = new GraphicData { linkFlags = LinkFlags.Custom7 };
+                nmsPlatformDef.building = new BuildingProperties { isWall = false, isEdifice = false };
+                nmsPlatformDef.modExtensions = [new AetherPermeabilityExtension { treatAsWall = true }];
+
+                ThingDef nmsPlatEmbDef = MakeHeadlessThingDef("AlertMod_PlatformEmbrasure", typeof(Building), 1, 1);
+                nmsPlatEmbDef.passability = Traversability.Standable;
+                nmsPlatEmbDef.fillPercent = 0.0f;
+                nmsPlatEmbDef.building = new BuildingProperties { isWall = false, isEdifice = false };
+                nmsPlatEmbDef.modExtensions = [new AetherPermeabilityExtension { isEmbrasure = true }];
+
+                ThingDef nmsPlatShutDef = MakeHeadlessThingDef("AlertMod_PlatformShutteredEmbrasure", typeof(Building), 1, 1);
+                nmsPlatShutDef.passability = Traversability.Standable;
+                nmsPlatShutDef.fillPercent = 0.0f;
+                nmsPlatShutDef.building = new BuildingProperties { isWall = false, isEdifice = false };
+                nmsPlatShutDef.modExtensions = [new AetherPermeabilityExtension { isEmbrasure = true }];
+
+                ThingDef nmsWallShutDef = MakeHeadlessThingDef("AlertMod_ShutteredEmbrasure", typeof(Building), 1, 1);
+                nmsWallShutDef.passability = Traversability.Impassable;
+                nmsWallShutDef.fillPercent = 1.0f;
+                nmsWallShutDef.holdsRoof = true;
+                nmsWallShutDef.building = new BuildingProperties { isWall = false };
+                nmsWallShutDef.modExtensions = [new AetherPermeabilityExtension { isEmbrasure = true }];
+
+                // Standalone AlertMod_Platform (granite) blocks like stone wall (0.035)
+                var plat1 = SpawnSandboxBuilding(sb, nmsPlatformDef, new IntVec3(12, 0, 5));
+                Set(plat1, "stuffInt", graniteStuff);
+                sb.Flow.RegisterThing(plat1);
+                sb.Flow.StepNowSynchronously(1);
+                Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(12, 5)] - 0.035f) < 0.005f,
+                    "NMS AlertMod_Platform (granite) blocks like stone wall (0.035)");
+
+                // AlertMod_Platform + AlertMod_PlatformEmbrasure punches open slit (0.82)
+                var plat2 = SpawnSandboxBuilding(sb, nmsPlatformDef, new IntVec3(13, 0, 5));
+                Set(plat2, "stuffInt", graniteStuff);
+                var pEmb2 = SpawnSandboxBuilding(sb, nmsPlatEmbDef, new IntVec3(13, 0, 5));
+                sb.Flow.RegisterThing(plat2);
+                sb.Flow.RegisterThing(pEmb2);
+                sb.Flow.StepNowSynchronously(1);
+                Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(13, 5)] - 0.82f) < 0.01f,
+                    "NMS AlertMod_PlatformEmbrasure punches open slit (0.82) through AlertMod_Platform");
+
+                // AlertMod_Platform + AlertMod_PlatformShutteredEmbrasure (closed -> 0.035, open -> 0.82)
+                var plat3 = SpawnSandboxBuilding(sb, nmsPlatformDef, new IntVec3(14, 0, 5));
+                Set(plat3, "stuffInt", graniteStuff);
+                var pShut3 = SpawnSandboxBuilding(sb, nmsPlatShutDef, new IntVec3(14, 0, 5));
+                MapComponent_AetherFlow.ExternalEmbrasureOpenProvider = b => b == pShut3 ? false : null;
+                sb.Flow.RegisterThing(plat3);
+                sb.Flow.RegisterThing(pShut3);
+                sb.Flow.StepNowSynchronously(1);
+                Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(14, 5)] - 0.035f) < 0.005f,
+                    "Closed NMS AlertMod_PlatformShutteredEmbrasure seals with wall-walk material (0.035)");
+
+                MapComponent_AetherFlow.ExternalEmbrasureOpenProvider = b => b == pShut3 ? true : null;
+                sb.Flow.MarkRectDirty(pShut3.OccupiedRect());
+                sb.Flow.StepNowSynchronously(1);
+                Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(14, 5)] - 0.82f) < 0.01f,
+                    "Open NMS AlertMod_PlatformShutteredEmbrasure opens slit (0.82)");
+
+                // Standalone AlertMod_ShutteredEmbrasure (closed -> 0.035, open -> 0.82)
+                var wShut = SpawnSandboxBuilding(sb, nmsWallShutDef, new IntVec3(15, 0, 5));
+                Set(wShut, "stuffInt", graniteStuff);
+                MapComponent_AetherFlow.ExternalEmbrasureOpenProvider = b => b == wShut ? false : null;
+                sb.Flow.RegisterThing(wShut);
+                sb.Flow.StepNowSynchronously(1);
+                Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(15, 5)] - 0.035f) < 0.005f,
+                    "Closed NMS AlertMod_ShutteredEmbrasure seals like granite wall (0.035)");
+
+                MapComponent_AetherFlow.ExternalEmbrasureOpenProvider = b => b == wShut ? true : null;
+                sb.Flow.MarkRectDirty(wShut.OccupiedRect());
+                sb.Flow.StepNowSynchronously(1);
+                Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[sb.Flow.Solver.CellToIndex(15, 5)] - 0.82f) < 0.01f,
+                    "Open NMS AlertMod_ShutteredEmbrasure opens slit (0.82)");
+
+                // Verify XML patch parses cleanly and targets AlertMod_Platform + shuttered variants.
+                string patchPath = Path.Combine(f.Repository, "v1.7/Patches/NMS_RaidersBeware_AetherFlow_Patch.xml");
+                var patchDoc = XDocument.Load(patchPath);
+                string patchText = patchDoc.ToString();
+                Check.Equal(true, patchText.Contains("nms.raidersbeware.defences")
+                    && patchText.Contains("AlertMod_Platform")
+                    && patchText.Contains("AlertMod_ShutteredEmbrasure")
+                    && patchText.Contains("AlertMod_PlatformShutteredEmbrasure")
+                    && patchText.Contains("AlertMod_Bridge"),
+                    "NMS_RaidersBeware_AetherFlow_Patch.xml valid and covers key defs");
+            }
+            finally
+            {
+                MapComponent_AetherFlow.ExternalEmbrasureOpenProvider = prevEmbrasureProv;
+            }
+        }
+        finally
+        {
+            StuffCategoryDefOf.Stony = prevStony;
+            StuffCategoryDefOf.Woody = prevWoody;
+            StuffCategoryDefOf.Metallic = prevMetallic;
+        }
+    }
+
+    private static void ShamblersAndOneWithDeathNecroticAetherMending(RuntimeFixture f)
+    {
+        static Pawn MakeTestPawn(string raceDefName, string? mutantDefName = null, string? hediffDefName = null)
+        {
+            var race = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            race.defName = raceDefName;
+            race.race = new RaceProperties { intelligence = Intelligence.Humanlike };
+            var p = (Pawn)RuntimeHelpers.GetUninitializedObject(typeof(Pawn));
+            p.def = race;
+            Set(p, "comps", new List<ThingComp>());
+            var health = (Pawn_HealthTracker)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_HealthTracker));
+            Set(health, "pawn", p);
+            var hediffSet = (HediffSet)RuntimeHelpers.GetUninitializedObject(typeof(HediffSet));
+            hediffSet.pawn = p;
+            hediffSet.hediffs = new List<Hediff>();
+            health.hediffSet = hediffSet;
+            p.health = health;
+            if (mutantDefName != null)
+            {
+                var mutantDef = (MutantDef)RuntimeHelpers.GetUninitializedObject(typeof(MutantDef));
+                mutantDef.defName = mutantDefName;
+                var mut = (Pawn_MutantTracker)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_MutantTracker));
+                Set(mut, "def", mutantDef);
+                p.mutant = mut;
+            }
+            if (hediffDefName != null)
+            {
+                var hdDef = (HediffDef)RuntimeHelpers.GetUninitializedObject(typeof(HediffDef));
+                hdDef.defName = hediffDefName;
+                var hd = (Hediff)RuntimeHelpers.GetUninitializedObject(typeof(HediffWithComps));
+                hd.def = hdDef;
+                hediffSet.hediffs.Add(hd);
+            }
+            return p;
+        }
+
+        // Ordinary living pawn and ghoul must NOT match.
+        var living = MakeTestPawn("Human");
+        Check.Equal(false, MapComponent_AetherFlow.IsExternalNecroticUndead(living), "Ordinary living human is not undead");
+        Check.Equal(false, MapComponent_AetherFlow.IsNecroticAetherUndead(living), "Ordinary living human is not necrotic aether undead");
+
+        var ghoul = MakeTestPawn("Human", mutantDefName: "Ghoul");
+        Check.Equal(false, MapComponent_AetherFlow.IsExternalNecroticUndead(ghoul), "Ghoul is not treated as shambler/OWD undead");
+
+        // Vanilla Anomaly shambler (by mutant & by hediff).
+        var shamblerMut = MakeTestPawn("Human", mutantDefName: "Shambler");
+        Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(shamblerMut), "Shambler mutant recognized");
+        Check.Equal(false, TM_Calc.IsUndead(shamblerMut), "Global TM_Calc.IsUndead remains unchanged for Shambler");
+
+        var shamblerHd = MakeTestPawn("Muffalo", hediffDefName: "Shambler");
+        shamblerHd.def.race.intelligence = Intelligence.Animal;
+        Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(shamblerHd), "Animal Shambler hediff recognized");
+
+        // One with Death mutants, hediffs, and summoned bone races.
+        foreach (string md in new[] { "OWD_Shambler", "OWD_Undead_Base", "OWD_Lich" })
+        {
+            var mp = MakeTestPawn("Human", mutantDefName: md);
+            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(mp), $"OWD mutant {md} recognized");
+            Check.Equal(false, TM_Calc.IsUndead(mp), $"Global TM_Calc.IsUndead unchanged for {md}");
+        }
+
+        foreach (string hd in new[] { "OWD_Undead", "UndeadChampion", "UndeadOverseer", "OWD_UndeadCreature", "OWD_Hediff_LesserUndead" })
+        {
+            var hp = MakeTestPawn("Human", hediffDefName: hd);
+            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(hp), $"OWD hediff {hd} recognized");
+        }
+
+        foreach (string rd in new[] { "OWD_LesserUndead", "OWD_LesserUndead_Turret" })
+        {
+            var rp = MakeTestPawn(rd);
+            rp.def.race.intelligence = Intelligence.Animal;
+            Check.Equal(true, MapComponent_AetherFlow.IsNecroticAetherUndead(rp), $"OWD race {rd} recognized");
+        }
+
+        // Verify necrotic miasma actually heals an injured shambler and does NOT give chill.
+        using var sb = new AetherSandbox(12, 12);
+        var injuredShambler = MakeTestPawn("Human", mutantDefName: "Shambler");
+        Set(injuredShambler, "positionInt", new IntVec3(5, 0, 5));
+        Set(injuredShambler, "mapIndexOrState", (sbyte)0);
+        var injuryDef = (HediffDef)RuntimeHelpers.GetUninitializedObject(typeof(HediffDef));
+        injuryDef.defName = "Cut";
+        var injury = (Hediff_Injury)RuntimeHelpers.GetUninitializedObject(typeof(Hediff_Injury));
+        injury.def = injuryDef;
+        injury.pawn = injuredShambler;
+        injury.Severity = 10f;
+        injuredShambler.health.hediffSet.hediffs.Add(injury);
+        ((IList<Pawn>)sb.Map.mapPawns.AllPawnsSpawned).Add(injuredShambler);
+
+        int cellIdx = sb.Flow.Solver.CellToIndex(5, 5);
+        sb.Flow.Solver.AddImpurityImmediate(cellIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.50f);
+        var evalMethod = typeof(MapComponent_AetherFlow).GetMethod("ApplyPawnAetherAndImpurityExposure", BindingFlags.Instance | BindingFlags.NonPublic);
+        Check.Equal(true, evalMethod != null, "ApplyPawnAetherAndImpurityExposure exists");
+        evalMethod!.Invoke(sb.Flow, null);
+        Check.Equal(true, injury.Severity < 10f, $"Shambler injury healed in necrotic aether (severity={injury.Severity:F2})");
     }
 }

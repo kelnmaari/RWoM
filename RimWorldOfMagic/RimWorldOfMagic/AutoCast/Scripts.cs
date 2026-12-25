@@ -44,7 +44,7 @@ namespace TorannMagic.AutoCast
             "TM_SummonMinion", "TM_TimeMark", "TM_Regenerate", "TM_RegrowLimb",
             "TM_Heal", "TM_Shield", "TM_AdvancedHeal", "TM_Purify", "TM_Transmutate",
             "TM_TransferMana", "TM_SiphonMana", "TM_CauterizeWound", "TM_SpellMending",
-            "TM_TeachMagic", "TM_DirtDevil"
+            "TM_TeachMagic", "TM_DirtDevil", "TM_ChargeBattery"
         };
         private static readonly HashSet<string> MagicDrafted = new HashSet<string>
         {

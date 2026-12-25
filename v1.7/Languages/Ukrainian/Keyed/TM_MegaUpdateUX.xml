@@ -97,4 +97,13 @@
   <TM_RunicSynergy_ImplantTip>Рунний резонанс Големанта ({0}): +{1}% ефективності частини тіла, +{2}% сили, -{3}% перезарядки</TM_RunicSynergy_ImplantTip>
   <TM_RunicSynergy_RuneResonanceTip>Резонанс із магічним протезом: +{0}% дод. ефективності частини тіла, +{1}% сили магії/бою, -{2}% перезарядки</TM_RunicSynergy_RuneResonanceTip>
   <TM_RunicSynergy_AetherModulationTip>Модуляція ефіру: +{0}% безпечного порогу перевантаження мани, -{1}% накопичення Магічного перевантаження та Дикого ефіру</TM_RunicSynergy_AetherModulationTip>
+  <TM_Autocast_Desc_ChargeBattery>Авто: заряджає розряджені батареї та големів у зоні "charge battery" у вільний час.</TM_Autocast_Desc_ChargeBattery>
+  <TM_Autocast_Desc_Transmutate>Авто: трансмутує відповідні предмети у зоні "transmutate" у вільний час.</TM_Autocast_Desc_Transmutate>
+  <TM_Autocast_Desc_Heal>Авто: лікує поранених або хворих союзників.</TM_Autocast_Desc_Heal>
+  <TM_Autocast_Desc_Support>Авто: автоматично накладає захисні та підсилювальні ефекти на союзників.</TM_Autocast_Desc_Support>
+  <TM_Autocast_Desc_Mana>Авто: передає або витягує ману поблизу за потреби.</TM_Autocast_Desc_Mana>
+  <TM_Autocast_Desc_Teach>Авто: навчає колоністів у вільний час.</TM_Autocast_Desc_Teach>
+  <TM_Autocast_Desc_Summon>Авто: автоматично прикликає міньйонів за потреби.</TM_Autocast_Desc_Summon>
+  <TM_Autocast_Desc_Combat>Авто: застосовується по ворогах під час бою або призову.</TM_Autocast_Desc_Combat>
+  <TM_Autocast_Desc_Generic>Авто: спрацьовує автоматично за наявності цілі та ресурсів.</TM_Autocast_Desc_Generic>
 </LanguageData>

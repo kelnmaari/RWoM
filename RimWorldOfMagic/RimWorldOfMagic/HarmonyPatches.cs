@@ -2532,6 +2532,10 @@ namespace TorannMagic
                 {
                     ___areas.Add(new Area_TMRegrowth(__instance));
                 }
+                if (TM_Calc.GetChargeBatteryArea(__instance.map) == null)
+                {
+                    ___areas.Add(new Area_TMChargeBattery(__instance));
+                }
             }
         }
 

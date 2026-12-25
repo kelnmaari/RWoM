@@ -3080,7 +3080,7 @@ namespace TorannMagic
                         bool autoNow = earlyAutoMagic != null
                             ? Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMagic)
                             : Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMight);
-                        tipSignal.text = tipSignal.text + "\n\n" + Hud.TMAbilityBarOverlay.GetAutocastTooltipText(autoNow);
+                        tipSignal.text = tipSignal.text + "\n\n" + Hud.TMAbilityBarOverlay.GetAutocastTooltipText(autoNow, tmAbilityDef);
                     }
                     TooltipHandler.TipRegion(rect, tipSignal);
                 }
