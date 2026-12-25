@@ -11,7 +11,7 @@ ENDTAGS
 #Straw golem: grows, hauls and cleans. Cheap and fragile.#
 @TM_StrawGolem@
 
-#Wood golem: handles animals, cooks, builds, hauls and cleans. An axe upgrade adds plant cutting.#
+#Wood golem: handles animals, cooks, builds, hauls and cleans. Fit one tool at a time: a woodcutter's axe adds plant cutting, a pickaxe adds mining.#
 @TM_WoodGolem@
 
 #Silk golem: works as a warden, hauls and cleans.#
@@ -47,7 +47,7 @@ ENDTAGS
 #Hollow golem: a suit of armor run on mana. Give it an axe or a staff, then add gems, a cloak or crown, and artifacts that work while it is dormant.#
 @TM_HollowGolem@
 
-#By default stone, Maharal and flesh golems also mine, haul and do basic work. This is a mod setting and needs a restart to change.#
+#By default stone and Maharal golems also mine, haul and do basic work; flesh golems haul and do basic work. This is a mod setting and needs a restart to change.#
 
 #!Support#
 

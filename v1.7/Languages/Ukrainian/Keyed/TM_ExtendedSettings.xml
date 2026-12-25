@@ -17,11 +17,11 @@
   <TM_Ext_BoneGolemDesc>Вимк.: завдання створення кістяного голема та його покращення приховані. Дослідження залишається у дереві технологій.</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>Зачарування големів самоцвітами</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>Вимк.: наказ «Зачарувати голема» прихований. Вже накладені зачарування зберігаються.</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>Сокира дерев'яного голема</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>Вимк.: завдання покращення «сокира дроворуба» приховане.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>Інструменти дерев'яного голема (сокира або кайло)</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Вимк.: завдання покращень «сокира дроворуба» та «кайло» приховані.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Концентратор мани</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Вимк.: концентратор мани прихований у меню будівництва. Вже побудовані продовжують працювати.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Кам'яний, махарал і плотяний големи копають, переносять та виконують базову роботу (потрібен перезапуск)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Кам'яний і махарал големи копають, переносять та виконують базову роботу; плотяний голем переносить та виконує базову роботу (потрібен перезапуск)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Вимк.: після наступного перезапуску ці големи не отримують типи робіт «Гірництво», «Перенесення» та «Базова робота». Големи застосують зміну під час наступного пробудження.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Големи підтримки за замовчуванням мають «Відпочивати під час простою»</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Вимк.: нові примарні големи та сфери зберігають звичайні налаштування RoM. Кнопка все ще працює на кожному големі.</TM_Ext_GolemRestIdleDefaultDesc>

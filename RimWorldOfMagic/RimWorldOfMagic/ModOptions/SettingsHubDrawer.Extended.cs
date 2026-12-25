@@ -39,7 +39,7 @@ namespace TorannMagic.ModOptions
                 XCheck("TM_Ext_CrabCarapaces", "Crab carapaces: carrier, wing runes, mana well", "Off: these crab upgrade bills are hidden. The pylon carapace stays.", ref e.crabCarapaces, x, iw, ref cy, q);
                 XCheck("TM_Ext_BoneGolem", "Bone golem", "Off: the bone golem bill and its upgrade bills are hidden. Its research stays in the tree.", ref e.boneGolem, x, iw, ref cy, q);
                 XCheck("TM_Ext_GolemEnchanting", "Gem enchanting of golems", "Off: the \"enchant golem\" order is hidden. Enchantments already applied stay.", ref e.golemEnchanting, x, iw, ref cy, q);
-                XCheck("TM_Ext_WoodGolemAxe", "Wood golem axe", "Off: the woodcutter's axe upgrade bill is hidden.", ref e.woodGolemAxe, x, iw, ref cy, q);
+                XCheck("TM_Ext_WoodGolemAxe", "Wood golem tools (axe or pickaxe)", "Off: the woodcutter's axe and pickaxe upgrade bills are hidden.", ref e.woodGolemAxe, x, iw, ref cy, q);
                 XCheck("TM_Ext_ManaConcentrator", "Mana concentrator", "Off: the mana concentrator is hidden in the build menu. Built ones keep working.", ref e.manaConcentrator, x, iw, ref cy, q);
             });
 
@@ -47,7 +47,7 @@ namespace TorannMagic.ModOptions
                 "TM_Ext_SubGolemBehaviorHint", "Golem labor, rest when idle, caravans, parry, energy and carrying numbers.",
                 w, ref y, q, (float x, float iw, ref float cy) =>
             {
-                XCheck("TM_Ext_GolemExtraLabor", "Stone, Maharal and flesh golems mine, haul and do basic work (needs restart)", "Off: these golems get no Mining, Hauling or BasicWorker work types after the next restart. Golems pick up the change when they next wake.", ref e.golemExtraLabor, x, iw, ref cy, q);
+                XCheck("TM_Ext_GolemExtraLabor", "Stone and Maharal golems mine, haul and do basic work; flesh golems haul and do basic work (needs restart)", "Off: these golems get no Mining, Hauling or BasicWorker work types after the next restart. Golems pick up the change when they next wake.", ref e.golemExtraLabor, x, iw, ref cy, q);
                 XCheck("TM_Ext_GolemRestIdleDefault", "Support golems start with \"rest when idle\" on", "Off: new ghosts and spheres keep RoM's normal settings. The button still works on each golem.", ref e.golemRestIdleDefault, x, iw, ref cy, q);
                 e.golemIdleSeconds = XSlider("TM_Ext_GolemIdleSeconds", "Idle time before a golem rests:", "How long a golem with \"rest when idle\" waits with nothing to do before it goes dormant.",
                     e.golemIdleSeconds.ToString("0") + " s", e.golemIdleSeconds, 5f, 60f, "5 s", "60 s", 1f, x, iw, ref cy, q);

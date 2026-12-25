@@ -17,11 +17,11 @@
   <TM_Ext_BoneGolemDesc>オフ：ボーンゴーレムの製作およびアップグレード項目が非表示になります。研究はツリーに残ります。</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>ゴーレムの宝石付与強化</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>オフ：「ゴーレムに付与強化」の命令が非表示になります。すでに適用済みの付与強化は残ります。</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>木のゴーレムの斧</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>オフ：木こりの斧のアップグレード項目が非表示になります。</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>木のゴーレムの道具（斧またはつるはし）</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>オフ：木こりの斧とつるはしのアップグレード項目が非表示になります。</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>マナ濃縮器</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>オフ：建築メニューからマナ濃縮器が非表示になります。建築済みのものは引き続き動作します。</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>石のゴーレム・マハラル・肉のゴーレムが採掘・運搬・雑用を行う（要再起動）</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>石のゴーレム・マハラルが採掘・運搬・雑用を行い、肉のゴーレムは運搬・雑用を行う（要再起動）</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>オフ：次回再起動後、これらのゴーレムには採掘・運搬・雑用の作業タイプが付与されません。次に目覚めた時点で変更が反映されます。</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>支援ゴーレムは初期状態で「待機中は休眠」をオンにする</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>オフ：新規のゴーストや球体は RoM 通常の設定を保ちます。各ゴーレムのボタンは引き続き使用できます。</TM_Ext_GolemRestIdleDefaultDesc>

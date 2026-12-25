@@ -17,11 +17,11 @@
   <TM_Ext_BoneGolemDesc>关闭：隐藏骸骨魔像配方及其升级清单。其研究仍保留在科技树中。</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>魔像宝石附魔</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>关闭：隐藏“附魔魔像”指令。已生效的附魔会保留。</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>木魔像伐木斧</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>关闭：隐藏伐木斧升级清单。</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>木魔像工具（伐木斧或镐）</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>关闭：隐藏伐木斧和镐的升级清单。</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>法力聚能器</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>关闭：在建造菜单中隐藏法力聚能器。已建成的仍会继续工作。</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>石魔像、马哈拉尔和血肉魔像可采矿、搬运并从事基础工作（需要重启）</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>石魔像和马哈拉尔可采矿、搬运并从事基础工作；血肉魔像可搬运并从事基础工作（需要重启）</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>关闭：下次重启后，这些魔像将不再拥有采矿、搬运或基础工作类型。魔像在下次唤醒时应用此更改。</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>辅助魔像默认开启“空闲时休眠”</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>关闭：新建的幽灵魔像和球体保持 RoM 默认设置。仍可在每个魔像上单独切换该按钮。</TM_Ext_GolemRestIdleDefaultDesc>

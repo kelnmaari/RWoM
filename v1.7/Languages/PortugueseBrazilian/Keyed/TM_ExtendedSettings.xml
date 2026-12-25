@@ -17,11 +17,11 @@
   <TM_Ext_BoneGolemDesc>Desativado: a tarefa do golem de osso e suas tarefas de melhoria ficam ocultas. A pesquisa dele permanece na árvore.</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>Encantamento de golens com gemas</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>Desativado: a ordem "encantar golem" fica oculta. Os encantamentos já aplicados permanecem.</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>Machado do golem de madeira</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>Desativado: a tarefa de melhoria do machado de lenhador fica oculta.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>Ferramentas do golem de madeira (machado ou picareta)</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Desativado: as tarefas de melhoria do machado de lenhador e da picareta ficam ocultas.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Concentrador de mana</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Desativado: o concentrador de mana fica oculto no menu de construção. Os já construídos continuam funcionando.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Golens de pedra, Maharal e de carne mineram, transportam e fazem trabalho básico (requer reinício)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Golens de pedra e Maharal mineram, transportam e fazem trabalho básico; golens de carne transportam e fazem trabalho básico (requer reinício)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Desativado: esses golens não recebem os tipos de trabalho Mineração, Transporte ou Básico após o próximo reinício. Os golens aplicam a mudança na próxima vez que acordarem.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Golens de suporte começam com "descansar quando ocioso" ativado</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Desativado: novos fantasmas e esferas mantêm as configurações normais do RoM. O botão continua funcionando em cada golem.</TM_Ext_GolemRestIdleDefaultDesc>
