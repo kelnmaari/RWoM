@@ -9,13 +9,14 @@ namespace TorannMagic.Golems.Extended
     {
         public float cellBeauty = -15f;          // added to the beauty of the cell the golem stands on
         public string skullUpgrade = "TM_Bone_Skull";
-        public int skillPerLevel = 2;            // 0 / 2 / 4 / 6
+        public int skillPerLevel = 2;
+        public int maxSkill = 20;                // cap of the skull part of every listed skill (tool material bonus comes on top)
         public List<SkillDef> skills = new List<SkillDef>();
         public List<SkillRequirement> skillCaps = new List<SkillRequirement>();   // <Cooking>4</Cooking>: highest level for that skill
         public CompProperties_BoneGolem() { compClass = typeof(CompBoneGolem); }
     }
 
-    // Bone golem: every work skill is skull level x 2 (no learning), it is ugly where it stands, and it never tames
+    // Bone golem: every work skill is skull level x skillPerLevel plus the fitted tool's material bonus (no learning), it is ugly where it stands, and it never tames
     public class CompBoneGolem : ThingComp
     {
         public CompProperties_BoneGolem Props => (CompProperties_BoneGolem)props;
@@ -43,7 +44,8 @@ namespace TorannMagic.Golems.Extended
             {
                 Pawn p = parent as Pawn;
                 if (p?.skills == null || Props.skills == null) return;
-                int level = Math.Min(20, Math.Max(0, BoneGolem.UpgradeLevel(p, Props.skullUpgrade) * Props.skillPerLevel));
+                List<TM_GolemUpgrade> ups = p.TryGetComp<CompGolem>()?.Upgrades;
+                int level = Math.Min(Math.Min(20, Props.maxSkill), Math.Max(0, BoneGolem.UpgradeLevel(p, Props.skullUpgrade) * Props.skillPerLevel));
                 foreach (SkillDef sd in Props.skills)
                 {
                     SkillRecord r = sd == null ? null : p.skills.GetSkill(sd);
@@ -52,7 +54,7 @@ namespace TorannMagic.Golems.Extended
                     if (Props.skillCaps != null)
                         foreach (SkillRequirement sc in Props.skillCaps)
                             if (sc?.skill == sd) cap = Math.Min(cap, sc.minLevel);
-                    r.levelInt = Math.Min(level, cap);
+                    r.levelInt = Math.Min(20, Math.Min(level, cap) + GolemToolMaterial.Bonus(ups, sd));
                     r.xpSinceLastLevel = 0f;
                     r.passion = Passion.None;
                 }

@@ -17,12 +17,14 @@
   <TM_Ext_BoneGolemDesc>Выкл.: задание создания костяного голема и его улучшения скрыты. Исследование остаётся в древе технологий.</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>Зачарование големов самоцветами</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>Выкл.: приказ «Зачаровать голема» скрыт. Уже наложенные зачарования сохраняются.</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>Топор деревянного голема</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>Выкл.: задание улучшения «топор дровосека» скрыто.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>Инструменты деревянного голема (топор, кирка, лопата или мультиинструмент)</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Выкл.: задания улучшений «топор дровосека», «кирка», «лопата» и «мультиинструмент» скрыты.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Концентратор маны</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Выкл.: концентратор маны скрыт в меню строительства. Уже построенные продолжают работать.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Каменный, махарал и плотяной големы копают, переносят и выполняют базовую работу (нужен перезапуск)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Каменный и махарал големы копают, переносят и выполняют базовую работу; плотяной голем переносит и выполняет базовую работу (нужен перезапуск)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Выкл.: после следующего перезапуска эти големы не получают типы работ «Горное дело», «Переноска» и «Базовая работа». Големы применят изменение при следующем пробуждении.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_FleshGolemMining>Плотяные големы тоже копают, навык горного дела 2 (нужен перезапуск)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMiningDesc>Вкл.: после следующего перезапуска плотяные големы получают тип работы «Горное дело» с навыком 2. Нужна настройка труда големов выше.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Големы поддержки по умолчанию имеют «Отдыхать при простое»</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Выкл.: новые призрачные големы и сферы сохраняют обычные настройки RoM. Кнопка по-прежнему работает на каждом големе.</TM_Ext_GolemRestIdleDefaultDesc>
   <TM_Ext_GolemIdleSeconds>Время простоя до ухода голема в спячку:</TM_Ext_GolemIdleSeconds>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
 
 namespace TorannMagic.Golems.Extended
@@ -8,6 +9,7 @@ namespace TorannMagic.Golems.Extended
     public class GolemUpgradeGroupExtension : DefModExtension
     {
         public string group;
+        public List<SkillDef> toolSkills;          // skills that get the tool's material bonus (GolemToolMaterialExtension)
     }
 
     public static class GolemUpgradeGroup
@@ -22,7 +24,7 @@ namespace TorannMagic.Golems.Extended
                 if (ups == null || recipe == null) return false;
                 TM_GolemUpgrade target = null;
                 foreach (TM_GolemUpgrade u in ups)
-                    if (u?.golemUpgradeDef?.recipe == recipe) { target = u; break; }
+                    if (GolemToolMaterial.Matches(u?.golemUpgradeDef, recipe)) { target = u; break; }
                 string group = GroupOf(target);
                 if (group == null) return false;
                 foreach (TM_GolemUpgrade u in ups)

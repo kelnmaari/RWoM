@@ -17,12 +17,14 @@
   <TM_Ext_BoneGolemDesc>Kapalı: kemik golem görevi ve geliştirme görevleri gizlenir. Araştırması ağaçta kalır.</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>Golemlerin mücevherle büyülenmesi</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>Kapalı: "golemi büyüle" emri gizlenir. Önceden uygulanan büyüler kalır.</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>Ahşap golem baltası</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>Kapalı: oduncu baltası geliştirme görevi gizlenir.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>Ahşap golem aletleri (balta, kazma, kürek veya çok amaçlı alet)</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Kapalı: oduncu baltası, kazma, kürek ve çok amaçlı alet geliştirme görevleri gizlenir.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Mana yoğunlaştırıcı</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Kapalı: mana yoğunlaştırıcı inşa menüsünde gizlenir. İnşa edilmiş olanlar çalışmaya devam eder.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Taş, Maharal ve et golemleri madencilik, taşıma ve temel işler yapar (yeniden başlatma gerekir)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Taş ve Maharal golemleri madencilik, taşıma ve temel işler yapar; et golemleri taşıma ve temel işler yapar (yeniden başlatma gerekir)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Kapalı: bu golemler bir sonraki yeniden başlatmadan sonra Madencilik, Taşıma veya Temel İş türlerini almaz. Golemler değişikliği bir sonraki uyanışlarında uygular.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_FleshGolemMining>Et golemleri de madencilik yapar, madencilik becerisi 2 (yeniden başlatma gerekir)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMiningDesc>Açık: bir sonraki yeniden başlatmadan sonra et golemleri beceri 2 ile Madencilik iş türünü alır. Yukarıdaki golem emeği ayarı gerekir.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Destek golemleri "boşta dinlen" açık başlar</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Kapalı: yeni hayaletler ve küreler RoM'un normal ayarlarını korur. Düğme her golemde çalışmaya devam eder.</TM_Ext_GolemRestIdleDefaultDesc>
   <TM_Ext_GolemIdleSeconds>Golemin dinlenmeden önceki boşta kalma süresi:</TM_Ext_GolemIdleSeconds>

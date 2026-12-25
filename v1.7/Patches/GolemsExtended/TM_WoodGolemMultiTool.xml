@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Wood golem: multi-tool upgrade (Defs/GolemsExtended/TM_WoodGolemMultiTool.xml) unlocks Crafting and Art (priority 3).
+       The work stays off until the multi-tool is fitted (GolemWorkUnlockExtension). Skills come from skill enhancement: 0 + 2 per level (max 10).
+       Only one of woodcutter's axe, pickaxe, shovel or multi-tool can be fitted (WoodTool group). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/golemWorkTypes</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/upgrades</xpath>
+          <value>
+            <li>TM_Golem_WoodMultiTool</li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/golemWorkTypes</xpath>
+          <value>
+            <li>
+              <workTypeDef>Crafting</workTypeDef>
+              <priority>3</priority>
+              <golemUpgradeDef>TM_Golem_WoodSkills</golemUpgradeDef>
+              <requiresUpgrade>false</requiresUpgrade>
+              <upgradedSkill>Crafting</upgradedSkill>
+              <initialSkillLevel>0</initialSkillLevel>
+              <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
+            </li>
+            <li>
+              <workTypeDef>Art</workTypeDef>
+              <priority>3</priority>
+              <golemUpgradeDef>TM_Golem_WoodSkills</golemUpgradeDef>
+              <requiresUpgrade>false</requiresUpgrade>
+              <upgradedSkill>Artistic</upgradedSkill>
+              <initialSkillLevel>0</initialSkillLevel>
+              <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
+            </li>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

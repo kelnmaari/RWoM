@@ -26,6 +26,7 @@ namespace TorannMagic.ModOptions
 
         // Golem behavior and balance
         public bool golemExtraLabor = true;          // read at load (XML patch): needs a restart
+        public bool fleshGolemMining = false;        // read at load (XML patch): needs a restart; only with golemExtraLabor
         public bool golemRestIdleDefault = true;
         public float golemIdleSeconds = 10f;
         public bool golemEnergyGizmo = true;
@@ -81,6 +82,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref manaConcentrator, "manaConcentrator", true);
 
             Scribe_Values.Look(ref golemExtraLabor, "golemExtraLabor", true);
+            Scribe_Values.Look(ref fleshGolemMining, "fleshGolemMining", false);
             Scribe_Values.Look(ref golemRestIdleDefault, "golemRestIdleDefault", true);
             Scribe_Values.Look(ref golemIdleSeconds, "golemIdleSeconds", 10f);
             Scribe_Values.Look(ref golemEnergyGizmo, "golemEnergyGizmo", true);

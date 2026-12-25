@@ -13,7 +13,7 @@ Ezici:	+[9,17,23]%
 Kesici:	+[8,15,21]%
 Isı:	+[4,7,10]%</TM_Golem_WoodArmor.description>
   <TM_Golem_WoodSkills.label>beceri geliştirme</TM_Golem_WoodSkills.label>
-  <TM_Golem_WoodSkills.description>İnşaat ve hayvan bakımı beceri seviyelerini seviye başına 2, yemek yapma becerisini seviye başına 1 artırır.</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.description>İnşaat ve hayvan bakımı beceri seviyelerini seviye başına 2, yemek yapma becerisini seviye başına 1 artırır. Ayrıca madencilik, zanaat ve sanat becerilerini seviye başına 2, bitki becerisini 1 artırır; ilgili alet takılınca kullanılır.</TM_Golem_WoodSkills.description>
   <TM_Golem_WoodLifeStage.label>iskelet seviyesi</TM_Golem_WoodLifeStage.label>
   <TM_Golem_WoodLifeStage.description>İstatistikleri artırır:
 Hareket:	+[20%/30%/40%]

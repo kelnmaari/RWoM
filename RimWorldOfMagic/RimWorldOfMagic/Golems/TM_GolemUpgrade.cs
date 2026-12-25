@@ -16,6 +16,7 @@ namespace TorannMagic.Golems
         public int currentLevel = 0;
         public bool enabled = true;
         public TM_GolemUpgradeDef golemUpgradeDef;
+        public RecipeDef materialRecipe;          // recipe variant (tool material) last installed; null = the upgrade's own recipe
         public List<Material> animationMats = null;
 
         public TM_GolemUpgrade()
@@ -43,6 +44,7 @@ namespace TorannMagic.Golems
             Scribe_Values.Look<int>(ref this.currentLevel, "currentLevel", 0);
             Scribe_Values.Look<bool>(ref this.enabled, "enabled", true);
             Scribe_Defs.Look<TM_GolemUpgradeDef>(ref this.golemUpgradeDef, "golemUpgradeDef");
+            Scribe_Defs.Look<RecipeDef>(ref this.materialRecipe, "materialRecipe");
         }
     }
 }

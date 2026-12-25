@@ -397,7 +397,7 @@
   <TM_Golem_WoodMaxEnergy.description>每级增加100点能量上限。初始能量上限为400点。</TM_Golem_WoodMaxEnergy.description>
   <TM_Golem_WoodMaxEnergy.label>能量储备</TM_Golem_WoodMaxEnergy.label>
   <TM_Golem_WoodRepair.label>修复部件</TM_Golem_WoodRepair.label>
-  <TM_Golem_WoodSkills.description>每级将建造与驯兽技能等级提高2级，烹饪技能等级提高1级。</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.description>每级将建造与驯兽技能等级提高2级，烹饪技能等级提高1级。同时每级将采矿、制作与艺术技能提高2级，种植技能提高1级（装上对应工具后生效）。</TM_Golem_WoodSkills.description>
   <TM_Golem_WoodSkills.label>技能强化</TM_Golem_WoodSkills.label>
   <TM_HollowGolem_CoAArcane.description>被动提升属性，并强化“腐朽之触”，使其每次命中恢复（20 + 5×等级）点能量。
 技能冷却：	-[12%/24%/36%]

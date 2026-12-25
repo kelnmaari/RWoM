@@ -17,12 +17,14 @@
   <TM_Ext_BoneGolemDesc>Desactivado: se ocultan la tarea del gólem de hueso y sus tareas de mejora. Su investigación permanece en el árbol.</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>Encantamiento de gólems con gemas</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>Desactivado: se oculta la orden "encantar gólem". Los encantamientos ya aplicados se mantienen.</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>Hacha de gólem de madera</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>Desactivado: se oculta la tarea de mejora del hacha de leñador.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>Herramientas del gólem de madera (hacha, pico, pala o multiherramienta)</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Desactivado: se ocultan las tareas de mejora del hacha de leñador, del pico, de la pala y de la multiherramienta.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Concentrador de maná</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Desactivado: el concentrador de maná se oculta en el menú de construcción. Los ya construidos siguen funcionando.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Los gólems de piedra, Maharal y carne minan, transportan y hacen tareas básicas (requiere reiniciar)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Los gólems de piedra y Maharal minan, transportan y hacen tareas básicas; los de carne transportan y hacen tareas básicas (requiere reiniciar)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Desactivado: estos gólems no reciben los tipos de trabajo Minería, Transporte ni Tareas básicas tras el próximo reinicio. Los gólems aplican el cambio la próxima vez que despierten.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_FleshGolemMining>Los gólems de carne también minan, con minería 2 (requiere reiniciar)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMiningDesc>Activado: tras el próximo reinicio los gólems de carne reciben el tipo de trabajo Minería con habilidad 2. Requiere el ajuste de trabajo de gólems de arriba.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Los gólems de apoyo empiezan con "descansar inactivo" activado</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Desactivado: los nuevos fantasmas y esferas conservan los ajustes normales de RoM. El botón sigue funcionando en cada gólem.</TM_Ext_GolemRestIdleDefaultDesc>
   <TM_Ext_GolemIdleSeconds>Tiempo de inactividad antes de que un gólem descanse:</TM_Ext_GolemIdleSeconds>

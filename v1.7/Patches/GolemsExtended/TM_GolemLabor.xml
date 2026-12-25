@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Stone, Maharal and Flesh golems get Mining, Hauling and BasicWorker (priority 3), shown as toggles in the Abilities window.
-       Starting Mining skill: stone 8, Maharal 6, Flesh 4. Their think trees get RoM's golem work node after JobGiver_GolemJobs. -->
+  <!-- Stone and Maharal golems get Mining, Hauling and BasicWorker (priority 3); Flesh golems get Hauling and BasicWorker,
+       plus Mining at skill 2 only with the "fleshGolemMining" setting (off by default).
+       Shown as toggles in the Abilities window. Starting Mining skill: stone 8, Maharal 6, Flesh 2. Their think trees get RoM's golem work node after JobGiver_GolemJobs. -->
 
   <!-- 1. Work types. Mod setting "extra golem labor" (needs a restart); without them the work node below finds no work. -->
   <Operation Class="TorannMagic.ModOptions.PatchOperationExtendedSetting">
@@ -43,11 +44,24 @@
             <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
             <value>
               <golemWorkTypes>
-                <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>4</initialSkillLevel></li>
                 <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
                 <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
               </golemWorkTypes>
             </value>
+          </match>
+        </li>
+
+        <li Class="TorannMagic.ModOptions.PatchOperationExtendedSetting">
+          <setting>fleshGolemMining</setting>
+          <match Class="PatchOperationConditional">
+            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]/golemWorkTypes</xpath>
+            <match Class="PatchOperationAdd">
+              <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]/golemWorkTypes</xpath>
+              <order>Prepend</order>
+              <value>
+                <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>2</initialSkillLevel></li>
+              </value>
+            </match>
           </match>
         </li>
       </operations>

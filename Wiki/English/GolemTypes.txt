@@ -11,13 +11,13 @@ ENDTAGS
 #Straw golem: grows, hauls and cleans. Cheap and fragile.#
 @TM_StrawGolem@
 
-#Wood golem: handles animals, cooks, builds, hauls and cleans. An axe upgrade adds plant cutting.#
+#Wood golem: handles animals, cooks, builds, hauls and cleans. Fit one tool at a time: a woodcutter's axe adds plant cutting, a pickaxe adds mining, a shovel adds growing, a multi-tool adds crafting and art. A tool only unlocks the work; skill enhancement raises the skill (mining, crafting and artistic +2 per level, plants +1 per level). The tool's material adds to its skill: stone +0 (not for the multi-tool), steel +2, steel with components +3, plasteel +4, plasteel with components +5, crysteel +4 (with Aether Crystalloid), arcalleum +5. The shovel comes only in bone, stone or steel, so straw golems remain the better farmers.#
 @TM_WoodGolem@
 
 #Silk golem: works as a warden, hauls and cleans.#
 @TM_SilkGolem@
 
-#Bone golem: made from a humanlike corpse. A slow servant that hauls and cleans; carve its skull to make it useful at cooking and tending animals (it cannot tame). Fit one tool at a time: pickaxe to mine, axe to cut plants, shovel to grow. It is ugly to have around.#
+#Bone golem: made from a humanlike corpse. A slow servant that hauls and cleans; its skills start at 0, and each skull carving raises cooking, animals, plants, mining, crafting and artistic by 1, up to 3 (it cannot tame). Fit one tool at a time: pickaxe to mine, axe to cut plants, shovel to grow, multi-tool to craft and make art. Its tools are made of bone or stone blocks (the multi-tool of bone only) and add nothing to the skill, so it never goes above 3. It is ugly to have around.#
 @TM_BoneGolem@
 
 #Crab hauler: carries very large loads at home and in caravans, builds and repairs. It never starts a fight.#
@@ -47,7 +47,7 @@ ENDTAGS
 #Hollow golem: a suit of armor run on mana. Give it an axe or a staff, then add gems, a cloak or crown, and artifacts that work while it is dormant.#
 @TM_HollowGolem@
 
-#By default stone, Maharal and flesh golems also mine, haul and do basic work. This is a mod setting and needs a restart to change.#
+#By default stone and Maharal golems also mine, haul and do basic work; flesh golems haul and do basic work. A separate setting, off by default, also lets flesh golems mine at skill 2. This is a mod setting and needs a restart to change.#
 
 #!Support#
 
