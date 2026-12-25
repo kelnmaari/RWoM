@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Wood golem: pickaxe upgrade (Defs/GolemsExtended/TM_WoodGolemPickaxe.xml) unlocks Mining (priority 3, mining 6). Only one of woodcutter's axe, pickaxe, shovel or multi-tool can be fitted (WoodTool group). -->
+  <!-- Wood golem: pickaxe upgrade (Defs/GolemsExtended/TM_WoodGolemPickaxe.xml) unlocks Mining (priority 3; GolemWorkUnlockExtension). Mining comes from skill enhancement: 0 + 2 per level (max 10). Only one of woodcutter's axe, pickaxe, shovel or multi-tool can be fitted (WoodTool group). -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/golemWorkTypes</xpath>
     <match Class="PatchOperationSequence">
@@ -18,11 +18,11 @@
             <li>
               <workTypeDef>Mining</workTypeDef>
               <priority>3</priority>
-              <golemUpgradeDef>TM_Golem_WoodPickaxe</golemUpgradeDef>
-              <requiresUpgrade>true</requiresUpgrade>
+              <golemUpgradeDef>TM_Golem_WoodSkills</golemUpgradeDef>
+              <requiresUpgrade>false</requiresUpgrade>
               <upgradedSkill>Mining</upgradedSkill>
-              <initialSkillLevel>6</initialSkillLevel>
-              <skillBonusPerUpgrade>0</skillBonusPerUpgrade>
+              <initialSkillLevel>0</initialSkillLevel>
+              <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
             </li>
           </value>
         </li>

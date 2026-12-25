@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Pickaxe: optional wood golem upgrade that enables Mining. Shares the WoodTool group with the woodcutter's axe, shovel and multi-tool (one at a time). Wiring: Patches/GolemsExtended/TM_WoodGolemPickaxe.xml -->
+  <!-- Pickaxe: optional wood golem upgrade that only unlocks Mining (GolemWorkUnlockExtension); skill enhancement raises the skill. Shares the WoodTool group with the woodcutter's axe, shovel and multi-tool (one at a time). Wiring: Patches/GolemsExtended/TM_WoodGolemPickaxe.xml -->
 
   <HediffDef>
     <defName>TM_WoodGolemPickaxeHD</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>pickaxe</label>
-    <description>A rune-bound pick head fitted to the golem's arm. The golem mines designated rock and ore (mining skill 6).</description>
+    <description>A rune-bound pick head fitted to the golem's arm. The golem mines designated rock and ore (skill enhancement raises mining).</description>
     <scenarioCanAdd>false</scenarioCanAdd>
     <makesSickThought>false</makesSickThought>
     <tendable>false</tendable>
@@ -27,7 +27,8 @@
     <defName>TM_Golem_WoodPickaxe</defName>
     <label>pickaxe</label>
     <description>Fits a rune-bound pick head to the golem's arm.
-- Mining work enabled at mining skill 6 (mine designated rock and ore).
+- Mining work enabled (mine designated rock and ore).
+- Mining starts at 0; skill enhancement raises it by 2 per level.
 TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Pickaxe</recipe>
@@ -36,6 +37,11 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <hediff>TM_WoodGolemPickaxeHD</hediff>
     <hediffSeverityPerLevel>1</hediffSeverityPerLevel>
     <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemWorkUnlockExtension">
+        <workTypes>
+          <li>Mining</li>
+        </workTypes>
+      </li>
       <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
         <group>WoodTool</group>
       </li>
@@ -45,7 +51,7 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
     <defName>TM_WoodGolem_Pickaxe</defName>
     <label>pickaxe</label>
-    <description>Fits a rune-bound pick head to the wood golem's arm. It can then mine at mining skill 6. Not possible while a woodcutter's axe, shovel or multi-tool is fitted.</description>
+    <description>Fits a rune-bound pick head to the wood golem's arm. It can then mine; skill enhancement raises its mining skill. Not possible while a woodcutter's axe, shovel or multi-tool is fitted.</description>
     <jobString>fitting pickaxe</jobString>
     <skillRequirements>
       <Construction>5</Construction>

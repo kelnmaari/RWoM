@@ -7,7 +7,7 @@
     <defName>TM_WoodGolemAxeHD</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>woodcutter's axe</label>
-    <description>A rune-bound axe head fitted to the golem's arm. The golem chops trees and clears plants (plants skill 8).</description>
+    <description>A rune-bound axe head fitted to the golem's arm. The golem chops trees and clears plants (skill enhancement raises plants).</description>
     <scenarioCanAdd>false</scenarioCanAdd>
     <makesSickThought>false</makesSickThought>
     <tendable>false</tendable>
@@ -27,7 +27,8 @@
     <defName>TM_Golem_WoodAxe</defName>
     <label>woodcutter's axe</label>
     <description>Fits a rune-bound axe head to the golem's arm.
-- Plant cutting work enabled at plants skill 8 (chop trees, cut designated plants).
+- Plant cutting work enabled (chop trees, cut designated plants).
+- Plants starts at 0; skill enhancement raises it by 1 per level.
 TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Axe</recipe>
@@ -36,6 +37,11 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <hediff>TM_WoodGolemAxeHD</hediff>
     <hediffSeverityPerLevel>1</hediffSeverityPerLevel>
     <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemWorkUnlockExtension">
+        <workTypes>
+          <li>PlantCutting</li>
+        </workTypes>
+      </li>
       <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
         <group>WoodTool</group>
       </li>
@@ -45,7 +51,7 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
     <defName>TM_WoodGolem_Axe</defName>
     <label>woodcutter's axe</label>
-    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants at plants skill 8. Not possible while a pickaxe, shovel or multi-tool is fitted.</description>
+    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants; skill enhancement raises its plants skill. Not possible while a pickaxe, shovel or multi-tool is fitted.</description>
     <jobString>fitting woodcutter's axe</jobString>
     <skillRequirements>
       <Construction>5</Construction>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Shovel: optional wood golem upgrade that enables Growing at plants 4 (straw golems with Farming stay better, up to 10). Shares the WoodTool group with the axe, pickaxe and multi-tool (one at a time). Wiring: Patches/GolemsExtended/TM_WoodGolemShovel.xml -->
+  <!-- Shovel: optional wood golem upgrade that only unlocks Growing (GolemWorkUnlockExtension); skill enhancement raises plants by 1 per level, max 5 (straw golems with Farming reach 10). Shares the WoodTool group with the axe, pickaxe and multi-tool (one at a time). Wiring: Patches/GolemsExtended/TM_WoodGolemShovel.xml -->
 
   <HediffDef>
     <defName>TM_WoodGolemShovelHD</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>shovel</label>
-    <description>A rune-bound shovel blade fitted to the golem's arm. The golem sows and harvests crops (plants skill 4).</description>
+    <description>A rune-bound shovel blade fitted to the golem's arm. The golem sows and harvests crops (skill enhancement raises plants).</description>
     <scenarioCanAdd>false</scenarioCanAdd>
     <makesSickThought>false</makesSickThought>
     <tendable>false</tendable>
@@ -27,7 +27,8 @@
     <defName>TM_Golem_WoodShovel</defName>
     <label>shovel</label>
     <description>Fits a rune-bound shovel blade to the golem's arm.
-- Growing work enabled at plants skill 4 (sow and harvest crops). Straw golems remain the better farmers.
+- Growing work enabled (sow and harvest crops).
+- Plants starts at 0; skill enhancement raises it by 1 per level (max 5). Straw golems remain the better farmers.
 TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Shovel</recipe>
@@ -36,6 +37,11 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <hediff>TM_WoodGolemShovelHD</hediff>
     <hediffSeverityPerLevel>1</hediffSeverityPerLevel>
     <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemWorkUnlockExtension">
+        <workTypes>
+          <li>Growing</li>
+        </workTypes>
+      </li>
       <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
         <group>WoodTool</group>
       </li>
@@ -45,7 +51,7 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
     <defName>TM_WoodGolem_Shovel</defName>
     <label>shovel</label>
-    <description>Fits a rune-bound shovel blade to the wood golem's arm. It can then sow and harvest at plants skill 4. Not possible while a woodcutter's axe, pickaxe or multi-tool is fitted.</description>
+    <description>Fits a rune-bound shovel blade to the wood golem's arm. It can then sow and harvest; skill enhancement raises its plants skill. Not possible while a woodcutter's axe, pickaxe or multi-tool is fitted.</description>
     <jobString>fitting shovel</jobString>
     <skillRequirements>
       <Construction>5</Construction>

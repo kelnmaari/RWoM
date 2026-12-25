@@ -49,6 +49,6 @@ Vida:		+[20%/40%/60%]</TM_Golem_WoodLifeStage.description>
   <TM_Golem_WoodMaxEnergy.description>Aumenta a energia máxima em 100 por nível. A energia máxima inicial é de 400.</TM_Golem_WoodMaxEnergy.description>
   <TM_Golem_WoodMaxEnergy.label>armazenamento de energia</TM_Golem_WoodMaxEnergy.label>
   <TM_Golem_WoodRepair.label>restaurar peça</TM_Golem_WoodRepair.label>
-  <TM_Golem_WoodSkills.description>Aumenta o nível das perícias de construção e adestramento em 2 por nível e de culinária em 1 por nível. Também aumenta artesanato e artes em 2 por nível, usados quando uma multiferramenta é instalada.</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.description>Aumenta o nível das perícias de construção e adestramento em 2 por nível e de culinária em 1 por nível. Também aumenta mineração, artesanato e artes em 2 por nível e cultivo em 1 por nível, usados quando a ferramenta correspondente é instalada.</TM_Golem_WoodSkills.description>
   <TM_Golem_WoodSkills.label>Aprimoramento de Perícias</TM_Golem_WoodSkills.label>
 </LanguageData>
