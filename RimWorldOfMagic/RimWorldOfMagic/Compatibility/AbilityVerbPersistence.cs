@@ -29,6 +29,7 @@ namespace TorannMagic.Compatibility
         private sealed class SelfLoadState { public bool waiting; }
         private static readonly ConditionalWeakTable<Verse.AI.JobDriver,SelfLoadState> SelfLoads = new ConditionalWeakTable<Verse.AI.JobDriver,SelfLoadState>();
         private static volatile int pendingSelfLoadsCount;
+        internal static bool HasAnyPendingLoadDeferral => pendingSelfLoadsCount > 0 || TMJobDriver_CastAbilityVerb.WaitingForLoadedToilsCount > 0;
         internal static bool WaitingSelf(Verse.AI.JobDriver driver)
             => pendingSelfLoadsCount > 0 && driver != null && SelfLoads.TryGetValue(driver,out var state) && state.waiting;
 
@@ -175,6 +176,7 @@ namespace TorannMagic.Compatibility
     {
         static bool Prefix(Verse.AI.JobDriver __instance, ref Verse.AI.Toil __result)
         {
+            if (!AbilityVerbPersistence.HasAnyPendingLoadDeferral) return true;
             if (!AbilityVerbPersistence.WaitingSelf(__instance) &&
                 (!(__instance is TMJobDriver_CastAbilityVerb driver) || !driver.WaitingForLoadedToils)) return true;
             // Spawn-time facing queries can precede the deferred reconstruction.

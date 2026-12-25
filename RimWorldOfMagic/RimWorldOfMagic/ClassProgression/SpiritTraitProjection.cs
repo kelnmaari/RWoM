@@ -294,10 +294,17 @@ namespace TorannMagic
             if (trait == null) return false;
             Pawn ownerPawn = host ?? trait.pawn;
             if (ownerPawn == null) return false;
-            if (IsProjectedSpiritTrait(trait)) return false;
+            if (ProjectedTraits.TryGetValue(trait, out _)) return false;
 
             var comp = SpiritSkillProjection.CachedComp(ownerPawn);
-            var activeSpirit = comp?.SpiritPawn;
+            if (comp == null) return false;
+            if (comp.HasSavedProjectedTraits)
+            {
+                RebindLoadedWithoutMutating(comp);
+                if (ProjectedTraits.TryGetValue(trait, out _)) return false;
+            }
+
+            var activeSpirit = comp.SpiritPawn;
             if (activeSpirit == null || activeSpirit == ownerPawn || activeSpirit.Dead || activeSpirit.story?.traits == null)
                 return false;
 
@@ -359,6 +366,7 @@ namespace TorannMagic
         {
             if (comp == null) return;
             Pawn host = comp.Pawn;
+            if (host != null) SpiritSkillProjection.RegisterPossessionHost(host);
             Pawn spirit = comp.SpiritPawn;
             var hostTraits = host?.story?.traits?.allTraits;
             if (hostTraits == null) return;
@@ -527,7 +535,7 @@ namespace TorannMagic
     {
         private static void Postfix(Trait __instance, ref bool __result)
         {
-            if (__result) return;
+            if (__result || !SpiritSkillProjection.HasAnyPossession) return;
             if (SpiritTraitProjection.IsHostMentalTraitSuppressed(__instance))
                 __result = true;
         }
@@ -538,7 +546,7 @@ namespace TorannMagic
     {
         private static void Postfix(Trait __instance, ref string __result)
         {
-            if (string.IsNullOrEmpty(__result) || !SpiritTraitProjection.IsProjectedSpiritTrait(__instance))
+            if (!SpiritSkillProjection.HasAnyPossession || string.IsNullOrEmpty(__result) || !SpiritTraitProjection.IsProjectedSpiritTrait(__instance))
                 return;
             string token = " (" + SpiritTraitProjection.SpiritSuffix() + ")";
             if (!__result.EndsWith(token, StringComparison.Ordinal))
@@ -551,7 +559,7 @@ namespace TorannMagic
     {
         private static void Postfix(Trait __instance, ref string __result)
         {
-            if (string.IsNullOrEmpty(__result) || !SpiritTraitProjection.IsProjectedSpiritTrait(__instance))
+            if (!SpiritSkillProjection.HasAnyPossession || string.IsNullOrEmpty(__result) || !SpiritTraitProjection.IsProjectedSpiritTrait(__instance))
                 return;
             string token = " (" + SpiritTraitProjection.SpiritSuffix() + ")";
             if (!__result.EndsWith(token, StringComparison.Ordinal))

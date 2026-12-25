@@ -59,8 +59,8 @@ namespace TorannMagic.Odyssey
         // changes exposure and pathing immediately without poisoning cached base stats.
         public static void Postfix(Thing thing, StatDef stat, ref float __result)
         {
-            if (stat != null && stat == StatDefOf.VacuumResistance && thing is Pawn pawn
-                && MagicalCreatureVacuum.IsNaturallyVacuumImmune(pawn)) __result = 1f;
+            if (!ModsConfig.OdysseyActive || stat == null || stat != StatDefOf.VacuumResistance) return;
+            if (thing is Pawn pawn && MagicalCreatureVacuum.IsNaturallyVacuumImmune(pawn)) __result = 1f;
         }
     }
 

@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.121",
+      "version": "1.7.2.122",
       "updatedDate": "2026-12-25",
       "changelog": [
+        {
+          "version": "1.7.2.122",
+          "date": "2026-12-25",
+          "note": "Fix Memory Crystal Node crafting bills not being worked (add DoBillsMemoryCrystalNode WorkGiverDef under Crafting, using Intellectual skill); optimize hot paths (SpiritTraitSuppressedPatch -35.5%/call, SpiritWorkSpeedPatch -30.0%/call, Ideology apparel equivalence -17.9%/call, ThoughtSuppression_Patch -15.3%/call, FiniteHediffStages TM_ filter & MemberwiseClone delegate, AbilityVerbPersistence CurToil fast-path, Vacuum/SpiritRebirth stat early exits); RWoM overall avg ms/tick -8.8% on 295-mod save; full regression 3402/3402 passed."
+        },
         {
           "version": "1.7.2.121",
           "date": "2026-12-25",
@@ -64,11 +69,6 @@
           "version": "1.7.2.111",
           "date": "2026-12-22",
           "note": "Community features by GrigorievNick (PR #25-#30), optimized & localized across 9 languages: Crab Hauler Carrier carapace (wing of 2-5 sphere golems, Wing Runes, assembly, rebuild), Mana Well carapace, Collapsible Spell Bar (coexists with Ability Bar loadouts), Brand Manager (Grimoire Brands window, Health tab right-click dispel, 1h apart auto-dispel), Battle Branding with 20% mana/regen guard, live brands counting as magic use for precepts, and Wood Golem woodcutter's axe upgrade (Plant cutting). Includes hot-path optimizations (O(1) indexes, lcm(60,250) fix, Pawn.GetChildHolders fast-skip, zero-alloc scans, StaticConstructorOnStartup & headless World guards)."
-        },
-        {
-          "version": "1.7.2.110",
-          "date": "2026-12-22",
-          "note": "Performance overhaul (Golem AI Stages 1-4: attack-target cache scans, zero-alloc workstation/UI loops, local ThinkNode state, radial patterns, batched energy regen & Caravan check; SpiritRebirthIndex & AcademyDormantIndex old-save-compatible fast paths; hot caches for ClassIdentity, SpiritHostedAura, SpiritHostedTechnoBit, AetherFlow neutral air & off-map pawns; RimThreaded receipt contract preserved), desiccated Elemental corpse reload NRE fix, Mastery Tome quest popup letters with camera jump targets (9 languages), and Aether Conduit BelowTerrain layer fix with conduit selection highlights & Wiki/Codex updates."
         }
       ]
     },

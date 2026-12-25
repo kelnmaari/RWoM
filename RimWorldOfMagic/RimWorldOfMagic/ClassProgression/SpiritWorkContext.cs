@@ -28,14 +28,28 @@ namespace TorannMagic.ClassProgression
         }
 
         [ThreadStatic] internal static Work Current;
+        private static int activeWorkCount;
+        internal static int ActiveWorkCount => System.Threading.Volatile.Read(ref activeWorkCount);
+
+        private static void SetCurrent(Work next)
+        {
+            bool hadPawn = Current.Pawn != null;
+            bool hasPawn = next.Pawn != null;
+            Current = next;
+            if (!hadPawn && hasPawn) System.Threading.Interlocked.Increment(ref activeWorkCount);
+            else if (hadPawn && !hasPawn) System.Threading.Interlocked.Decrement(ref activeWorkCount);
+        }
 
         internal static Work Enter(Pawn pawn, string name, WorkTypeDef type, int group)
         {
             var previous = Current;
-            Current = group >= 0 && SpiritRebirthActionPolicy.Marked(pawn) && SpiritRebirthFormPolicy.IsSpawnedEthereal(pawn)
+            Work next = group >= 0 && SpiritRebirthActionPolicy.Marked(pawn) && SpiritRebirthFormPolicy.IsSpawnedEthereal(pawn)
                 ? new Work(pawn, name, type, SpiritProgression.Rank(pawn, group)) : default;
+            SetCurrent(next);
             return previous;
         }
+
+        internal static void Exit(Work previous) => SetCurrent(previous);
 
         internal static IEnumerable<MethodBase> GiverMethods(bool returnsJob)
         {
@@ -54,7 +68,7 @@ namespace TorannMagic.ClassProgression
             if (!SpiritRebirthActionPolicy.Marked(pawn) || !SpiritRebirthFormPolicy.IsSpawnedEthereal(pawn))
             {
                 var previous = Current;
-                Current = default;
+                SetCurrent(default);
                 return previous;
             }
             var workType = giver.def?.workType;
@@ -68,7 +82,7 @@ namespace TorannMagic.ClassProgression
         static void Prefix(Pawn p, WorkTypeDef wDef, out SpiritWorkContext.Work __state)
             => __state = SpiritWorkContext.Enter(p, wDef.defName, wDef, SpiritProgression.WorkBranch(wDef));
 
-        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Current = __state;
+        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Exit(__state);
     }
 
     [HarmonyPatch]
@@ -77,7 +91,7 @@ namespace TorannMagic.ClassProgression
         static IEnumerable<MethodBase> TargetMethods() => SpiritWorkContext.GiverMethods(false);
         static void Prefix(WorkGiver __instance, Pawn __0, out SpiritWorkContext.Work __state)
             => __state = SpiritWorkContext.EnterGiver(__0, __instance);
-        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Current = __state;
+        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Exit(__state);
     }
 
     [HarmonyPatch]
@@ -88,10 +102,10 @@ namespace TorannMagic.ClassProgression
             => __state = SpiritWorkContext.EnterGiver(__0, __instance);
         static void Postfix(WorkGiver __instance, Job __result)
         {
-            if (__result != null && SpiritWorkContext.Current.Pawn != null)
+            if (__result != null && SpiritWorkContext.ActiveWorkCount > 0 && SpiritWorkContext.Current.Pawn != null)
                 __result.workGiverDef ??= __instance.def;
         }
-        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Current = __state;
+        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Exit(__state);
     }
 
     [HarmonyPatch]
@@ -110,14 +124,14 @@ namespace TorannMagic.ClassProgression
             if (!SpiritRebirthActionPolicy.Marked(pawn) || !SpiritRebirthFormPolicy.IsSpawnedEthereal(pawn))
             {
                 __state = SpiritWorkContext.Current;
-                SpiritWorkContext.Current = default;
+                SpiritWorkContext.Exit(default);
                 return;
             }
             var job = __instance.job;
             __state = SpiritWorkContext.Enter(pawn, SpiritProgression.WorkName(job),
                 job?.workGiverDef?.workType, SpiritProgression.Branch(job));
         }
-        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Current = __state;
+        static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Exit(__state);
     }
 
     [HarmonyPatch(typeof(SkillRecord), nameof(SkillRecord.GetLevel))]
@@ -125,6 +139,7 @@ namespace TorannMagic.ClassProgression
     {
         static void Postfix(SkillRecord __instance, ref int __result)
         {
+            if (SpiritWorkContext.ActiveWorkCount == 0) return;
             var work = SpiritWorkContext.Current;
             if (work.Pawn != null && work.Pawn == __instance.Pawn)
                 __result = SpiritProgression.EffectiveLevel(__result, SpiritProgression.WasAvailable(work.Name), work.Rank);
@@ -136,11 +151,13 @@ namespace TorannMagic.ClassProgression
     {
         static void Prefix(Thing thing, ref int cacheStaleAfterTicks)
         {
+            if (SpiritWorkContext.ActiveWorkCount == 0) return;
             if (SpiritWorkContext.Current.Pawn == thing && thing != null) cacheStaleAfterTicks = -1;
         }
 
         static void Postfix(Thing thing, StatDef stat, ref float __result)
         {
+            if (SpiritWorkContext.ActiveWorkCount == 0) return;
             var work = SpiritWorkContext.Current;
             if (work.Pawn == null || thing != work.Pawn) return;
             if (stat == StatDefOf.CarryingCapacity && work.Name is "Hauling" or "Construction")

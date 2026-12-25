@@ -40,7 +40,7 @@ namespace TorannMagic
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
             base.CompPostPostAdd(dinfo);
-            SpiritSkillProjection.InvalidateHost(Pawn);
+            SpiritSkillProjection.RegisterPossessionHost(Pawn);
             SpiritTraitProjection.SyncHost(this);
         }
 
@@ -48,7 +48,7 @@ namespace TorannMagic
         {
             base.CompPostPostRemoved();
             SpiritTraitProjection.ClearHost(this, Pawn);
-            SpiritSkillProjection.InvalidateHost(Pawn);
+            SpiritSkillProjection.UnregisterPossessionHost(Pawn);
             if (borrowedAllegiance)
             {
                 borrowedAllegiance = false;
@@ -93,7 +93,7 @@ namespace TorannMagic
                     innerContainer = new ThingOwner<Thing>(this);
                 }
                 innerContainer.TryAddOrTransfer(value.SplitOff(1), false);
-                SpiritSkillProjection.InvalidateHost(Pawn);
+                SpiritSkillProjection.RegisterPossessionHost(Pawn);
                 SpiritTraitProjection.SyncHost(this);
             }
         }
@@ -237,7 +237,7 @@ namespace TorannMagic
             Scribe_Collections.Look(ref ProjectedSpiritTraitDegrees, "projectedSpiritTraitDegrees", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                SpiritSkillProjection.InvalidateHost(Pawn);
+                SpiritSkillProjection.RegisterPossessionHost(Pawn);
                 SpiritTraitProjection.SyncHost(this);
             }
         }

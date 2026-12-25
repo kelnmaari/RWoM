@@ -21,7 +21,11 @@ namespace TorannMagic.ClassProgression
         internal static void Postfix(Hediff __instance, ref HediffStage __result)
         {
             if (__result == null) return;
-            string skill = __instance.def?.defName switch {
+            string defName = __instance.def?.defName;
+            // Shortest targeted defName is "TM_FitnessBrandHD" (17 chars).
+            if (defName == null || defName.Length < 17 || defName[0] != 'T' || defName[1] != 'M' || defName[2] != '_')
+                return;
+            string skill = defName switch {
                 "TM_HediffHeavyBlow" => "TM_HeavyBlow",
                 "TM_HediffStrongBack" => "TM_StrongBack",
                 "TM_HediffFightersFocus" => "TM_FightersFocus",
@@ -50,7 +54,9 @@ namespace TorannMagic.ClassProgression
         }
 
         private static readonly System.Reflection.MethodInfo CloneMethod = AccessTools.Method(typeof(object), "MemberwiseClone");
-        private static T Copy<T>(T original) where T : class => (T)CloneMethod.Invoke(original, null);
+        private static readonly System.Func<object, object> CloneDelegate =
+            (System.Func<object, object>)System.Delegate.CreateDelegate(typeof(System.Func<object, object>), CloneMethod);
+        private static T Copy<T>(T original) where T : class => (T)CloneDelegate(original);
 
         internal static HediffStage Adjust(HediffStage source, string skill, int a, int b)
         {

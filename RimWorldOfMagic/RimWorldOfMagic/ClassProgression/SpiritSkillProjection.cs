@@ -26,6 +26,58 @@ namespace TorannMagic
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, PossessionLookupEntry> HostLookupCache =
             new System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, PossessionLookupEntry>();
 
+        private static Game trackedGame;
+        private static readonly System.Collections.Generic.HashSet<int> knownPossessionHostIds = new System.Collections.Generic.HashSet<int>();
+
+        private static void SyncGame()
+        {
+            Game current = Current.Game;
+            if (!ReferenceEquals(current, trackedGame))
+            {
+                trackedGame = current;
+                knownPossessionHostIds.Clear();
+            }
+        }
+
+        internal static bool HasAnyPossession
+        {
+            get
+            {
+                SyncGame();
+                return knownPossessionHostIds.Count > 0;
+            }
+        }
+
+        internal static void RegisterPossessionHost(Pawn body)
+        {
+            if (body == null) return;
+            SyncGame();
+            knownPossessionHostIds.Add(body.thingIDNumber);
+            HostLookupCache.Remove(body);
+        }
+
+        internal static void UnregisterPossessionHost(Pawn body)
+        {
+            if (body == null) return;
+            SyncGame();
+            var hediffs = body.health?.hediffSet?.hediffs;
+            if (hediffs != null)
+            {
+                var posDef = TorannMagicDefOf.TM_SpiritPossessionHD;
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    var h = hediffs[i];
+                    if (h != null && ((posDef != null && h.def == posDef) || h.def?.defName == "TM_SpiritPossessionHD"))
+                    {
+                        HostLookupCache.Remove(body);
+                        return;
+                    }
+                }
+            }
+            knownPossessionHostIds.Remove(body.thingIDNumber);
+            HostLookupCache.Remove(body);
+        }
+
         internal static void InvalidateHost(Pawn body)
         {
             if (body != null) HostLookupCache.Remove(body);

@@ -42,6 +42,24 @@ namespace TorannMagic.Ideology
             "DemonLordCloak"
         };
 
+        private static readonly HashSet<string> AllEquivalentMagicApparelDefNames = new HashSet<string>
+        {
+            "ArcaneHood",
+            "TM_HoodOfProtection",
+            "TM_DiscipleHood",
+            "HoodOfMadness",
+            "TM_Necromancer_Hood",
+            "TM_DreamcatcherCoronet",
+            "DarkRobe",
+            "TM_DiscipleRobe",
+            "ArchMageRobe",
+            "TM_DreamcatcherBuckskin",
+            "TM_Necromancer_Body",
+            "TM_MantleOfProtection",
+            "TM_MaestersCloak",
+            "DemonLordCloak"
+        };
+
         public static bool IsMagicHood(ThingDef def) =>
             def?.defName != null && MagicHoodDefNames.Contains(def.defName);
 
@@ -54,10 +72,14 @@ namespace TorannMagic.Ideology
         public static bool IsAnyEquivalentMagicApparel(ThingDef def)
         {
             string name = def?.defName;
-            if (name == null) return false;
-            return MagicHoodDefNames.Contains(name)
-                || MagicRobeDefNames.Contains(name)
-                || MagicCloakDefNames.Contains(name);
+            if (name == null || name.Length < 8 || name.Length > 23)
+                return false;
+            char first = name[0];
+            if (first != 'T' && first != 'A' && first != 'D' && first != 'H')
+                return false;
+            if (first == 'A' && name[1] != 'r')
+                return false;
+            return AllEquivalentMagicApparelDefNames.Contains(name);
         }
 
         public static bool IsSupportedVanillaTargetDef(ThingDef targetDef)

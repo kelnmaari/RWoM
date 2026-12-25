@@ -24,7 +24,21 @@ namespace TorannMagic
         private bool approachEvaluated;
         private bool hasApproachToil;
 #if RW17
-        internal bool WaitingForLoadedToils;
+        private bool waitingForLoadedToils;
+        private static int waitingForLoadedToilsCount;
+        internal static int WaitingForLoadedToilsCount => System.Threading.Volatile.Read(ref waitingForLoadedToilsCount);
+        internal bool WaitingForLoadedToils
+        {
+            get => waitingForLoadedToils;
+            set
+            {
+                if (waitingForLoadedToils == value) return;
+                waitingForLoadedToils = value;
+                if (value) System.Threading.Interlocked.Increment(ref waitingForLoadedToilsCount);
+                else if (System.Threading.Interlocked.Decrement(ref waitingForLoadedToilsCount) < 0)
+                    System.Threading.Interlocked.Exchange(ref waitingForLoadedToilsCount, 0);
+            }
+        }
         private bool rebuildingLoadedToils;
 #endif
 

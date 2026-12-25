@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.121"
+      "version": "1.7.2.122"
     },
     {
       "id": "core",
@@ -1368,6 +1368,14 @@
         "content"
       ],
       "note": "Add Output fluid filter gizmo/persistence/clipboard to Aether Pump Outlets and route PushFluid only across matching outlets; enforce fluid filters in Pump VacuumBehind and Reservoir SiphonIn modes (9 languages); fix missing ITab_Bills crafting tab on Memory Crystal Node (TM_MemoryCrystalNode)."
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.7.2.122",
+      "components": [
+        "content"
+      ],
+      "note": "Fix Memory Crystal Node crafting bills not being worked (add DoBillsMemoryCrystalNode WorkGiverDef under Crafting, using Intellectual skill); optimize hot paths (SpiritTraitSuppressedPatch -35.5%/call, SpiritWorkSpeedPatch -30.0%/call, Ideology apparel equivalence -17.9%/call, ThoughtSuppression_Patch -15.3%/call, FiniteHediffStages TM_ filter & MemberwiseClone delegate, AbilityVerbPersistence CurToil fast-path, Vacuum/SpiritRebirth stat early exits); RWoM overall avg ms/tick -8.8% on 295-mod save; full regression 3402/3402 passed."
     }
   ]
 }

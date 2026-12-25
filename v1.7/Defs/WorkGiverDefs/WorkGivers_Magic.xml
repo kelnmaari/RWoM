@@ -38,6 +38,25 @@
     </requiredCapacities>
     <prioritizeSustains>true</prioritizeSustains>
   </WorkGiverDef>
+
+  <!-- ============= Memory Crystal Node ============= -->
+
+  <WorkGiverDef>
+    <defName>DoBillsMemoryCrystalNode</defName>
+    <label>condense memory crystals</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>108</priorityInType>
+    <fixedBillGiverDefs>
+      <li>TM_MemoryCrystalNode</li>
+    </fixedBillGiverDefs>
+    <verb>condense</verb>
+    <gerund>condensing</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
   
       <!-- ============= Bard Entertain ============= -->
 	

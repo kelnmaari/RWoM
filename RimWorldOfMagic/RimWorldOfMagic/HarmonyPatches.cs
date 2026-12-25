@@ -1178,11 +1178,28 @@ namespace TorannMagic
                 if (!__result)
                     return;
 
-                var set = pawn?.health?.hediffSet;
-                if (set == null)
+                var suppressionDef = TorannMagicDefOf.TM_EmotionSuppressionHD;
+                if (suppressionDef == null)
                     return;
 
-                var hediff = set.GetFirstHediffOfDef(TorannMagicDefOf.TM_EmotionSuppressionHD);
+                var hediffs = pawn?.health?.hediffSet?.hediffs;
+                if (hediffs == null)
+                    return;
+
+                int count = hediffs.Count;
+                if (count == 0)
+                    return;
+
+                Hediff hediff = null;
+                for (int i = 0; i < count; i++)
+                {
+                    var h = hediffs[i];
+                    if (h != null && ReferenceEquals(h.def, suppressionDef))
+                    {
+                        hediff = h;
+                        break;
+                    }
+                }
                 if (hediff == null)
                     return;
 
