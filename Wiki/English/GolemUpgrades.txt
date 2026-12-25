@@ -14,6 +14,8 @@ ENDTAGS
 
 #Some upgrades share one slot, such as the mecha golem's axe and sword. Fitting one removes the other. The Grimoire warns you before you do it.#
 
+#Wood and bone golems carry one work tool at a time: woodcutter's axe, pickaxe, shovel or multi-tool. Once one is fitted, the other tool bills are hidden and cannot be started. A tool only unlocks its work; the skill comes from the golem's skill upgrade. Wood golem tools cost 30 steel and 60 raw magicyte each (Construction 5); bone golem tools cost 15 silver and 30 steel each (Crafting 4), and each bone golem skull carving costs 30 silver and 20 steel (Crafting 5). The mod setting "Wood golem tools" hides the wood golem tool bills.#
+
 #A destroyed part takes its upgrade with it. The part restoration bill replaces lost parts that need no upgrade; build the others again.#
 
 #!Crab hauler carapaces#
