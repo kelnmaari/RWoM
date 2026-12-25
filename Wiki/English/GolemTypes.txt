@@ -11,7 +11,7 @@ ENDTAGS
 #Straw golem: grows, hauls and cleans. Cheap and fragile.#
 @TM_StrawGolem@
 
-#Wood golem: handles animals, cooks, builds, hauls and cleans. Fit one tool at a time: a woodcutter's axe adds plant cutting, a pickaxe adds mining, a shovel adds growing, a multi-tool adds crafting and art. A tool only unlocks the work; skill enhancement raises the skill (mining, crafting and artistic +2 per level, plants +1 per level). The tool's material adds to its skill: stone +0 (not for the multi-tool), steel +2, steel with components +3, plasteel +4, plasteel with components +5, crysteel +4 (with Aether Crystalloid), arcalleum +5. The shovel comes only in stone or steel, so straw golems remain the better farmers.#
+#Wood golem: handles animals, cooks, builds, hauls and cleans. Fit one tool at a time: a woodcutter's axe adds plant cutting, a pickaxe adds mining, a shovel adds growing, a multi-tool adds crafting and art. A tool only unlocks the work; skill enhancement raises the skill (mining, crafting and artistic +2 per level, plants +1 per level). The tool's material adds to its skill: stone +0 (not for the multi-tool), steel +2, steel with components +3, plasteel +4, plasteel with components +5, crysteel +4 (with Aether Crystalloid), arcalleum +5. The shovel comes only in bone, stone or steel, so straw golems remain the better farmers.#
 @TM_WoodGolem@
 
 #Silk golem: works as a warden, hauls and cleans.#
