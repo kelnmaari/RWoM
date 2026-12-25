@@ -10,11 +10,16 @@ namespace TorannMagic.ModOptions
     {
         internal static bool DismissedForSession { get; private set; }
 
+        private const string FallbackTitle = "Class progression";
+        private const string FallbackDescription = "Your colony starts with beta class progression enabled. Pawns learn class abilities through training, tomes and trials. You can change this choice later in the mod settings. Changes take effect after a restart.";
+        private const string FallbackKeep = "Keep beta enabled";
+        private const string FallbackDisable = "Disable and restart";
+
         internal ClassProgressionStartupChoice(Settings settings)
-            : base("TM_ProgressionStartupDescription".Translate(),
-                "TM_ProgressionStartupKeep".Translate(), () => SaveChoice(settings, true),
-                "TM_ProgressionStartupDisable".Translate(), () => SaveChoice(settings, false),
-                "TM_ProgressionStartupTitle".Translate())
+            : base(SafeTranslate("TM_ProgressionStartupDescription", FallbackDescription),
+                SafeTranslate("TM_ProgressionStartupKeep", FallbackKeep), () => SaveChoice(settings, true),
+                SafeTranslate("TM_ProgressionStartupDisable", FallbackDisable), () => SaveChoice(settings, false),
+                SafeTranslate("TM_ProgressionStartupTitle", FallbackTitle))
         {
             doCloseX = true;
             closeOnCancel = true;
@@ -66,7 +71,11 @@ namespace TorannMagic.ModOptions
             try
             {
                 if (LanguageDatabase.activeLanguage == null) return fallback;
-                return args.Length > 0 ? key.Translate(args).ToString() : key.Translate().ToString();
+                if (!key.CanTranslate()) return fallback;
+                string value = (args.Length > 0 ? key.Translate(args) : key.Translate()).ToString();
+                if (string.IsNullOrEmpty(value) || string.Equals(value, key, StringComparison.Ordinal))
+                    return fallback;
+                return value;
             }
             catch
             {

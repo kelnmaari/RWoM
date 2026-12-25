@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.122"
+      "version": "1.7.2.123"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.41"
+      "version": "1.7.2.42"
     }
   ],
   "history": [
@@ -1376,6 +1376,22 @@
         "content"
       ],
       "note": "Fix Memory Crystal Node crafting bills not being worked (add DoBillsMemoryCrystalNode WorkGiverDef under Crafting, using Intellectual skill); optimize hot paths (SpiritTraitSuppressedPatch -35.5%/call, SpiritWorkSpeedPatch -30.0%/call, Ideology apparel equivalence -17.9%/call, ThoughtSuppression_Patch -15.3%/call, FiniteHediffStages TM_ filter & MemberwiseClone delegate, AbilityVerbPersistence CurToil fast-path, Vacuum/SpiritRebirth stat early exits); RWoM overall avg ms/tick -8.8% on 295-mod save; full regression 3402/3402 passed."
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.7.2.123",
+      "components": [
+        "content"
+      ],
+      "note": "Add built-in English fallbacks and reject empty/self-echoing keys in ClassProgressionStartupChoice so missing or broken Keyed translations never show raw TM_ProgressionStartup* strings (full regression 3402/3402 passed)."
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.7.2.42",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add zero-dependency VanillaSkillsExpandedAdapter preserving VSE.Passions.PassionDef.hediffToAdd and Alpha Skills dynamic passion hediffs during Spirit Rebirth instead of rejecting the corpse with TM_SpiritRitualUnsafeEffect (full regression 3402/3402 passed)."
     }
   ]
 }

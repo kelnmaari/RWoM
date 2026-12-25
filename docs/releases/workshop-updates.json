@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.122",
+      "version": "1.7.2.123",
       "updatedDate": "2026-12-25",
       "changelog": [
+        {
+          "version": "1.7.2.123",
+          "date": "2026-12-25",
+          "note": "Add built-in English fallbacks and reject empty/self-echoing keys in ClassProgressionStartupChoice so missing or broken Keyed translations never show raw TM_ProgressionStartup* strings (full regression 3402/3402 passed)."
+        },
         {
           "version": "1.7.2.122",
           "date": "2026-12-25",
@@ -64,11 +69,6 @@
           "version": "1.7.2.112",
           "date": "2026-12-22",
           "note": "Attenuated Orbital Aether Currents on OrbitLayer; DesignatorDropdownGroupDef cleanup for TM_RWoM (9 core + Odyssey groups, 9-language labels); split Odyssey buildings into RWoM Ship (TM_RWoM_Odyssey) tab; optional medievalAtlasRecipes toggle for Colony Heart & Sub-Core (no Plasteel/Components; uses DankPyon_IronIngot with Medieval Overhaul)."
-        },
-        {
-          "version": "1.7.2.111",
-          "date": "2026-12-22",
-          "note": "Community features by GrigorievNick (PR #25-#30), optimized & localized across 9 languages: Crab Hauler Carrier carapace (wing of 2-5 sphere golems, Wing Runes, assembly, rebuild), Mana Well carapace, Collapsible Spell Bar (coexists with Ability Bar loadouts), Brand Manager (Grimoire Brands window, Health tab right-click dispel, 1h apart auto-dispel), Battle Branding with 20% mana/regen guard, live brands counting as magic use for precepts, and Wood Golem woodcutter's axe upgrade (Plant cutting). Includes hot-path optimizations (O(1) indexes, lcm(60,250) fix, Pawn.GetChildHolders fast-skip, zero-alloc scans, StaticConstructorOnStartup & headless World guards)."
         }
       ]
     },
@@ -107,9 +107,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.41",
+      "version": "1.7.2.42",
       "updatedDate": "2026-12-25",
       "changelog": [
+        {
+          "version": "1.7.2.42",
+          "date": "2026-12-25",
+          "note": "Add zero-dependency VanillaSkillsExpandedAdapter preserving VSE.Passions.PassionDef.hediffToAdd and Alpha Skills dynamic passion hediffs during Spirit Rebirth instead of rejecting the corpse with TM_SpiritRitualUnsafeEffect (full regression 3402/3402 passed)."
+        },
         {
           "version": "1.7.2.41",
           "date": "2026-12-25",
@@ -164,11 +169,6 @@
           "version": "1.7.2.31",
           "date": "2026-12-16",
           "note": "Expand Jewelry (kikohi.jewelry) 1:1 Diamond/Ruby/Sapphire gem substitution to all 12 Jade-consuming Arcane Prosthetic & Implanter recipes (56 RWoM recipes total) with legacy bill filter preservation and AbilityAI ritual autocast guard"
-        },
-        {
-          "version": "1.7.2.30",
-          "date": "2026-12-15",
-          "note": "Fix TM_Royalty_ArchiveMarket orbital trader arrival null TitleRequiredToTrade {0_label} grammar error, enforce ArchiveTradeShip permit gate via CanCommunicateWith, and add RimLayersAdapter for cross-floor embrasure sill height & adjacent cover lean-over"
         }
       ]
     },
