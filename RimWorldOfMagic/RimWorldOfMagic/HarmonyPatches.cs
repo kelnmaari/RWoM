@@ -1086,7 +1086,7 @@ namespace TorannMagic
                                 __result = false;
                             }
                         }
-                        if(gu.golemUpgradeDef.recipe != null && gu.golemUpgradeDef.maxLevel > 0 && gu.golemUpgradeDef.recipe == __instance && gu.currentLevel == gu.golemUpgradeDef.maxLevel)
+                        if (gu.golemUpgradeDef.recipe != null && gu.golemUpgradeDef.maxLevel > 0 && Golems.Extended.GolemToolMaterial.Matches(gu.golemUpgradeDef, __instance) && gu.currentLevel == gu.golemUpgradeDef.maxLevel)
                         {
                             __result = false;
                         }

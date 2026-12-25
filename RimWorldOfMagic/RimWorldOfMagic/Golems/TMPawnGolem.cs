@@ -660,6 +660,8 @@ namespace TorannMagic.Golems
                             skills.GetSkill(gwt.upgradedSkill).levelInt = gwt.initialSkillLevel + (gwt.skillBonusPerUpgrade * gu.currentLevel);
                         }
                     }
+                    SkillRecord toolSkill = skills.GetSkill(gwt.upgradedSkill);
+                    toolSkill.levelInt = Math.Min(20, toolSkill.levelInt + Extended.GolemToolMaterial.Bonus(this.Golem.Upgrades, gwt.upgradedSkill));
                 }
             }
             Extended.GolemWorkUnlock.Apply(this, this.GolemDef, this.Golem?.Upgrades);

@@ -131,7 +131,7 @@
   <ThingDef ParentName="TM_GolemBuildingBase">
     <defName>TM_BoneGolem_Workstation</defName>
     <label>dormant bone golem</label>
-    <description>A carcass slumped over a heap of bones, a magicyte core glowing faintly in its ribcage. When activated it rises as a bone golem: a slow, dull servant that cooks and butchers, cleans, hauls and tends animals (no taming). Its skills start at 0; each skull carving raises them by 1, to 3 at most. Fit one tool to add a job: pickaxe (mining), axe (plant cutting), shovel (growing) or multi-tool (crafting and art).
+    <description>A carcass slumped over a heap of bones, a magicyte core glowing faintly in its ribcage. When activated it rises as a bone golem: a slow, dull servant that cooks and butchers, cleans, hauls and tends animals (no taming). Its skills start at 0; each skull carving raises them by 1, to 3 at most. Fit one tool to add a job: pickaxe (mining), axe (plant cutting), shovel (growing) or multi-tool (crafting and art); its material (bone, silver, steel or plasteel) adds 0, 1, 2 or 4 to that job's skill.
 
 While dormant, the golem may be modified or upgraded. It recharges energy slowly on its own; its energy core cannot be upgraded. This golem takes up to 4 seconds to activate.</description>
     <castEdgeShadows>true</castEdgeShadows>
@@ -196,14 +196,14 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
     <description>Set a magicyte core inside a humanlike carcass and bind its bones into a dormant bone golem. Any humanlike corpse will do, fresh, rotten or dried; cloth wrappings bind the bones.</description>
     <jobString>binding bone golem</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-    <workSkill>Crafting</workSkill>
+    <workSkill>Construction</workSkill>
     <workSkillLearnFactor>0.6</workSkillLearnFactor>
     <effectWorking>Sculpt</effectWorking>
     <soundWorking>Recipe_Sculpt</soundWorking>
     <workAmount>2500</workAmount>
     <researchPrerequisite>TM_BoneGolemRD</researchPrerequisite>
     <skillRequirements>
-      <Crafting>4</Crafting>
+      <Construction>4</Construction>
     </skillRequirements>
     <recipeUsers>
       <li>TableSculpting</li>
@@ -270,7 +270,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
       <li>TM_Bone_Shovel</li>
       <li>TM_Bone_MultiTool</li>
     </upgrades>
-    <!-- Skill levels: RoM sets each from its entry; BoneGolem.cs then sets all of them to 1 x skull level, capped at maxSkill (3). Tools only unlock work. -->
+    <!-- Skill levels: RoM sets each from its entry; BoneGolem.cs then sets all of them to 1 x skull level, capped at maxSkill (3), plus the fitted tool's material bonus on the tool's own skills (GolemToolMaterialExtension). -->
     <golemWorkTypes>
       <li>
         <workTypeDef>Cooking</workTypeDef>
@@ -359,7 +359,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Skull</defName>
     <label>carved skull</label>
-    <description>Carves binding runes into the skull. Each level raises every work skill (cooking, plants, animals, mining, crafting, artistic) by 1, from 0 up to 3. Bone golem skills never go above 3.</description>
+    <description>Carves binding runes into the skull. Each level raises every work skill (cooking, plants, animals, mining, crafting, artistic) by 1, from 0 up to 3. The fitted tool's material adds to its own skills on top.</description>
     <recipe>TM_Bone_Skull</recipe>
     <bodypart>TM_Wood_Focus</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -369,7 +369,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Pickaxe</defName>
     <label>pickaxe</label>
-    <description>Binds a pickaxe to the arm: enables mining (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds a pickaxe to the arm: enables mining (skill: carved skull plus the tool's material: bone +0, silver +1, steel +2, plasteel +4). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
     <recipe>TM_Bone_Pickaxe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -377,6 +377,9 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
         <group>BoneTool</group>
+        <toolSkills>
+          <li>Mining</li>
+        </toolSkills>
       </li>
     </modExtensions>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
@@ -384,7 +387,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Axe</defName>
     <label>axe</label>
-    <description>Binds an axe to the arm: enables plant cutting (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds an axe to the arm: enables plant cutting (skill: carved skull plus the tool's material: bone +0, silver +1, steel +2, plasteel +4). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
     <recipe>TM_Bone_Axe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -392,6 +395,9 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
         <group>BoneTool</group>
+        <toolSkills>
+          <li>Plants</li>
+        </toolSkills>
       </li>
     </modExtensions>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
@@ -399,7 +405,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Shovel</defName>
     <label>shovel</label>
-    <description>Binds a shovel to the arm: enables growing, sowing and harvesting (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds a shovel to the arm: enables growing, sowing and harvesting (skill: carved skull plus the tool's material: bone +0, silver +1, steel +2, plasteel +4). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
     <recipe>TM_Bone_Shovel</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -407,6 +413,9 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
         <group>BoneTool</group>
+        <toolSkills>
+          <li>Plants</li>
+        </toolSkills>
       </li>
     </modExtensions>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
@@ -414,7 +423,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_MultiTool</defName>
     <label>multi-tool</label>
-    <description>Binds a ladle, knives, chisels and a hand drill to the arm: enables crafting and art (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds a ladle, knives, chisels and a hand drill to the arm: enables crafting and art (skill: carved skull plus the tool's material: bone +0, silver +1, steel +2, plasteel +4). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
     <recipe>TM_Bone_MultiTool</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -422,6 +431,10 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
         <group>BoneTool</group>
+        <toolSkills>
+          <li>Crafting</li>
+          <li>Artistic</li>
+        </toolSkills>
       </li>
     </modExtensions>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
@@ -429,6 +442,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <!-- ================= Upgrade bills on the dormant bone golem ================= -->
 
   <RecipeDef Name="TM_Bone_Recipe_Base" ParentName="Golem_Recipe_Base" Abstract="True">
+    <workSkill>Construction</workSkill>
     <workSkillLearnFactor>.6</workSkillLearnFactor>
     <unfinishedThingDef>TM_UnfinishedBoneGolemUpgrade</unfinishedThingDef>
     <recipeUsers>
@@ -463,10 +477,10 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <RecipeDef ParentName="TM_Bone_Recipe_Base">
     <defName>TM_Bone_Skull</defName>
     <label>carve skull</label>
-    <description>Carves binding runes into the bone golem's skull: every work skill rises by 1 (three levels; bone golem skills never go above 3).</description>
+    <description>Carves binding runes into the bone golem's skull: every work skill rises by 1 (three levels, up to 3; the fitted tool's material bonus comes on top).</description>
     <jobString>carving skull</jobString>
     <skillRequirements>
-      <Crafting>5</Crafting>
+      <Construction>5</Construction>
     </skillRequirements>
     <workAmount>2500</workAmount>
     <ingredients>
@@ -492,17 +506,96 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   </RecipeDef>
 
   <RecipeDef ParentName="TM_Bone_Recipe_Base">
-    <defName>TM_Bone_Pickaxe</defName>
-    <label>bind pickaxe</label>
-    <description>Binds a pickaxe to the bone golem's arm: it can mine. Only one tool at a time.</description>
-    <jobString>binding pickaxe</jobString>
+    <defName>TM_Bone_Pickaxe_Bone</defName>
+    <label>bind pickaxe (bone)</label>
+    <description>Binds a pickaxe to the bone golem's arm: it can mine. Only one tool at a time. Made of bone (one animal corpse): no skill bonus. Pick one material per tool.</description>
+    <jobString>binding pickaxe (bone)</jobString>
     <skillRequirements>
-      <Crafting>4</Crafting>
+      <Construction>4</Construction>
     </skillRequirements>
     <workAmount>1500</workAmount>
     <ingredients>
       <li>
-        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <filter>
+          <categories>
+            <li>CorpsesAnimal</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesAnimal</li>
+      </categories>
+      <thingDefs>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Pickaxe</baseRecipe>
+        <skillBonus>0</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Pickaxe_Silver</defName>
+    <label>bind pickaxe (silver)</label>
+    <description>Binds a pickaxe to the bone golem's arm: it can mine. Only one tool at a time. Made of silver: +1 mining. Pick one material per tool.</description>
+    <jobString>binding pickaxe (silver)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>45</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Pickaxe</baseRecipe>
+        <skillBonus>1</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Pickaxe</defName>
+    <label>bind pickaxe (steel)</label>
+    <description>Binds a pickaxe to the bone golem's arm: it can mine. Only one tool at a time. Made of steel: +2 mining. Pick one material per tool.</description>
+    <jobString>binding pickaxe (steel)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
         <count>15</count>
       </li>
       <li>
@@ -520,20 +613,145 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <li>Steel</li>
       </thingDefs>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <skillBonus>2</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Pickaxe_Plasteel</defName>
+    <label>bind pickaxe (plasteel)</label>
+    <description>Binds a pickaxe to the bone golem's arm: it can mine. Only one tool at a time. Made of plasteel: +4 mining. Pick one material per tool.</description>
+    <jobString>binding pickaxe (plasteel)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Pickaxe</baseRecipe>
+        <skillBonus>4</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Axe_Bone</defName>
+    <label>bind axe (bone)</label>
+    <description>Binds an axe to the bone golem's arm: it can cut plants. Only one tool at a time. Made of bone (one animal corpse): no skill bonus. Pick one material per tool.</description>
+    <jobString>binding axe (bone)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>CorpsesAnimal</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesAnimal</li>
+      </categories>
+      <thingDefs>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Axe</baseRecipe>
+        <skillBonus>0</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Axe_Silver</defName>
+    <label>bind axe (silver)</label>
+    <description>Binds an axe to the bone golem's arm: it can cut plants. Only one tool at a time. Made of silver: +1 plants. Pick one material per tool.</description>
+    <jobString>binding axe (silver)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>45</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Axe</baseRecipe>
+        <skillBonus>1</skillBonus>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <RecipeDef ParentName="TM_Bone_Recipe_Base">
     <defName>TM_Bone_Axe</defName>
-    <label>bind axe</label>
-    <description>Binds an axe to the bone golem's arm: it can cut plants. Only one tool at a time.</description>
-    <jobString>binding axe</jobString>
+    <label>bind axe (steel)</label>
+    <description>Binds an axe to the bone golem's arm: it can cut plants. Only one tool at a time. Made of steel: +2 plants. Pick one material per tool.</description>
+    <jobString>binding axe (steel)</jobString>
     <skillRequirements>
-      <Crafting>4</Crafting>
+      <Construction>4</Construction>
     </skillRequirements>
     <workAmount>1500</workAmount>
     <ingredients>
       <li>
-        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
         <count>15</count>
       </li>
       <li>
@@ -551,20 +769,145 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <li>Steel</li>
       </thingDefs>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <skillBonus>2</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Axe_Plasteel</defName>
+    <label>bind axe (plasteel)</label>
+    <description>Binds an axe to the bone golem's arm: it can cut plants. Only one tool at a time. Made of plasteel: +4 plants. Pick one material per tool.</description>
+    <jobString>binding axe (plasteel)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Axe</baseRecipe>
+        <skillBonus>4</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Shovel_Bone</defName>
+    <label>bind shovel (bone)</label>
+    <description>Binds a shovel to the bone golem's arm: it can sow and harvest. Only one tool at a time. Made of bone (one animal corpse): no skill bonus. Pick one material per tool.</description>
+    <jobString>binding shovel (bone)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>CorpsesAnimal</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesAnimal</li>
+      </categories>
+      <thingDefs>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Shovel</baseRecipe>
+        <skillBonus>0</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Shovel_Silver</defName>
+    <label>bind shovel (silver)</label>
+    <description>Binds a shovel to the bone golem's arm: it can sow and harvest. Only one tool at a time. Made of silver: +1 plants. Pick one material per tool.</description>
+    <jobString>binding shovel (silver)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>45</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Shovel</baseRecipe>
+        <skillBonus>1</skillBonus>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <RecipeDef ParentName="TM_Bone_Recipe_Base">
     <defName>TM_Bone_Shovel</defName>
-    <label>bind shovel</label>
-    <description>Binds a shovel to the bone golem's arm: it can sow and harvest. Only one tool at a time.</description>
-    <jobString>binding shovel</jobString>
+    <label>bind shovel (steel)</label>
+    <description>Binds a shovel to the bone golem's arm: it can sow and harvest. Only one tool at a time. Made of steel: +2 plants. Pick one material per tool.</description>
+    <jobString>binding shovel (steel)</jobString>
     <skillRequirements>
-      <Crafting>4</Crafting>
+      <Construction>4</Construction>
     </skillRequirements>
     <workAmount>1500</workAmount>
     <ingredients>
       <li>
-        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
         <count>15</count>
       </li>
       <li>
@@ -582,20 +925,145 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <li>Steel</li>
       </thingDefs>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <skillBonus>2</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Shovel_Plasteel</defName>
+    <label>bind shovel (plasteel)</label>
+    <description>Binds a shovel to the bone golem's arm: it can sow and harvest. Only one tool at a time. Made of plasteel: +4 plants. Pick one material per tool.</description>
+    <jobString>binding shovel (plasteel)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_Shovel</baseRecipe>
+        <skillBonus>4</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_MultiTool_Bone</defName>
+    <label>bind multi-tool (bone)</label>
+    <description>Binds a multi-tool to the bone golem's arm: it can craft and make art. Only one tool at a time. Made of bone (one animal corpse): no skill bonus. Pick one material per tool.</description>
+    <jobString>binding multi-tool (bone)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>CorpsesAnimal</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesAnimal</li>
+      </categories>
+      <thingDefs>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_MultiTool</baseRecipe>
+        <skillBonus>0</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_MultiTool_Silver</defName>
+    <label>bind multi-tool (silver)</label>
+    <description>Binds a multi-tool to the bone golem's arm: it can craft and make art. Only one tool at a time. Made of silver: +1 crafting and artistic. Pick one material per tool.</description>
+    <jobString>binding multi-tool (silver)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>45</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_MultiTool</baseRecipe>
+        <skillBonus>1</skillBonus>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <RecipeDef ParentName="TM_Bone_Recipe_Base">
     <defName>TM_Bone_MultiTool</defName>
-    <label>bind multi-tool</label>
-    <description>Binds a multi-tool to the bone golem's arm: it can craft and make art. Only one tool at a time.</description>
-    <jobString>binding multi-tool</jobString>
+    <label>bind multi-tool (steel)</label>
+    <description>Binds a multi-tool to the bone golem's arm: it can craft and make art. Only one tool at a time. Made of steel: +2 crafting and artistic. Pick one material per tool.</description>
+    <jobString>binding multi-tool (steel)</jobString>
     <skillRequirements>
-      <Crafting>4</Crafting>
+      <Construction>4</Construction>
     </skillRequirements>
     <workAmount>1500</workAmount>
     <ingredients>
       <li>
-        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
         <count>15</count>
       </li>
       <li>
@@ -613,6 +1081,52 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <li>Steel</li>
       </thingDefs>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <skillBonus>2</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_MultiTool_Plasteel</defName>
+    <label>bind multi-tool (plasteel)</label>
+    <description>Binds a multi-tool to the bone golem's arm: it can craft and make art. Only one tool at a time. Made of plasteel: +4 crafting and artistic. Pick one material per tool.</description>
+    <jobString>binding multi-tool (plasteel)</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_Bone_MultiTool</baseRecipe>
+        <skillBonus>4</skillBonus>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
 </Defs>

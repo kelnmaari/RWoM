@@ -229,7 +229,7 @@ namespace TorannMagic.Golems
             {
                 if (gu.golemUpgradeDef.recipe != null)
                 {
-                    if (gu.golemUpgradeDef.recipe == rec)
+                    if (Extended.GolemToolMaterial.Matches(gu.golemUpgradeDef, rec))
                     {
                         return gu.golemUpgradeDef.maxLevel != 0;
                     }
@@ -250,7 +250,7 @@ namespace TorannMagic.Golems
             if (Extended.GolemUpgradeGroup.Blocked(Upgrades, rec)) return false;
             foreach (TM_GolemUpgrade gu in Upgrades)
             {
-                if (gu.golemUpgradeDef.recipe == rec)
+                if (Extended.GolemToolMaterial.Matches(gu.golemUpgradeDef, rec))
                 {
                     return gu.currentLevel < gu.golemUpgradeDef.maxLevel;
                 }
@@ -264,7 +264,7 @@ namespace TorannMagic.Golems
             if (rec == null || list == null) return false;
             for (int i = 0; i < list.Count; i++)
             {
-                if (list[i]?.golemUpgradeDef?.recipe == rec)
+                if (Extended.GolemToolMaterial.Matches(list[i]?.golemUpgradeDef, rec))
                     return true;
             }
             return false;
@@ -309,7 +309,7 @@ namespace TorannMagic.Golems
         {
             foreach (TM_GolemUpgrade gu in Upgrades)
             {
-                if (gu.golemUpgradeDef.recipe == rec)
+                if (Extended.GolemToolMaterial.Matches(gu.golemUpgradeDef, rec))
                 {
                     if (gu.golemUpgradeDef.bodypart != null)
                     {
@@ -344,6 +344,7 @@ namespace TorannMagic.Golems
                         }
                     }
 
+                    if (rec?.GetModExtension<Extended.GolemToolMaterialExtension>() != null) gu.materialRecipe = rec;
                     UpgradePart(gu);
                 }
             }
@@ -371,7 +372,7 @@ namespace TorannMagic.Golems
             {
                 if (gu.golemUpgradeDef.recipe != null)
                 {
-                    if (gu.golemUpgradeDef.recipe == rec)
+                    if (Extended.GolemToolMaterial.Matches(gu.golemUpgradeDef, rec))
                     {
                         if (gu.golemUpgradeDef.workstationEffects != null && gu.golemUpgradeDef.workstationEffects.Count > 0)
                         {
