@@ -29,7 +29,7 @@
     <description>Fits a rune-bound shovel blade to the golem's arm.
 - Growing work enabled (sow and harvest crops).
 - Plants starts at 0; skill enhancement raises it by 1 per level (max 5).
-- Material bonus to its skill: stone +0, steel +2, steel with components +3, plasteel +4, plasteel with components +5 (choose the bill). Plants never goes above 9 with this tool, so straw golems (10) stay the better farmers.
+- Material bonus to its skill: stone +0, steel +2 (choose the bill). Only stone and steel shovels exist, so straw golems stay the better farmers.
 TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Shovel</recipe>
@@ -48,7 +48,6 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
         <toolSkills>
           <li>Plants</li>
         </toolSkills>
-        <toolSkillMax>9</toolSkillMax>
       </li>
     </modExtensions>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
@@ -132,147 +131,6 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
         <skillBonus>2</skillBonus>
-      </li>
-    </modExtensions>
-  </RecipeDef>
-
-  <RecipeDef ParentName="WoodGolem_Recipe_Base">
-    <defName>TM_WoodGolem_Shovel_Components</defName>
-    <label>shovel (steel, components)</label>
-    <description>Fits a rune-bound shovel blade to the wood golem's arm. It can then sow and harvest; skill enhancement raises its plants skill. Not possible while a woodcutter's axe, pickaxe or multi-tool is fitted. Made of steel with 2 components: +3 plants. Pick one material per tool.</description>
-    <jobString>fitting shovel (steel, components)</jobString>
-    <skillRequirements>
-      <Construction>5</Construction>
-    </skillRequirements>
-    <workAmount>3000</workAmount>
-    <ingredients>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Steel</li>
-          </thingDefs>
-        </filter>
-        <count>30</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>RawMagicyte</li>
-          </thingDefs>
-        </filter>
-        <count>60</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>ComponentIndustrial</li>
-          </thingDefs>
-        </filter>
-        <count>2</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <thingDefs>
-        <li>ComponentIndustrial</li>
-        <li>Steel</li>
-        <li>RawMagicyte</li>
-      </thingDefs>
-    </fixedIngredientFilter>
-    <modExtensions>
-      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
-        <baseRecipe>TM_WoodGolem_Shovel</baseRecipe>
-        <skillBonus>3</skillBonus>
-      </li>
-    </modExtensions>
-  </RecipeDef>
-
-  <RecipeDef ParentName="WoodGolem_Recipe_Base">
-    <defName>TM_WoodGolem_Shovel_Plasteel</defName>
-    <label>shovel (plasteel)</label>
-    <description>Fits a rune-bound shovel blade to the wood golem's arm. It can then sow and harvest; skill enhancement raises its plants skill. Not possible while a woodcutter's axe, pickaxe or multi-tool is fitted. Made of plasteel: +4 plants. Pick one material per tool.</description>
-    <jobString>fitting shovel (plasteel)</jobString>
-    <skillRequirements>
-      <Construction>5</Construction>
-    </skillRequirements>
-    <workAmount>3000</workAmount>
-    <ingredients>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Plasteel</li>
-          </thingDefs>
-        </filter>
-        <count>20</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>RawMagicyte</li>
-          </thingDefs>
-        </filter>
-        <count>60</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <thingDefs>
-        <li>Plasteel</li>
-        <li>RawMagicyte</li>
-      </thingDefs>
-    </fixedIngredientFilter>
-    <modExtensions>
-      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
-        <baseRecipe>TM_WoodGolem_Shovel</baseRecipe>
-        <skillBonus>4</skillBonus>
-      </li>
-    </modExtensions>
-  </RecipeDef>
-
-  <RecipeDef ParentName="WoodGolem_Recipe_Base">
-    <defName>TM_WoodGolem_Shovel_Plasteel_Components</defName>
-    <label>shovel (plasteel, components)</label>
-    <description>Fits a rune-bound shovel blade to the wood golem's arm. It can then sow and harvest; skill enhancement raises its plants skill. Not possible while a woodcutter's axe, pickaxe or multi-tool is fitted. Made of plasteel with 2 components: +5 plants. Pick one material per tool.</description>
-    <jobString>fitting shovel (plasteel, components)</jobString>
-    <skillRequirements>
-      <Construction>5</Construction>
-    </skillRequirements>
-    <workAmount>3000</workAmount>
-    <ingredients>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Plasteel</li>
-          </thingDefs>
-        </filter>
-        <count>20</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>RawMagicyte</li>
-          </thingDefs>
-        </filter>
-        <count>60</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>ComponentIndustrial</li>
-          </thingDefs>
-        </filter>
-        <count>2</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <thingDefs>
-        <li>ComponentIndustrial</li>
-        <li>Plasteel</li>
-        <li>RawMagicyte</li>
-      </thingDefs>
-    </fixedIngredientFilter>
-    <modExtensions>
-      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
-        <baseRecipe>TM_WoodGolem_Shovel</baseRecipe>
-        <skillBonus>5</skillBonus>
       </li>
     </modExtensions>
   </RecipeDef>

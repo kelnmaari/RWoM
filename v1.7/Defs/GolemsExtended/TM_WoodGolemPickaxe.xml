@@ -29,7 +29,7 @@
     <description>Fits a rune-bound pick head to the golem's arm.
 - Mining work enabled (mine designated rock and ore).
 - Mining starts at 0; skill enhancement raises it by 2 per level.
-- Material bonus to its skill: stone +0, steel +2, steel with components +3, plasteel +4, plasteel with components +5 (choose the bill).
+- Material bonus to its skill: stone +0, steel +2, steel with components +3, plasteel +4, plasteel with components +5, crysteel +4 (with Aether Crystalloid), arcalleum +5 (choose the bill).
 TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Pickaxe</recipe>
@@ -265,6 +265,88 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
       <thingDefs>
         <li>ComponentIndustrial</li>
         <li>Plasteel</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_WoodGolem_Pickaxe</baseRecipe>
+        <skillBonus>5</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base" MayRequire="huginn.rwom.aethericcrystalloid">
+    <defName>TM_WoodGolem_Pickaxe_Crysteel</defName>
+    <label>pickaxe (crysteel)</label>
+    <description>Fits a rune-bound pick head to the wood golem's arm. It can then mine; skill enhancement raises its mining skill. Not possible while a woodcutter's axe, shovel or multi-tool is fitted. Made of crysteel: +4 mining. Pick one material per tool.</description>
+    <jobString>fitting pickaxe (crysteel)</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_AC_Crysteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_AC_Crysteel</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_WoodGolem_Pickaxe</baseRecipe>
+        <skillBonus>4</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base">
+    <defName>TM_WoodGolem_Pickaxe_Arcalleum</defName>
+    <label>pickaxe (arcalleum)</label>
+    <description>Fits a rune-bound pick head to the wood golem's arm. It can then mine; skill enhancement raises its mining skill. Not possible while a woodcutter's axe, shovel or multi-tool is fitted. Made of arcalleum: +5 mining. Pick one material per tool.</description>
+    <jobString>fitting pickaxe (arcalleum)</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_Arcalleum</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_Arcalleum</li>
         <li>RawMagicyte</li>
       </thingDefs>
     </fixedIngredientFilter>

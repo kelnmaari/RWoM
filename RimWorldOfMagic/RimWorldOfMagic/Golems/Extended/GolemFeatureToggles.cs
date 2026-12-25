@@ -24,7 +24,7 @@ namespace TorannMagic.Golems.Extended
             Recipe("TM_Crab_ManaWell", () => S.crabHauler && S.crabCarapaces);
             Recipe("TM_Make_BoneGolem", () => S.boneGolem);
             foreach (string tool in new[] { "Axe", "Pickaxe", "Shovel", "MultiTool" })
-                foreach (string mat in new[] { "", "_Stone", "_Components", "_Plasteel", "_Plasteel_Components" })
+                foreach (string mat in new[] { "", "_Stone", "_Components", "_Plasteel", "_Plasteel_Components", "_Crysteel", "_Arcalleum" })
                     Recipe("TM_WoodGolem_" + tool + mat, () => S.woodGolemAxe);
             Recipe("Make_SpellOf_BrandMelee", () => S.meleeBrand);
             Recipe("Make_SpellOf_BrandArcane", () => S.arcaneBrand);
