@@ -28,7 +28,7 @@
     <label>woodcutter's axe</label>
     <description>Fits a rune-bound axe head to the golem's arm.
 - Plant cutting work enabled at plants skill 8 (chop trees, cut designated plants).
-TOOL: only one of woodcutter's axe or pickaxe.</description>
+TOOL: only one of woodcutter's axe, pickaxe or shovel.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Axe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
@@ -45,7 +45,7 @@ TOOL: only one of woodcutter's axe or pickaxe.</description>
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
     <defName>TM_WoodGolem_Axe</defName>
     <label>woodcutter's axe</label>
-    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants at plants skill 8. Not possible while a pickaxe is fitted.</description>
+    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants at plants skill 8. Not possible while a pickaxe or shovel is fitted.</description>
     <jobString>fitting woodcutter's axe</jobString>
     <skillRequirements>
       <Construction>5</Construction>

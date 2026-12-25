@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Shovel: optional wood golem upgrade that enables Growing at plants 4 (straw golems with Farming stay better, up to 10). Shares the WoodTool group with the axe and pickaxe (one at a time). Wiring: Patches/GolemsExtended/TM_WoodGolemShovel.xml -->
+
+  <HediffDef>
+    <defName>TM_WoodGolemShovelHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>shovel</label>
+    <description>A rune-bound shovel blade fitted to the golem's arm. The golem sows and harvests crops (plants skill 4).</description>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Golem_WoodShovel</defName>
+    <label>shovel</label>
+    <description>Fits a rune-bound shovel blade to the golem's arm.
+- Growing work enabled at plants skill 4 (sow and harvest crops). Straw golems remain the better farmers.
+TOOL: only one of woodcutter's axe, pickaxe or shovel.</description>
+    <maxLevel>1</maxLevel>
+    <recipe>TM_WoodGolem_Shovel</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <hediff>TM_WoodGolemShovelHD</hediff>
+    <hediffSeverityPerLevel>1</hediffSeverityPerLevel>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
+        <group>WoodTool</group>
+      </li>
+    </modExtensions>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base">
+    <defName>TM_WoodGolem_Shovel</defName>
+    <label>shovel</label>
+    <description>Fits a rune-bound shovel blade to the wood golem's arm. It can then sow and harvest at plants skill 4. Not possible while a woodcutter's axe or pickaxe is fitted.</description>
+    <jobString>fitting shovel</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

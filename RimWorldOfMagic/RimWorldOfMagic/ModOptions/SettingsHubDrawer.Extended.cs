@@ -39,7 +39,7 @@ namespace TorannMagic.ModOptions
                 XCheck("TM_Ext_CrabCarapaces", "Crab carapaces: carrier, wing runes, mana well", "Off: these crab upgrade bills are hidden. The pylon carapace stays.", ref e.crabCarapaces, x, iw, ref cy, q);
                 XCheck("TM_Ext_BoneGolem", "Bone golem", "Off: the bone golem bill and its upgrade bills are hidden. Its research stays in the tree.", ref e.boneGolem, x, iw, ref cy, q);
                 XCheck("TM_Ext_GolemEnchanting", "Gem enchanting of golems", "Off: the \"enchant golem\" order is hidden. Enchantments already applied stay.", ref e.golemEnchanting, x, iw, ref cy, q);
-                XCheck("TM_Ext_WoodGolemAxe", "Wood golem tools (axe or pickaxe)", "Off: the woodcutter's axe and pickaxe upgrade bills are hidden.", ref e.woodGolemAxe, x, iw, ref cy, q);
+                XCheck("TM_Ext_WoodGolemAxe", "Wood golem tools (axe, pickaxe or shovel)", "Off: the woodcutter's axe, pickaxe and shovel upgrade bills are hidden.", ref e.woodGolemAxe, x, iw, ref cy, q);
                 XCheck("TM_Ext_ManaConcentrator", "Mana concentrator", "Off: the mana concentrator is hidden in the build menu. Built ones keep working.", ref e.manaConcentrator, x, iw, ref cy, q);
             });
 

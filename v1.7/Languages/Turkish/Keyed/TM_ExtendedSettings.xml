@@ -17,8 +17,8 @@
   <TM_Ext_BoneGolemDesc>Kapalı: kemik golem görevi ve geliştirme görevleri gizlenir. Araştırması ağaçta kalır.</TM_Ext_BoneGolemDesc>
   <TM_Ext_GolemEnchanting>Golemlerin mücevherle büyülenmesi</TM_Ext_GolemEnchanting>
   <TM_Ext_GolemEnchantingDesc>Kapalı: "golemi büyüle" emri gizlenir. Önceden uygulanan büyüler kalır.</TM_Ext_GolemEnchantingDesc>
-  <TM_Ext_WoodGolemAxe>Ahşap golem aletleri (balta veya kazma)</TM_Ext_WoodGolemAxe>
-  <TM_Ext_WoodGolemAxeDesc>Kapalı: oduncu baltası ve kazma geliştirme görevleri gizlenir.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_WoodGolemAxe>Ahşap golem aletleri (balta, kazma veya kürek)</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Kapalı: oduncu baltası, kazma ve kürek geliştirme görevleri gizlenir.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Mana yoğunlaştırıcı</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Kapalı: mana yoğunlaştırıcı inşa menüsünde gizlenir. İnşa edilmiş olanlar çalışmaya devam eder.</TM_Ext_ManaConcentratorDesc>
   <TM_Ext_GolemExtraLabor>Taş ve Maharal golemleri madencilik, taşıma ve temel işler yapar; et golemleri taşıma ve temel işler yapar (yeniden başlatma gerekir)</TM_Ext_GolemExtraLabor>
