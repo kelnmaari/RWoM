@@ -23,7 +23,7 @@
   <ThingDef ParentName="TM_Golem_Base">
     <defName>TM_BoneGolem</defName>
     <label>bone golem</label>
-    <description>A humanlike carcass held together by a magicyte core in its ribcage. It shuffles through simple chores: cooking and butchering, cleaning, hauling and tending animals (it cannot tame). With a pickaxe, axe or shovel fitted it also mines, cuts plants or grows. It is slow and dull-witted, and an eyesore: anything near it looks worse for it.</description>
+    <description>A humanlike carcass held together by a magicyte core in its ribcage. It shuffles through simple chores: cooking and butchering, cleaning, hauling and tending animals (it cannot tame). With a pickaxe, axe, shovel or multi-tool fitted it also mines, cuts plants, grows, or crafts and makes art. It is slow and dull-witted, and an eyesore: anything near it looks worse for it.</description>
     <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
     <statBases>
       <MarketValue>300</MarketValue>
@@ -80,13 +80,15 @@
       <li Class="TorannMagic.Golems.Extended.CompProperties_BoneGolem">
         <cellBeauty>-15</cellBeauty>
         <skullUpgrade>TM_Bone_Skull</skullUpgrade>
-        <skillPerLevel>2</skillPerLevel>
-        <maxSkill>2</maxSkill>
+        <skillPerLevel>1</skillPerLevel>
+        <maxSkill>3</maxSkill>
         <skills>
           <li>Cooking</li>
           <li>Plants</li>
           <li>Animals</li>
           <li>Mining</li>
+          <li>Crafting</li>
+          <li>Artistic</li>
         </skills>
       </li>
     </comps>
@@ -129,7 +131,7 @@
   <ThingDef ParentName="TM_GolemBuildingBase">
     <defName>TM_BoneGolem_Workstation</defName>
     <label>dormant bone golem</label>
-    <description>A carcass slumped over a heap of bones, a magicyte core glowing faintly in its ribcage. When activated it rises as a bone golem: a slow, dull servant that cooks and butchers, cleans, hauls and tends animals (no taming). Its skills start at 0; carving its skull raises them to 2, never higher. Fit one tool to add a job: pickaxe (mining), axe (plant cutting) or shovel (growing).
+    <description>A carcass slumped over a heap of bones, a magicyte core glowing faintly in its ribcage. When activated it rises as a bone golem: a slow, dull servant that cooks and butchers, cleans, hauls and tends animals (no taming). Its skills start at 0; each skull carving raises them by 1, to 3 at most. Fit one tool to add a job: pickaxe (mining), axe (plant cutting), shovel (growing) or multi-tool (crafting and art).
 
 While dormant, the golem may be modified or upgraded. It recharges energy slowly on its own; its energy core cannot be upgraded. This golem takes up to 4 seconds to activate.</description>
     <castEdgeShadows>true</castEdgeShadows>
@@ -266,8 +268,9 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
       <li>TM_Bone_Pickaxe</li>
       <li>TM_Bone_Axe</li>
       <li>TM_Bone_Shovel</li>
+      <li>TM_Bone_MultiTool</li>
     </upgrades>
-    <!-- Skill levels: RoM sets each from its entry; BoneGolem.cs then sets all of them to 2 x skull level, capped at maxSkill (2). -->
+    <!-- Skill levels: RoM sets each from its entry; BoneGolem.cs then sets all of them to 1 x skull level, capped at maxSkill (3). Tools only unlock work. -->
     <golemWorkTypes>
       <li>
         <workTypeDef>Cooking</workTypeDef>
@@ -275,7 +278,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <golemUpgradeDef>TM_Bone_Skull</golemUpgradeDef>
         <upgradedSkill>Cooking</upgradedSkill>
         <initialSkillLevel>0</initialSkillLevel>
-        <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
+        <skillBonusPerUpgrade>1</skillBonusPerUpgrade>
       </li>
       <li>
         <workTypeDef>Handling</workTypeDef>
@@ -283,7 +286,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <golemUpgradeDef>TM_Bone_Skull</golemUpgradeDef>
         <upgradedSkill>Animals</upgradedSkill>
         <initialSkillLevel>0</initialSkillLevel>
-        <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
+        <skillBonusPerUpgrade>1</skillBonusPerUpgrade>
       </li>
       <li>
         <workTypeDef>Mining</workTypeDef>
@@ -313,6 +316,24 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <skillBonusPerUpgrade>0</skillBonusPerUpgrade>
       </li>
       <li>
+        <workTypeDef>Crafting</workTypeDef>
+        <priority>2</priority>
+        <golemUpgradeDef>TM_Bone_MultiTool</golemUpgradeDef>
+        <requiresUpgrade>true</requiresUpgrade>
+        <upgradedSkill>Crafting</upgradedSkill>
+        <initialSkillLevel>0</initialSkillLevel>
+        <skillBonusPerUpgrade>0</skillBonusPerUpgrade>
+      </li>
+      <li>
+        <workTypeDef>Art</workTypeDef>
+        <priority>2</priority>
+        <golemUpgradeDef>TM_Bone_MultiTool</golemUpgradeDef>
+        <requiresUpgrade>true</requiresUpgrade>
+        <upgradedSkill>Artistic</upgradedSkill>
+        <initialSkillLevel>0</initialSkillLevel>
+        <skillBonusPerUpgrade>0</skillBonusPerUpgrade>
+      </li>
+      <li>
         <workTypeDef>Cleaning</workTypeDef>
         <priority>3</priority>
       </li>
@@ -338,17 +359,17 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Skull</defName>
     <label>carved skull</label>
-    <description>Carves binding runes into the skull. Raises every work skill (cooking, plants, animals, mining) from 0 to 2. Bone golem skills never go above 2.</description>
+    <description>Carves binding runes into the skull. Each level raises every work skill (cooking, plants, animals, mining, crafting, artistic) by 1, from 0 up to 3. Bone golem skills never go above 3.</description>
     <recipe>TM_Bone_Skull</recipe>
     <bodypart>TM_Wood_Focus</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
-    <maxLevel>1</maxLevel>
+    <maxLevel>3</maxLevel>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
 
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Pickaxe</defName>
     <label>pickaxe</label>
-    <description>Binds a pickaxe to the arm: enables mining. TOOL: only one of pickaxe, axe or shovel.</description>
+    <description>Binds a pickaxe to the arm: enables mining (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
     <recipe>TM_Bone_Pickaxe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -363,7 +384,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Axe</defName>
     <label>axe</label>
-    <description>Binds an axe to the arm: enables plant cutting. TOOL: only one of pickaxe, axe or shovel.</description>
+    <description>Binds an axe to the arm: enables plant cutting (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
     <recipe>TM_Bone_Axe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -378,8 +399,23 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Shovel</defName>
     <label>shovel</label>
-    <description>Binds a shovel to the arm: enables growing (sowing and harvesting). TOOL: only one of pickaxe, axe or shovel.</description>
+    <description>Binds a shovel to the arm: enables growing, sowing and harvesting (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
     <recipe>TM_Bone_Shovel</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>1</maxLevel>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
+        <group>BoneTool</group>
+      </li>
+    </modExtensions>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Bone_MultiTool</defName>
+    <label>multi-tool</label>
+    <description>Binds a ladle, knives, chisels and a hand drill to the arm: enables crafting and art (skill comes from the carved skull). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <recipe>TM_Bone_MultiTool</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
     <maxLevel>1</maxLevel>
@@ -427,7 +463,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <RecipeDef ParentName="TM_Bone_Recipe_Base">
     <defName>TM_Bone_Skull</defName>
     <label>carve skull</label>
-    <description>Carves binding runes into the bone golem's skull: every work skill becomes 2 (one level; bone golem skills never go above 2).</description>
+    <description>Carves binding runes into the bone golem's skull: every work skill rises by 1 (three levels; bone golem skills never go above 3).</description>
     <jobString>carving skull</jobString>
     <skillRequirements>
       <Crafting>5</Crafting>
@@ -522,6 +558,37 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
     <label>bind shovel</label>
     <description>Binds a shovel to the bone golem's arm: it can sow and harvest. Only one tool at a time.</description>
     <jobString>binding shovel</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_MultiTool</defName>
+    <label>bind multi-tool</label>
+    <description>Binds a multi-tool to the bone golem's arm: it can craft and make art. Only one tool at a time.</description>
+    <jobString>binding multi-tool</jobString>
     <skillRequirements>
       <Crafting>4</Crafting>
     </skillRequirements>
