@@ -48,6 +48,7 @@ namespace TorannMagic.ModOptions
                 w, ref y, q, (float x, float iw, ref float cy) =>
             {
                 XCheck("TM_Ext_GolemExtraLabor", "Stone and Maharal golems mine, haul and do basic work; flesh golems haul and do basic work (needs restart)", "Off: these golems get no Mining, Hauling or BasicWorker work types after the next restart. Golems pick up the change when they next wake.", ref e.golemExtraLabor, x, iw, ref cy, q);
+                XCheck("TM_Ext_FleshGolemMining", "Flesh golems also mine, at mining skill 2 (needs restart)", "On: flesh golems get the Mining work type at skill 2 after the next restart. Needs the golem labor setting above.", ref e.fleshGolemMining, x, iw, ref cy, q);
                 XCheck("TM_Ext_GolemRestIdleDefault", "Support golems start with \"rest when idle\" on", "Off: new ghosts and spheres keep RoM's normal settings. The button still works on each golem.", ref e.golemRestIdleDefault, x, iw, ref cy, q);
                 e.golemIdleSeconds = XSlider("TM_Ext_GolemIdleSeconds", "Idle time before a golem rests:", "How long a golem with \"rest when idle\" waits with nothing to do before it goes dormant.",
                     e.golemIdleSeconds.ToString("0") + " s", e.golemIdleSeconds, 5f, 60f, "5 s", "60 s", 1f, x, iw, ref cy, q);

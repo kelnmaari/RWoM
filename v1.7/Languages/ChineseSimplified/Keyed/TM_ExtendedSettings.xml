@@ -23,6 +23,8 @@
   <TM_Ext_ManaConcentratorDesc>关闭：在建造菜单中隐藏法力聚能器。已建成的仍会继续工作。</TM_Ext_ManaConcentratorDesc>
   <TM_Ext_GolemExtraLabor>石魔像和马哈拉尔可采矿、搬运并从事基础工作；血肉魔像可搬运并从事基础工作（需要重启）</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>关闭：下次重启后，这些魔像将不再拥有采矿、搬运或基础工作类型。魔像在下次唤醒时应用此更改。</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_FleshGolemMining>血肉魔像也可采矿，采矿技能 2（需要重启）</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMiningDesc>开启：下次重启后，血肉魔像获得采矿工作类型，技能为 2。需要开启上方的魔像劳作设置。</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>辅助魔像默认开启“空闲时休眠”</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>关闭：新建的幽灵魔像和球体保持 RoM 默认设置。仍可在每个魔像上单独切换该按钮。</TM_Ext_GolemRestIdleDefaultDesc>
   <TM_Ext_GolemIdleSeconds>魔像休眠前的空闲时间：</TM_Ext_GolemIdleSeconds>

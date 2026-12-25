@@ -23,6 +23,8 @@
   <TM_Ext_ManaConcentratorDesc>Вимк.: концентратор мани прихований у меню будівництва. Вже побудовані продовжують працювати.</TM_Ext_ManaConcentratorDesc>
   <TM_Ext_GolemExtraLabor>Кам'яний і махарал големи копають, переносять та виконують базову роботу; плотяний голем переносить та виконує базову роботу (потрібен перезапуск)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Вимк.: після наступного перезапуску ці големи не отримують типи робіт «Гірництво», «Перенесення» та «Базова робота». Големи застосують зміну під час наступного пробудження.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_FleshGolemMining>Плотяні големи теж копають, навик гірництва 2 (потрібен перезапуск)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMiningDesc>Увімк.: після наступного перезапуску плотяні големи отримують тип роботи «Гірництво» з навиком 2. Потрібне налаштування праці големів вище.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Големи підтримки за замовчуванням мають «Відпочивати під час простою»</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Вимк.: нові примарні големи та сфери зберігають звичайні налаштування RoM. Кнопка все ще працює на кожному големі.</TM_Ext_GolemRestIdleDefaultDesc>
   <TM_Ext_GolemIdleSeconds>Час простою до відпочинку голема:</TM_Ext_GolemIdleSeconds>
