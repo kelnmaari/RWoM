@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.120",
+      "version": "1.7.2.121",
       "updatedDate": "2026-12-25",
       "changelog": [
+        {
+          "version": "1.7.2.121",
+          "date": "2026-12-25",
+          "note": "Add Output fluid filter gizmo/persistence/clipboard to Aether Pump Outlets and route PushFluid only across matching outlets; enforce fluid filters in Pump VacuumBehind and Reservoir SiphonIn modes (9 languages); fix missing ITab_Bills crafting tab on Memory Crystal Node (TM_MemoryCrystalNode)."
+        },
         {
           "version": "1.7.2.120",
           "date": "2026-12-25",
@@ -64,11 +69,6 @@
           "version": "1.7.2.110",
           "date": "2026-12-22",
           "note": "Performance overhaul (Golem AI Stages 1-4: attack-target cache scans, zero-alloc workstation/UI loops, local ThinkNode state, radial patterns, batched energy regen & Caravan check; SpiritRebirthIndex & AcademyDormantIndex old-save-compatible fast paths; hot caches for ClassIdentity, SpiritHostedAura, SpiritHostedTechnoBit, AetherFlow neutral air & off-map pawns; RimThreaded receipt contract preserved), desiccated Elemental corpse reload NRE fix, Mastery Tome quest popup letters with camera jump targets (9 languages), and Aether Conduit BelowTerrain layer fix with conduit selection highlights & Wiki/Codex updates."
-        },
-        {
-          "version": "1.7.2.109",
-          "date": "2026-12-21",
-          "note": "Hotfix: Rune Carving surgery guard now preserves forced right-click context during WorkGiver_DoBill.JobOnThing and Bill.PawnAllowedToStartAnew, emits localized failure reasons across all 9 languages (TM_RuneGuard_DoctorDisabled, TM_RuneGuard_LowSkill, TM_RuneGuard_Incapable) instead of failing silently, and avoids duplicate TM_RuneGuard keys."
         }
       ]
     },

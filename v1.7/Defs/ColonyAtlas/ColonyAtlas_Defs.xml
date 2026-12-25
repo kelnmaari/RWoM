@@ -202,6 +202,12 @@
     <researchPrerequisites>
       <li>TM_TreeOfKnowledge</li>
     </researchPrerequisites>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+    </building>
     <comps>
       <li Class="CompProperties_Glower">
         <glowRadius>4</glowRadius>

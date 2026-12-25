@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.120"
+      "version": "1.7.2.121"
     },
     {
       "id": "core",
@@ -1360,6 +1360,14 @@
         "integrations"
       ],
       "note": "Combat Extended golem parry support (PR #12 by GrigorievNick, CeGolemParry) with cached delegate/maxParry optimizations; move NMS Raiders Beware shutter/embrasure Aether Flow adapter & patch and One with Death necrotic undead mending adapter into Integrations; EN/RU READMEs, BSD-3 license, docs."
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.7.2.121",
+      "components": [
+        "content"
+      ],
+      "note": "Add Output fluid filter gizmo/persistence/clipboard to Aether Pump Outlets and route PushFluid only across matching outlets; enforce fluid filters in Pump VacuumBehind and Reservoir SiphonIn modes (9 languages); fix missing ITab_Bills crafting tab on Memory Crystal Node (TM_MemoryCrystalNode)."
     }
   ]
 }
