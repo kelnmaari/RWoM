@@ -439,35 +439,75 @@ namespace TorannMagic.ClassProgression
         {
             if (pawn?.story?.traits == null || comp == null || comp.State != null) return false;
             var traits = pawn.story.traits.allTraits;
-            var customTraits = traits.Where(t => t != null && !t.Suppressed && FindClassByTrait(t.def) != null).Take(2).ToList();
-            if (customTraits.Count != 1) return false;
+            var customTraits = traits.Where(t => t != null && !t.Suppressed && FindClassByTrait(t.def) != null).Take(3).ToList();
+            if (customTraits.Count == 0 || customTraits.Count > 2) return false;
 
             // Do not hijack pawns that also have built-in RWoM class traits.
-            var sourceTrait = customTraits[0];
-            if (traits.Any(t => t != null && t != sourceTrait &&
+            var customSet = new HashSet<Trait>(customTraits);
+            if (traits.Any(t => t != null && !customSet.Contains(t) &&
                 (TM_ClassGroups.MagicEntriesField.Any(e => e.trait == t.def.defName)
                  || TM_ClassGroups.MightEntriesField.Any(e => e.trait == t.def.defName)
                  || (TM_ClassUtility.CustomClasses?.Any(c => c?.classTrait == t.def) ?? false))))
                 return false;
 
-            var cls = FindClassByTrait(sourceTrait.def);
-            var profile = ProfileForTrait(sourceTrait.def);
-            if (cls == null || profile == null) return false;
+            if (customTraits.Count == 1)
+            {
+                var sourceTrait = customTraits[0];
+                var cls = FindClassByTrait(sourceTrait.def);
+                var profile = ProfileForTrait(sourceTrait.def);
+                if (cls == null || profile == null) return false;
 
-            var magic = cls.isMage ? pawn.GetCompAbilityUserMagic()?.ExistingMagicData : null;
-            var might = cls.isFighter ? pawn.GetCompAbilityUserMight()?.ExistingMightData : null;
-            if ((cls.isMage && magic == null) || (cls.isFighter && might == null)) return false;
+                var magic = cls.isMage ? pawn.GetCompAbilityUserMagic()?.ExistingMagicData : null;
+                var might = cls.isFighter ? pawn.GetCompAbilityUserMight()?.ExistingMightData : null;
+                if ((cls.isMage && magic == null) || (cls.isFighter && might == null)) return false;
 
-            Vocation vocation = cls.isMage && cls.isFighter
-                ? Vocation.WarriorMage
-                : cls.isMage ? Vocation.Mage : Vocation.Warrior;
+                Vocation vocation = cls.isMage && cls.isFighter
+                    ? Vocation.WarriorMage
+                    : cls.isMage ? Vocation.Mage : Vocation.Warrior;
 
-            InitiationStage earned = DetermineImportedStage(profile, cls, magic, might);
-            if (!comp.BeginNewProgression(vocation)) return false;
-            if (!comp.State.TryAddFoundation(profile.profileId, profile.domain)) return false;
-            var path = comp.State.Find(profile.profileId);
-            path.ImportLegacyStage(sourceTrait.def.defName, earned);
-            if (cls.isFighter) path.ImportedMartialStage = earned;
+                InitiationStage earned = DetermineImportedStage(profile, cls, magic, might);
+                if (!comp.BeginNewProgression(vocation)) return false;
+                if (!comp.State.TryAddFoundation(profile.profileId, profile.domain)) return false;
+                var path = comp.State.Find(profile.profileId);
+                path.ImportLegacyStage(sourceTrait.def.defName, earned);
+                if (cls.isFighter) path.ImportedMartialStage = earned;
+                return true;
+            }
+
+            // Dual cross-domain custom base classes (one pure mage + one pure fighter).
+            var firstTrait = customTraits[0];
+            var secondTrait = customTraits[1];
+            var firstCls = FindClassByTrait(firstTrait.def);
+            var secondCls = FindClassByTrait(secondTrait.def);
+            var firstProfile = ProfileForTrait(firstTrait.def);
+            var secondProfile = ProfileForTrait(secondTrait.def);
+            if (firstCls == null || secondCls == null || firstProfile == null || secondProfile == null || firstCls == secondCls)
+                return false;
+            if (firstCls.isAdvancedClass || secondCls.isAdvancedClass)
+                return false;
+
+            bool oppositeDomains = (firstCls.isMage && !firstCls.isFighter && secondCls.isFighter && !secondCls.isMage)
+                || (firstCls.isFighter && !firstCls.isMage && secondCls.isMage && !secondCls.isFighter);
+            if (!oppositeDomains) return false;
+
+            var magicData = pawn.GetCompAbilityUserMagic()?.ExistingMagicData;
+            var mightData = pawn.GetCompAbilityUserMight()?.ExistingMightData;
+            if (magicData == null || mightData == null) return false;
+
+            InitiationStage firstEarned = DetermineImportedStage(firstProfile, firstCls, magicData, mightData);
+            InitiationStage secondEarned = DetermineImportedStage(secondProfile, secondCls, magicData, mightData);
+            if (!comp.BeginNewProgression(Vocation.WarriorMage)) return false;
+            if (!comp.State.TryAddFoundation(firstProfile.profileId, firstProfile.domain)) return false;
+            if (!comp.State.TryAddFoundation(secondProfile.profileId, secondProfile.domain)) return false;
+
+            var firstPath = comp.State.Find(firstProfile.profileId);
+            firstPath.ImportLegacyStage(firstTrait.def.defName, firstEarned);
+            if (firstCls.isFighter) firstPath.ImportedMartialStage = firstEarned;
+
+            var secondPath = comp.State.Find(secondProfile.profileId);
+            secondPath.ImportLegacyStage(secondTrait.def.defName, secondEarned);
+            if (secondCls.isFighter) secondPath.ImportedMartialStage = secondEarned;
+
             return true;
         }
 

@@ -21,6 +21,51 @@ namespace TorannMagic.ClassProgression
             internal bool ForceModeChange;
         }
 
+        private static readonly HashSet<string> NonCoexistingClassTraits = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Lich", "TM_Possessor", "Faceless", "TM_TheShadow", "TM_Wanderer", "TM_Wayfarer", "Undead"
+        };
+
+        public static (bool isMage, bool isFighter) GetClassDomain(TraitDef def)
+        {
+            if (def == null) return (false, false);
+            bool isMage = false;
+            bool isFighter = false;
+            var custom = TM_ClassUtility.CustomClasses?.FirstOrDefault(c => c?.classTrait == def);
+            if (custom != null)
+            {
+                isMage |= custom.isMage;
+                isFighter |= custom.isFighter;
+            }
+            if (TM_ClassGroups.MagicEntriesField.Any(e => e.trait == def.defName)) isMage = true;
+            if (TM_ClassGroups.MightEntriesField.Any(e => e.trait == def.defName)) isFighter = true;
+            if (!isMage && !isFighter)
+            {
+                var profile = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.FirstOrDefault(p => p?.legacyTrait == def);
+                if (profile != null)
+                {
+                    isMage = profile.domain == DisciplineDomain.Magic || profile.domain == DisciplineDomain.WarriorMage;
+                    isFighter = profile.domain == DisciplineDomain.Might || profile.domain == DisciplineDomain.WarriorMage;
+                }
+            }
+            return (isMage, isFighter);
+        }
+
+        private static bool IsAdvancedCustomClass(TraitDef def)
+            => def != null && TM_ClassUtility.CustomClasses?.Any(c => c?.classTrait == def && c.isAdvancedClass) == true;
+
+        public static bool CanCoexistWith(TraitDef a, TraitDef b)
+        {
+            if (a == null || b == null || a == b) return false;
+            if (MulticlassSystem.MaxClassesAllowed < 2) return false;
+            if (NonCoexistingClassTraits.Contains(a.defName) || NonCoexistingClassTraits.Contains(b.defName)) return false;
+            if (IsAdvancedCustomClass(a) || IsAdvancedCustomClass(b)) return false;
+            var da = GetClassDomain(a);
+            var db = GetClassDomain(b);
+            return (da.isMage && !da.isFighter && db.isFighter && !db.isMage)
+                || (da.isFighter && !da.isMage && db.isMage && !db.isFighter);
+        }
+
         public static bool IsClass(Trait trait) => trait?.def != null &&
             (trait.def.defName.StartsWith("TM_Vocation", StringComparison.Ordinal)
              || TM_ClassGroups.MagicEntriesField.Any(e => e.trait == trait.def.defName)
@@ -95,8 +140,53 @@ namespace TorannMagic.ClassProgression
             }
             if (before.Traits.Where(IsClass).Any(t => t.sourceGene != null))
                 return Refuse(pawn, before, "Remove the class-granting gene before changing class.", out error);
+
+            // Fast path: in Beta mode, adding a pure opposite-domain custom base class
+            // to a pawn that already owns a single pure custom base discipline appends it
+            // in-place as a WarriorMage multiclass instead of wiping the existing class.
+            if (!before.ForceModeChange && requestedVocation == Vocation.None && target != null && added.Count == 1
+                && ClassProgressionFeature.Enabled && progression?.State != null
+                && progression.State.Disciplines.Count == 1
+                && progression.State.Disciplines.Count < MulticlassSystem.MaxClassesAllowed)
+            {
+                var existingDisc = progression.State.Disciplines[0];
+                var existingCls = CustomClassProgression.IsCustomProfileId(existingDisc?.ClassId)
+                    ? CustomClassProgression.FindClassByProfileId(existingDisc.ClassId) : null;
+                var incomingCls = CustomClassProgression.FindClassByTrait(target.def);
+                if (existingCls != null && incomingCls != null && CanCoexistWith(existingCls.classTrait, incomingCls.classTrait))
+                {
+                    if (!ClassGrantTool.Options().Any(o => o.Id == target.def.defName))
+                        return Refuse(pawn, before, "This class has no supported beta foundation.", out error);
+                    pawn.story.traits.allTraits.Remove(target);
+                    if (!CustomClassProgression.GrantMulticlassCustomBase(pawn, incomingCls))
+                        return Refuse(pawn, before, "Could not add multiclass custom foundation.", out error);
+                    return true;
+                }
+            }
+
+            var targets = new List<Trait>();
+            if (vocationTarget != null)
+            {
+                targets.Add(vocationTarget);
+            }
+            else if (target != null)
+            {
+                targets.Add(target);
+                if (!before.ForceModeChange && MulticlassSystem.MaxClassesAllowed >= 2)
+                {
+                    foreach (var other in current)
+                    {
+                        if (ReferenceEquals(other, target)) continue;
+                        if (targets.Count >= MulticlassSystem.MaxClassesAllowed) break;
+                        if (targets.All(t => CanCoexistWith(other.def, t.def)))
+                            targets.Insert(0, other);
+                    }
+                }
+            }
+
             bool beta = ClassProgressionFeature.Enabled && (before.RequestedBeta ?? (before.Credit != null || requestedVocation != Vocation.None));
-            if (beta && target != null && requestedVocation == Vocation.None && !ClassGrantTool.Options().Any(o => o.Id == target.def.defName))
+            if (beta && target != null && requestedVocation == Vocation.None
+                && targets.Any(t => !ClassGrantTool.Options().Any(o => o.Id == t.def.defName)))
                 return Refuse(pawn, before, "This class has no supported beta foundation.", out error);
             Utils.TM_PawnTracker.EnsureClassComps(pawn);
             var magic = pawn.GetCompAbilityUserMagic(); var might = pawn.GetCompAbilityUserMight();
@@ -115,6 +205,14 @@ namespace TorannMagic.ClassProgression
 #pragma warning disable CS0618
             bool oldMagicBaseInit = magic.IsInitialized, oldMightBaseInit = might.IsInitialized;
 #pragma warning restore CS0618
+            bool keepMagicData = !beta && !before.ForceModeChange && oldMagic != null &&
+                before.Traits.Any(old => IsClass(old) && !old.def.defName.StartsWith("TM_Vocation", StringComparison.Ordinal)
+                    && GetClassDomain(old.def).isMage
+                    && targets.Any(x => x.def == old.def && x.Degree == old.Degree));
+            bool keepMightData = !beta && !before.ForceModeChange && oldMight != null &&
+                before.Traits.Any(old => IsClass(old) && !old.def.defName.StartsWith("TM_Vocation", StringComparison.Ordinal)
+                    && GetClassDomain(old.def).isFighter
+                    && targets.Any(x => x.def == old.def && x.Degree == old.Degree));
             var flags = new List<(object owner, FieldInfo field, object value)>();
             foreach (object owner in new object[] { magic, might })
                 foreach (var field in owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
@@ -131,37 +229,65 @@ namespace TorannMagic.ClassProgression
             {
                 pawn.story.traits.allTraits.RemoveAll(IsClass);
                 StateField.SetValue(progression, null);
-                MagicDataField.SetValue(magic, null); MightDataField.SetValue(might, null);
-                RuntimeField.SetValue(magic, null); RuntimeField.SetValue(might, null);
-                foreach (var flag in flags) flag.field.SetValue(flag.owner, false);
-                magic.magicPowersInitialized = false; might.mightPowersInitialized = false;
+                if (!keepMagicData)
+                {
+                    MagicDataField.SetValue(magic, null);
+                    RuntimeField.SetValue(magic, null);
+                    foreach (var flag in flags.Where(f => ReferenceEquals(f.owner, magic))) flag.field.SetValue(flag.owner, false);
+                    magic.magicPowersInitialized = false;
+                }
+                if (!keepMightData)
+                {
+                    MightDataField.SetValue(might, null);
+                    RuntimeField.SetValue(might, null);
+                    foreach (var flag in flags.Where(f => ReferenceEquals(f.owner, might))) flag.field.SetValue(flag.owner, false);
+                    might.mightPowersInitialized = false;
+                }
                 Utils.TM_PawnTracker.ResolveComps(pawn);
                 if (requestedVocation != Vocation.None)
                 {
                     if (!progression.BeginNewProgression(requestedVocation))
                         throw new InvalidOperationException("Could not initialize beta vocation.");
                 }
-                else if (beta && target != null)
+                else if (beta && targets.Count > 0)
                 {
-                    if (!ClassGrantTool.TryGrant(pawn, target.def.defName, out var reason)) throw new InvalidOperationException(reason);
+                    if (!ClassGrantTool.TryGrant(pawn, targets[0].def.defName, out var reason)) throw new InvalidOperationException(reason);
+                    for (int i = 1; i < targets.Count; i++)
+                    {
+                        var extraCls = CustomClassProgression.FindClassByTrait(targets[i].def);
+                        if (extraCls != null)
+                        {
+                            if (!CustomClassProgression.GrantMulticlassCustomBase(pawn, extraCls))
+                                throw new InvalidOperationException("Could not add multiclass custom foundation.");
+                        }
+                    }
                 }
-                if (target != null && (!beta || requestedVocation != Vocation.None))
+                if (targets.Count > 0 && (!beta || requestedVocation != Vocation.None))
                 {
-                    target.pawn = pawn;
-                    pawn.story.traits.allTraits.Add(target);
+                    foreach (var t in targets)
+                    {
+                        t.pawn = pawn;
+                        pawn.story.traits.allTraits.Add(t);
+                    }
                 }
                 Utils.TM_PawnTracker.ResolveComps(pawn);
-                if (magic.ExistingMagicData == null) MagicDataField.SetValue(magic, new MagicData(magic) { MagicUserXP = 0 });
-                if (might.ExistingMightData == null) MightDataField.SetValue(might, new MightData(might) { MightUserXP = 0 });
+                if (!keepMagicData && magic.ExistingMagicData == null) MagicDataField.SetValue(magic, new MagicData(magic) { MagicUserXP = 0 });
+                if (!keepMightData && might.ExistingMightData == null) MightDataField.SetValue(might, new MightData(might) { MightUserXP = 0 });
                 var md = magic.ExistingMagicData; var wd = might.ExistingMightData;
-                // Normal legacy constructors start with 1 XP. An editor respec
-                // explicitly starts at zero before any same-domain credit is applied.
-                md.MagicUserLevel = 0; md.MagicUserXP = 0; md.MagicAbilityPoints = 0;
-                wd.MightUserLevel = 0; wd.MightUserXP = 0; wd.MightAbilityPoints = 0;
-                foreach (var power in md.MagicPowersStandalone.Concat(md.MagicPowersCustomStandalone))
-                    power.learned = power.TMabilityDefs.Any(d => magicScrolls.Contains(d.defName));
-                foreach (var power in wd.MightPowersStandalone.Concat(wd.MightPowersCustomStandalone))
-                    power.learned = power.TMabilityDefs.Any(d => mightScrolls.Contains(d.defName));
+                if (!keepMagicData)
+                {
+                    // Normal legacy constructors start with 1 XP. An editor respec
+                    // explicitly starts at zero before any same-domain credit is applied.
+                    md.MagicUserLevel = 0; md.MagicUserXP = 0; md.MagicAbilityPoints = 0;
+                    foreach (var power in md.MagicPowersStandalone.Concat(md.MagicPowersCustomStandalone))
+                        power.learned = power.TMabilityDefs.Any(d => magicScrolls.Contains(d.defName));
+                }
+                if (!keepMightData)
+                {
+                    wd.MightUserLevel = 0; wd.MightUserXP = 0; wd.MightAbilityPoints = 0;
+                    foreach (var power in wd.MightPowersStandalone.Concat(wd.MightPowersCustomStandalone))
+                        power.learned = power.TMabilityDefs.Any(d => mightScrolls.Contains(d.defName));
+                }
                 if (beta && target != null && before.Credit != null)
                 {
                     var role = progression.State.Vocation;
@@ -170,13 +296,18 @@ namespace TorannMagic.ClassProgression
                     if ((role & before.Credit.Role & Vocation.Warrior) != 0)
                     { wd.MightUserLevel = before.Credit.MightLevel; wd.MightUserXP = before.Credit.MightXP; wd.MightAbilityPoints = Math.Max(0, before.Credit.MightLevel - (progression.FiniteSkills?.Spent(true) ?? 0)); }
                 }
-                knowledge?.ReplaceForEditor(new List<SpellKnowledge>());
-                RuntimeField.SetValue(magic, null); RuntimeField.SetValue(might, null);
+                if (!keepMagicData && !keepMightData)
+                    knowledge?.ReplaceForEditor(new List<SpellKnowledge>());
+                if (!keepMagicData) RuntimeField.SetValue(magic, null);
+                if (!keepMightData) RuntimeField.SetValue(might, null);
                 if (magic.IsMagicUser)
                 {
-                    if (!beta) TM_ClassState.GrantCurrentMagicStarts(magic);
-                    md.initialized = true;
-                    TM_ClassState.RestoreCurrentMagicRuntime(magic);
+                    if (!keepMagicData)
+                    {
+                        if (!beta) TM_ClassState.GrantCurrentMagicStarts(magic);
+                        md.initialized = true;
+                        TM_ClassState.RestoreCurrentMagicRuntime(magic);
+                    }
                     magic.magicPowersInitialized = true;
                     magic.magicPowersInitializedForColonist = true;
                     ColonistPowerCheckField?.SetValue(magic, true);
@@ -192,9 +323,12 @@ namespace TorannMagic.ClassProgression
                 }
                 if (might.IsMightUser)
                 {
-                    if (!beta) TM_ClassState.GrantCurrentMightStarts(might);
-                    wd.initialized = true;
-                    TM_ClassState.RestoreCurrentMightRuntime(might);
+                    if (!keepMightData)
+                    {
+                        if (!beta) TM_ClassState.GrantCurrentMightStarts(might);
+                        wd.initialized = true;
+                        TM_ClassState.RestoreCurrentMightRuntime(might);
+                    }
                     might.mightPowersInitialized = true;
 #pragma warning disable CS0618
                     might.IsInitialized = true;
@@ -226,20 +360,34 @@ namespace TorannMagic.ClassProgression
             }
             // Commit: end old class jobs and effects only after the new owner exists.
             pawn.jobs?.EndCurrentJob(Verse.AI.JobCondition.InterruptForced);
-            progression.EndEditorClassEffects();
-            var classEffects = new HashSet<HediffDef> { TorannMagicDefOf.TM_MagicUserHD, TorannMagicDefOf.TM_MightUserHD,
-                TorannMagicDefOf.TM_LightCapacitanceHD, TorannMagicDefOf.TM_ChiHD, TorannMagicDefOf.TM_PsionicHD,
-                TorannMagicDefOf.TM_HateHD, TorannMagicDefOf.TM_BloodHD, TorannMagicDefOf.TM_BowTrainingHD,
-                TorannMagicDefOf.TM_BladeArtHD, TorannMagicDefOf.TM_TechnoBitHD, TorannMagicDefOf.TM_PredictionHD,
-                TorannMagicDefOf.TM_EnchantedBodyHD, TorannMagicDefOf.TM_EnchantedAuraHD };
-            foreach (var hediff in pawn.health.hediffSet.hediffs.Where(h => classEffects.Contains(h.def) || h is Hediff_ClassDiscipline).ToList())
+            if (!keepMagicData && !keepMightData)
+                progression.EndEditorClassEffects();
+            var classEffects = new HashSet<HediffDef>();
+            if (!keepMagicData) classEffects.Add(TorannMagicDefOf.TM_MagicUserHD);
+            if (!keepMightData) classEffects.Add(TorannMagicDefOf.TM_MightUserHD);
+            if (!keepMagicData && !keepMightData)
+            {
+                classEffects.Add(TorannMagicDefOf.TM_LightCapacitanceHD);
+                classEffects.Add(TorannMagicDefOf.TM_ChiHD);
+                classEffects.Add(TorannMagicDefOf.TM_PsionicHD);
+                classEffects.Add(TorannMagicDefOf.TM_HateHD);
+                classEffects.Add(TorannMagicDefOf.TM_BloodHD);
+                classEffects.Add(TorannMagicDefOf.TM_BowTrainingHD);
+                classEffects.Add(TorannMagicDefOf.TM_BladeArtHD);
+                classEffects.Add(TorannMagicDefOf.TM_TechnoBitHD);
+                classEffects.Add(TorannMagicDefOf.TM_PredictionHD);
+                classEffects.Add(TorannMagicDefOf.TM_EnchantedBodyHD);
+                classEffects.Add(TorannMagicDefOf.TM_EnchantedAuraHD);
+            }
+            foreach (var hediff in pawn.health.hediffSet.hediffs.Where(h => classEffects.Contains(h.def) || ((!keepMagicData && !keepMightData) && h is Hediff_ClassDiscipline)).ToList())
                 pawn.health.RemoveHediff(hediff);
             if (target != null) ClassEnrollment.ConsumePotentials(pawn);
             TM_ClassGenes.SyncClassGenes(pawn);
             if (magic.IsMagicUser) Compatibility.TM_LegacyRecovery.RestoreNeed(pawn, TorannMagicDefOf.TM_MagicUserHD, TorannMagicDefOf.TM_Mana);
             if (might.IsMightUser) Compatibility.TM_LegacyRecovery.RestoreNeed(pawn, TorannMagicDefOf.TM_MightUserHD, TorannMagicDefOf.TM_Stamina);
             progression.SynchronizeHealthDisplay();
-            knowledge?.ReimportForEditor();
+            if (!keepMagicData && !keepMightData)
+                knowledge?.ReimportForEditor();
             return true;
         }
 

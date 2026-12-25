@@ -135,26 +135,107 @@ namespace TorannMagic.ModOptions
                     // Add custom trait to list for processing
                     customTraits.Add(customClass.classTrait);
                 }
-                customClass.classTrait.conflictingTraits.AddRange(TM_Data.AllClassTraits);
             }
 
-            IEnumerable<TraitDef> enumerable = from def in DefDatabase<TraitDef>.AllDefs
-                                               where (TM_Data.AllClassTraits.Contains(def))
-                                               select def;
+            int maxClasses = Settings.ClampMaxClassesPerPawn(Settings.Instance?.maxClassesPerPawn ?? 2);
+            ApplyCustomClassConflicts(TM_ClassUtility.CustomClasses, TM_Data.AllClassTraits, maxClasses);
+        }
 
-            foreach (TraitDef current in enumerable)
+        private static readonly HashSet<string> NonMulticlassTraitNames = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Lich", "TM_Possessor", "Faceless", "TM_TheShadow", "TM_Wanderer", "TM_Wayfarer", "Undead"
+        };
+
+        private static bool TryGetPureDomain(TraitDef trait, Dictionary<TraitDef, TMDefs.TM_CustomClass> customByTrait, out bool isMage, out bool isFighter, out bool isAdvanced)
+        {
+            isMage = false;
+            isFighter = false;
+            isAdvanced = false;
+            if (trait == null || NonMulticlassTraitNames.Contains(trait.defName))
+                return false;
+
+            if (customByTrait.TryGetValue(trait, out var cc))
             {
-                current.conflictingTraits.AddRange(customTraits);
+                isMage = cc.isMage;
+                isFighter = cc.isFighter;
+                isAdvanced = cc.isAdvancedClass;
+                return isMage != isFighter;
             }
+
+            bool magic = TM_ClassGroups.MagicEntriesField.Any(e => e.trait == trait.defName);
+            bool might = TM_ClassGroups.MightEntriesField.Any(e => e.trait == trait.defName);
+            isMage = magic;
+            isFighter = might;
+            return magic != might;
+        }
+
+        internal static bool AreMutuallyExclusiveInRegistry(TraitDef a, TraitDef b, Dictionary<TraitDef, TMDefs.TM_CustomClass> customByTrait, int maxClassesPerPawn)
+        {
+            if (a == null || b == null || a == b)
+                return false;
+            if (maxClassesPerPawn >= 2
+                && TryGetPureDomain(a, customByTrait, out bool aMage, out bool aFighter, out bool aAdv)
+                && TryGetPureDomain(b, customByTrait, out bool bMage, out bool bFighter, out bool bAdv)
+                && !aAdv && !bAdv
+                && ((aMage && !aFighter && bFighter && !bMage) || (aFighter && !aMage && bMage && !bFighter)))
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private static void AddConflictDistinct(TraitDef source, TraitDef conflict)
+        {
+            if (source == null || conflict == null || source == conflict)
+                return;
+            if (source.conflictingTraits == null)
+                source.conflictingTraits = new List<TraitDef>();
+            if (!source.conflictingTraits.Contains(conflict))
+                source.conflictingTraits.Add(conflict);
+        }
+
+        internal static void ApplyCustomClassConflicts(IList<TMDefs.TM_CustomClass> customClasses, IEnumerable<TraitDef> allClassTraits, int maxClassesPerPawn)
+        {
+            var customByTrait = new Dictionary<TraitDef, TMDefs.TM_CustomClass>();
+            var customTraits = new List<TraitDef>();
+            if (customClasses != null)
+            {
+                for (int i = 0; i < customClasses.Count; i++)
+                {
+                    var cc = customClasses[i];
+                    if (cc?.classTrait == null) continue;
+                    if (!customByTrait.ContainsKey(cc.classTrait))
+                    {
+                        customByTrait[cc.classTrait] = cc;
+                        customTraits.Add(cc.classTrait);
+                    }
+                }
+            }
+
+            var builtIns = (allClassTraits ?? Enumerable.Empty<TraitDef>())
+                .Where(d => d != null && !customByTrait.ContainsKey(d))
+                .Distinct()
+                .ToList();
 
             for (int i = 0; i < customTraits.Count; i++)
             {
-                for (int j = 0; j < customTraits.Count; j++)
+                var custom = customTraits[i];
+                for (int b = 0; b < builtIns.Count; b++)
                 {
-                    if (customTraits[i] != customTraits[j])
-                    {
-                        customTraits[i].conflictingTraits.Add(customTraits[j]);
-                    }
+                    var builtIn = builtIns[b];
+                    if (!AreMutuallyExclusiveInRegistry(custom, builtIn, customByTrait, maxClassesPerPawn))
+                        continue;
+                    AddConflictDistinct(custom, builtIn);
+                    AddConflictDistinct(builtIn, custom);
+                }
+
+                for (int j = i + 1; j < customTraits.Count; j++)
+                {
+                    var other = customTraits[j];
+                    if (!AreMutuallyExclusiveInRegistry(custom, other, customByTrait, maxClassesPerPawn))
+                        continue;
+                    AddConflictDistinct(custom, other);
+                    AddConflictDistinct(other, custom);
                 }
             }
         }
