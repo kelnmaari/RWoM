@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <TM_WikiTitle>魔導書百科事典</TM_WikiTitle>
-  <TM_WikiSearch>検索:</TM_WikiSearch>
-  <TM_WikiEmpty>一致する項目が見つかりません。</TM_WikiEmpty>
   <TM_WikiTab_Path>現在の道</TM_WikiTab_Path>
   <TM_WikiTab_Classes>クラス</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>呪文</TM_WikiTab_Spells>

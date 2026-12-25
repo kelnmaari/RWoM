@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <TM_WikiTitle>Büyü Kitabı Ansiklopedisi</TM_WikiTitle>
-  <TM_WikiSearch>Ara:</TM_WikiSearch>
-  <TM_WikiEmpty>Eşleşen madde bulunamadı.</TM_WikiEmpty>
   <TM_WikiTab_Path>Yolum</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Sınıflar</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Büyüler</TM_WikiTab_Spells>

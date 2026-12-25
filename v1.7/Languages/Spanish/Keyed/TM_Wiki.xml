@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <TM_WikiTitle>Enciclopedia del grimorio</TM_WikiTitle>
-  <TM_WikiSearch>Buscar:</TM_WikiSearch>
-  <TM_WikiEmpty>No se encontraron artículos coincidentes.</TM_WikiEmpty>
   <TM_WikiTab_Path>Mi vía</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Clases</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Hechizos</TM_WikiTab_Spells>

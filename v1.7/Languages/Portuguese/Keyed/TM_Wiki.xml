@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <TM_WikiTitle>Enciclopédia do Grimório</TM_WikiTitle>
-  <TM_WikiSearch>Pesquisar:</TM_WikiSearch>
-  <TM_WikiEmpty>Nenhum artigo correspondente encontrado.</TM_WikiEmpty>
   <TM_WikiTab_Path>O Meu Caminho</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Classes</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Feitiços</TM_WikiTab_Spells>

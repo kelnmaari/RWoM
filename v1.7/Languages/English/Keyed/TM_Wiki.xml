@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <TM_WikiTitle>Grimoire Encyclopedia</TM_WikiTitle>
-  <TM_WikiSearch>Search:</TM_WikiSearch>
-  <TM_WikiEmpty>No matching articles found.</TM_WikiEmpty>
   <TM_WikiTab_Path>My Path</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Classes</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Spells</TM_WikiTab_Spells>

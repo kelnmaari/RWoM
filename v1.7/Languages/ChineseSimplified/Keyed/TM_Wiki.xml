@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <TM_WikiTitle>魔典百科</TM_WikiTitle>
-  <TM_WikiSearch>搜索：</TM_WikiSearch>
-  <TM_WikiEmpty>未找到匹配的条目。</TM_WikiEmpty>
   <TM_WikiTab_Path>我的道路</TM_WikiTab_Path>
   <TM_WikiTab_Classes>职业</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>法术</TM_WikiTab_Spells>

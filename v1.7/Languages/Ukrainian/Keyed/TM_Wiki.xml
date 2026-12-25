@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <TM_WikiTitle>Енциклопедія гримуара</TM_WikiTitle>
-  <TM_WikiSearch>Пошук:</TM_WikiSearch>
-  <TM_WikiEmpty>Відповідних статей не знайдено.</TM_WikiEmpty>
   <TM_WikiTab_Path>Мій шлях</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Класи</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Закляття</TM_WikiTab_Spells>
