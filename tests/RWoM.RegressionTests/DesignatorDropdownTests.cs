@@ -47,6 +47,7 @@ internal static class DesignatorDropdownTests
         Check.Equal(true, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherConductingWall", true, "TM_DD_AetherWalls")])!, "Stuffable TM_AetherConductingWall opens stuff picker");
         Check.Equal(true, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherBlockingWall", true, "TM_DD_AetherWalls")])!, "Stuffable TM_AetherBlockingWall opens stuff picker");
         Check.Equal(true, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherConductingDoor", true, "TM_DD_AetherDoors")])!, "Stuffable TM_AetherConductingDoor opens stuff picker");
+        Check.Equal(true, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherConductingAutodoor", true, "TM_DD_AetherDoors")])!, "Stuffable TM_AetherConductingAutodoor opens stuff picker");
         Check.Equal(false, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherPump", false, "TM_DD_AetherPumps")])!, "Non-stuffable dropdown building skips stuff picker");
         Check.Equal(false, (bool)shouldOpen.Invoke(null, [MakeBuild("OtherMod_Wall", true, "OtherMod_DD_Walls")])!, "Unrelated mod dropdown untouched");
     }

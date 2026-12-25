@@ -720,6 +720,9 @@ internal static class AetherFlowTests
             "TM_AetherConductingDoor",
             "TM_AetherBlockingDoor",
             "TM_AetherFilteringDoor",
+            "TM_AetherConductingAutodoor",
+            "TM_AetherBlockingAutodoor",
+            "TM_AetherFilteringAutodoor",
             "TM_AetherPump",
             "TM_AetherConduit",
             "TM_AetherOutlet",
@@ -784,6 +787,15 @@ internal static class AetherFlowTests
         Check.Equal(true, resNode.Element("researchPrerequisites")!.Elements("li").Any(x => x.Value == "TM_ManaStorage"),
             "Non-electric TM_AetherReservoir stays on TM_ManaStorage");
 
+        XElement autoDoorBase = doc.Root.Elements("ThingDef").Single(e => e.Attribute("Name")?.Value == "TM_AetherAutodoorBase");
+        Check.Equal("TM_AetherDoorBase", autoDoorBase.Attribute("ParentName")?.Value,
+            "TM_AetherAutodoorBase inherits TM_AetherDoorBase (shares TM_DD_AetherDoors)");
+        var autoDoorReqs = autoDoorBase.Element("researchPrerequisites")!.Elements("li").Select(x => x.Value).ToHashSet();
+        Check.Equal(true, autoDoorReqs.Contains("Autodoors") && autoDoorReqs.Contains("TM_AetherEngineering"),
+            "TM_AetherAutodoorBase requires both Autodoors and TM_AetherEngineering");
+        Check.Equal(true, autoDoorBase.Element("comps")!.Elements("li").Any(x => x.Element("compClass")?.Value == "CompPowerTrader"),
+            "TM_AetherAutodoorBase includes CompPowerTrader");
+
         // Verify all new production PNG textures (4x4 Linked Wall Atlases + CutoutComplex _m masks + MenuIcons + Conduit + Buildings + Crystals + Shells)
         string texRoot = Path.Combine(f.Repository, "v1.7", "Textures");
         string[] pngs =
@@ -806,6 +818,15 @@ internal static class AetherFlowTests
             Path.Combine("Buildings", "AetherFlow", "AetherFilteringDoor_Mover.png"),
             Path.Combine("Buildings", "AetherFlow", "AetherFilteringDoor_Mover_m.png"),
             Path.Combine("Buildings", "AetherFlow", "AetherFilteringDoor_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConductingAutodoor_Mover.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConductingAutodoor_Mover_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConductingAutodoor_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBlockingAutodoor_Mover.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBlockingAutodoor_Mover_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBlockingAutodoor_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherFilteringAutodoor_Mover.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherFilteringAutodoor_Mover_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherFilteringAutodoor_MenuIcon.png"),
             Path.Combine("Buildings", "AetherFlow", "AetherWall_Blueprint_Atlas.png"),
             Path.Combine("Buildings", "AetherFlow", "AetherConduit_Atlas.png"),
             Path.Combine("Buildings", "AetherFlow", "AetherConduit_Blueprint_Atlas.png"),
@@ -983,6 +1004,46 @@ internal static class AetherFlowTests
             "Closed TM_AetherConductingDoor freely conducts mana currents (96% permeability)");
         sb.Map.thingGrid.Deregister(condDoor);
         sb.Flow.UnregisterThing(condDoor, condDoor.OccupiedRect());
+
+        // Verify matching 3 Aether Autodoors behave identically to regular Aether Doors in closed & open states
+        ThingDef blockAutoDef = MakeHeadlessThingDef("TM_AetherBlockingAutodoor", typeof(Building_Door), 1, 1);
+        var blockAuto = (Building_Door)SpawnSandboxBuilding(sb, blockAutoDef, new IntVec3(9, 0, 8));
+        Set(blockAuto, "openInt", false);
+        sb.Flow.MarkRectDirty(blockAuto.OccupiedRect());
+        sb.Flow.StepNowSynchronously(1);
+        Check.Equal(true, sb.Flow.Solver.Permeability[doorIdx] == 0f, "Closed TM_AetherBlockingAutodoor seals 0% permeability");
+        Set(blockAuto, "openInt", true);
+        sb.Flow.MarkRectDirty(blockAuto.OccupiedRect());
+        sb.Flow.StepNowSynchronously(1);
+        Check.Equal(true, sb.Flow.Solver.Permeability[doorIdx] > 0.90f, "Open TM_AetherBlockingAutodoor allows air while pawn steps through");
+        sb.Map.thingGrid.Deregister(blockAuto);
+        sb.Flow.UnregisterThing(blockAuto, blockAuto.OccupiedRect());
+
+        ThingDef filtAutoDef = MakeHeadlessThingDef("TM_AetherFilteringAutodoor", typeof(Building_Door), 1, 1);
+        filtAutoDef.building = new BuildingProperties { isAirtight = true };
+        Check.Equal(false, MapComponent_AetherFlow.IsOdysseyAirtightAirlockDoor(filtAutoDef),
+            "TM_AetherFilteringAutodoor is excluded from IsOdysseyAirtightAirlockDoor");
+        var filtAuto = (Building_Door)SpawnSandboxBuilding(sb, filtAutoDef, new IntVec3(9, 0, 8));
+        Set(filtAuto, "openInt", false);
+        sb.Flow.MarkRectDirty(filtAuto.OccupiedRect());
+        sb.Flow.StepNowSynchronously(1);
+        Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[doorIdx] - 0.90f) < 0.01f && sb.Flow.Solver.FilterGrateMask[doorIdx] == 2,
+            "Closed TM_AetherFilteringAutodoor passes pure mana (90%) and blocks 100% of all 4 impurities (mask=2)");
+        sb.Map.thingGrid.Deregister(filtAuto);
+        sb.Flow.UnregisterThing(filtAuto, filtAuto.OccupiedRect());
+
+        ThingDef condAutoDef = MakeHeadlessThingDef("TM_AetherConductingAutodoor", typeof(Building_Door), 1, 1);
+        condAutoDef.building = new BuildingProperties { isAirtight = true };
+        Check.Equal(false, MapComponent_AetherFlow.IsOdysseyAirtightAirlockDoor(condAutoDef),
+            "TM_AetherConductingAutodoor is excluded from IsOdysseyAirtightAirlockDoor");
+        var condAuto = (Building_Door)SpawnSandboxBuilding(sb, condAutoDef, new IntVec3(9, 0, 8));
+        Set(condAuto, "openInt", false);
+        sb.Flow.MarkRectDirty(condAuto.OccupiedRect());
+        sb.Flow.StepNowSynchronously(1);
+        Check.Equal(true, sb.Flow.Solver.Permeability[doorIdx] >= 0.95f && sb.Flow.Solver.FilterGrateMask[doorIdx] == 0,
+            "Closed TM_AetherConductingAutodoor freely conducts mana currents (96% permeability)");
+        sb.Map.thingGrid.Deregister(condAuto);
+        sb.Flow.UnregisterThing(condAuto, condAuto.OccupiedRect());
 
         // Verify Odyssey Ship Hull Walls (GravshipHull, TM_BreachSealWall, OrbitalAncientFortifiedWall, and modded airtight walls)
         // have strict 0% mana permeability regardless of metallic stuff (even superconducting TM_Arcalleum), while ordinary vanilla walls do not!

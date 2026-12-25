@@ -70,6 +70,12 @@
   <TM_AetherBlockingDoor.description>Важкі екрановані двері із заземленою мідною сіткою Фарадея. У зачиненому стані на 100% блокують рух мани та міазмів (0% проникності).</TM_AetherBlockingDoor.description>
   <TM_AetherFilteringDoor.label>фільтруючі ману двері</TM_AetherFilteringDoor.label>
   <TM_AetherFilteringDoor.description>Шлюзові двері з вугільно-магіцитовими стільниковими касетами. Вільно пропускають чисту ману всередину бази, але на 100% затримують домішки та міазми.</TM_AetherFilteringDoor.description>
+  <TM_AetherConductingAutodoor.label>провідні для мани автодвері</TM_AetherConductingAutodoor.label>
+  <TM_AetherConductingAutodoor.description>Автоматичні розсувні двері з продувними жалюзі з магіциту та верхньою провідною шиною. Швидко відчиняються без сповільнення поселенців, зберігаючи ізоляцію приміщення та вільно пропускаючи потоки мани навіть у зачиненому стані.</TM_AetherConductingAutodoor.description>
+  <TM_AetherBlockingAutodoor.label>блокуючі ману автодвері</TM_AetherBlockingAutodoor.label>
+  <TM_AetherBlockingAutodoor.description>Важкі екрановані автодвері із заземленою мідною сіткою Фарадея. Швидко відчиняються без сповільнення поселенців та на 100% блокують рух мани й міазмів у зачиненому стані (0% проникності).</TM_AetherBlockingAutodoor.description>
+  <TM_AetherFilteringAutodoor.label>фільтруючі ману автодвері</TM_AetherFilteringAutodoor.label>
+  <TM_AetherFilteringAutodoor.description>Автоматичні шлюзові двері з вугільно-магіцитовими стільниковими касетами. Швидко відчиняються без сповільнення поселенців, вільно пропускаючи чисту ману та на 100% затримуючи домішки й міазми.</TM_AetherFilteringAutodoor.description>
   <TM_WildManaBloom.label>кристалічна квітка дикої мани</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>Природний кристальний лотос-друза, що виростає на будь-якій поверхні, коли локальна концентрація ефіру перевищує 200%. Акумулює величезний запас мани (до 300 од.), зв'язуючи домішки у зовнішніх пелюстках навколо ядра дикого ефіру. При падінні фону нижче 50% квітка розчиняється у зворотному порядку для стабілізації поля: спершу випаровується неприємна зовнішня кірка, а наприкінці — дике ядро. Можна зібрати вручну з втратою ~45% заряду.</TM_WildManaBloom.description>
   <TM_AetherWeathervane.label>ефірний флюгер-компас</TM_AetherWeathervane.label>

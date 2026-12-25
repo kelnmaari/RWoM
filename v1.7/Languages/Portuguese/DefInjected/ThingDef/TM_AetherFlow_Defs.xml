@@ -74,6 +74,12 @@
   <TM_AetherBlockingDoor.description>Porta blindada com malha de cobre de Faraday. Bloqueia 100% da passagem de mana e miasmas quando fechada (0% permeabilidade).</TM_AetherBlockingDoor.description>
   <TM_AetherFilteringDoor.label>porta filtrante de éter</TM_AetherFilteringDoor.label>
   <TM_AetherFilteringDoor.description>Porta de eclusa com cassetes alveolares de carvão e magicite. Deixa passar o mana puro bloqueando 100% das impurezas e miasmas.</TM_AetherFilteringDoor.description>
+  <TM_AetherConductingAutodoor.label>porta automática condutora de éter</TM_AetherConductingAutodoor.label>
+  <TM_AetherConductingAutodoor.description>Porta deslizante motorizada com grelhas de magicite e calha condutora superior. Abre rapidamente sem abrandar os colonos, mantendo o teto e a temperatura e deixando o mana fluir mesmo fechada.</TM_AetherConductingAutodoor.description>
+  <TM_AetherBlockingAutodoor.label>porta automática bloqueadora de éter</TM_AetherBlockingAutodoor.label>
+  <TM_AetherBlockingAutodoor.description>Porta blindada motorizada com malha de cobre de Faraday. Abre rapidamente sem abrandar os colonos e bloqueia 100% da passagem de mana e miasmas quando fechada (0% permeabilidade).</TM_AetherBlockingAutodoor.description>
+  <TM_AetherFilteringAutodoor.label>porta automática filtrante de éter</TM_AetherFilteringAutodoor.label>
+  <TM_AetherFilteringAutodoor.description>Porta de eclusa motorizada com cassetes alveolares de carvão e magicite. Abre rapidamente sem abrandar os colonos, deixando passar o mana puro e bloqueando 100% das impurezas e miasmas.</TM_AetherFilteringAutodoor.description>
   <TM_WildManaBloom.label>flor cristalina de mana selvagem</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>Um lótus cristalino natural que cresce em qualquer superfície quando a concentração local de éter excede 200%. Acumula até 300 unidades de mana, retendo impurezas na crosta externa em torno de um núcleo de éter selvagem. Quando a mana cai abaixo de 50%, dissolve-se inversamente para estabilizar o campo: liberta primeiro as impurezas nocivas externas e por último o núcleo selvagem. Pode ser colhida à mão com ~45% de perda.</TM_WildManaBloom.description>
   <TM_AetherWeathervane.label>cata-vento de éter</TM_AetherWeathervane.label>

@@ -74,6 +74,12 @@
   <TM_AetherBlockingDoor.description>覆有接地铜制法拉第网与青铜密封条的重型屏蔽门。关闭时可100%阻绝魔力与瘴气流动（0%透过率），完美配合隔魔墙隔离魔力坩埚车间。</TM_AetherBlockingDoor.description>
   <TM_AetherFilteringDoor.label>滤魔门</TM_AetherFilteringDoor.label>
   <TM_AetherFilteringDoor.description>嵌有快拆炭-魔晶蜂窝滤芯盒的洁净气闸门。允许纯净魔力自由流入基地，同时100%拦截所有溶解杂质与瘴气。</TM_AetherFilteringDoor.description>
+  <TM_AetherConductingAutodoor.label>导魔自动门</TM_AetherConductingAutodoor.label>
+  <TM_AetherConductingAutodoor.description>配有魔晶百叶风口与顶部导流母线的电动滑动门。可快速开启而不减慢殖民者速度，同时保持房间保温封闭，即使在关闭状态下也能让魔力气流自由穿行。</TM_AetherConductingAutodoor.description>
+  <TM_AetherBlockingAutodoor.label>隔魔自动门</TM_AetherBlockingAutodoor.label>
+  <TM_AetherBlockingAutodoor.description>覆有接地铜制法拉第网与青铜密封条的重型电动屏蔽门。可快速开启而不减慢殖民者速度，并在关闭时100%阻绝魔力与瘴气流动（0%透过率）。</TM_AetherBlockingAutodoor.description>
+  <TM_AetherFilteringAutodoor.label>滤魔自动门</TM_AetherFilteringAutodoor.label>
+  <TM_AetherFilteringAutodoor.description>嵌有快拆炭-魔晶蜂窝滤芯盒的电动洁净气闸门。可快速开启而不减慢殖民者速度，允许纯净魔力自由流入，同时100%拦截所有溶解杂质与瘴气。</TM_AetherFilteringAutodoor.description>
   <TM_WildManaBloom.label>狂野魔力晶花</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>当局部以太浓度超过 200% 时，可在任何地面、岩石、地板或飞船甲板上自然凝结生长的晶簇莲花。单株可蓄积高达 300 单位的庞大魔力，将环境杂质锁在外层晶瓣中并凝结狂野以太核心。当周围魔力跌破 50% 时会逆向消融以稳定魔力场：优先释放外层有害杂质，最后释放狂野核心。可手工采集（约有 45% 能量逸散损耗）。</TM_WildManaBloom.description>
   <TM_AetherWeathervane.label>以太风向标</TM_AetherWeathervane.label>

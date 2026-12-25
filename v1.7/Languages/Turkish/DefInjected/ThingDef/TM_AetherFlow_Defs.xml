@@ -74,6 +74,12 @@
   <TM_AetherBlockingDoor.description>Topraklanmış bakır Faraday ağı ve bronz contalı ağır yalıtımlı kapı. Kapalıyken mana ve her türlü miazma hareketini %100 engeller (%0 geçirgenlik); Mana Potası atölyeleri ve sığınakların girişleri için Engelleyici duvarları tamamlar.</TM_AetherBlockingDoor.description>
   <TM_AetherFilteringDoor.label>mana filtre kapısı</TM_AetherFilteringDoor.label>
   <TM_AetherFilteringDoor.description>Mandallı çıkarılabilir karbon-Majisit petek kasetli hava kilidi kapısı. Saf manayı üs içine serbestçe geçirir, ancak çözünmüş tüm safsızlıkları ve miazmaları %100 tutar.</TM_AetherFilteringDoor.description>
+  <TM_AetherConductingAutodoor.label>mana iletken otomatik kapı</TM_AetherConductingAutodoor.label>
+  <TM_AetherConductingAutodoor.description>Majisit havalandırma panjurları ve üst iletken barası bulunan motorlu sürgülü kapı. Kolonistleri yavaşlatmadan hızla açılır, çatıyı ve oda sıcaklığını korurken kapalıyken bile mana akışlarını serbestçe geçirir.</TM_AetherConductingAutodoor.description>
+  <TM_AetherBlockingAutodoor.label>mana engelleyici otomatik kapı</TM_AetherBlockingAutodoor.label>
+  <TM_AetherBlockingAutodoor.description>Topraklanmış bakır Faraday ağı ve bronz contalı ağır motorlu yalıtımlı kapı. Kolonistleri yavaşlatmadan hızla açılır ve kapalıyken mana ile her türlü miazma hareketini %100 engeller (%0 geçirgenlik).</TM_AetherBlockingAutodoor.description>
+  <TM_AetherFilteringAutodoor.label>mana filtre otomatik kapısı</TM_AetherFilteringAutodoor.label>
+  <TM_AetherFilteringAutodoor.description>Mandallı çıkarılabilir karbon-Majisit petek kasetli motorlu hava kilidi kapısı. Kolonistleri yavaşlatmadan hızla açılır, saf manayı serbestçe geçirir ve çözünmüş tüm safsızlıkları ile miazmaları %100 tutar.</TM_AetherFilteringAutodoor.description>
   <TM_WildManaBloom.label>kristal vahşi mana çiçeği</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>Yerel eter yoğunluğu %200’ü aştığında herhangi bir yüzeyde (taş, toprak, zemin veya gemi güvertesi) yetişen doğal kristal lotus kümesi. Vahşi Eter çekirdeğinin etrafındaki dış yapraklarda safsızlıkları bağlayarak muazzam miktarda mana (300 birime kadar) depolar. Arka plan %50’nin altına düştüğünde alanı dengelemek için ters sırayla çözünür: önce hoş olmayan dış safsızlık kabuğu, en sonunda vahşi çekirdek buharlaşır. Yaklaşık %45 yük kaybıyla elle toplanabilir.</TM_WildManaBloom.description>
   <TM_AetherWeathervane.label>eter rüzgâr gülü-pusulası</TM_AetherWeathervane.label>

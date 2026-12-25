@@ -2021,11 +2021,11 @@ namespace TorannMagic.AetherFlow
 
                         if (b is Building_Door door)
                         {
-                            if (dn == "TM_AetherConductingDoor")
+                            if (dn == "TM_AetherConductingDoor" || dn == "TM_AetherConductingAutodoor")
                             {
                                 perm = Mathf.Min(perm, door.Open ? 0.98f : 0.96f);
                             }
-                            else if (dn == "TM_AetherBlockingDoor")
+                            else if (dn == "TM_AetherBlockingDoor" || dn == "TM_AetherBlockingAutodoor")
                             {
                                 if (door.Open)
                                 {
@@ -2037,7 +2037,7 @@ namespace TorannMagic.AetherFlow
                                     forceSealAll = true;
                                 }
                             }
-                            else if (dn == "TM_AetherFilteringDoor")
+                            else if (dn == "TM_AetherFilteringDoor" || dn == "TM_AetherFilteringAutodoor")
                             {
                                 perm = Mathf.Min(perm, door.Open ? 0.95f : 0.90f);
                                 hasFilterGrate = 2;
@@ -2336,7 +2336,8 @@ namespace TorannMagic.AetherFlow
         {
             if (def == null || IsOdysseyVacBarrierDef(def)) return false;
             string dn = def.defName ?? string.Empty;
-            if (dn == "TM_AetherConductingDoor" || dn == "TM_AetherFilteringDoor") return false;
+            if (dn == "TM_AetherConductingDoor" || dn == "TM_AetherConductingAutodoor"
+                || dn == "TM_AetherFilteringDoor" || dn == "TM_AetherFilteringAutodoor") return false;
             if (dn == "AncientBlastDoor") return true;
 
             var bp = def.building;

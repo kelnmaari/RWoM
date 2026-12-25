@@ -74,6 +74,12 @@
   <TM_AetherBlockingDoor.description>Puerta blindada con malla de cobre de Faraday. Bloquea el 100% del flujo de maná y miasmas cuando está cerrada (0% permeabilidad).</TM_AetherBlockingDoor.description>
   <TM_AetherFilteringDoor.label>puerta filtrante de éter</TM_AetherFilteringDoor.label>
   <TM_AetherFilteringDoor.description>Puerta esclusa con casetes alveolares de carbón y magicita. Permite el paso de maná puro bloqueando el 100% de las impurezas y miasmas.</TM_AetherFilteringDoor.description>
+  <TM_AetherConductingAutodoor.label>puerta automática conductora de éter</TM_AetherConductingAutodoor.label>
+  <TM_AetherConductingAutodoor.description>Puerta corredera motorizada con rejillas de magicita y barra conductora superior. Se abre rápidamente sin ralentizar a los colonos, manteniendo el techo y la temperatura y dejando fluir el maná incluso cerrada.</TM_AetherConductingAutodoor.description>
+  <TM_AetherBlockingAutodoor.label>puerta automática bloqueadora de éter</TM_AetherBlockingAutodoor.label>
+  <TM_AetherBlockingAutodoor.description>Puerta blindada motorizada con malla de cobre de Faraday. Se abre rápidamente sin ralentizar a los colonos y bloquea el 100% del flujo de maná y miasmas cuando está cerrada (0% permeabilidad).</TM_AetherBlockingAutodoor.description>
+  <TM_AetherFilteringAutodoor.label>puerta automática filtrante de éter</TM_AetherFilteringAutodoor.label>
+  <TM_AetherFilteringAutodoor.description>Puerta esclusa motorizada con casetes alveolares de carbón y magicita. Se abre rápidamente sin ralentizar a los colonos, permitiendo el paso de maná puro y bloqueando el 100% de las impurezas y miasmas.</TM_AetherFilteringAutodoor.description>
   <TM_WildManaBloom.label>flor cristalina de maná salvaje</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>Un loto cristalino natural que precipita sobre cualquier superficie cuando la concentración local de éter supera el 200%. Acumula hasta 300 unidades de maná, atrapando impurezas ambientales en su corteza exterior alrededor de un núcleo de éter salvaje. Cuando el maná cae por debajo del 50%, se disuelve a la inversa para estabilizar el campo: libera primero las impurezas nocivas exteriores y al final su núcleo salvaje. Puede recolectarse a mano con ~45% de pérdida.</TM_WildManaBloom.description>
   <TM_AetherWeathervane.label>veleta de éter</TM_AetherWeathervane.label>

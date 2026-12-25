@@ -74,6 +74,12 @@
   <TM_AetherBlockingDoor.description>接地銅製ファラデーメッシュを備えた重装甲シールドドア。閉鎖時はマナと瘴気を100%遮断（透過率0%）し、マナ坩堝室の隔離に最適です。</TM_AetherBlockingDoor.description>
   <TM_AetherFilteringDoor.label>濾過魔導ドア</TM_AetherFilteringDoor.label>
   <TM_AetherFilteringDoor.description>活性炭・マジサイト製ハニカムカセットを備えたエアロックドア。純粋なマナのみを通し、不純物や瘴気を100%遮断します。</TM_AetherFilteringDoor.description>
+  <TM_AetherConductingAutodoor.label>導魔自動ドア</TM_AetherConductingAutodoor.label>
+  <TM_AetherConductingAutodoor.description>マジサイト製ルーバーと上部導流バスバーを備えた電動スライドドア。入植者の移動を遅らせずに素早く開閉し、閉鎖時でも室温を保ちつつマナ気流を自由に通します。</TM_AetherConductingAutodoor.description>
+  <TM_AetherBlockingAutodoor.label>遮魔自動ドア</TM_AetherBlockingAutodoor.label>
+  <TM_AetherBlockingAutodoor.description>接地銅製ファラデーメッシュを備えた重装甲電動シールドドア。入植者の移動を遅らせずに素早く開閉し、閉鎖時はマナと瘴気を100%遮断します（透過率0%）。</TM_AetherBlockingAutodoor.description>
+  <TM_AetherFilteringAutodoor.label>濾過魔導自動ドア</TM_AetherFilteringAutodoor.label>
+  <TM_AetherFilteringAutodoor.description>活性炭・マジサイト製ハニカムカセットを備えた電動エアロックドア。入植者の移動を遅らせずに素早く開閉し、純粋なマナのみを通しつつ不純物や瘴気を100%遮断します。</TM_AetherFilteringAutodoor.description>
   <TM_WildManaBloom.label>野生マナの結晶花</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>局所のエーテル濃度が200%を超えると、土壌・石床・船体甲板などあらゆる地表に自然析出する結晶蓮華。最大300単位もの膨大なマナを蓄え、周囲の不純物を外側の花弁殻に閉じ込めつつ中心に野生エーテル核を凝縮します。濃度が50%未満に低下すると逆方向に昇華して場を安定させ、先に外側の有害な不純物殻を放出し、最後に野生核を還元します。手作業で採取可能（約45%のエネルギー損失）。</TM_WildManaBloom.description>
   <TM_AetherWeathervane.label>エーテル風見鶏</TM_AetherWeathervane.label>

@@ -944,6 +944,7 @@ namespace TorannMagic
                 "TM_AetherConductingWall", "TM_AetherBlockingWall", "TM_AetherFilteringWall",
                 "GravshipHull", "TM_BreachSealWall", "VacBarrier", "AncientBlastDoor",
                 "TM_AetherConductingDoor", "TM_AetherBlockingDoor", "TM_AetherFilteringDoor",
+                "TM_AetherConductingAutodoor", "TM_AetherBlockingAutodoor", "TM_AetherFilteringAutodoor",
                 "TM_AetherGrate", "TM_ArcaneDuct",
                 "TM_AetherReservoir", "TM_AetherPump", "TM_AetherConduit", "TM_AetherOutlet", "TM_AetherAstrolabe",
                 "TM_AetherCrystallizer", "TM_ManaCrucible", "TM_AetherTrap", "SpellOf_AetherBreeze",

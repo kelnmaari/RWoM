@@ -734,6 +734,110 @@
     </costList>
   </ThingDef>
 
+  <!-- ==================== 5C. Powered Aether Autodoors ==================== -->
+
+  <ThingDef ParentName="TM_AetherDoorBase" Name="TM_AetherAutodoorBase" Abstract="True">
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>50</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Styleable"/>
+    </comps>
+    <researchPrerequisites Inherit="False">
+      <li>Autodoors</li>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <!-- #1C Conducting Autodoor -->
+  <ThingDef ParentName="TM_AetherAutodoorBase">
+    <defName>TM_AetherConductingAutodoor</defName>
+    <label>aether conducting autodoor</label>
+    <description>Powered sliding door fitted with magicyte-lined vent louvers and an upper conductive busbar. Opens rapidly without slowing colonists down while keeping rooms enclosed, insulated, and permeable to ambient mana currents even when closed.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherConductingAutodoor_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherConductingAutodoor_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>1150</WorkToBuild>
+      <DoorOpenSpeed>1.25</DoorOpenSpeed>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costStuffCount>25</costStuffCount>
+    <costList>
+      <Steel>40</Steel>
+      <RawMagicyte>4</RawMagicyte>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <!-- #2C Blocking Faraday Autodoor -->
+  <ThingDef ParentName="TM_AetherAutodoorBase">
+    <defName>TM_AetherBlockingAutodoor</defName>
+    <label>aether blocking autodoor</label>
+    <description>Heavy powered shielded door clad in grounded copper Faraday mesh with bronze seam gaskets. Opens rapidly without slowing colonists down while sealing out 100% of mana and miasma flow when closed (0% permeability).</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherBlockingAutodoor_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherBlockingAutodoor_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>340</MaxHitPoints>
+      <WorkToBuild>1300</WorkToBuild>
+      <DoorOpenSpeed>1.10</DoorOpenSpeed>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <costStuffCount>25</costStuffCount>
+    <costList>
+      <Steel>52</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <!-- #3C Filtering Honeycomb Autodoor -->
+  <ThingDef ParentName="TM_AetherAutodoorBase">
+    <defName>TM_AetherFilteringAutodoor</defName>
+    <label>aether filtering autodoor</label>
+    <description>Powered clean-room airlock door equipped with quick-release charcoal-magicyte honeycomb cassettes. Opens rapidly without slowing colonists down while letting pure mana pass freely and blocking 100% of dissolved impurities and miasmas.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherFilteringAutodoor_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherFilteringAutodoor_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <DoorOpenSpeed>1.20</DoorOpenSpeed>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costStuffCount>25</costStuffCount>
+    <costList>
+      <Steel>50</Steel>
+      <RawMagicyte>6</RawMagicyte>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
   <!-- ==================== 6. Pressurized Pump, Conduit, Outlet, Reservoir, Astrolabe, Crystallizer & Crucible ==================== -->
 
   <!-- #4 Selective Pump (4:B) -->
