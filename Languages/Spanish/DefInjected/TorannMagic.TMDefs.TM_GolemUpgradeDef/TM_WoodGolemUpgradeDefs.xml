@@ -32,6 +32,6 @@
   
   <TM_Golem_WoodSkills.label>mejora de habilidades</TM_Golem_WoodSkills.label>
   
-  <TM_Golem_WoodSkills.description>Aumenta en 2 por nivel las habilidades de construcción y de trato con animales, y en 1 por nivel la de cocina.</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.description>Aumenta en 2 por nivel las habilidades de construcción y de trato con animales, y en 1 por nivel la de cocina. También sube artesanía y arte en 2 por nivel, que se usan al instalar una multiherramienta.</TM_Golem_WoodSkills.description>
   
 </LanguageData>

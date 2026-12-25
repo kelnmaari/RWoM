@@ -662,6 +662,7 @@ namespace TorannMagic.Golems
                     }
                 }
             }
+            Extended.GolemWorkUnlock.Apply(this, this.GolemDef, this.Golem?.Upgrades);
             Extended.BoneGolem.ApplySkills(this);
         }
 

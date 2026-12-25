@@ -49,6 +49,6 @@
   <TM_Golem_WoodMaxEnergy.description>Збільшує максимальний запас енергії на 100 за рівень. Початковий запас — 400.</TM_Golem_WoodMaxEnergy.description>
   <TM_Golem_WoodMaxEnergy.label>запас енергії</TM_Golem_WoodMaxEnergy.label>
   <TM_Golem_WoodRepair.label>відновити деталь</TM_Golem_WoodRepair.label>
-  <TM_Golem_WoodSkills.description>Підвищує рівні навичок будівництва й тваринництва на 2 за рівень, а кулінарії — на 1 за рівень.</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.description>Підвищує рівні навичок будівництва й тваринництва на 2 за рівень, а кулінарії — на 1 за рівень. Також підвищує ремесло та мистецтво на 2 за рівень (використовуються, коли встановлено мультиінструмент).</TM_Golem_WoodSkills.description>
   <TM_Golem_WoodSkills.label>Покращення навичок</TM_Golem_WoodSkills.label>
 </LanguageData>

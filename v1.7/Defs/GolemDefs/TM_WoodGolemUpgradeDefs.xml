@@ -64,7 +64,7 @@ Heat:	+[4,7,10]%</description>
 	<TorannMagic.TMDefs.TM_GolemUpgradeDef>
 		<defName>TM_Golem_WoodSkills</defName>
 		<label>Skill Enhancement</label>
-		<description>Increases the skill levels of construction and handling by 2 per skill level and cooking by 1 per skill level.</description>
+		<description>Increases the skill levels of construction and handling by 2 per skill level and cooking by 1 per skill level. Also raises crafting and artistic by 2 per level, used once a multi-tool is fitted.</description>
 		<maxLevel>5</maxLevel>
 		<recipe>TM_WoodGolem_Skills</recipe>
 		<bodypart>TM_Wood_Focus</bodypart>

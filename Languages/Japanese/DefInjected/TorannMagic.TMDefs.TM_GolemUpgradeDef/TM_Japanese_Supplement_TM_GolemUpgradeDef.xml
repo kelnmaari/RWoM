@@ -396,7 +396,7 @@
   <TM_Golem_WoodMaxEnergy.description>レベルごとに最大エネルギーが100増加する（初期最大エネルギー: 400）。</TM_Golem_WoodMaxEnergy.description>
   <TM_Golem_WoodMaxEnergy.label>エネルギー貯蔵</TM_Golem_WoodMaxEnergy.label>
   <TM_Golem_WoodRepair.label>部位修復</TM_Golem_WoodRepair.label>
-  <TM_Golem_WoodSkills.description>強化レベルごとに建築スキルと調教スキルが2、料理スキルが1上昇する。</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.description>強化レベルごとに建築スキルと調教スキルが2、料理スキルが1上昇する。また工芸と芸術スキルが2ずつ上昇する（マルチツール装着時に使用）。</TM_Golem_WoodSkills.description>
   <TM_Golem_WoodSkills.label>スキル強化</TM_Golem_WoodSkills.label>
   <TM_HollowGolem_CoAArcane.description>能力値を常時強化し、「腐朽の接触」の命中ごとに20 + 5×レベルのエネルギーを回復するよう改良する。
 クールダウン:	-[12%/24%/36%]

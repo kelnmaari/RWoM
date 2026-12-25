@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Wood golem: pickaxe upgrade (Defs/GolemsExtended/TM_WoodGolemPickaxe.xml) unlocks Mining (priority 3, mining 6). Only one of pickaxe or woodcutter's axe can be fitted (WoodTool group). -->
+  <!-- Wood golem: pickaxe upgrade (Defs/GolemsExtended/TM_WoodGolemPickaxe.xml) unlocks Mining (priority 3, mining 6). Only one of woodcutter's axe, pickaxe, shovel or multi-tool can be fitted (WoodTool group). -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/golemWorkTypes</xpath>
     <match Class="PatchOperationSequence">

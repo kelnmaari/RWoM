@@ -26,7 +26,7 @@ Heat:	+[4,7,10]%-->
 	<!--                   EN: Skill Enhancement-->
 	<TM_Golem_WoodSkills.label>улучшение навыков</TM_Golem_WoodSkills.label>
 	<!--                         EN: Increases the skill levels of construction and handling by 2 per skill level and cooking by 1 per skill level.-->
-	<TM_Golem_WoodSkills.description>Повышает уровень строительства и обращения с техникой на 2 за уровень, а кулинарии — на 1 за уровень.</TM_Golem_WoodSkills.description>
+	<TM_Golem_WoodSkills.description>Повышает уровень строительства и обращения с техникой на 2 за уровень, а кулинарии — на 1 за уровень. Также повышает ремесло и искусство на 2 за уровень (используются, когда установлен мультиинструмент).</TM_Golem_WoodSkills.description>
 	<!--                      EN: frame tier-->
 	<TM_Golem_WoodLifeStage.label>уровень каркаса</TM_Golem_WoodLifeStage.label>
 	<!--                            EN: Increases stats:

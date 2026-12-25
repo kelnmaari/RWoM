@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Wood golem: shovel upgrade (Defs/GolemsExtended/TM_WoodGolemShovel.xml) unlocks Growing (priority 3, plants 4; straw golems reach plants 10). Only one of woodcutter's axe, pickaxe or shovel can be fitted (WoodTool group). -->
+  <!-- Wood golem: shovel upgrade (Defs/GolemsExtended/TM_WoodGolemShovel.xml) unlocks Growing (priority 3, plants 4; straw golems reach plants 10). Only one of woodcutter's axe, pickaxe, shovel or multi-tool can be fitted (WoodTool group). -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/golemWorkTypes</xpath>
     <match Class="PatchOperationSequence">
