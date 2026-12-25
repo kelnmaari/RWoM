@@ -10,6 +10,7 @@ namespace TorannMagic.Golems.Extended
     {
         public string group;
         public List<SkillDef> toolSkills;          // skills that get the tool's material bonus (GolemToolMaterialExtension)
+        public int toolSkillMax = 20;              // the tool never lifts its skills above this (material bonus included)
     }
 
     public static class GolemUpgradeGroup

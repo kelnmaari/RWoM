@@ -54,7 +54,7 @@ namespace TorannMagic.Golems.Extended
                     if (Props.skillCaps != null)
                         foreach (SkillRequirement sc in Props.skillCaps)
                             if (sc?.skill == sd) cap = Math.Min(cap, sc.minLevel);
-                    r.levelInt = Math.Min(20, Math.Min(level, cap) + GolemToolMaterial.Bonus(ups, sd));
+                    r.levelInt = Math.Min(GolemToolMaterial.Max(ups, sd), Math.Min(level, cap) + GolemToolMaterial.Bonus(ups, sd));
                     r.xpSinceLastLevel = 0f;
                     r.passion = Passion.None;
                 }

@@ -46,5 +46,21 @@ namespace TorannMagic.Golems.Extended
             catch (Exception e) { GolemLog.ErrorOnce("tool-material", "Golem tool material bonus could not be read.", e); }
             return bonus;
         }
+
+        // Lowest toolSkillMax of an installed tool that works with this skill (20 if none)
+        public static int Max(List<TM_GolemUpgrade> ups, SkillDef skill)
+        {
+            int max = 20;
+            if (ups == null || skill == null) return max;
+            for (int i = 0; i < ups.Count; i++)
+            {
+                TM_GolemUpgrade u = ups[i];
+                if (u?.golemUpgradeDef == null || u.currentLevel <= 0) continue;
+                GolemUpgradeGroupExtension g = u.golemUpgradeDef.GetModExtension<GolemUpgradeGroupExtension>();
+                if (g?.toolSkills == null || !g.toolSkills.Contains(skill)) continue;
+                if (g.toolSkillMax < max) max = g.toolSkillMax;
+            }
+            return max;
+        }
     }
 }

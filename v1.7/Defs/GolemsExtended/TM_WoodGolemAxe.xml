@@ -29,7 +29,7 @@
     <description>Fits a rune-bound axe head to the golem's arm.
 - Plant cutting work enabled (chop trees, cut designated plants).
 - Plants starts at 0; skill enhancement raises it by 1 per level.
-- Material bonus to its skill: wood +0, silver +1, steel +2, plasteel +4 (choose the bill).
+- Material bonus to its skill: stone +0, steel +2, steel with components +3, plasteel +4, plasteel with components +5 (choose the bill). Plants never goes above 9 with this tool, so straw golems (10) stay the better farmers.
 TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Axe</recipe>
@@ -48,15 +48,16 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
         <toolSkills>
           <li>Plants</li>
         </toolSkills>
+        <toolSkillMax>9</toolSkillMax>
       </li>
     </modExtensions>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
 
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
-    <defName>TM_WoodGolem_Axe_Wood</defName>
-    <label>woodcutter's axe (wood)</label>
-    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants; skill enhancement raises its plants skill. Not possible while a pickaxe, shovel or multi-tool is fitted. Made of wood: no skill bonus. Pick one material per tool.</description>
-    <jobString>fitting woodcutter's axe (wood)</jobString>
+    <defName>TM_WoodGolem_Axe_Stone</defName>
+    <label>woodcutter's axe (stone)</label>
+    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants; skill enhancement raises its plants skill. Not possible while a pickaxe, shovel or multi-tool is fitted. Made of stone blocks: no skill bonus. Pick one material per tool.</description>
+    <jobString>fitting woodcutter's axe (stone)</jobString>
     <skillRequirements>
       <Construction>5</Construction>
     </skillRequirements>
@@ -64,9 +65,9 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
     <ingredients>
       <li>
         <filter>
-          <thingDefs>
-            <li>WoodLog</li>
-          </thingDefs>
+          <categories>
+            <li>StoneBlocks</li>
+          </categories>
         </filter>
         <count>60</count>
       </li>
@@ -80,8 +81,10 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
       </li>
     </ingredients>
     <fixedIngredientFilter>
+      <categories>
+        <li>StoneBlocks</li>
+      </categories>
       <thingDefs>
-        <li>WoodLog</li>
         <li>RawMagicyte</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -89,47 +92,6 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
       <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
         <baseRecipe>TM_WoodGolem_Axe</baseRecipe>
         <skillBonus>0</skillBonus>
-      </li>
-    </modExtensions>
-  </RecipeDef>
-
-  <RecipeDef ParentName="WoodGolem_Recipe_Base">
-    <defName>TM_WoodGolem_Axe_Silver</defName>
-    <label>woodcutter's axe (silver)</label>
-    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants; skill enhancement raises its plants skill. Not possible while a pickaxe, shovel or multi-tool is fitted. Made of silver: +1 plants. Pick one material per tool.</description>
-    <jobString>fitting woodcutter's axe (silver)</jobString>
-    <skillRequirements>
-      <Construction>5</Construction>
-    </skillRequirements>
-    <workAmount>3000</workAmount>
-    <ingredients>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Silver</li>
-          </thingDefs>
-        </filter>
-        <count>60</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>RawMagicyte</li>
-          </thingDefs>
-        </filter>
-        <count>60</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <thingDefs>
-        <li>Silver</li>
-        <li>RawMagicyte</li>
-      </thingDefs>
-    </fixedIngredientFilter>
-    <modExtensions>
-      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
-        <baseRecipe>TM_WoodGolem_Axe</baseRecipe>
-        <skillBonus>1</skillBonus>
       </li>
     </modExtensions>
   </RecipeDef>
@@ -175,6 +137,56 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
   </RecipeDef>
 
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
+    <defName>TM_WoodGolem_Axe_Components</defName>
+    <label>woodcutter's axe (steel, components)</label>
+    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants; skill enhancement raises its plants skill. Not possible while a pickaxe, shovel or multi-tool is fitted. Made of steel with 2 components: +3 plants. Pick one material per tool.</description>
+    <jobString>fitting woodcutter's axe (steel, components)</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ComponentIndustrial</li>
+        <li>Steel</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_WoodGolem_Axe</baseRecipe>
+        <skillBonus>3</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base">
     <defName>TM_WoodGolem_Axe_Plasteel</defName>
     <label>woodcutter's axe (plasteel)</label>
     <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants; skill enhancement raises its plants skill. Not possible while a pickaxe, shovel or multi-tool is fitted. Made of plasteel: +4 plants. Pick one material per tool.</description>
@@ -211,6 +223,56 @@ TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
       <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
         <baseRecipe>TM_WoodGolem_Axe</baseRecipe>
         <skillBonus>4</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base">
+    <defName>TM_WoodGolem_Axe_Plasteel_Components</defName>
+    <label>woodcutter's axe (plasteel, components)</label>
+    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants; skill enhancement raises its plants skill. Not possible while a pickaxe, shovel or multi-tool is fitted. Made of plasteel with 2 components: +5 plants. Pick one material per tool.</description>
+    <jobString>fitting woodcutter's axe (plasteel, components)</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ComponentIndustrial</li>
+        <li>Plasteel</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_WoodGolem_Axe</baseRecipe>
+        <skillBonus>5</skillBonus>
       </li>
     </modExtensions>
   </RecipeDef>

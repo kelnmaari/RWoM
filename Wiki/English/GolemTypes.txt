@@ -11,13 +11,13 @@ ENDTAGS
 #Straw golem: grows, hauls and cleans. Cheap and fragile.#
 @TM_StrawGolem@
 
-#Wood golem: handles animals, cooks, builds, hauls and cleans. Fit one tool at a time: a woodcutter's axe adds plant cutting, a pickaxe adds mining, a shovel adds growing, a multi-tool adds crafting and art. A tool only unlocks the work; skill enhancement raises the skill (mining, crafting and artistic +2 per level, plants +1 per level). The tool's material adds to its skill: wood +0, silver +1, steel +2, plasteel +4. Straw golems remain the better farmers (a wood golem reaches plants 9 at most).#
+#Wood golem: handles animals, cooks, builds, hauls and cleans. Fit one tool at a time: a woodcutter's axe adds plant cutting, a pickaxe adds mining, a shovel adds growing, a multi-tool adds crafting and art. A tool only unlocks the work; skill enhancement raises the skill (mining, crafting and artistic +2 per level, plants +1 per level). The tool's material adds to its skill: stone +0 (not for the multi-tool), steel +2, steel with components +3, plasteel +4, plasteel with components +5. Straw golems remain the better farmers (a wood golem's plants never goes above 9).#
 @TM_WoodGolem@
 
 #Silk golem: works as a warden, hauls and cleans.#
 @TM_SilkGolem@
 
-#Bone golem: made from a humanlike corpse. A slow servant that hauls and cleans; its skills start at 0, and each skull carving raises cooking, animals, plants, mining, crafting and artistic by 1, up to 3 (it cannot tame). Fit one tool at a time: pickaxe to mine, axe to cut plants, shovel to grow, multi-tool to craft and make art. The tool's material adds to its skill on top of the skull: bone +0, silver +1, steel +2, plasteel +4. It is ugly to have around.#
+#Bone golem: made from a humanlike corpse. A slow servant that hauls and cleans; its skills start at 0, and each skull carving raises cooking, animals, plants, mining, crafting and artistic by 1, up to 3 (it cannot tame). Fit one tool at a time: pickaxe to mine, axe to cut plants, shovel to grow, multi-tool to craft and make art. The tool's material adds to its skill on top of the skull: bone +0, steel +2, steel with components +3, plasteel +4, plasteel with components +5. It is ugly to have around.#
 @TM_BoneGolem@
 
 #Crab hauler: carries very large loads at home and in caravans, builds and repairs. It never starts a fight.#
