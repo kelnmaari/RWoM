@@ -13,3 +13,24 @@
 [submodule "RWOM-Metamagic"]
 	path = RWOM-Metamagic
 	url = https://github.com/kelnmaari/RWOM-Metamagic.git
+[submodule "RWOM-Aether-Bastion"]
+	path = RWOM-Aether-Bastion
+	url = https://github.com/kelnmaari/RWOM-Aether-Bastion.git
+[submodule "RWOM-Aether-Ecology"]
+	path = RWOM-Aether-Ecology
+	url = https://github.com/kelnmaari/RWOM-Aether-Ecology.git
+[submodule "RWOM-Aether-Medicine"]
+	path = RWOM-Aether-Medicine
+	url = https://github.com/kelnmaari/RWOM-Aether-Medicine.git
+[submodule "RWOM-Aether-Trade"]
+	path = RWOM-Aether-Trade
+	url = https://github.com/kelnmaari/RWOM-Aether-Trade.git
+[submodule "RWOM-Arcane-Academy"]
+	path = RWOM-Arcane-Academy
+	url = https://github.com/kelnmaari/RWOM-Arcane-Academy.git
+[submodule "RWOM-Aether-Voyages"]
+	path = RWOM-Aether-Voyages
+	url = https://github.com/kelnmaari/RWOM-Aether-Voyages.git
+[submodule "RWOM-Aether-Relics"]
+	path = RWOM-Aether-Relics
+	url = https://github.com/kelnmaari/RWOM-Aether-Relics.git
