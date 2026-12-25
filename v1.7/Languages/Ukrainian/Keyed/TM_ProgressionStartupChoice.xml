@@ -5,4 +5,5 @@
   <TM_ProgressionStartupKeep>Залишити увімкненим</TM_ProgressionStartupKeep>
   <TM_ProgressionStartupDisable>Вимкнути й перезапустити</TM_ProgressionStartupDisable>
   <TM_ProgressionStartupSaveFailed>Не вдалося зберегти вибір. Перевірте доступ до папки налаштувань RimWorld і спробуйте знову.</TM_ProgressionStartupSaveFailed>
+  <TM_ProgressionStartupSaveFailedDetails>Причина: {0}\nПапка налаштувань: {1}\n\nВи можете закрити це повідомлення й продовжити гру в поточній сесії.</TM_ProgressionStartupSaveFailedDetails>
 </LanguageData>

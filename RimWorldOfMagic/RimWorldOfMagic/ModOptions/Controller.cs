@@ -35,30 +35,75 @@ namespace TorannMagic.ModOptions
             Settings.Instance = base.GetSettings<Settings>();
         }
 
+        internal static Action<string, Exception> PostWriteHookErrorObserver;
+
         public override void WriteSettings()
         {
             base.WriteSettings();
+            ApplyPostWriteHooks();
+        }
+
+        internal static void ApplyPostWriteHooks()
+        {
+            ApplyPostWriteHooks(null, null, null, null, null);
+        }
+
+        internal static void ApplyPostWriteHooks(
+            Action markColonistsDirty,
+            Action notifyAetherSync,
+            Action ensureBetaPatches,
+            Action syncTomeLabels,
+            Action reconcileGame)
+        {
             if (Settings.Instance == null) return;
-            Find.ColonistBar?.MarkColonistsDirty();
-            AetherFlow.AetherFlowToggleUtility.NotifySettingSyncIfNeeded();
+            RunPostWriteHook("ColonistBar.MarkColonistsDirty",
+                markColonistsDirty ?? (() => Find.ColonistBar?.MarkColonistsDirty()));
+            RunPostWriteHook("AetherFlow.NotifySettingSyncIfNeeded",
+                notifyAetherSync ?? (() => AetherFlow.AetherFlowToggleUtility.NotifySettingSyncIfNeeded()));
             bool wasEnabled = ClassProgression.ClassProgressionFeature.Enabled;
             ClassProgression.ClassProgressionFeature.Enabled = Settings.Instance.newProgressionBeta;
             if (ClassProgression.ClassProgressionFeature.Enabled)
             {
-                TorannMagicMod.EnsureBetaProgressionPatchesApplied();
-                ClassProgression.ClassTomeLabels.Apply();
-                if (!wasEnabled && Current.ProgramState == ProgramState.Playing && Current.Game != null)
+                RunPostWriteHook("EnsureBetaProgressionPatchesApplied",
+                    ensureBetaPatches ?? TorannMagicMod.EnsureBetaProgressionPatchesApplied);
+                RunPostWriteHook("ClassTomeLabels.Apply",
+                    syncTomeLabels ?? ClassProgression.ClassTomeLabels.Apply);
+                if (reconcileGame != null)
                 {
-                    ClassProgression.BetaRollbackMigration.ReconcileEnableBetaInLiveGame(Current.Game);
+                    RunPostWriteHook("BetaRollbackMigration.ReconcileEnableBetaInLiveGame", reconcileGame);
+                }
+                else if (!wasEnabled && Current.ProgramState == ProgramState.Playing && Current.Game != null)
+                {
+                    RunPostWriteHook("BetaRollbackMigration.ReconcileEnableBetaInLiveGame",
+                        () => ClassProgression.BetaRollbackMigration.ReconcileEnableBetaInLiveGame(Current.Game));
                 }
             }
             else
             {
-                ClassProgression.ClassTomeLabels.Restore();
-                if (Current.ProgramState == ProgramState.Playing && Current.Game != null)
+                RunPostWriteHook("ClassTomeLabels.Restore",
+                    syncTomeLabels ?? ClassProgression.ClassTomeLabels.Restore);
+                if (reconcileGame != null)
                 {
-                    ClassProgression.BetaRollbackMigration.ReconcileGame(Current.Game);
+                    RunPostWriteHook("BetaRollbackMigration.ReconcileGame", reconcileGame);
                 }
+                else if (Current.ProgramState == ProgramState.Playing && Current.Game != null)
+                {
+                    RunPostWriteHook("BetaRollbackMigration.ReconcileGame",
+                        () => ClassProgression.BetaRollbackMigration.ReconcileGame(Current.Game));
+                }
+            }
+        }
+
+        private static void RunPostWriteHook(string hookName, Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                PostWriteHookErrorObserver?.Invoke(hookName, ex);
+                Log.Warning($"[RWoM] Post-write settings hook '{hookName}' failed: {ex}");
             }
         }
 

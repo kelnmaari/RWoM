@@ -5,4 +5,5 @@
   <TM_ProgressionStartupKeep>Manter a beta ativada</TM_ProgressionStartupKeep>
   <TM_ProgressionStartupDisable>Desativar e reiniciar</TM_ProgressionStartupDisable>
   <TM_ProgressionStartupSaveFailed>Não foi possível salvar a opção. Verifique se o RimWorld pode gravar na pasta de configurações e tente de novo.</TM_ProgressionStartupSaveFailed>
+  <TM_ProgressionStartupSaveFailedDetails>Motivo: {0}\nPasta de configurações: {1}\n\nVocê pode fechar esta mensagem e continuar jogando nesta sessão.</TM_ProgressionStartupSaveFailedDetails>
 </LanguageData>

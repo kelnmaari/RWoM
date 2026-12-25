@@ -5,4 +5,5 @@
   <TM_ProgressionStartupKeep>新進行システムを有効のままにする</TM_ProgressionStartupKeep>
   <TM_ProgressionStartupDisable>無効化して再起動</TM_ProgressionStartupDisable>
   <TM_ProgressionStartupSaveFailed>選択を保存できませんでした。RimWorldの設定フォルダへの書き込み権限を確認してから再度お試しください。</TM_ProgressionStartupSaveFailed>
+  <TM_ProgressionStartupSaveFailedDetails>原因: {0}\n設定フォルダ: {1}\n\nこのメッセージを閉じて今回のセッションを続行できます。</TM_ProgressionStartupSaveFailedDetails>
 </LanguageData>

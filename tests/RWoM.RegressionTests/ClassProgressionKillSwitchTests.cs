@@ -20,6 +20,8 @@ internal static class ClassProgressionKillSwitchTests
     public static IEnumerable<TestCase> Cases()
     {
         yield return new("KillSwitch.BootstrapReadsControllerSettingsBeforeItsConstructor", BootstrapSettings);
+        yield return new("KillSwitch.StartupChoiceHandlesWriteFailureWithoutSoftLock", StartupChoiceFailureHandling);
+        yield return new("KillSwitch.ControllerPostWriteHooksAreIsolated", PostWriteHooksIsolated);
         yield return new("KillSwitch.DisabledSaveRetainsProgression", EnsureCompSkips);
         yield return new("KillSwitch.IdentityFallsBackToClassicTraits", IdentityFallback);
         yield return new("KillSwitch.AuraChainAppliesClassicSeverity", AuraSeverity);
@@ -74,6 +76,163 @@ internal static class ClassProgressionKillSwitchTests
             Check.Equal(false,ClassProgressionFeature.Enabled,"constructed settings owner takes precedence");
         }
         finally {path.SetValue(null,previous);TorannMagic.ModOptions.Settings.Instance=original;ClassProgressionFeature.Enabled=enabled;}
+    }
+
+    private static void StartupChoiceFailureHandling(RuntimeFixture f)
+    {
+        var pathField = typeof(GenFilePaths).GetField("saveDataPath", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var previousPath = pathField.GetValue(null);
+        var originalSettings = TorannMagic.ModOptions.Settings.Instance;
+        var choiceType = typeof(TorannMagic.ModOptions.Controller).Assembly.GetType("TorannMagic.ModOptions.ClassProgressionStartupChoice", throwOnError: true)!;
+        var trySave = choiceType.GetMethod("TrySaveChoice", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var resetState = choiceType.GetMethod("ResetSessionStateForTests", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var dismissedProp = choiceType.GetProperty("DismissedForSession", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var pendingField = typeof(TorannMagic.ModOptions.Settings).GetField("progressionStartupChoicePending", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!;
+
+        bool Dismissed() => (bool)dismissedProp.GetValue(null)!;
+        bool Pending(TorannMagic.ModOptions.Settings s) => (bool)pendingField.GetValue(s)!;
+
+        try
+        {
+            var profile = Path.Combine(f.WorkingDirectory, "startup-choice-profile");
+            Directory.CreateDirectory(Path.Combine(profile, "Config"));
+            pathField.SetValue(null, profile);
+
+            // 1. Disable + genuine write failure => restore flags, no restart loop, dismiss for session, show reason + folder.
+            resetState.Invoke(null, null);
+            var settings = new TorannMagic.ModOptions.Settings { newProgressionBeta = true };
+            pendingField.SetValue(settings, true);
+            int restarts = 0;
+            string? message = null;
+            bool ok = (bool)trySave.Invoke(null, new object?[]
+            {
+                settings,
+                false,
+                (Action)(() => throw new UnauthorizedAccessException("Access denied")),
+                (Action)(() => restarts++),
+                (Action<string>)(msg => message = msg)
+            })!;
+            Check.Equal(false, ok, "write failure reports false");
+            Check.Equal(true, settings.newProgressionBeta, "disable write failure keeps beta enabled for current session");
+            Check.Equal(true, Pending(settings), "write failure leaves choice pending on disk");
+            Check.Equal(0, restarts, "write failure must not restart into a loop");
+            Check.Equal(true, Dismissed(), "write failure dismisses prompt for current session to avoid soft-lock");
+            Check.Equal(true, message != null && message.Contains("UnauthorizedAccessException", StringComparison.Ordinal),
+                "failure dialog includes exception type");
+            Check.Equal(true, message != null && message.Contains("Access denied", StringComparison.Ordinal),
+                "failure dialog includes exception message");
+            Check.Equal(true, message != null && message.Contains(Path.Combine(profile, "Config"), StringComparison.OrdinalIgnoreCase),
+                "failure dialog includes config folder path");
+
+            // 2. Keep + write failure => same non-blocking behavior.
+            resetState.Invoke(null, null);
+            settings = new TorannMagic.ModOptions.Settings { newProgressionBeta = true };
+            pendingField.SetValue(settings, true);
+            restarts = 0;
+            message = null;
+            ok = (bool)trySave.Invoke(null, new object?[]
+            {
+                settings,
+                true,
+                (Action)(() => throw new IOException("Read-only file")),
+                (Action)(() => restarts++),
+                (Action<string>)(msg => message = msg)
+            })!;
+            Check.Equal(false, ok, "keep write failure reports false");
+            Check.Equal(true, settings.newProgressionBeta, "keep write failure preserves beta enabled");
+            Check.Equal(true, Pending(settings), "keep write failure leaves choice pending");
+            Check.Equal(0, restarts, "keep never restarts");
+            Check.Equal(true, Dismissed(), "keep write failure dismisses prompt for session");
+            Check.Equal(true, message != null && message.Contains("IOException", StringComparison.Ordinal),
+                "keep failure dialog includes IOException");
+
+            // 3. Disable + write success => persists false, clears pending, triggers restart once.
+            resetState.Invoke(null, null);
+            settings = new TorannMagic.ModOptions.Settings { newProgressionBeta = true };
+            pendingField.SetValue(settings, true);
+            restarts = 0;
+            message = null;
+            bool wrote = false;
+            ok = (bool)trySave.Invoke(null, new object?[]
+            {
+                settings,
+                false,
+                (Action)(() => wrote = true),
+                (Action)(() => restarts++),
+                (Action<string>)(msg => message = msg)
+            })!;
+            Check.Equal(true, ok, "successful disable returns true");
+            Check.Equal(true, wrote, "successful disable calls write");
+            Check.Equal(false, settings.newProgressionBeta, "successful disable sets beta false");
+            Check.Equal(false, Pending(settings), "successful disable clears pending");
+            Check.Equal(1, restarts, "successful disable restarts once");
+            Check.Equal(true, Dismissed(), "successful disable marks session dismissed");
+            Check.Equal(null, message, "successful disable shows no error dialog");
+            RuntimeLog.AcceptExpectedProblems(2,
+                msg => msg.StartsWith("RWoM could not save the progression startup choice:", StringComparison.Ordinal),
+                "StartupChoiceFailureHandling");
+        }
+        finally
+        {
+            resetState.Invoke(null, null);
+            pathField.SetValue(null, previousPath);
+            TorannMagic.ModOptions.Settings.Instance = originalSettings;
+        }
+
+        // 4. All 9 localization files must parse cleanly and include TM_ProgressionStartupSaveFailedDetails with {0} and {1}.
+        var langRoot = Path.Combine(f.Repository, "v1.7", "Languages");
+        var files = Directory.GetFiles(langRoot, "TM_ProgressionStartupChoice.xml", SearchOption.AllDirectories);
+        Check.Equal(9, files.Length, "all 9 TM_ProgressionStartupChoice.xml files present");
+        foreach (var xmlFile in files)
+        {
+            var doc = System.Xml.Linq.XDocument.Load(xmlFile);
+            var details = doc.Root?.Element("TM_ProgressionStartupSaveFailedDetails")?.Value;
+            Check.Equal(true, !string.IsNullOrWhiteSpace(details) && details.Contains("{0}") && details.Contains("{1}"),
+                $"valid TM_ProgressionStartupSaveFailedDetails in {xmlFile}");
+        }
+    }
+
+    private static void PostWriteHooksIsolated(RuntimeFixture f)
+    {
+        var controllerType = typeof(TorannMagic.ModOptions.Controller);
+        var apply = controllerType.GetMethod("ApplyPostWriteHooks", BindingFlags.Static | BindingFlags.NonPublic, null,
+            new[] { typeof(Action), typeof(Action), typeof(Action), typeof(Action), typeof(Action) }, null)!;
+        var observerField = controllerType.GetField("PostWriteHookErrorObserver", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var previousObserver = observerField.GetValue(null);
+        var originalSettings = TorannMagic.ModOptions.Settings.Instance;
+        var previousEnabled = ClassProgressionFeature.Enabled;
+
+        try
+        {
+            var errors = new List<string>();
+            observerField.SetValue(null, (Action<string, Exception>)((name, _) => errors.Add(name)));
+            var settings = new TorannMagic.ModOptions.Settings { newProgressionBeta = true };
+            TorannMagic.ModOptions.Settings.Instance = settings;
+            ClassProgressionFeature.Enabled = false;
+
+            var executed = new List<string>();
+            apply.Invoke(null, new object[]
+            {
+                (Action)(() => { executed.Add("colonist"); throw new InvalidOperationException("colonist boom"); }),
+                (Action)(() => { executed.Add("aether"); throw new InvalidOperationException("aether boom"); }),
+                (Action)(() => { executed.Add("patches"); throw new InvalidOperationException("patches boom"); }),
+                (Action)(() => { executed.Add("tomes"); throw new InvalidOperationException("tomes boom"); }),
+                (Action)(() => { executed.Add("reconcile"); throw new InvalidOperationException("reconcile boom"); })
+            });
+
+            Check.Equal(true, ClassProgressionFeature.Enabled, "beta flag updated even when earlier post-write hooks fail");
+            Check.Equal(5, executed.Count, "all 5 post-write hooks still execute after earlier failures");
+            Check.Equal(5, errors.Count, "all 5 post-write hook errors were caught and observed without throwing");
+            RuntimeLog.AcceptExpectedProblems(5,
+                msg => msg.StartsWith("[RWoM] Post-write settings hook '", StringComparison.Ordinal),
+                "PostWriteHooksIsolated");
+        }
+        finally
+        {
+            observerField.SetValue(null, previousObserver);
+            TorannMagic.ModOptions.Settings.Instance = originalSettings;
+            ClassProgressionFeature.Enabled = previousEnabled;
+        }
     }
 
     private sealed class Flag : IDisposable

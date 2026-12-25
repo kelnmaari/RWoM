@@ -5,4 +5,5 @@
   <TM_ProgressionStartupKeep>保持启用</TM_ProgressionStartupKeep>
   <TM_ProgressionStartupDisable>禁用并重启</TM_ProgressionStartupDisable>
   <TM_ProgressionStartupSaveFailed>无法保存选项。请确认 RimWorld 可以写入设置文件夹后重试。</TM_ProgressionStartupSaveFailed>
+  <TM_ProgressionStartupSaveFailedDetails>原因：{0}\n设置文件夹：{1}\n\n你可以关闭此提示并继续本次游戏。</TM_ProgressionStartupSaveFailedDetails>
 </LanguageData>

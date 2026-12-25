@@ -50,6 +50,12 @@ internal sealed class RuntimeLog : ILoggerProvider, ILogger
             throw new InvalidOperationException("Unexpected runtime warnings/errors:\n" + string.Join("\n", Problems));
         Problems.Clear();
     }
+    public static void AcceptExpectedProblems(int expectedCount, Func<string, bool> predicate, string context)
+    {
+        if (Problems.Count != expectedCount || Problems.Any(m => !predicate(m)))
+            throw new InvalidOperationException($"Unexpected runtime diagnostics for {context}:\n" + string.Join("\n", Problems));
+        Problems.Clear();
+    }
 
     public ILogger CreateLogger(string categoryName) => this;
     public bool IsEnabled(LogLevel logLevel) => logLevel >= LogLevel.Warning;

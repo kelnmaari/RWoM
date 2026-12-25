@@ -5,4 +5,5 @@
   <TM_ProgressionStartupKeep>Keep beta enabled</TM_ProgressionStartupKeep>
   <TM_ProgressionStartupDisable>Disable and restart</TM_ProgressionStartupDisable>
   <TM_ProgressionStartupSaveFailed>The choice could not be saved. Check that RimWorld can write to the settings folder and try again.</TM_ProgressionStartupSaveFailed>
+  <TM_ProgressionStartupSaveFailedDetails>Reason: {0}\nSettings folder: {1}\n\nYou can close this message and continue playing this session.</TM_ProgressionStartupSaveFailedDetails>
 </LanguageData>

@@ -5,4 +5,5 @@
   <TM_ProgressionStartupKeep>Betayı etkin tut</TM_ProgressionStartupKeep>
   <TM_ProgressionStartupDisable>Devre dışı bırak ve yeniden başlat</TM_ProgressionStartupDisable>
   <TM_ProgressionStartupSaveFailed>Seçim kaydedilemedi. RimWorld'ün ayarlar klasörüne yazabildiğini kontrol edip tekrar dene.</TM_ProgressionStartupSaveFailed>
+  <TM_ProgressionStartupSaveFailedDetails>Neden: {0}\nAyarlar klasörü: {1}\n\nBu mesajı kapatıp bu oturumda oynamaya devam edebilirsin.</TM_ProgressionStartupSaveFailedDetails>
 </LanguageData>
