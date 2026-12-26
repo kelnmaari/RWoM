@@ -38,17 +38,28 @@
           </match>
         </li>
 
+        <!-- Flesh already lists its cleaver work types, so append to that list (or create it if another mod removed it) -->
         <li Class="PatchOperationConditional">
-          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]/golemWorkTypes</xpath>
           <match Class="PatchOperationAdd">
-            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]/golemWorkTypes</xpath>
             <value>
-              <golemWorkTypes>
-                <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
-                <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
-              </golemWorkTypes>
+              <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+              <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
             </value>
           </match>
+          <nomatch Class="PatchOperationConditional">
+            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+            <match Class="PatchOperationAdd">
+              <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+              <value>
+                <golemWorkTypes>
+                  <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+                  <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
+                </golemWorkTypes>
+              </value>
+            </match>
+          </nomatch>
         </li>
 
         <li Class="TorannMagic.ModOptions.PatchOperationExtendedSetting">

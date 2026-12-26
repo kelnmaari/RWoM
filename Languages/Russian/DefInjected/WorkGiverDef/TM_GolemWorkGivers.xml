@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Golem ability work -->
+	<TM_GolemMineWithLaser.label>добывать горным лазером голема</TM_GolemMineWithLaser.label>
+	<TM_GolemMineWithLaser.verb>добывать лазером</TM_GolemMineWithLaser.verb>
+	<TM_GolemMineWithLaser.gerund>лазерная добыча</TM_GolemMineWithLaser.gerund>
+	<TM_GolemHarvestWithCleaver.label>собирать урожай тесаком голема</TM_GolemHarvestWithCleaver.label>
+	<TM_GolemHarvestWithCleaver.verb>срезать урожай тесаком</TM_GolemHarvestWithCleaver.verb>
+	<TM_GolemHarvestWithCleaver.gerund>сбор урожая тесаком</TM_GolemHarvestWithCleaver.gerund>
+	<TM_GolemCutWithCleaver.label>рубить растения тесаком голема</TM_GolemCutWithCleaver.label>
+	<TM_GolemCutWithCleaver.verb>рубить тесаком</TM_GolemCutWithCleaver.verb>
+	<TM_GolemCutWithCleaver.gerund>рубка растений тесаком</TM_GolemCutWithCleaver.gerund>
+</LanguageData>

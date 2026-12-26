@@ -30,6 +30,10 @@ namespace TorannMagic.Golems.Extended
                 AccessTools.Method(typeof(Pawn), "PreApplyDamage"),
                 prefix: M(typeof(GolemParry), nameof(GolemParry.PreApplyDamage_Prefix)));
 
+            TryPatch(harmony, "golem ability work replaces its work type's vanilla givers",
+                AccessTools.Method(typeof(Pawn_WorkSettings), "CacheWorkGiversInOrder"),
+                postfix: M(typeof(GolemAbilityWorkPatch), nameof(GolemAbilityWorkPatch.CacheWorkGivers_Postfix)));
+
             // Golem energy core
             Run("golem energy core comps", GolemEnergyCore.AddComps);
             TryPatch(harmony, "energy core bill only once",

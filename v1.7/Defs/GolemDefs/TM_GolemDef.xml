@@ -271,7 +271,11 @@
 		  <li>TM_Golem_MechaWaterShard</li>
 		  <li>TM_Golem_MechaEarthShard</li>
 		  <li>TM_Golem_MechaLightningShard</li>
-		</upgrades>			
+		</upgrades>
+		<!-- Ability work: the mining laser mines designated rock while Mining is enabled (Abilities window) -->
+		<golemWorkTypes>
+		  <li><workTypeDef>Mining</workTypeDef><priority>3</priority><golemUpgradeDef>TM_Golem_MechaMiningLaser</golemUpgradeDef><requiresUpgrade>true</requiresUpgrade><abilityWork>true</abilityWork><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>6</initialSkillLevel><skillBonusPerUpgrade>2</skillBonusPerUpgrade></li>
+		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_FleshGolem">
@@ -309,7 +313,13 @@
 		  <li>TM_Golem_Flesh_ChestCage</li>
 		  <li>TM_Golem_Flesh_SpineGuard</li>
 		  <li>TM_Golem_Flesh_LegPlates</li>
-		</upgrades>			
+		</upgrades>
+		<!-- Ability work: the left cleaver harvests while Growing is enabled, the right cleaver cuts designated plants while
+		     Plant cutting is enabled (Abilities window). The golem never sows or hand-cuts. -->
+		<golemWorkTypes>
+		  <li><workTypeDef>Growing</workTypeDef><priority>3</priority><golemUpgradeDef>TM_Golem_Flesh_LeftArmCleaver</golemUpgradeDef><requiresUpgrade>true</requiresUpgrade><abilityWork>true</abilityWork><upgradedSkill>Plants</upgradedSkill><initialSkillLevel>4</initialSkillLevel><skillBonusPerUpgrade>0</skillBonusPerUpgrade></li>
+		  <li><workTypeDef>PlantCutting</workTypeDef><priority>3</priority><golemUpgradeDef>TM_Golem_Flesh_RightArmCleaver</golemUpgradeDef><requiresUpgrade>true</requiresUpgrade><abilityWork>true</abilityWork><upgradedSkill>Plants</upgradedSkill><initialSkillLevel>4</initialSkillLevel><skillBonusPerUpgrade>0</skillBonusPerUpgrade></li>
+		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>	
 	
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_HollowGolem">
