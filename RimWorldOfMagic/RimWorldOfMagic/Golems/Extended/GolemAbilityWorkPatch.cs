@@ -27,6 +27,8 @@ namespace TorannMagic.Golems.Extended
                 if (def?.golemWorkTypes == null || def.golemWorkTypes.Count == 0) return;
                 GolemAbilityWork.RemoveNonAbilityGivers(def, normalRef(__instance));
                 GolemAbilityWork.RemoveNonAbilityGivers(def, emergRef(__instance));
+                GolemWorkRules.RemoveBlockedGivers(def, normalRef(__instance));
+                GolemWorkRules.RemoveBlockedGivers(def, emergRef(__instance));
             }
             catch (Exception e)
             {

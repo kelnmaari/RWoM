@@ -204,6 +204,9 @@ namespace TorannMagic.Golems
         // 1 once the golem's work settings include its def's ability work types; older saves start at 0
         private int abilityWorkSettingsVersion = 0;
 
+        // Not saved: after a load, work priorities are rebuilt once so def changes (new work types, Complex Jobs on/off) reach active golems
+        private bool workRulesSynced = false;
+
         public TMPawnGolem()
         {
             
@@ -262,6 +265,18 @@ namespace TorannMagic.Golems
             if(this.skills == null)
             {
                 this.skills = new Pawn_SkillTracker(this);
+            }
+            if (!workRulesSynced && this.Spawned)
+            {
+                workRulesSynced = true;
+                try
+                {
+                    if (GolemDef != null && Golem?.Upgrades != null) SetGolemWorkPrioritiesAndSkills();
+                }
+                catch (Exception e)
+                {
+                    Extended.GolemLog.ErrorOnce("work-rules-sync", "Could not refresh golem work priorities after load.", e);
+                }
             }
             if (this.Spawned && this.Map != null)
             {
@@ -683,7 +698,9 @@ namespace TorannMagic.Golems
             Extended.GolemWorkUnlock.Apply(this, this.GolemDef, this.Golem?.Upgrades);
             Extended.BoneGolem.ApplySkills(this);
             Extended.SphereWork.Apply(this);
+            Extended.GolemWorkRules.RestrictPylonCrab(this);
             abilityWorkSettingsVersion = 1;
+            workRulesSynced = true;
         }
 
         private List<WorkGiver> workGiversCache = null;

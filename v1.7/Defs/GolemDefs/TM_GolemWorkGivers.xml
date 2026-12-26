@@ -53,4 +53,22 @@
     </modExtensions>
   </WorkGiverDef>
 
+  <!-- Every golem with Basic work rescues downed colonists to bed (the vanilla rescue, skipped by anyone who is not a golem).
+       Feeding and visiting patients stay with Doctor / Complex Jobs nursing. -->
+  <WorkGiverDef>
+    <defName>TM_GolemRescueDowned</defName>
+    <label>rescue downed allies to bed (golems)</label>
+    <giverClass>TorannMagic.Golems.Extended.WorkGiver_GolemRescueDowned</giverClass>
+    <workType>BasicWorker</workType>
+    <priorityInType>200</priorityInType>
+    <emergency>true</emergency>
+    <verb>rescue</verb>
+    <gerund>rescuing</gerund>
+    <directOrderable>false</directOrderable>
+    <nonColonistsCanDo>true</nonColonistsCanDo>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
 </Defs>

@@ -45,10 +45,30 @@
 				<priority>3</priority>
 			</li>
 			<li>
+				<workTypeDef>Handling</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li>
 				<workTypeDef>BasicWorker</workTypeDef>
 				<priority>3</priority>
 			</li>
 		</golemWorkTypes>
+		<!-- Handles animals but never tames, trains or slaughters; cleans snow but not pollution; flammable, so no cremation or turret rearming -->
+		<modExtensions>
+			<li Class="TorannMagic.Golems.Extended.GolemWorkRulesExtension">
+				<blockedWorkGivers>
+					<li>Slaughter</li>
+					<li>CleanClearPollution</li>
+					<li>DoBillsCremate</li>
+					<li>RearmTurrets</li>
+				</blockedWorkGivers>
+				<complexJobsDenied>
+					<li>FSFPollution</li>
+					<li>FSFCremating</li>
+					<li>FSFRearming</li>
+				</complexJobsDenied>
+			</li>
+		</modExtensions>
 	</TorannMagic.TMDefs.TM_GolemDef>
 	
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_WoodGolem">
@@ -115,6 +135,22 @@
 				<priority>3</priority>
 			</li>
 		</golemWorkTypes>
+		<!-- Slaughters but never tames or trains; flammable, so no cremation or turret rearming -->
+		<modExtensions>
+			<li Class="TorannMagic.Golems.Extended.GolemWorkRulesExtension">
+				<blockedWorkGivers>
+					<li>DoBillsCremate</li>
+					<li>RearmTurrets</li>
+				</blockedWorkGivers>
+				<complexJobsAllowed>
+					<li>FSFSlaughter</li>
+				</complexJobsAllowed>
+				<complexJobsDenied>
+					<li>FSFCremating</li>
+					<li>FSFRearming</li>
+				</complexJobsDenied>
+			</li>
+		</modExtensions>
 	</TorannMagic.TMDefs.TM_GolemDef>
 	
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_SilkGolem">
@@ -167,10 +203,39 @@
 				<skillBonusPerUpgrade>1</skillBonusPerUpgrade>
 			</li>
 			<li>
+				<workTypeDef>Handling</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">
+				<workTypeDef>Childcare</workTypeDef>
+				<priority>2</priority>
+			</li>
+			<li>
 				<workTypeDef>BasicWorker</workTypeDef>
 				<priority>3</priority>
 			</li>
 		</golemWorkTypes>
+		<!-- Nurses prisoners but never converts them; minds children but never teaches; handles animals but never tames,
+		     trains or slaughters; cleans neither snow nor pollution; flammable, so no cremation or turret rearming -->
+		<modExtensions>
+			<li Class="TorannMagic.Golems.Extended.GolemWorkRulesExtension">
+				<blockedWorkGivers>
+					<li>ConvertPrisoner</li>
+					<li>ChildcarerTeach</li>
+					<li>Slaughter</li>
+					<li>CleanClearSnow</li>
+					<li>CleanClearPollution</li>
+					<li>DoBillsCremate</li>
+					<li>RearmTurrets</li>
+				</blockedWorkGivers>
+				<complexJobsDenied>
+					<li>FSFSnow</li>
+					<li>FSFPollution</li>
+					<li>FSFCremating</li>
+					<li>FSFRearming</li>
+				</complexJobsDenied>
+			</li>
+		</modExtensions>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_StoneGolem" Abstract="True">
@@ -201,6 +266,10 @@
 			</li>
 			<li>
 				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li>
+				<workTypeDef>Cleaning</workTypeDef>
 				<priority>3</priority>
 			</li>
 		</golemWorkTypes>
@@ -275,6 +344,10 @@
 				<workTypeDef>BasicWorker</workTypeDef>
 				<priority>3</priority>
 			</li>
+			<li>
+				<workTypeDef>Cleaning</workTypeDef>
+				<priority>3</priority>
+			</li>
 		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
@@ -326,7 +399,19 @@
 				<workTypeDef>BasicWorker</workTypeDef>
 				<priority>3</priority>
 			</li>
+			<li>
+				<workTypeDef>Cleaning</workTypeDef>
+				<priority>3</priority>
+			</li>
 		</golemWorkTypes>
+		<!-- The only golem that drills (deep drills), gated by the mining laser like Mining -->
+		<modExtensions>
+			<li Class="TorannMagic.Golems.Extended.GolemWorkRulesExtension">
+				<complexJobsAllowed>
+					<li>FSFDrilling</li>
+				</complexJobsAllowed>
+			</li>
+		</modExtensions>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_FleshGolem">
@@ -378,7 +463,20 @@
 				<workTypeDef>BasicWorker</workTypeDef>
 				<priority>3</priority>
 			</li>
+			<li>
+				<workTypeDef>Cleaning</workTypeDef>
+				<priority>3</priority>
+			</li>
 		</golemWorkTypes>
+		<!-- The cleavers already harvest and cut plants; no pruning or butchering by hand -->
+		<modExtensions>
+			<li Class="TorannMagic.Golems.Extended.GolemWorkRulesExtension">
+				<complexJobsDenied>
+					<li>FSFPruning</li>
+					<li>FSFButcher</li>
+				</complexJobsDenied>
+			</li>
+		</modExtensions>
 	</TorannMagic.TMDefs.TM_GolemDef>	
 	
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_HollowGolem">
@@ -430,6 +528,14 @@
 		<golemWorkTypes>
 			<li>
 				<workTypeDef>Firefighter</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li>
+				<workTypeDef>Cleaning</workTypeDef>
 				<priority>3</priority>
 			</li>
 		</golemWorkTypes>

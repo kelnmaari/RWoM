@@ -10,4 +10,7 @@
 	<TM_GolemCutWithCleaver.label>рубить растения тесаком голема</TM_GolemCutWithCleaver.label>
 	<TM_GolemCutWithCleaver.verb>рубить тесаком</TM_GolemCutWithCleaver.verb>
 	<TM_GolemCutWithCleaver.gerund>рубка растений тесаком</TM_GolemCutWithCleaver.gerund>
+	<TM_GolemRescueDowned.label>спасать упавших союзников (големы)</TM_GolemRescueDowned.label>
+	<TM_GolemRescueDowned.verb>спасти</TM_GolemRescueDowned.verb>
+	<TM_GolemRescueDowned.gerund>спасение</TM_GolemRescueDowned.gerund>
 </LanguageData>

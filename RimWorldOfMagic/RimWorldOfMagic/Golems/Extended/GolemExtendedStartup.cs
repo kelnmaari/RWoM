@@ -95,9 +95,10 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "bone golem: ugly where it stands",
                 AccessTools.Method(typeof(BeautyUtility), nameof(BeautyUtility.CellBeauty)),
                 postfix: M(typeof(BoneGolem), nameof(BoneGolem.CellBeauty_Postfix)));
-            TryPatch(harmony, "bone golem: never tames",
+            TryPatch(harmony, "golems never tame",
                 AccessTools.Method(typeof(WorkGiver_Tame), nameof(WorkGiver_Tame.ShouldSkip)),
-                postfix: M(typeof(BoneGolem), nameof(BoneGolem.TameSkip_Postfix)));
+                postfix: M(typeof(GolemWorkRules), nameof(GolemWorkRules.TameSkip_Postfix)));
+            Run("golem Complex Jobs work types", GolemComplexJobs.Apply);
             TryPatch(harmony, "golem upgrade groups (bill list)",
                 AccessTools.PropertyGetter(typeof(RecipeDef), nameof(RecipeDef.AvailableNow)),
                 postfix: M(typeof(GolemUpgradeGroup), nameof(GolemUpgradeGroup.AvailableNow_Postfix)));

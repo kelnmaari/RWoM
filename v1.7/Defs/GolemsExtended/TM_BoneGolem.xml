@@ -350,6 +350,14 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <priority>3</priority>
       </li>
     </golemWorkTypes>
+    <!-- Slaughters like it butchers (never tames or trains, see GolemWorkRules) -->
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemWorkRulesExtension">
+        <complexJobsAllowed>
+          <li>FSFSlaughter</li>
+        </complexJobsAllowed>
+      </li>
+    </modExtensions>
   </TorannMagic.TMDefs.TM_GolemDef>
 
   <!-- ================= Upgrades ================= -->
