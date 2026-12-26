@@ -248,6 +248,7 @@ namespace TorannMagic.Golems
             Scribe_References.Look<Pawn>(ref this.pawnMaster, "pawnMaster");
             Scribe_Values.Look<bool>(ref this.followsMaster, "followsMaster", false);
             Scribe_Values.Look<bool>(ref this.followsMasterDrafted, "followsMasterDrafted", false);
+            Scribe_Values.Look(ref this.useAbilitiesWhenDormant, "useAbilitiesWhenDormant", true);
             Scribe_Values.Look<float>(ref this.threatRange, "threatRange", 40f);
             Scribe_References.Look<Thing>(ref this.threatTarget, "threatTarget");
             Scribe_Values.Look<float>(ref this.energyPctShouldRest, "energyPctShouldRest", .1f);
