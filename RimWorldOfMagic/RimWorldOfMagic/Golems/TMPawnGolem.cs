@@ -198,7 +198,11 @@ namespace TorannMagic.Golems
             Scribe_References.Look(ref activeVerb, "activeVerb");
             Scribe_Values.Look(ref rangedToggle, "rangedToggle");
             Scribe_Values.Look(ref showDormantPosition, "showDormantPosition", false);
+            Scribe_Values.Look(ref abilityWorkSettingsVersion, "abilityWorkSettingsVersion", 0);
         }
+
+        // 1 once the golem's work settings include its def's ability work types; older saves start at 0
+        private int abilityWorkSettingsVersion = 0;
 
         public TMPawnGolem()
         {
@@ -242,6 +246,18 @@ namespace TorannMagic.Golems
             {
                 this.workSettings = new Pawn_WorkSettings(this);
                 this.workSettings.EnableAndInitialize();
+            }
+            if (abilityWorkSettingsVersion < 1)
+            {
+                try
+                {
+                    if (GolemAbilityWork.EnableListedAbilityWork(this)) abilityWorkSettingsVersion = 1;
+                }
+                catch (Exception e)
+                {
+                    abilityWorkSettingsVersion = 1;
+                    Extended.GolemLog.ErrorOnce("ability-work-migrate", "Could not turn on golem ability work types for a golem from an older save.", e);
+                }
             }
             if(this.skills == null)
             {
@@ -666,6 +682,7 @@ namespace TorannMagic.Golems
             }
             Extended.GolemWorkUnlock.Apply(this, this.GolemDef, this.Golem?.Upgrades);
             Extended.BoneGolem.ApplySkills(this);
+            abilityWorkSettingsVersion = 1;
         }
 
         private List<WorkGiver> workGiversCache = null;
