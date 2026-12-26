@@ -11,8 +11,8 @@
     {
       "path": "TorannMagic.Integrations",
       "remote": "git@github.com:kelnmaari/RWOM-Integrations.git",
-      "commit": "0d37fb81868abd660fd09d1b379d59252b7397f6",
-      "version": "1.7.2.42"
+      "commit": "098a8289f1a80ef7c024e529b7700626f5e21fb1",
+      "version": "1.7.2.43"
     }
   ]
 }

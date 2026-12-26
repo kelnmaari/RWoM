@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.123"
+      "version": "1.7.2.124"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.42"
+      "version": "1.7.2.43"
     }
   ],
   "history": [
@@ -1392,6 +1392,22 @@
         "integrations"
       ],
       "note": "Add zero-dependency VanillaSkillsExpandedAdapter preserving VSE.Passions.PassionDef.hediffToAdd and Alpha Skills dynamic passion hediffs during Spirit Rebirth instead of rejecting the corpse with TM_SpiritRitualUnsafeEffect (full regression 3402/3402 passed)."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.124",
+      "components": [
+        "content"
+      ],
+      "note": "Add powered Aether Autodoors (Conducting, Blocking, Filtering; Autodoors + Aether Engineering); allow pure opposite-domain custom classes under multiclass (e.g. Starseeker + Aspirant); fix Grimoire Cantrips/Field Training bonus tier display, wasted-SP guard, and 14-15 line clipping; merge PR #44 by GrigorievNick (wood golem pickaxe/shovel/multi-tool with material tiers incl. MayRequire Crysteel & Arcalleum, bone golem multi-tool/0-3 skills/Construction bills, optional flesh golem mining at skill 2 off by default) with post-merge TM_Bone_Skull description fix, materialRecipe reset, and 9-language DefInjected parity; full 9-language localization parity across RWoM (full regression 3411/3411 passed)."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.43",
+      "components": [
+        "integrations"
+      ],
+      "note": "Keep pure opposite-domain custom class traits when assigning under multiclass in ModernCC (TorannMagic.ModernCC.dll); add full 9-language parity for RoECompat."
     }
   ]
 }
