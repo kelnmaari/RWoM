@@ -21,9 +21,9 @@
   <TM_Ext_WoodGolemAxeDesc>Выкл.: задания улучшений «топор дровосека», «кирка», «лопата» и «мультиинструмент» скрыты.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Концентратор маны</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Выкл.: концентратор маны скрыт в меню строительства. Уже построенные продолжают работать.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Каменный и махарал големы копают, переносят и выполняют базовую работу; плотяной голем переносит и выполняет базовую работу (нужен перезапуск)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Каменный и махарал големы копают, переносят и выполняют базовую работу; плотяной голем переносит и выполняет базовую работу</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Выкл.: после следующего перезапуска эти големы не получают типы работ «Горное дело», «Переноска» и «Базовая работа». Големы применят изменение при следующем пробуждении.</TM_Ext_GolemExtraLaborDesc>
-  <TM_Ext_FleshGolemMining>Плотяные големы тоже копают, навык горного дела 2 (нужен перезапуск)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMining>Плотяные големы тоже копают, навык горного дела 2</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>Вкл.: после следующего перезапуска плотяные големы получают тип работы «Горное дело» с навыком 2. Нужна настройка труда големов выше.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Големы поддержки по умолчанию имеют «Отдыхать при простое»</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Выкл.: новые призрачные големы и сферы сохраняют обычные настройки RoM. Кнопка по-прежнему работает на каждом големе.</TM_Ext_GolemRestIdleDefaultDesc>
@@ -87,24 +87,28 @@
   <TM_Ext_SpellBarRecentDesc>Сколько недавно использованных заклинаний остаётся видимым, пока панель свёрнута.</TM_Ext_SpellBarRecentDesc>
   <TM_Ext_SpellBarStartExpanded>Панель заклинаний изначально развёрнута</TM_Ext_SpellBarStartExpanded>
   <TM_Ext_SpellBarStartExpandedDesc>Вкл.: панель заклинаний каждой пешки при первом показе развёрнута. Кнопка по-прежнему переключает её.</TM_Ext_SpellBarStartExpandedDesc>
-  <TM_Ext_SubNewGolems>Расширенные големы</TM_Ext_SubNewGolems>
-  <TM_Ext_SubNewGolemsHint>Отключение голема скрывает рецепт его станции и задания на нём. Уже созданные големы и станции продолжают работать.</TM_Ext_SubNewGolemsHint>
-  <TM_Ext_SubGolemBehavior>Расширенные големы: поведение и баланс</TM_Ext_SubGolemBehavior>
-  <TM_Ext_SubGolemBehaviorHint>Работа големов, отдых при простое, караваны, парирование, энергия и грузоподъёмность.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubNewGolems>Состав големов и станции</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Какие големы, улучшения големов и постройки для них можно создавать.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Работа и отдых големов</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Виды работ големов, отдых при простое и пробуждение для каравана.</TM_Ext_SubGolemBehaviorHint>
   <TM_Ext_SubBrands>Метки големанта</TM_Ext_SubBrands>
-  <TM_Ext_SubBrandsHint>Сила, пределы и боевое клеймение для метки ближнего боя и тайной метки.</TM_Ext_SubBrandsHint>
-  <TM_Ext_SubSpellBar>Панель заклинаний</TM_Ext_SubSpellBar>
-  <TM_Ext_SubSpellBarHint>Поведение сворачиваемой панели заклинаний. Включается и выключается в разделе «Интерфейс, иконки и окна».</TM_Ext_SubSpellBarHint>
-  <TM_Ext_AllOn>Включить все</TM_Ext_AllOn>
-  <TM_Ext_AllOff>Выключить все</TM_Ext_AllOff>
-  <TM_Ext_Reset>Сбросить расширенные настройки</TM_Ext_Reset>
+  <TM_Ext_SubBrandsHint>Сила и пределы метки ближнего боя и тайной метки, боевое клеймение и расход меток.</TM_Ext_SubBrandsHint>
+  <TM_Ext_AllOn>Включить всех големов</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Выключить всех големов</TM_Ext_AllOff>
+  <TM_Ext_Reset>Сбросить настройки големов</TM_Ext_Reset>
   <TM_FeatureOffInSettings>Эта функция отключена в настройках мода Rim of Magic.</TM_FeatureOffInSettings>
   <TM_Ext_SubStart>Старт големанта</TM_Ext_SubStart>
   <TM_Ext_SubStartHint>Сценарий «Изгнанный големант» и идеолигия «Магическая аристократия».</TM_Ext_SubStartHint>
-  <TM_Ext_ExiledGolemancer>Сценарий «Изгнанный големант» (нужен перезапуск)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancer>Сценарий «Изгнанный големант»</TM_Ext_ExiledGolemancer>
   <TM_Ext_ExiledGolemancerDesc>Выкл.: сценарий не отображается при начале новой игры. Уже начатые с ним сохранения всё равно загружаются.</TM_Ext_ExiledGolemancerDesc>
   <TM_Ext_AristocracyAutoPick>«Изгнанный големант» начинается с идеолигией «Магическая аристократия»</TM_Ext_AristocracyAutoPick>
   <TM_Ext_AristocracyAutoPickDesc>Выкл.: старт «Изгнанный големант» сохраняет выбранную вами идеолигию. Требуется дополнение Ideology.</TM_Ext_AristocracyAutoPickDesc>
-  <TM_Ext_AristocracyForAI>Случайные идеолигии могут использовать «Магическую аристократию» (нужен перезапуск)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAI>Случайные идеолигии могут использовать «Магическую аристократию»</TM_Ext_AristocracyForAI>
   <TM_Ext_AristocracyForAIDesc>Выкл.: сгенерированные идеолигии (другие фракции, случайные идеолигии игрока) никогда не выбирают этот мем. Вы всё равно можете выбрать его вручную. Требуется дополнение Ideology.</TM_Ext_AristocracyForAIDesc>
+  <TM_Ext_SubGolemCombat>Бой и зачарование големов</TM_Ext_SubGolemCombat>
+  <TM_Ext_SubGolemCombatHint>Парирование, контратаки големов и сила зачарования самоцветами.</TM_Ext_SubGolemCombatHint>
+  <TM_Ext_SubGolemEnergy>Энергия, концентраторы и перевозка</TM_Ext_SubGolemEnergy>
+  <TM_Ext_SubGolemEnergyHint>Шкала энергии големов, энергоядра, концентраторы маны и грузоподъёмность краба-носильщика.</TM_Ext_SubGolemEnergyHint>
+  <TM_Ext_ResetNote>Примечание: сброс затрагивает и настройки, требующие перезапуска; после него перезапустите игру.</TM_Ext_ResetNote>
+  <TM_Ext_RestartNote>Примечание: после изменения перезапустите игру.</TM_Ext_RestartNote>
 </LanguageData>

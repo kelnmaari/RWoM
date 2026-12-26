@@ -666,6 +666,7 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_shrinkIcons", "Shrink ability icons when gizmo bar wraps", "TM_shrinkIconsDesc", ref s.shrinkIcons, x, iw, ref cy, q);
                 DrawCheckbox("TM_GrimoireTabMode", "Show Grimoire button on Ability Bar (uncheck for Inspect Tab)", "TM_GrimoireTabModeDesc", ref s.grimoireOnAbilityBar, x, iw, ref cy, q);
                 DrawCheckbox("TM_CollapsibleSpellBar", "Collapsible spell bar (show purple Spells (N) toggle button)", "TM_CollapsibleSpellBarDesc", ref s.enableCollapsibleSpellBar, x, iw, ref cy, q);
+                DrawSpellBarRows(s, x, iw, ref cy, q);
                 s.atlasWidthFactor = Settings.ClampAtlasWidthFactor(DrawSlider("TM_AtlasWidthSlider", "Colony Atlas window width:",
                     Settings.ClampAtlasWidthFactor(s.atlasWidthFactor).ToString("P0"), "TM_AtlasWidthSliderDesc",
                     Settings.ClampAtlasWidthFactor(s.atlasWidthFactor), 0.35f, 1f, "35%", "100%", 0.01f, x, iw, ref cy, q));
@@ -685,8 +686,6 @@ namespace TorannMagic.ModOptions
             {
                 DrawResourceBarColorsGrid(s, x, iw, ref cy, q);
             });
-
-            DrawExtendedSpellBarCard(s, w, ref y, q);
 
             DrawCard("vis_mark", "TM_SettingsSub_MarkersAppearance", "Pawn Markers & Undead Appearance",
                 "TM_SettingsSub_MarkersAppearanceHint", "Controls class badges over colonists, allies, enemy casters/fighters, and undead visuals.",
@@ -1021,8 +1020,6 @@ namespace TorannMagic.ModOptions
                     TooltipHandler.TipRegion(r2, TrTip("TM_ModFactionOptionsDesc", "Override how RWoM adapts armor/weapons for modded factions."));
                     cy += 36f;
                 }
-                DrawCheckbox("TM_MechaGolemMedievalResearch", "Medieval mecha golem (needs restart)", "TM_MechaGolemMedievalResearchDesc",
-                    ref s.mechaGolemMedievalResearch, x, iw, ref cy, q);
                 if (MatchesFilter(q, Tr("TM_GolemOptions", "Golem Options"), "golem"))
                 {
                     Rect r3 = new Rect(x, cy, btnW, 30f);
@@ -1248,6 +1245,7 @@ namespace TorannMagic.ModOptions
         public static void ApplyDefaultPreset(Settings s)
         {
             s.extended = new ExtendedSettings();
+            s.mechaGolemMedievalResearch = false;
             s.xpMultiplier = 1f;
             s.abilityCooldownMultiplier = 1f;
             s.combatAbilityCooldownMultiplier = 0.50f;

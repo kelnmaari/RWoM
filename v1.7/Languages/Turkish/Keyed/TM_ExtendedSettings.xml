@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- Mod settings: extended golems, Golemancer brands, spell bar -->
+  <!-- Mod settings: golem cards on World & Events, Golemancer brands and start, spell bar rows under HUD, Icons & Windows -->
   <TM_Ext_GhostGolem>Hayalet golem</TM_Ext_GhostGolem>
   <TM_Ext_GhostGolemDesc>Kapalı: hayalet istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_GhostGolemDesc>
   <TM_Ext_MagicSphere>Büyü küresi</TM_Ext_MagicSphere>
@@ -21,9 +21,9 @@
   <TM_Ext_WoodGolemAxeDesc>Kapalı: oduncu baltası, kazma, kürek ve çok amaçlı alet geliştirme görevleri gizlenir.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Mana yoğunlaştırıcı</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Kapalı: mana yoğunlaştırıcı inşa menüsünde gizlenir. İnşa edilmiş olanlar çalışmaya devam eder.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Taş ve Maharal golemleri madencilik, taşıma ve temel işler yapar; et golemleri taşıma ve temel işler yapar (yeniden başlatma gerekir)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Taş ve Maharal golemleri madencilik, taşıma ve temel işler yapar; et golemleri taşıma ve temel işler yapar</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Kapalı: bu golemler bir sonraki yeniden başlatmadan sonra Madencilik, Taşıma veya Temel İş türlerini almaz. Golemler değişikliği bir sonraki uyanışlarında uygular.</TM_Ext_GolemExtraLaborDesc>
-  <TM_Ext_FleshGolemMining>Et golemleri de madencilik yapar, madencilik becerisi 2 (yeniden başlatma gerekir)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMining>Et golemleri de madencilik yapar, madencilik becerisi 2</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>Açık: bir sonraki yeniden başlatmadan sonra et golemleri beceri 2 ile Madencilik iş türünü alır. Yukarıdaki golem emeği ayarı gerekir.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Destek golemleri "boşta dinlen" açık başlar</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Kapalı: yeni hayaletler ve küreler RoM'un normal ayarlarını korur. Düğme her golemde çalışmaya devam eder.</TM_Ext_GolemRestIdleDefaultDesc>
@@ -87,24 +87,28 @@
   <TM_Ext_SpellBarRecentDesc>Çubuk daraltılmışken son kullanılan kaç büyünün görünür kalacağı.</TM_Ext_SpellBarRecentDesc>
   <TM_Ext_SpellBarStartExpanded>Büyü çubuğu genişletilmiş başlar</TM_Ext_SpellBarStartExpanded>
   <TM_Ext_SpellBarStartExpandedDesc>Açık: her piyonun büyü çubuğu ilk seferde genişletilmiş başlar. Düğme yine açıp kapatır.</TM_Ext_SpellBarStartExpandedDesc>
-  <TM_Ext_SubNewGolems>Genişletilmiş golemler</TM_Ext_SubNewGolems>
-  <TM_Ext_SubNewGolemsHint>Bir golemi kapatmak istasyon tarifini ve görevlerini gizler. Sahip olduğunuz golemler ve istasyonlar çalışmaya devam eder.</TM_Ext_SubNewGolemsHint>
-  <TM_Ext_SubGolemBehavior>Genişletilmiş golemler: davranış ve denge</TM_Ext_SubGolemBehavior>
-  <TM_Ext_SubGolemBehaviorHint>Golem işçiliği, boşta dinlenme, kervanlar, savuşturma, enerji ve taşıma değerleri.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubNewGolems>Golem listesi ve istasyonlar</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Hangi golemlerin, golem yükseltmelerinin ve golem yapılarının yapılabileceği.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Golem işçiliği ve dinlenme</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Golem iş türleri, boşta dinlenme ve kervan için uyandırma.</TM_Ext_SubGolemBehaviorHint>
   <TM_Ext_SubBrands>Golemant damgaları</TM_Ext_SubBrands>
-  <TM_Ext_SubBrandsHint>Yakın Dövüş ve Büyü Damgası gücü, sınırları ve savaş damgalama.</TM_Ext_SubBrandsHint>
-  <TM_Ext_SubSpellBar>Büyü çubuğu</TM_Ext_SubSpellBar>
-  <TM_Ext_SubSpellBarHint>Daraltılabilir büyü çubuğunun nasıl davranacağı. HUD, Icons &amp; Windows altından açıp kapatabilirsiniz.</TM_Ext_SubSpellBarHint>
-  <TM_Ext_AllOn>Tümünü aç</TM_Ext_AllOn>
-  <TM_Ext_AllOff>Tümünü kapat</TM_Ext_AllOff>
-  <TM_Ext_Reset>Genişletilmiş ayarları sıfırla</TM_Ext_Reset>
+  <TM_Ext_SubBrandsHint>Yakın Dövüş ve Büyü Damgası gücü ve sınırları, savaş damgalama ve damga bakımı.</TM_Ext_SubBrandsHint>
+  <TM_Ext_AllOn>Tüm golemleri aç</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Tüm golemleri kapat</TM_Ext_AllOff>
+  <TM_Ext_Reset>Golem ayarlarını sıfırla</TM_Ext_Reset>
   <TM_FeatureOffInSettings>Bu özellik Rim of Magic mod ayarlarında kapalı.</TM_FeatureOffInSettings>
   <TM_Ext_SubStart>Golemant başlangıcı</TM_Ext_SubStart>
   <TM_Ext_SubStartHint>Sürgün Golemant senaryosu ve Gizemli Aristokrasi ideodini.</TM_Ext_SubStartHint>
-  <TM_Ext_ExiledGolemancer>Sürgün Golemant senaryosu (yeniden başlatma gerekir)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancer>Sürgün Golemant senaryosu</TM_Ext_ExiledGolemancer>
   <TM_Ext_ExiledGolemancerDesc>Kapalı: yeni oyun başlatırken senaryo listede görünmez. Onunla başlatılan kayıtlar yüklenmeye devam eder.</TM_Ext_ExiledGolemancerDesc>
   <TM_Ext_AristocracyAutoPick>Sürgün Golemant bir Gizemli Aristokrasi ideodiniyle başlar</TM_Ext_AristocracyAutoPick>
   <TM_Ext_AristocracyAutoPickDesc>Kapalı: Sürgün Golemant başlangıcı seçtiğiniz ideodini korur. Ideology DLC'si gerekir.</TM_Ext_AristocracyAutoPickDesc>
-  <TM_Ext_AristocracyForAI>Rastgele ideodinler Gizemli Aristokrasi kullanabilir (yeniden başlatma gerekir)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAI>Rastgele ideodinler Gizemli Aristokrasi kullanabilir</TM_Ext_AristocracyForAI>
   <TM_Ext_AristocracyForAIDesc>Kapalı: oluşturulan ideodinler (diğer fraksiyonlar, rastgele oyuncu ideodinleri) bu memi asla seçmez. Kendiniz seçmeye devam edebilirsiniz. Ideology DLC'si gerekir.</TM_Ext_AristocracyForAIDesc>
+  <TM_Ext_SubGolemCombat>Golem savaşı ve büyüleme</TM_Ext_SubGolemCombat>
+  <TM_Ext_SubGolemCombatHint>Golem savuşturma, karşı saldırı ve mücevher büyüleme gücü.</TM_Ext_SubGolemCombatHint>
+  <TM_Ext_SubGolemEnergy>Enerji, yoğunlaştırıcılar ve taşıma</TM_Ext_SubGolemEnergy>
+  <TM_Ext_SubGolemEnergyHint>Golem enerji çubuğu, enerji çekirdekleri, mana yoğunlaştırıcılar ve yük yengeci kapasitesi.</TM_Ext_SubGolemEnergyHint>
+  <TM_Ext_ResetNote>Not: Sıfırlama, yeniden başlatma gerektiren ayarları da geri yükler; ardından oyunu yeniden başlatın.</TM_Ext_ResetNote>
+  <TM_Ext_RestartNote>Not: değiştirdikten sonra oyunu yeniden başlatın.</TM_Ext_RestartNote>
 </LanguageData>

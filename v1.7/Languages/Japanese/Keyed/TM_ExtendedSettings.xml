@@ -21,9 +21,9 @@
   <TM_Ext_WoodGolemAxeDesc>オフ：木こりの斧、つるはし、シャベル、マルチツールのアップグレード項目が非表示になります。</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>マナ濃縮器</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>オフ：建築メニューからマナ濃縮器が非表示になります。建築済みのものは引き続き動作します。</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>石のゴーレム・マハラルが採掘・運搬・雑用を行い、肉のゴーレムは運搬・雑用を行う（要再起動）</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>石のゴーレム・マハラルが採掘・運搬・雑用を行い、肉のゴーレムは運搬・雑用を行う</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>オフ：次回再起動後、これらのゴーレムには採掘・運搬・雑用の作業タイプが付与されません。次に目覚めた時点で変更が反映されます。</TM_Ext_GolemExtraLaborDesc>
-  <TM_Ext_FleshGolemMining>肉のゴーレムも採掘を行う（採掘スキル2、要再起動）</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMining>肉のゴーレムも採掘を行う（採掘スキル2）</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>オン：次回再起動後、肉のゴーレムがスキル2で採掘の作業タイプを得ます。上のゴーレム労働の設定が必要です。</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>支援ゴーレムは初期状態で「待機中は休眠」をオンにする</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>オフ：新規のゴーストや球体は RoM 通常の設定を保ちます。各ゴーレムのボタンは引き続き使用できます。</TM_Ext_GolemRestIdleDefaultDesc>
@@ -87,24 +87,28 @@
   <TM_Ext_SpellBarRecentDesc>バーを折りたたんでいる間も表示し続ける、最近使用した呪文の数です。</TM_Ext_SpellBarRecentDesc>
   <TM_Ext_SpellBarStartExpanded>呪文バーを初期状態で展開する</TM_Ext_SpellBarStartExpanded>
   <TM_Ext_SpellBarStartExpandedDesc>オン：各ポーンの呪文バーが初回は展開状態で始まります。ボタンでの切り替えは引き続き可能です。</TM_Ext_SpellBarStartExpandedDesc>
-  <TM_Ext_SubNewGolems>拡張ゴーレム</TM_Ext_SubNewGolems>
-  <TM_Ext_SubNewGolemsHint>ゴーレムをオフにすると、その作業台レシピと項目が非表示になります。既存のゴーレムと作業台は引き続き動作します。</TM_Ext_SubNewGolemsHint>
-  <TM_Ext_SubGolemBehavior>拡張ゴーレム：挙動とバランス</TM_Ext_SubGolemBehavior>
-  <TM_Ext_SubGolemBehaviorHint>ゴーレムの労働、待機中の休眠、キャラバン、パリィ、エネルギー、積載量の数値。</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubNewGolems>ゴーレム一覧と作業台</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>作成できるゴーレム、ゴーレム強化、ゴーレム用建造物。</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>ゴーレムの労働と休息</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>ゴーレムの作業種別、待機中の休眠、キャラバン編成時の起動。</TM_Ext_SubGolemBehaviorHint>
   <TM_Ext_SubBrands>ゴーレマンサーの刻印</TM_Ext_SubBrands>
-  <TM_Ext_SubBrandsHint>近接刻印と秘術刻印の強度、上限、戦闘刻印の設定。</TM_Ext_SubBrandsHint>
-  <TM_Ext_SubSpellBar>呪文バー</TM_Ext_SubSpellBar>
-  <TM_Ext_SubSpellBarHint>折りたたみ式呪文バーの挙動。有効・無効は「HUD, Icons &amp; Windows」で切り替えます。</TM_Ext_SubSpellBarHint>
-  <TM_Ext_AllOn>すべてオン</TM_Ext_AllOn>
-  <TM_Ext_AllOff>すべてオフ</TM_Ext_AllOff>
-  <TM_Ext_Reset>拡張オプションをリセット</TM_Ext_Reset>
+  <TM_Ext_SubBrandsHint>近接刻印と秘術刻印の強度と上限、戦闘刻印、刻印の維持コスト。</TM_Ext_SubBrandsHint>
+  <TM_Ext_AllOn>すべてのゴーレムをオン</TM_Ext_AllOn>
+  <TM_Ext_AllOff>すべてのゴーレムをオフ</TM_Ext_AllOff>
+  <TM_Ext_Reset>ゴーレム設定をリセット</TM_Ext_Reset>
   <TM_FeatureOffInSettings>これは Rim of Magic のMOD設定でオフにされています。</TM_FeatureOffInSettings>
   <TM_Ext_SubStart>ゴーレマンサー開始</TM_Ext_SubStart>
   <TM_Ext_SubStartHint>「追放されたゴーレマンサー」シナリオと「アーケイン貴族制」の思想。</TM_Ext_SubStartHint>
-  <TM_Ext_ExiledGolemancer>追放されたゴーレマンサーのシナリオ（要再起動）</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancer>追放されたゴーレマンサーのシナリオ</TM_Ext_ExiledGolemancer>
   <TM_Ext_ExiledGolemancerDesc>オフ：新規ゲーム開始時のシナリオ一覧に表示されません。すでに開始したセーブは引き続き読み込めます。</TM_Ext_ExiledGolemancerDesc>
   <TM_Ext_AristocracyAutoPick>追放されたゴーレマンサーはアーケイン貴族制の思想で開始する</TM_Ext_AristocracyAutoPick>
   <TM_Ext_AristocracyAutoPickDesc>オフ：追放されたゴーレマンサーで開始しても、選択した思想をそのまま保持します。Ideology DLC が必要です。</TM_Ext_AristocracyAutoPickDesc>
-  <TM_Ext_AristocracyForAI>ランダムな思想にアーケイン貴族制を含める（要再起動）</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAI>ランダムな思想にアーケイン貴族制を含める</TM_Ext_AristocracyForAI>
   <TM_Ext_AristocracyForAIDesc>オフ：自動生成される思想（他派閥やランダムなプレイヤー思想）がこのミームを選ぶことはありません。手動で選ぶことは可能です。Ideology DLC が必要です。</TM_Ext_AristocracyForAIDesc>
+  <TM_Ext_SubGolemCombat>ゴーレムの戦闘と付与強化</TM_Ext_SubGolemCombat>
+  <TM_Ext_SubGolemCombatHint>ゴーレムのパリィ、反撃、宝石付与強化の強度。</TM_Ext_SubGolemCombatHint>
+  <TM_Ext_SubGolemEnergy>ゴーレムのエネルギー・濃縮器・運搬</TM_Ext_SubGolemEnergy>
+  <TM_Ext_SubGolemEnergyHint>ゴーレムエネルギーバー、エネルギーコア、マナ濃縮器、運搬ガニの積載量。</TM_Ext_SubGolemEnergyHint>
+  <TM_Ext_ResetNote>注：リセットは再起動が必要な設定も元に戻します。リセット後はゲームを再起動してください。</TM_Ext_ResetNote>
+  <TM_Ext_RestartNote>注：変更後はゲームを再起動してください。</TM_Ext_RestartNote>
 </LanguageData>

@@ -21,9 +21,9 @@
   <TM_Ext_WoodGolemAxeDesc>关闭：隐藏伐木斧、镐、铲和多功能工具的升级清单。</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>法力聚能器</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>关闭：在建造菜单中隐藏法力聚能器。已建成的仍会继续工作。</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>石魔像和马哈拉尔可采矿、搬运并从事基础工作；血肉魔像可搬运并从事基础工作（需要重启）</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>石魔像和马哈拉尔可采矿、搬运并从事基础工作；血肉魔像可搬运并从事基础工作</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>关闭：下次重启后，这些魔像将不再拥有采矿、搬运或基础工作类型。魔像在下次唤醒时应用此更改。</TM_Ext_GolemExtraLaborDesc>
-  <TM_Ext_FleshGolemMining>血肉魔像也可采矿，采矿技能 2（需要重启）</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMining>血肉魔像也可采矿，采矿技能 2</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>开启：下次重启后，血肉魔像获得采矿工作类型，技能为 2。需要开启上方的魔像劳作设置。</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>辅助魔像默认开启“空闲时休眠”</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>关闭：新建的幽灵魔像和球体保持 RoM 默认设置。仍可在每个魔像上单独切换该按钮。</TM_Ext_GolemRestIdleDefaultDesc>
@@ -87,24 +87,28 @@
   <TM_Ext_SpellBarRecentDesc>法术栏折叠时继续显示的最近施放法术数量。</TM_Ext_SpellBarRecentDesc>
   <TM_Ext_SpellBarStartExpanded>法术栏默认展开</TM_Ext_SpellBarStartExpanded>
   <TM_Ext_SpellBarStartExpandedDesc>开启：每位角色的法术栏在首次显示时默认展开。按钮仍可随时切换。</TM_Ext_SpellBarStartExpandedDesc>
-  <TM_Ext_SubNewGolems>扩展魔像</TM_Ext_SubNewGolems>
-  <TM_Ext_SubNewGolemsHint>关闭某个魔像会隐藏其工作台配方与清单。已拥有的魔像和工作台仍会继续工作。</TM_Ext_SubNewGolemsHint>
-  <TM_Ext_SubGolemBehavior>扩展魔像：行为与平衡</TM_Ext_SubGolemBehavior>
-  <TM_Ext_SubGolemBehaviorHint>魔像劳作、空闲休眠、商队、格挡、能量与负重数值。</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubNewGolems>魔像名录与工作台</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>可制作哪些魔像、魔像升级和魔像建筑。</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>魔像劳作与休息</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>魔像工作类型、空闲休眠以及组建商队时唤醒。</TM_Ext_SubGolemBehaviorHint>
   <TM_Ext_SubBrands>魔像师烙印</TM_Ext_SubBrands>
-  <TM_Ext_SubBrandsHint>近战烙印与奥术烙印的强度、上限和战斗烙印设置。</TM_Ext_SubBrandsHint>
-  <TM_Ext_SubSpellBar>法术栏</TM_Ext_SubSpellBar>
-  <TM_Ext_SubSpellBarHint>可折叠法术栏的行为设置。可在“界面、图标与窗口”下开启或关闭。</TM_Ext_SubSpellBarHint>
-  <TM_Ext_AllOn>全部开启</TM_Ext_AllOn>
-  <TM_Ext_AllOff>全部关闭</TM_Ext_AllOff>
-  <TM_Ext_Reset>重置扩展选项</TM_Ext_Reset>
+  <TM_Ext_SubBrandsHint>近战烙印与奥术烙印的强度和上限、战斗烙印与烙印消耗。</TM_Ext_SubBrandsHint>
+  <TM_Ext_AllOn>开启全部魔像</TM_Ext_AllOn>
+  <TM_Ext_AllOff>关闭全部魔像</TM_Ext_AllOff>
+  <TM_Ext_Reset>重置魔像选项</TM_Ext_Reset>
   <TM_FeatureOffInSettings>此功能已在 Rim of Magic 模组设置中关闭。</TM_FeatureOffInSettings>
   <TM_Ext_SubStart>魔像师开局</TM_Ext_SubStart>
   <TM_Ext_SubStartHint>“流放的魔像师”剧本与“奥术贵族”文化。</TM_Ext_SubStartHint>
-  <TM_Ext_ExiledGolemancer>流放的魔像师剧本（需要重启）</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancer>流放的魔像师剧本</TM_Ext_ExiledGolemancer>
   <TM_Ext_ExiledGolemancerDesc>关闭：开始新游戏时不再列出该剧本。使用该剧本开始的存档仍可加载。</TM_Ext_ExiledGolemancerDesc>
   <TM_Ext_AristocracyAutoPick>流放的魔像师开局默认使用奥术贵族文化</TM_Ext_AristocracyAutoPick>
   <TM_Ext_AristocracyAutoPickDesc>关闭：流放的魔像师开局会保留你选择的文化。需要 Ideology DLC。</TM_Ext_AristocracyAutoPickDesc>
-  <TM_Ext_AristocracyForAI>随机文化可使用奥术贵族模因（需要重启）</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAI>随机文化可使用奥术贵族模因</TM_Ext_AristocracyForAI>
   <TM_Ext_AristocracyForAIDesc>关闭：随机生成的文化（其他派系、随机玩家文化）绝不会选取该模因。你仍可手动选择。需要 Ideology DLC。</TM_Ext_AristocracyForAIDesc>
+  <TM_Ext_SubGolemCombat>魔像战斗与附魔</TM_Ext_SubGolemCombat>
+  <TM_Ext_SubGolemCombatHint>魔像格挡、反击以及宝石附魔强度。</TM_Ext_SubGolemCombatHint>
+  <TM_Ext_SubGolemEnergy>魔像能量、聚能器与搬运</TM_Ext_SubGolemEnergy>
+  <TM_Ext_SubGolemEnergyHint>魔像能量条、能量核心、法力聚能器与搬运蟹负重。</TM_Ext_SubGolemEnergyHint>
+  <TM_Ext_ResetNote>注意：重置也会恢复需要重启的选项；重置后请重启游戏。</TM_Ext_ResetNote>
+  <TM_Ext_RestartNote>注意：更改后请重启游戏。</TM_Ext_RestartNote>
 </LanguageData>
