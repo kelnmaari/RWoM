@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BenchWorkers_Gizmo>作業者を確認</TM_BenchWorkers_Gizmo>
+  <TM_BenchWorkers_GizmoDesc>この作業台で作業できる入植者と、他の入植者が作業できない理由を確認します。</TM_BenchWorkers_GizmoDesc>
+  <TM_BenchWorkers_Title>作業者：{0}</TM_BenchWorkers_Title>
+  <TM_BenchWorkers_Summary>可能：{0}  |  不可：{1}</TM_BenchWorkers_Summary>
+  <TM_BenchWorkers_WorkGiverHeader>WorkGiver：{0}（{1}）</TM_BenchWorkers_WorkGiverHeader>
+  <TM_BenchWorkers_Refresh>更新</TM_BenchWorkers_Refresh>
+  <TM_BenchWorkers_Search>検索...</TM_BenchWorkers_Search>
+  <TM_BenchWorkers_OnlyBlocked>不可のみ</TM_BenchWorkers_OnlyBlocked>
+  <TM_BenchWorkers_IncludeNonHuman>ゴーレム / 非人間を含む</TM_BenchWorkers_IncludeNonHuman>
+  <TM_BenchWorkers_ShowHooks>MODフックを表示</TM_BenchWorkers_ShowHooks>
+  <TM_BenchWorkers_CanWork>作業可能</TM_BenchWorkers_CanWork>
+  <TM_BenchWorkers_Blocked>作業不可</TM_BenchWorkers_Blocked>
+  <TM_BenchWorkers_None>（なし）</TM_BenchWorkers_None>
+  <TM_BenchWorkers_BenchIssues>作業台の問題</TM_BenchWorkers_BenchIssues>
+  <TM_BenchWorkers_ModHooks>加工指示に影響するMODフック</TM_BenchWorkers_ModHooks>
+  <TM_BenchWorkers_NoHooks>加工指示チェックへの外部 Harmony パッチは検出されませんでした。</TM_BenchWorkers_NoHooks>
+  <TM_BenchWorkers_NoWorkGiver>この作業台に対応する WorkGiverDef がありません（fixedBillGiverDefs）。</TM_BenchWorkers_NoWorkGiver>
+  <TM_BenchWorkers_Burning>作業台が燃えています。</TM_BenchWorkers_Burning>
+  <TM_BenchWorkers_UnusableAfterFuel>作業台は加工指示に使用できません（燃料、電力、またはMODパッチ）。</TM_BenchWorkers_UnusableAfterFuel>
+  <TM_BenchWorkers_NoBills>この作業台に加工指示がありません。</TM_BenchWorkers_NoBills>
+  <TM_BenchWorkers_NoActiveBills>有効な加工指示がありません（一時停止、中断、上限到達、または AnyShouldDoNow パッチによる阻止）。</TM_BenchWorkers_NoActiveBills>
+  <TM_BenchWorkers_CircleActive>魔法陣の儀式はすでに進行中です。</TM_BenchWorkers_CircleActive>
+  <TM_BenchWorkers_Dead>死亡</TM_BenchWorkers_Dead>
+  <TM_BenchWorkers_Downed>ダウン中</TM_BenchWorkers_Downed>
+  <TM_BenchWorkers_Drafted>徴兵中</TM_BenchWorkers_Drafted>
+  <TM_BenchWorkers_MissingCapacity>能力が不足：{0}</TM_BenchWorkers_MissingCapacity>
+  <TM_BenchWorkers_WorkTypeDisabled>作業タイプが無効：{0}（{1}）</TM_BenchWorkers_WorkTypeDisabled>
+  <TM_BenchWorkers_WorkTypeUnassigned>仕事タブでオフ：{0}（{1}）</TM_BenchWorkers_WorkTypeUnassigned>
+  <TM_BenchWorkers_IsSpirit>精霊はこの作業台を使用できません。</TM_BenchWorkers_IsSpirit>
+  <TM_BenchWorkers_LowMana>マナ不足：{0} / 50</TM_BenchWorkers_LowMana>
+  <TM_BenchWorkers_OutsideArea>許可エリア外：{0}</TM_BenchWorkers_OutsideArea>
+  <TM_BenchWorkers_Forbidden>禁止中（赤い×）</TM_BenchWorkers_Forbidden>
+  <TM_BenchWorkers_ReservedBy>{0} が予約中</TM_BenchWorkers_ReservedBy>
+  <TM_BenchWorkers_CannotReserve>作業台を予約できません</TM_BenchWorkers_CannotReserve>
+  <TM_BenchWorkers_NoPath>作業台への経路がありません</TM_BenchWorkers_NoPath>
+  <TM_BenchWorkers_BillWorkTypeMismatch>{0}：作業タイプ {1} が必要ですが、作業台は {2} を使用します</TM_BenchWorkers_BillWorkTypeMismatch>
+  <TM_BenchWorkers_BillSkillTooLow>{0}：{1} {2}/{3}</TM_BenchWorkers_BillSkillTooLow>
+  <TM_BenchWorkers_BillDisallowed>{0}：加工指示またはMODパッチにより阻止（{1}）</TM_BenchWorkers_BillDisallowed>
+  <TM_BenchWorkers_BillDisallowedSilent>{0}：加工指示またはMODパッチにより阻止（理由なし）</TM_BenchWorkers_BillDisallowedSilent>
+  <TM_BenchWorkers_RecipeFilterAll>レシピ：有効なものすべて（{0}）</TM_BenchWorkers_RecipeFilterAll>
+  <TM_BenchWorkers_RecipeFilterOne>レシピ：{0}</TM_BenchWorkers_RecipeFilterOne>
+  <TM_BenchWorkers_BillInactive>{0}：加工指示は現在非アクティブです（一時停止、中断、または上限到達）</TM_BenchWorkers_BillInactive>
+  <TM_BenchWorkers_BillWrongPawn>{0}：{1} 専用に設定されています</TM_BenchWorkers_BillWrongPawn>
+  <TM_BenchWorkers_BillSlavesOnly>{0}：奴隷専用</TM_BenchWorkers_BillSlavesOnly>
+  <TM_BenchWorkers_BillMechsOnly>{0}：メカノイド専用</TM_BenchWorkers_BillMechsOnly>
+  <TM_BenchWorkers_BillNonMechsOnly>{0}：非メカノイド専用</TM_BenchWorkers_BillNonMechsOnly>
+  <TM_BenchWorkers_BillSkillOutOfRange>{0}：{1} {2}（許可 {3}-{4}）</TM_BenchWorkers_BillSkillOutOfRange>
+  <TM_BenchWorkers_BillMissingIngredient>{0}：材料 {1} が不足しています（{2}/{3}）</TM_BenchWorkers_BillMissingIngredient>
+  <TM_BenchWorkers_BillIngredientForbidden>{0}：材料 {1} は範囲内にありますが禁止中です（{2}/{3}）</TM_BenchWorkers_BillIngredientForbidden>
+  <TM_BenchWorkers_BillIngredientOutOfRange>{0}：材料 {1} は検索半径 {2} の外にあります（{3}/{4}）</TM_BenchWorkers_BillIngredientOutOfRange>
+</LanguageData>

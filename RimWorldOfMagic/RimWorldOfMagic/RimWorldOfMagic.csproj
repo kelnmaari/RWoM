@@ -22,6 +22,7 @@
     <NoWarn>CS0618;CS0612;CS0108;CS0114;SYSLIB0011</NoWarn>
     <!-- keep transient files of old project layout out of the compile set -->
     <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**;*.old</DefaultItemExcludes>
+    <CoreAssemblyPath Condition="'$(CoreAssemblyPath)' == ''">$(MSBuildThisFileDirectory)..\..\TorannMagic.Core\Assemblies\TorannMagic.Core.dll</CoreAssemblyPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -49,7 +50,7 @@
       <Private>false</Private>
     </Reference>
     <Reference Include="TorannMagic.Core">
-      <HintPath>$(MSBuildThisFileDirectory)..\..\TorannMagic.Core\Assemblies\TorannMagic.Core.dll</HintPath>
+      <HintPath>$(CoreAssemblyPath)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

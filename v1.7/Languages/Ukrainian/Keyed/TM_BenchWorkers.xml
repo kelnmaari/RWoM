@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BenchWorkers_Gizmo>Перевірити працівників</TM_BenchWorkers_Gizmo>
+  <TM_BenchWorkers_GizmoDesc>Показати, які поселенці можуть працювати за цим верстатом і чому решта не може.</TM_BenchWorkers_GizmoDesc>
+  <TM_BenchWorkers_Title>Працівники: {0}</TM_BenchWorkers_Title>
+  <TM_BenchWorkers_Summary>Можуть: {0}  |  Не можуть: {1}</TM_BenchWorkers_Summary>
+  <TM_BenchWorkers_WorkGiverHeader>WorkGiver: {0} ({1})</TM_BenchWorkers_WorkGiverHeader>
+  <TM_BenchWorkers_Refresh>Оновити</TM_BenchWorkers_Refresh>
+  <TM_BenchWorkers_Search>Пошук...</TM_BenchWorkers_Search>
+  <TM_BenchWorkers_OnlyBlocked>Лише недоступні</TM_BenchWorkers_OnlyBlocked>
+  <TM_BenchWorkers_IncludeNonHuman>Включно з големами / не-людьми</TM_BenchWorkers_IncludeNonHuman>
+  <TM_BenchWorkers_ShowHooks>Показати хуки модів</TM_BenchWorkers_ShowHooks>
+  <TM_BenchWorkers_CanWork>Можуть працювати</TM_BenchWorkers_CanWork>
+  <TM_BenchWorkers_Blocked>Не можуть працювати</TM_BenchWorkers_Blocked>
+  <TM_BenchWorkers_None>(немає)</TM_BenchWorkers_None>
+  <TM_BenchWorkers_BenchIssues>Проблеми верстата</TM_BenchWorkers_BenchIssues>
+  <TM_BenchWorkers_ModHooks>Хуки модів, що впливають на завдання</TM_BenchWorkers_ModHooks>
+  <TM_BenchWorkers_NoHooks>Зовнішні Harmony-патчі на перевірках завдань не виявлено.</TM_BenchWorkers_NoHooks>
+  <TM_BenchWorkers_NoWorkGiver>Жоден WorkGiverDef не покриває цей верстат (fixedBillGiverDefs).</TM_BenchWorkers_NoWorkGiver>
+  <TM_BenchWorkers_Burning>Верстат горить.</TM_BenchWorkers_Burning>
+  <TM_BenchWorkers_UnusableAfterFuel>Верстат недоступний для завдань (паливо, енергія або патч мода).</TM_BenchWorkers_UnusableAfterFuel>
+  <TM_BenchWorkers_NoBills>На цьому верстаті немає завдань.</TM_BenchWorkers_NoBills>
+  <TM_BenchWorkers_NoActiveBills>Немає активних завдань (пауза, призупинення, ліміт досягнуто або блокування патчем AnyShouldDoNow).</TM_BenchWorkers_NoActiveBills>
+  <TM_BenchWorkers_CircleActive>Ритуал магічного кола вже активний.</TM_BenchWorkers_CircleActive>
+  <TM_BenchWorkers_Dead>Мертвий</TM_BenchWorkers_Dead>
+  <TM_BenchWorkers_Downed>Непритомний</TM_BenchWorkers_Downed>
+  <TM_BenchWorkers_Drafted>Призваний</TM_BenchWorkers_Drafted>
+  <TM_BenchWorkers_MissingCapacity>Бракує здатності: {0}</TM_BenchWorkers_MissingCapacity>
+  <TM_BenchWorkers_WorkTypeDisabled>Тип роботи недоступний: {0} ({1})</TM_BenchWorkers_WorkTypeDisabled>
+  <TM_BenchWorkers_WorkTypeUnassigned>Тип роботи вимкнено у вкладці «Робота»: {0} ({1})</TM_BenchWorkers_WorkTypeUnassigned>
+  <TM_BenchWorkers_IsSpirit>Духи не можуть використовувати цей верстат.</TM_BenchWorkers_IsSpirit>
+  <TM_BenchWorkers_LowMana>Недостатньо мани: {0} / 50</TM_BenchWorkers_LowMana>
+  <TM_BenchWorkers_OutsideArea>Поза дозволеною областю: {0}</TM_BenchWorkers_OutsideArea>
+  <TM_BenchWorkers_Forbidden>Заборонено (червоний хрестик)</TM_BenchWorkers_Forbidden>
+  <TM_BenchWorkers_ReservedBy>Зарезервовано: {0}</TM_BenchWorkers_ReservedBy>
+  <TM_BenchWorkers_CannotReserve>Неможливо зарезервувати верстат</TM_BenchWorkers_CannotReserve>
+  <TM_BenchWorkers_NoPath>Немає шляху до верстата</TM_BenchWorkers_NoPath>
+  <TM_BenchWorkers_BillWorkTypeMismatch>{0}: потрібна робота {1}, верстат використовує {2}</TM_BenchWorkers_BillWorkTypeMismatch>
+  <TM_BenchWorkers_BillSkillTooLow>{0}: {1} {2}/{3}</TM_BenchWorkers_BillSkillTooLow>
+  <TM_BenchWorkers_BillDisallowed>{0}: заблоковано завданням або патчем мода ({1})</TM_BenchWorkers_BillDisallowed>
+  <TM_BenchWorkers_BillDisallowedSilent>{0}: заблоковано завданням або патчем мода (причину не вказано)</TM_BenchWorkers_BillDisallowedSilent>
+  <TM_BenchWorkers_RecipeFilterAll>Рецепт: усі активні ({0})</TM_BenchWorkers_RecipeFilterAll>
+  <TM_BenchWorkers_RecipeFilterOne>Рецепт: {0}</TM_BenchWorkers_RecipeFilterOne>
+  <TM_BenchWorkers_BillInactive>{0}: завдання зараз неактивне (пауза, призупинено або ліміт досягнуто)</TM_BenchWorkers_BillInactive>
+  <TM_BenchWorkers_BillWrongPawn>{0}: призначено лише для {1}</TM_BenchWorkers_BillWrongPawn>
+  <TM_BenchWorkers_BillSlavesOnly>{0}: лише раби</TM_BenchWorkers_BillSlavesOnly>
+  <TM_BenchWorkers_BillMechsOnly>{0}: лише механоїди</TM_BenchWorkers_BillMechsOnly>
+  <TM_BenchWorkers_BillNonMechsOnly>{0}: лише не-механоїди</TM_BenchWorkers_BillNonMechsOnly>
+  <TM_BenchWorkers_BillSkillOutOfRange>{0}: {1} {2} (дозволено {3}-{4})</TM_BenchWorkers_BillSkillOutOfRange>
+  <TM_BenchWorkers_BillMissingIngredient>{0}: бракує інгредієнта {1} ({2}/{3})</TM_BenchWorkers_BillMissingIngredient>
+  <TM_BenchWorkers_BillIngredientForbidden>{0}: інгредієнт {1} у радіусі, але заборонений ({2}/{3})</TM_BenchWorkers_BillIngredientForbidden>
+  <TM_BenchWorkers_BillIngredientOutOfRange>{0}: інгредієнт {1} поза радіусом пошуку {2} ({3}/{4})</TM_BenchWorkers_BillIngredientOutOfRange>
+</LanguageData>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BenchWorkers_Gizmo>检查工人</TM_BenchWorkers_Gizmo>
+  <TM_BenchWorkers_GizmoDesc>查看哪些殖民者可以使用此工作台，以及其他人无法使用的原因。</TM_BenchWorkers_GizmoDesc>
+  <TM_BenchWorkers_Title>工人：{0}</TM_BenchWorkers_Title>
+  <TM_BenchWorkers_Summary>可用：{0}  |  受阻：{1}</TM_BenchWorkers_Summary>
+  <TM_BenchWorkers_WorkGiverHeader>WorkGiver：{0}（{1}）</TM_BenchWorkers_WorkGiverHeader>
+  <TM_BenchWorkers_Refresh>刷新</TM_BenchWorkers_Refresh>
+  <TM_BenchWorkers_Search>搜索...</TM_BenchWorkers_Search>
+  <TM_BenchWorkers_OnlyBlocked>仅显示受阻</TM_BenchWorkers_OnlyBlocked>
+  <TM_BenchWorkers_IncludeNonHuman>包括魔像 / 非人类</TM_BenchWorkers_IncludeNonHuman>
+  <TM_BenchWorkers_ShowHooks>显示模组钩子</TM_BenchWorkers_ShowHooks>
+  <TM_BenchWorkers_CanWork>可以工作</TM_BenchWorkers_CanWork>
+  <TM_BenchWorkers_Blocked>无法工作</TM_BenchWorkers_Blocked>
+  <TM_BenchWorkers_None>（无）</TM_BenchWorkers_None>
+  <TM_BenchWorkers_BenchIssues>工作台问题</TM_BenchWorkers_BenchIssues>
+  <TM_BenchWorkers_ModHooks>影响清单的模组钩子</TM_BenchWorkers_ModHooks>
+  <TM_BenchWorkers_NoHooks>未在清单检查上检测到外部 Harmony 补丁。</TM_BenchWorkers_NoHooks>
+  <TM_BenchWorkers_NoWorkGiver>没有 WorkGiverDef 覆盖此工作台（fixedBillGiverDefs）。</TM_BenchWorkers_NoWorkGiver>
+  <TM_BenchWorkers_Burning>工作台正在燃烧。</TM_BenchWorkers_Burning>
+  <TM_BenchWorkers_UnusableAfterFuel>工作台当前不可用于清单（燃料、电力或模组补丁）。</TM_BenchWorkers_UnusableAfterFuel>
+  <TM_BenchWorkers_NoBills>此工作台没有排队的清单。</TM_BenchWorkers_NoBills>
+  <TM_BenchWorkers_NoActiveBills>没有激活的清单（已暂停、中止、已达数量或被 AnyShouldDoNow 补丁阻止）。</TM_BenchWorkers_NoActiveBills>
+  <TM_BenchWorkers_CircleActive>魔法阵仪式已在进行中。</TM_BenchWorkers_CircleActive>
+  <TM_BenchWorkers_Dead>已死亡</TM_BenchWorkers_Dead>
+  <TM_BenchWorkers_Downed>倒地</TM_BenchWorkers_Downed>
+  <TM_BenchWorkers_Drafted>已征召</TM_BenchWorkers_Drafted>
+  <TM_BenchWorkers_MissingCapacity>缺少能力：{0}</TM_BenchWorkers_MissingCapacity>
+  <TM_BenchWorkers_WorkTypeDisabled>工作类型已禁用：{0}（{1}）</TM_BenchWorkers_WorkTypeDisabled>
+  <TM_BenchWorkers_WorkTypeUnassigned>工作标签页中已关闭此工作：{0}（{1}）</TM_BenchWorkers_WorkTypeUnassigned>
+  <TM_BenchWorkers_IsSpirit>灵体无法使用此工作台。</TM_BenchWorkers_IsSpirit>
+  <TM_BenchWorkers_LowMana>魔力不足：{0} / 50</TM_BenchWorkers_LowMana>
+  <TM_BenchWorkers_OutsideArea>位于允许区域之外：{0}</TM_BenchWorkers_OutsideArea>
+  <TM_BenchWorkers_Forbidden>已禁用（红叉）</TM_BenchWorkers_Forbidden>
+  <TM_BenchWorkers_ReservedBy>已被 {0} 预定</TM_BenchWorkers_ReservedBy>
+  <TM_BenchWorkers_CannotReserve>无法预定工作台</TM_BenchWorkers_CannotReserve>
+  <TM_BenchWorkers_NoPath>没有通往工作台的路径</TM_BenchWorkers_NoPath>
+  <TM_BenchWorkers_BillWorkTypeMismatch>{0}：需要工作类型 {1}，工作台使用 {2}</TM_BenchWorkers_BillWorkTypeMismatch>
+  <TM_BenchWorkers_BillSkillTooLow>{0}：{1} {2}/{3}</TM_BenchWorkers_BillSkillTooLow>
+  <TM_BenchWorkers_BillDisallowed>{0}：被清单或模组补丁阻止（{1}）</TM_BenchWorkers_BillDisallowed>
+  <TM_BenchWorkers_BillDisallowedSilent>{0}：被清单或模组补丁阻止（未报告原因）</TM_BenchWorkers_BillDisallowedSilent>
+  <TM_BenchWorkers_RecipeFilterAll>配方：全部激活（{0}）</TM_BenchWorkers_RecipeFilterAll>
+  <TM_BenchWorkers_RecipeFilterOne>配方：{0}</TM_BenchWorkers_RecipeFilterOne>
+  <TM_BenchWorkers_BillInactive>{0}：清单当前未激活（已暂停、中止或已达数量）</TM_BenchWorkers_BillInactive>
+  <TM_BenchWorkers_BillWrongPawn>{0}：仅限指定殖民者 {1}</TM_BenchWorkers_BillWrongPawn>
+  <TM_BenchWorkers_BillSlavesOnly>{0}：仅限奴隶</TM_BenchWorkers_BillSlavesOnly>
+  <TM_BenchWorkers_BillMechsOnly>{0}：仅限机械体</TM_BenchWorkers_BillMechsOnly>
+  <TM_BenchWorkers_BillNonMechsOnly>{0}：仅限非机械体</TM_BenchWorkers_BillNonMechsOnly>
+  <TM_BenchWorkers_BillSkillOutOfRange>{0}：{1} {2}（允许 {3}-{4}）</TM_BenchWorkers_BillSkillOutOfRange>
+  <TM_BenchWorkers_BillMissingIngredient>{0}：缺少材料 {1}（{2}/{3}）</TM_BenchWorkers_BillMissingIngredient>
+  <TM_BenchWorkers_BillIngredientForbidden>{0}：材料 {1} 在范围内但已禁用（{2}/{3}）</TM_BenchWorkers_BillIngredientForbidden>
+  <TM_BenchWorkers_BillIngredientOutOfRange>{0}：材料 {1} 超出搜索半径 {2}（{3}/{4}）</TM_BenchWorkers_BillIngredientOutOfRange>
+</LanguageData>

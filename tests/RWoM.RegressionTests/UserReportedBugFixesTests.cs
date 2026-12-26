@@ -60,6 +60,7 @@ internal static class UserReportedBugFixesTests
 
     public static IEnumerable<TestCase> Cases()
     {
+        yield return new("UserBugFixes.ArcaneForge.ForcedJobIgnoresForbidLikeVanilla", ArcaneForgeForcedJobIgnoresForbidLikeVanilla);
         yield return new("UserBugFixes.CE.EquipmentCacheXmlAndSmokeRewardFallback", CeEquipmentCacheAndSmokeRewardFallback);
         yield return new("UserBugFixes.Beta.ShardExtractionRemovesVocationStateAndBridges", ShardExtractionRemovesVocationStateAndBridges);
         yield return new("UserBugFixes.Beta.BookOfQuestionFullBookAndCustomBaseBook", BookOfQuestionFullBookAndCustomBaseBook);
@@ -6267,6 +6268,103 @@ internal static class UserReportedBugFixesTests
             TorannMagicDefOf.TM_Elixir = oldElixir;
             TorannMagicDefOf.TM_HerbalElixirHD = oldElixirHd;
             Settings.Instance = oldSettings;
+        }
+    }
+
+    public static bool ReturnTrueBool(ref bool __result)
+    {
+        __result = true;
+        return false;
+    }
+
+    public static bool ReturnNullJob(ref Verse.AI.Job? __result)
+    {
+        __result = null;
+        return false;
+    }
+
+    private static void ArcaneForgeForcedJobIgnoresForbidLikeVanilla(RuntimeFixture f)
+    {
+        var harmonyAsm = Assembly.Load("0Harmony");
+        var harmonyType = harmonyAsm.GetType("HarmonyLib.Harmony")!;
+        var hmType = harmonyAsm.GetType("HarmonyLib.HarmonyMethod")!;
+        string patchId = "rwom.regression.arcaneforge.forbid." + Guid.NewGuid();
+        var harmony = Activator.CreateInstance(harmonyType, patchId)!;
+        var retTrue = Activator.CreateInstance(hmType, typeof(UserReportedBugFixesTests).GetMethod(nameof(ReturnTrueBool))!)!;
+        var retNull = Activator.CreateInstance(hmType, typeof(UserReportedBugFixesTests).GetMethod(nameof(ReturnNullJob))!)!;
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(BillRepeatModeDefOf));
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(BillStoreModeDefOf));
+        var oldDoBill = JobDefOf.DoBill;
+        var oldGame = Current.Game;
+        var oldRepeat = BillRepeatModeDefOf.Forever;
+        try
+        {
+            var fakeGame = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            fakeGame.tickManager = (TickManager)RuntimeHelpers.GetUninitializedObject(typeof(TickManager));
+            fakeGame.uniqueIDsManager = new UniqueIDsManager();
+            Current.Game = fakeGame;
+            BillRepeatModeDefOf.Forever ??= new BillRepeatModeDef { defName = "Forever" };
+            harmonyType.GetMethod("Patch")!.Invoke(harmony,
+                [typeof(ForbidUtility).GetMethod(nameof(ForbidUtility.IsForbidden), [typeof(Thing), typeof(Pawn)]), retTrue, null, null, null]);
+            harmonyType.GetMethod("Patch")!.Invoke(harmony,
+                [typeof(Verse.AI.ReservationUtility).GetMethod(nameof(Verse.AI.ReservationUtility.CanReserve), [typeof(Pawn), typeof(LocalTargetInfo), typeof(int), typeof(int), typeof(ReservationLayerDef), typeof(bool)]), retTrue, null, null, null]);
+            harmonyType.GetMethod("Patch")!.Invoke(harmony,
+                [typeof(WorkGiverUtility).GetMethod(nameof(WorkGiverUtility.HaulStuffOffBillGiverJob)), retNull, null, null, null]);
+            harmonyType.GetMethod("Patch")!.Invoke(harmony,
+                [typeof(Bill).GetMethod(nameof(Bill.PawnAllowedToStartAnew)), retTrue, null, null, null]);
+
+            JobDefOf.DoBill ??= new JobDef { defName = "DoBill" };
+            var forgeDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            forgeDef.defName = "TableArcaneForge";
+            forgeDef.label = "arcane forge";
+            forgeDef.thingClass = typeof(Building_TMArcaneForge);
+            forgeDef.building = new BuildingProperties();
+            forgeDef.comps = new List<CompProperties>();
+            var forge = (Building_TMArcaneForge)RuntimeHelpers.GetUninitializedObject(typeof(Building_TMArcaneForge));
+            forge.def = forgeDef;
+            forge.billStack = new BillStack(forge);
+            var recipe = new RecipeDef
+            {
+                defName = "TM_MakeManaweave",
+                label = "manaweave",
+                ingredients = new List<IngredientCount>(),
+                skillRequirements = new List<SkillRequirement>(),
+                defaultIngredientFilter = new ThingFilter(),
+                fixedIngredientFilter = new ThingFilter()
+            };
+            var bill = new Bill_Production(recipe) { repeatMode = BillRepeatModeDefOf.Forever, nextTickToSearchForIngredients = -1, billStack = forge.billStack };
+            typeof(BillStack).GetField("bills", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(forge.billStack, new List<Bill> { bill });
+
+            var wgDef = new WorkGiverDef
+            {
+                defName = "DoBillsArcaneForge",
+                giverClass = typeof(WorkGiver_DoMagicBill),
+                workType = new WorkTypeDef { defName = "TM_Magic" },
+                fixedBillGiverDefs = new List<ThingDef> { forgeDef }
+            };
+            var wg = new WorkGiver_DoMagicBill { def = wgDef };
+
+            var pawn = (Pawn)RuntimeHelpers.GetUninitializedObject(typeof(Pawn));
+            var pawnDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            pawnDef.defName = "Human";
+            pawnDef.race = new RaceProperties { intelligence = Intelligence.Humanlike };
+            pawn.def = pawnDef;
+            pawn.health = new Pawn_HealthTracker(pawn) { hediffSet = new HediffSet(pawn) };
+            typeof(ThingWithComps).GetField("comps", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(pawn, new List<ThingComp>());
+
+            var autoJob = wg.JobOnThing(pawn, forge, forced: false);
+            Check.Equal(true, autoJob == null, "autonomous scan must still skip forbidden Arcane Forge");
+
+            var forcedJob = wg.JobOnThing(pawn, forge, forced: true);
+            Check.NotNull(forcedJob, "forced right-click must proceed past IsForbidden like vanilla WorkGiver_DoBill so FloatMenuOptionProvider_WorkGivers can display the reason");
+            Check.Equal(JobDefOf.DoBill, forcedJob!.def, "forced Arcane Forge job uses DoBill");
+        }
+        finally
+        {
+            harmonyType.GetMethod("UnpatchAll")!.Invoke(harmony, [patchId]);
+            JobDefOf.DoBill = oldDoBill;
+            BillRepeatModeDefOf.Forever = oldRepeat;
+            Current.Game = oldGame;
         }
     }
 }

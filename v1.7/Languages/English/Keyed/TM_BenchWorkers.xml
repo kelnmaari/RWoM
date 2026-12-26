@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BenchWorkers_Gizmo>Check workers</TM_BenchWorkers_Gizmo>
+  <TM_BenchWorkers_GizmoDesc>Inspect which colonists can work at this bench and why others cannot.</TM_BenchWorkers_GizmoDesc>
+  <TM_BenchWorkers_Title>Workers: {0}</TM_BenchWorkers_Title>
+  <TM_BenchWorkers_Summary>Can work: {0}  |  Blocked: {1}</TM_BenchWorkers_Summary>
+  <TM_BenchWorkers_WorkGiverHeader>WorkGiver: {0} ({1})</TM_BenchWorkers_WorkGiverHeader>
+  <TM_BenchWorkers_Refresh>Refresh</TM_BenchWorkers_Refresh>
+  <TM_BenchWorkers_Search>Search...</TM_BenchWorkers_Search>
+  <TM_BenchWorkers_OnlyBlocked>Only blocked</TM_BenchWorkers_OnlyBlocked>
+  <TM_BenchWorkers_IncludeNonHuman>Include golems / non-humanlike</TM_BenchWorkers_IncludeNonHuman>
+  <TM_BenchWorkers_ShowHooks>Show mod hooks</TM_BenchWorkers_ShowHooks>
+  <TM_BenchWorkers_CanWork>Can work</TM_BenchWorkers_CanWork>
+  <TM_BenchWorkers_Blocked>Cannot work</TM_BenchWorkers_Blocked>
+  <TM_BenchWorkers_None>(none)</TM_BenchWorkers_None>
+  <TM_BenchWorkers_BenchIssues>Bench issues</TM_BenchWorkers_BenchIssues>
+  <TM_BenchWorkers_ModHooks>Mod hooks affecting bills</TM_BenchWorkers_ModHooks>
+  <TM_BenchWorkers_NoHooks>No external Harmony patches detected on bill checks.</TM_BenchWorkers_NoHooks>
+  <TM_BenchWorkers_NoWorkGiver>No WorkGiverDef covers this bench (fixedBillGiverDefs).</TM_BenchWorkers_NoWorkGiver>
+  <TM_BenchWorkers_Burning>Bench is burning.</TM_BenchWorkers_Burning>
+  <TM_BenchWorkers_UnusableAfterFuel>Bench is not usable for bills (fuel, power, or mod patch).</TM_BenchWorkers_UnusableAfterFuel>
+  <TM_BenchWorkers_NoBills>No bills queued at this bench.</TM_BenchWorkers_NoBills>
+  <TM_BenchWorkers_NoActiveBills>No active bills (paused, suspended, count reached, or blocked by a mod patch on AnyShouldDoNow).</TM_BenchWorkers_NoActiveBills>
+  <TM_BenchWorkers_CircleActive>Magic circle ritual is already active.</TM_BenchWorkers_CircleActive>
+  <TM_BenchWorkers_Dead>Dead</TM_BenchWorkers_Dead>
+  <TM_BenchWorkers_Downed>Downed</TM_BenchWorkers_Downed>
+  <TM_BenchWorkers_Drafted>Drafted</TM_BenchWorkers_Drafted>
+  <TM_BenchWorkers_MissingCapacity>Missing capacity: {0}</TM_BenchWorkers_MissingCapacity>
+  <TM_BenchWorkers_WorkTypeDisabled>Work type disabled: {0} ({1})</TM_BenchWorkers_WorkTypeDisabled>
+  <TM_BenchWorkers_WorkTypeUnassigned>Work type turned off in Work tab: {0} ({1})</TM_BenchWorkers_WorkTypeUnassigned>
+  <TM_BenchWorkers_IsSpirit>Spirits cannot use this bench.</TM_BenchWorkers_IsSpirit>
+  <TM_BenchWorkers_LowMana>Not enough mana: {0} / 50</TM_BenchWorkers_LowMana>
+  <TM_BenchWorkers_OutsideArea>Outside allowed area: {0}</TM_BenchWorkers_OutsideArea>
+  <TM_BenchWorkers_Forbidden>Forbidden (red X)</TM_BenchWorkers_Forbidden>
+  <TM_BenchWorkers_ReservedBy>Reserved by {0}</TM_BenchWorkers_ReservedBy>
+  <TM_BenchWorkers_CannotReserve>Cannot reserve bench</TM_BenchWorkers_CannotReserve>
+  <TM_BenchWorkers_NoPath>No path to bench</TM_BenchWorkers_NoPath>
+  <TM_BenchWorkers_BillWorkTypeMismatch>{0}: requires work type {1}, bench uses {2}</TM_BenchWorkers_BillWorkTypeMismatch>
+  <TM_BenchWorkers_BillSkillTooLow>{0}: {1} {2}/{3}</TM_BenchWorkers_BillSkillTooLow>
+  <TM_BenchWorkers_BillDisallowed>{0}: blocked by bill or mod patch ({1})</TM_BenchWorkers_BillDisallowed>
+  <TM_BenchWorkers_BillDisallowedSilent>{0}: blocked by bill or mod patch (no reason reported)</TM_BenchWorkers_BillDisallowedSilent>
+  <TM_BenchWorkers_RecipeFilterAll>Recipe: All active ({0})</TM_BenchWorkers_RecipeFilterAll>
+  <TM_BenchWorkers_RecipeFilterOne>Recipe: {0}</TM_BenchWorkers_RecipeFilterOne>
+  <TM_BenchWorkers_BillInactive>{0}: bill is currently inactive (paused, suspended, or count reached)</TM_BenchWorkers_BillInactive>
+  <TM_BenchWorkers_BillWrongPawn>{0}: assigned only to {1}</TM_BenchWorkers_BillWrongPawn>
+  <TM_BenchWorkers_BillSlavesOnly>{0}: slaves only</TM_BenchWorkers_BillSlavesOnly>
+  <TM_BenchWorkers_BillMechsOnly>{0}: mechanoids only</TM_BenchWorkers_BillMechsOnly>
+  <TM_BenchWorkers_BillNonMechsOnly>{0}: non-mechanoids only</TM_BenchWorkers_BillNonMechsOnly>
+  <TM_BenchWorkers_BillSkillOutOfRange>{0}: {1} {2} (allowed {3}-{4})</TM_BenchWorkers_BillSkillOutOfRange>
+  <TM_BenchWorkers_BillMissingIngredient>{0}: missing ingredient {1} ({2}/{3})</TM_BenchWorkers_BillMissingIngredient>
+  <TM_BenchWorkers_BillIngredientForbidden>{0}: ingredient {1} is in range but forbidden ({2}/{3})</TM_BenchWorkers_BillIngredientForbidden>
+  <TM_BenchWorkers_BillIngredientOutOfRange>{0}: ingredient {1} is outside search radius {2} ({3}/{4})</TM_BenchWorkers_BillIngredientOutOfRange>
+</LanguageData>

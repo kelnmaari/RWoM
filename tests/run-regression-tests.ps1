@@ -53,7 +53,7 @@ if (!$WithoutCore) { $coreForTests = [IO.Path]::GetFullPath($coreForBuild) }
 # Both output and intermediate directories are outside the source tree; never build net48.
 if (!$ModAssembly) {
     $project = Join-Path $repo 'RimWorldOfMagic/RimWorldOfMagic/RimWorldOfMagic.csproj'
-    $productionArgs = @("-p:OutputPath=$ArtifactsDir/production/out/", "-p:BaseIntermediateOutputPath=$ArtifactsDir/production/obj/", '-p:NuGetAudit=false')
+    $productionArgs = @("-p:OutputPath=$ArtifactsDir/production/out/", "-p:BaseIntermediateOutputPath=$ArtifactsDir/production/obj/", "-p:CoreAssemblyPath=$coreForBuild", '-p:NuGetAudit=false')
     $packageCache = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { Join-Path $HOME '.nuget/packages' }
     & dotnet restore $project --source $packageCache @productionArgs 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'production-restore.log')
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

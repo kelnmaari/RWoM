@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.124",
+      "version": "1.7.2.125",
       "updatedDate": "2026-12-26",
       "changelog": [
+        {
+          "version": "1.7.2.125",
+          "date": "2026-12-26",
+          "note": "Add Check workers diagnostic gizmo and window (auto-covers RWoM and huginn.rwom.* addon benches, per-recipe filter and status breakdown, pawn/skill/work-type/mana/forbid checks, read-only missing/forbidden/out-of-radius ingredient checks, mod hook list, 9-language TM_BenchWorkers localization); fix Arcane Forge right-click silently skipping options when forbidden, missing materials (lazy-format MissingMaterials with missing ingredient), or low mana (< 50)."
+        },
         {
           "version": "1.7.2.124",
           "date": "2026-12-26",
@@ -64,11 +69,6 @@
           "version": "1.7.2.114",
           "date": "2026-12-23",
           "note": "1.7: Fix CompAbilityUserMight.InitializeSkill() PostLoadInit NRE for non-Might custom-class pawns; add enableCollapsibleSpellBar option (Display Options, 9 languages); wake sleeping golems for Dialog_EnterPortal and fix TransferableOneWayWidget.CacheTransferables lazy IEnumerable hiding golems in caravan/portal UI; add Aether Appliances & Aether Realms tables/loot rates to Grimoire Wiki (9 languages); soft-edge fade in TM_PlumeEruption shader. 1.6: Fix fatal ReadingPolicyDatabase.GenerateStartingPolicies() thingClass=null crash by removing incompatible GolemsExtended defs/patches and two missing ITab refs from v1.6/ to match the v1.6 assembly."
-        },
-        {
-          "version": "1.7.2.113",
-          "date": "2026-12-22",
-          "note": "Fixed world-map Aether Currents layer, front markers, and planetary HUD bleeding onto Odyssey orbital maps (WorldRenderMode.Background); restored local F7 overlay and F8 sub-mode cycling on orbital maps."
         }
       ]
     },
@@ -77,9 +77,14 @@
       "packageId": "huginn.rwom.core",
       "workshopId": 3833946439,
       "name": "RWoM Core",
-      "version": "1.7.2.6",
-      "updatedDate": "2026-12-24",
+      "version": "1.7.2.7",
+      "updatedDate": "2026-12-26",
       "changelog": [
+        {
+          "version": "1.7.2.7",
+          "date": "2026-12-26",
+          "note": "Add public BenchWorkerDiagnostics API (IBenchWorkerCheck, IBenchHookReporter, bench registration, and dialog opener) so RWoM addons and third-party mods can participate in bench worker diagnostics without hard dependencies on RimWorldOfMagic."
+        },
         {
           "version": "1.7.2.6",
           "date": "2026-12-24",
@@ -107,9 +112,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.44",
+      "version": "1.7.2.45",
       "updatedDate": "2026-12-26",
       "changelog": [
+        {
+          "version": "1.7.2.45",
+          "date": "2026-12-26",
+          "note": "Add BenchDiagnosticsIntegration (IBenchHookReporter) reporting external Harmony patch owners on ForbidUtility.IsForbidden, BillStack.AnyShouldDoNow, Building_WorkTable.UsableForBillsAfterFueling, Bill.PawnAllowedToStartAnew, WorkGiver_DoMagicBill.JobOnThing, and FloatMenuOptionProvider_WorkGivers.GetWorkGiverOption inside the Check workers dialog."
+        },
         {
           "version": "1.7.2.44",
           "date": "2026-12-26",
@@ -164,11 +174,6 @@
           "version": "1.7.2.34",
           "date": "2026-12-20",
           "note": "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar & map label class icon compat (CM Color Coded Mood Bar & Colony Groups), and full Turkish localization"
-        },
-        {
-          "version": "1.7.2.33",
-          "date": "2026-12-19",
-          "note": "Renamed to Aetheric and updated workshop preview artwork"
         }
       ]
     },

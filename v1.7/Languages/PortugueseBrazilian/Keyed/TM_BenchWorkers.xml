@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BenchWorkers_Gizmo>Verificar trabalhadores</TM_BenchWorkers_Gizmo>
+  <TM_BenchWorkers_GizmoDesc>Inspecione quais colonos podem trabalhar nesta bancada e por que os outros não podem.</TM_BenchWorkers_GizmoDesc>
+  <TM_BenchWorkers_Title>Trabalhadores: {0}</TM_BenchWorkers_Title>
+  <TM_BenchWorkers_Summary>Podem: {0}  |  Bloqueados: {1}</TM_BenchWorkers_Summary>
+  <TM_BenchWorkers_WorkGiverHeader>WorkGiver: {0} ({1})</TM_BenchWorkers_WorkGiverHeader>
+  <TM_BenchWorkers_Refresh>Atualizar</TM_BenchWorkers_Refresh>
+  <TM_BenchWorkers_Search>Pesquisar...</TM_BenchWorkers_Search>
+  <TM_BenchWorkers_OnlyBlocked>Apenas bloqueados</TM_BenchWorkers_OnlyBlocked>
+  <TM_BenchWorkers_IncludeNonHuman>Incluir golens / não humanos</TM_BenchWorkers_IncludeNonHuman>
+  <TM_BenchWorkers_ShowHooks>Mostrar hooks de mods</TM_BenchWorkers_ShowHooks>
+  <TM_BenchWorkers_CanWork>Podem trabalhar</TM_BenchWorkers_CanWork>
+  <TM_BenchWorkers_Blocked>Não podem trabalhar</TM_BenchWorkers_Blocked>
+  <TM_BenchWorkers_None>(nenhum)</TM_BenchWorkers_None>
+  <TM_BenchWorkers_BenchIssues>Problemas da bancada</TM_BenchWorkers_BenchIssues>
+  <TM_BenchWorkers_ModHooks>Hooks de mods que afetam ordens</TM_BenchWorkers_ModHooks>
+  <TM_BenchWorkers_NoHooks>Nenhum patch Harmony externo detectado nas verificações de ordens.</TM_BenchWorkers_NoHooks>
+  <TM_BenchWorkers_NoWorkGiver>Nenhum WorkGiverDef cobre esta bancada (fixedBillGiverDefs).</TM_BenchWorkers_NoWorkGiver>
+  <TM_BenchWorkers_Burning>A bancada está queimando.</TM_BenchWorkers_Burning>
+  <TM_BenchWorkers_UnusableAfterFuel>A bancada não está utilizável para ordens (combustível, energia ou patch de mod).</TM_BenchWorkers_UnusableAfterFuel>
+  <TM_BenchWorkers_NoBills>Não há ordens na fila desta bancada.</TM_BenchWorkers_NoBills>
+  <TM_BenchWorkers_NoActiveBills>Não há ordens ativas (pausadas, suspensas, limite atingido ou bloqueadas por patch em AnyShouldDoNow).</TM_BenchWorkers_NoActiveBills>
+  <TM_BenchWorkers_CircleActive>O ritual do círculo mágico já está ativo.</TM_BenchWorkers_CircleActive>
+  <TM_BenchWorkers_Dead>Morto</TM_BenchWorkers_Dead>
+  <TM_BenchWorkers_Downed>Caído</TM_BenchWorkers_Downed>
+  <TM_BenchWorkers_Drafted>Alistado</TM_BenchWorkers_Drafted>
+  <TM_BenchWorkers_MissingCapacity>Capacidade ausente: {0}</TM_BenchWorkers_MissingCapacity>
+  <TM_BenchWorkers_WorkTypeDisabled>Tipo de trabalho desativado: {0} ({1})</TM_BenchWorkers_WorkTypeDisabled>
+  <TM_BenchWorkers_WorkTypeUnassigned>Tipo de trabalho desligado na aba Trabalho: {0} ({1})</TM_BenchWorkers_WorkTypeUnassigned>
+  <TM_BenchWorkers_IsSpirit>Espíritos não podem usar esta bancada.</TM_BenchWorkers_IsSpirit>
+  <TM_BenchWorkers_LowMana>Mana insuficiente: {0} / 50</TM_BenchWorkers_LowMana>
+  <TM_BenchWorkers_OutsideArea>Fora da área permitida: {0}</TM_BenchWorkers_OutsideArea>
+  <TM_BenchWorkers_Forbidden>Proibido (X vermelho)</TM_BenchWorkers_Forbidden>
+  <TM_BenchWorkers_ReservedBy>Reservado por {0}</TM_BenchWorkers_ReservedBy>
+  <TM_BenchWorkers_CannotReserve>Não é possível reservar a bancada</TM_BenchWorkers_CannotReserve>
+  <TM_BenchWorkers_NoPath>Sem caminho até a bancada</TM_BenchWorkers_NoPath>
+  <TM_BenchWorkers_BillWorkTypeMismatch>{0}: requer tipo de trabalho {1}, a bancada usa {2}</TM_BenchWorkers_BillWorkTypeMismatch>
+  <TM_BenchWorkers_BillSkillTooLow>{0}: {1} {2}/{3}</TM_BenchWorkers_BillSkillTooLow>
+  <TM_BenchWorkers_BillDisallowed>{0}: bloqueado por ordem ou patch de mod ({1})</TM_BenchWorkers_BillDisallowed>
+  <TM_BenchWorkers_BillDisallowedSilent>{0}: bloqueado por ordem ou patch de mod (nenhum motivo informado)</TM_BenchWorkers_BillDisallowedSilent>
+  <TM_BenchWorkers_RecipeFilterAll>Receita: Todas ativas ({0})</TM_BenchWorkers_RecipeFilterAll>
+  <TM_BenchWorkers_RecipeFilterOne>Receita: {0}</TM_BenchWorkers_RecipeFilterOne>
+  <TM_BenchWorkers_BillInactive>{0}: ordem inativa no momento (pausada, suspensa ou limite atingido)</TM_BenchWorkers_BillInactive>
+  <TM_BenchWorkers_BillWrongPawn>{0}: atribuído apenas a {1}</TM_BenchWorkers_BillWrongPawn>
+  <TM_BenchWorkers_BillSlavesOnly>{0}: apenas escravos</TM_BenchWorkers_BillSlavesOnly>
+  <TM_BenchWorkers_BillMechsOnly>{0}: apenas mecanoides</TM_BenchWorkers_BillMechsOnly>
+  <TM_BenchWorkers_BillNonMechsOnly>{0}: apenas não mecanoides</TM_BenchWorkers_BillNonMechsOnly>
+  <TM_BenchWorkers_BillSkillOutOfRange>{0}: {1} {2} (permitido {3}-{4})</TM_BenchWorkers_BillSkillOutOfRange>
+  <TM_BenchWorkers_BillMissingIngredient>{0}: falta o ingrediente {1} ({2}/{3})</TM_BenchWorkers_BillMissingIngredient>
+  <TM_BenchWorkers_BillIngredientForbidden>{0}: o ingrediente {1} está no alcance mas proibido ({2}/{3})</TM_BenchWorkers_BillIngredientForbidden>
+  <TM_BenchWorkers_BillIngredientOutOfRange>{0}: o ingrediente {1} está fora do raio de busca {2} ({3}/{4})</TM_BenchWorkers_BillIngredientOutOfRange>
+</LanguageData>

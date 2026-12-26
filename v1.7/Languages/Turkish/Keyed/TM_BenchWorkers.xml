@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BenchWorkers_Gizmo>Çalışanları kontrol et</TM_BenchWorkers_Gizmo>
+  <TM_BenchWorkers_GizmoDesc>Hangi kolonicilerin bu tezgahta çalışabileceğini ve diğerlerinin neden çalışamadığını incele.</TM_BenchWorkers_GizmoDesc>
+  <TM_BenchWorkers_Title>Çalışanlar: {0}</TM_BenchWorkers_Title>
+  <TM_BenchWorkers_Summary>Çalışabilir: {0}  |  Engelli: {1}</TM_BenchWorkers_Summary>
+  <TM_BenchWorkers_WorkGiverHeader>WorkGiver: {0} ({1})</TM_BenchWorkers_WorkGiverHeader>
+  <TM_BenchWorkers_Refresh>Yenile</TM_BenchWorkers_Refresh>
+  <TM_BenchWorkers_Search>Ara...</TM_BenchWorkers_Search>
+  <TM_BenchWorkers_OnlyBlocked>Yalnızca engelliler</TM_BenchWorkers_OnlyBlocked>
+  <TM_BenchWorkers_IncludeNonHuman>Golemleri / insan olmayanları dahil et</TM_BenchWorkers_IncludeNonHuman>
+  <TM_BenchWorkers_ShowHooks>Mod kancalarını göster</TM_BenchWorkers_ShowHooks>
+  <TM_BenchWorkers_CanWork>Çalışabilir</TM_BenchWorkers_CanWork>
+  <TM_BenchWorkers_Blocked>Çalışamaz</TM_BenchWorkers_Blocked>
+  <TM_BenchWorkers_None>(yok)</TM_BenchWorkers_None>
+  <TM_BenchWorkers_BenchIssues>Tezgah sorunları</TM_BenchWorkers_BenchIssues>
+  <TM_BenchWorkers_ModHooks>Siparişleri etkileyen mod kancaları</TM_BenchWorkers_ModHooks>
+  <TM_BenchWorkers_NoHooks>Sipariş kontrollerinde harici Harmony yaması tespit edilmedi.</TM_BenchWorkers_NoHooks>
+  <TM_BenchWorkers_NoWorkGiver>Bu tezgahı kapsayan WorkGiverDef yok (fixedBillGiverDefs).</TM_BenchWorkers_NoWorkGiver>
+  <TM_BenchWorkers_Burning>Tezgah yanıyor.</TM_BenchWorkers_Burning>
+  <TM_BenchWorkers_UnusableAfterFuel>Tezgah siparişler için kullanılamıyor (yakıt, güç veya mod yaması).</TM_BenchWorkers_UnusableAfterFuel>
+  <TM_BenchWorkers_NoBills>Bu tezgahta bekleyen sipariş yok.</TM_BenchWorkers_NoBills>
+  <TM_BenchWorkers_NoActiveBills>Etkin sipariş yok (duraklatıldı, askıda, limite ulaşıldı veya AnyShouldDoNow yaması tarafından engellendi).</TM_BenchWorkers_NoActiveBills>
+  <TM_BenchWorkers_CircleActive>Büyü çemberi ritüeli zaten etkin.</TM_BenchWorkers_CircleActive>
+  <TM_BenchWorkers_Dead>Ölü</TM_BenchWorkers_Dead>
+  <TM_BenchWorkers_Downed>Yerde</TM_BenchWorkers_Downed>
+  <TM_BenchWorkers_Drafted>Silah altında</TM_BenchWorkers_Drafted>
+  <TM_BenchWorkers_MissingCapacity>Eksik kapasite: {0}</TM_BenchWorkers_MissingCapacity>
+  <TM_BenchWorkers_WorkTypeDisabled>İş türü devre dışı: {0} ({1})</TM_BenchWorkers_WorkTypeDisabled>
+  <TM_BenchWorkers_WorkTypeUnassigned>İş sekmesinde kapalı: {0} ({1})</TM_BenchWorkers_WorkTypeUnassigned>
+  <TM_BenchWorkers_IsSpirit>Ruhlar bu tezgahı kullanamaz.</TM_BenchWorkers_IsSpirit>
+  <TM_BenchWorkers_LowMana>Yetersiz mana: {0} / 50</TM_BenchWorkers_LowMana>
+  <TM_BenchWorkers_OutsideArea>İzin verilen alan dışında: {0}</TM_BenchWorkers_OutsideArea>
+  <TM_BenchWorkers_Forbidden>Yasak (kırmızı X)</TM_BenchWorkers_Forbidden>
+  <TM_BenchWorkers_ReservedBy>{0} tarafından ayrıldı</TM_BenchWorkers_ReservedBy>
+  <TM_BenchWorkers_CannotReserve>Tezgah ayrılamıyor</TM_BenchWorkers_CannotReserve>
+  <TM_BenchWorkers_NoPath>Tezgaha yol yok</TM_BenchWorkers_NoPath>
+  <TM_BenchWorkers_BillWorkTypeMismatch>{0}: {1} iş türü gerekli, tezgah {2} kullanıyor</TM_BenchWorkers_BillWorkTypeMismatch>
+  <TM_BenchWorkers_BillSkillTooLow>{0}: {1} {2}/{3}</TM_BenchWorkers_BillSkillTooLow>
+  <TM_BenchWorkers_BillDisallowed>{0}: sipariş veya mod yaması tarafından engellendi ({1})</TM_BenchWorkers_BillDisallowed>
+  <TM_BenchWorkers_BillDisallowedSilent>{0}: sipariş veya mod yaması tarafından engellendi (neden bildirilmedi)</TM_BenchWorkers_BillDisallowedSilent>
+  <TM_BenchWorkers_RecipeFilterAll>Tarif: Tüm etkinler ({0})</TM_BenchWorkers_RecipeFilterAll>
+  <TM_BenchWorkers_RecipeFilterOne>Tarif: {0}</TM_BenchWorkers_RecipeFilterOne>
+  <TM_BenchWorkers_BillInactive>{0}: sipariş şu anda etkin değil (duraklatıldı, askıda veya limite ulaşıldı)</TM_BenchWorkers_BillInactive>
+  <TM_BenchWorkers_BillWrongPawn>{0}: yalnızca {1} için atandı</TM_BenchWorkers_BillWrongPawn>
+  <TM_BenchWorkers_BillSlavesOnly>{0}: yalnızca köleler</TM_BenchWorkers_BillSlavesOnly>
+  <TM_BenchWorkers_BillMechsOnly>{0}: yalnızca mekanoidler</TM_BenchWorkers_BillMechsOnly>
+  <TM_BenchWorkers_BillNonMechsOnly>{0}: yalnızca mekanoid olmayanlar</TM_BenchWorkers_BillNonMechsOnly>
+  <TM_BenchWorkers_BillSkillOutOfRange>{0}: {1} {2} (izin verilen {3}-{4})</TM_BenchWorkers_BillSkillOutOfRange>
+  <TM_BenchWorkers_BillMissingIngredient>{0}: eksik malzeme {1} ({2}/{3})</TM_BenchWorkers_BillMissingIngredient>
+  <TM_BenchWorkers_BillIngredientForbidden>{0}: {1} malzemesi menzilde ancak yasak ({2}/{3})</TM_BenchWorkers_BillIngredientForbidden>
+  <TM_BenchWorkers_BillIngredientOutOfRange>{0}: {1} malzemesi arama yarıçapı {2} dışında ({3}/{4})</TM_BenchWorkers_BillIngredientOutOfRange>
+</LanguageData>

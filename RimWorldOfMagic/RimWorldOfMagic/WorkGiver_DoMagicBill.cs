@@ -132,7 +132,15 @@ namespace TorannMagic
 
         public static void ResetStaticData()
         {
-            MissingMaterialsTranslated = "MissingMaterials".Translate();
+            MissingMaterialsTranslated = "MissingMaterials".Translate("Ingredients".Translate().ToLower());
+        }
+
+        private static string MissingMaterialsReason(Bill bill)
+        {
+            string ingLabel = bill?.recipe?.ingredients?.FirstOrDefault()?.SummaryFilterFirst;
+            if (!string.IsNullOrEmpty(ingLabel))
+                return "MissingMaterials".Translate(ingLabel);
+            return MissingMaterialsTranslated ?? (MissingMaterialsTranslated = "MissingMaterials".Translate("Ingredients".Translate().ToLower()));
         }
 
         public override Job JobOnThing(Pawn pawn, Thing thing, bool forced = false)
@@ -142,7 +150,7 @@ namespace TorannMagic
             {
                 LocalTargetInfo target = thing;
                 bool ignoreOtherReservations = forced;
-                if (pawn.CanReserve(target, 1, -1, null, ignoreOtherReservations) && !thing.IsBurning() && !thing.IsForbidden(pawn))
+                if (pawn.CanReserve(target, 1, -1, null, ignoreOtherReservations) && !thing.IsBurning() && (forced || !thing.IsForbidden(pawn)))
                 {                   
 
                     CompRefuelable compRefuelable = thing.TryGetComp<CompRefuelable>();
@@ -170,6 +178,10 @@ namespace TorannMagic
                         }
                         else if (compMagic.Mana.CurLevel < .5f)
                         {
+                            if (forced)
+                            {
+                                JobFailReason.Is("TM_InsufficientManaForJob".Translate((compMagic.Mana.CurLevel * 100f).ToString("0.##")));
+                            }
                             return null;
                         }
                     }
@@ -326,7 +338,7 @@ namespace TorannMagic
                                 }
                                 else
                                 {
-                                    JobFailReason.Is(MissingMaterialsTranslated, bill.Label);
+                                    JobFailReason.Is(MissingMaterialsReason(bill), bill.Label);
                                 }
                                 chosenIngThings.Clear();
                             }

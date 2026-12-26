@@ -6,19 +6,19 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.124"
+      "version": "1.7.2.125"
     },
     {
       "id": "core",
       "packageId": "huginn.rwom.core",
       "about": "TorannMagic.Core/About/About.xml",
-      "version": "1.7.2.6"
+      "version": "1.7.2.7"
     },
     {
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.44"
+      "version": "1.7.2.45"
     }
   ],
   "history": [
@@ -1416,6 +1416,30 @@
         "integrations"
       ],
       "note": "Add optional Micro Designations (avilmask.MicroDesignations) compatibility: mark TM_CreateSkeletonMR as ignored (prevents dead DesignationDefs/corpse comp pollution and DoBillsArcaneForge RecipeJobDef log spam), register ArcaneForge_ChunkToMagicyte by defName for DoBill, and enforce spirit, mana (>= 50), and skill checks in MicroDesignationsAdapter."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.7",
+      "components": [
+        "core"
+      ],
+      "note": "Add public BenchWorkerDiagnostics API (IBenchWorkerCheck, IBenchHookReporter, bench registration, and dialog opener) so RWoM addons and third-party mods can participate in bench worker diagnostics without hard dependencies on RimWorldOfMagic."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.125",
+      "components": [
+        "content"
+      ],
+      "note": "Add Check workers diagnostic gizmo and window (auto-covers RWoM and huginn.rwom.* addon benches, per-recipe filter and status breakdown, pawn/skill/work-type/mana/forbid checks, read-only missing/forbidden/out-of-radius ingredient checks, mod hook list, 9-language TM_BenchWorkers localization); fix Arcane Forge right-click silently skipping options when forbidden, missing materials (lazy-format MissingMaterials with missing ingredient), or low mana (< 50)."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.45",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add BenchDiagnosticsIntegration (IBenchHookReporter) reporting external Harmony patch owners on ForbidUtility.IsForbidden, BillStack.AnyShouldDoNow, Building_WorkTable.UsableForBillsAfterFueling, Bill.PawnAllowedToStartAnew, WorkGiver_DoMagicBill.JobOnThing, and FloatMenuOptionProvider_WorkGivers.GetWorkGiverOption inside the Check workers dialog."
     }
   ]
 }
