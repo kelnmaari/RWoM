@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- Mod settings: extended golems, Golemancer brands, spell bar -->
+  <!-- Mod settings: golem cards on World & Events, Golemancer brands and start, spell bar rows under HUD, Icons & Windows -->
   <TM_Ext_GhostGolem>Gólem fantasma</TM_Ext_GhostGolem>
   <TM_Ext_GhostGolemDesc>Desactivado: se ocultan la receta de la estación del fantasma y sus tareas de mejora.</TM_Ext_GhostGolemDesc>
   <TM_Ext_MagicSphere>Esfera mágica</TM_Ext_MagicSphere>
@@ -21,9 +21,9 @@
   <TM_Ext_WoodGolemAxeDesc>Desactivado: se ocultan las tareas de mejora del hacha de leñador, del pico, de la pala y de la multiherramienta.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Concentrador de maná</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Desactivado: el concentrador de maná se oculta en el menú de construcción. Los ya construidos siguen funcionando.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Los gólems de piedra y Maharal minan, transportan y hacen tareas básicas; los de carne transportan y hacen tareas básicas (requiere reiniciar)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Los gólems de piedra y Maharal minan, transportan y hacen tareas básicas; los de carne transportan y hacen tareas básicas</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Desactivado: estos gólems no reciben los tipos de trabajo Minería, Transporte ni Tareas básicas tras el próximo reinicio. Los gólems aplican el cambio la próxima vez que despierten.</TM_Ext_GolemExtraLaborDesc>
-  <TM_Ext_FleshGolemMining>Los gólems de carne también minan, con minería 2 (requiere reiniciar)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMining>Los gólems de carne también minan, con minería 2</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>Activado: tras el próximo reinicio los gólems de carne reciben el tipo de trabajo Minería con habilidad 2. Requiere el ajuste de trabajo de gólems de arriba.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Los gólems de apoyo empiezan con "descansar inactivo" activado</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Desactivado: los nuevos fantasmas y esferas conservan los ajustes normales de RoM. El botón sigue funcionando en cada gólem.</TM_Ext_GolemRestIdleDefaultDesc>
@@ -87,24 +87,28 @@
   <TM_Ext_SpellBarRecentDesc>Cuántos hechizos lanzados recientemente permanecen visibles mientras la barra está plegada.</TM_Ext_SpellBarRecentDesc>
   <TM_Ext_SpellBarStartExpanded>La barra de hechizos empieza desplegada</TM_Ext_SpellBarStartExpanded>
   <TM_Ext_SpellBarStartExpandedDesc>Activado: la barra de hechizos de cada colono empieza desplegada la primera vez. El botón sigue alternándola.</TM_Ext_SpellBarStartExpandedDesc>
-  <TM_Ext_SubNewGolems>Gólems extendidos</TM_Ext_SubNewGolems>
-  <TM_Ext_SubNewGolemsHint>Desactivar un gólem oculta la receta de su estación y sus tareas. Los gólems y estaciones que ya tienes siguen funcionando.</TM_Ext_SubNewGolemsHint>
-  <TM_Ext_SubGolemBehavior>Gólems extendidos: comportamiento y equilibrio</TM_Ext_SubGolemBehavior>
-  <TM_Ext_SubGolemBehaviorHint>Trabajo de gólems, descanso inactivo, caravanas, parada, energía y valores de carga.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubNewGolems>Lista de gólems y estaciones</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Qué gólems, mejoras de gólem y construcciones de gólem se pueden fabricar.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Trabajo y descanso de gólems</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Tipos de trabajo de los gólems, descanso inactivo y despertar para caravanas.</TM_Ext_SubGolemBehaviorHint>
   <TM_Ext_SubBrands>Marcas del golemante</TM_Ext_SubBrands>
-  <TM_Ext_SubBrandsHint>Potencia, límites y marcado de combate de Marca cuerpo a cuerpo y Marca arcana.</TM_Ext_SubBrandsHint>
-  <TM_Ext_SubSpellBar>Barra de hechizos</TM_Ext_SubSpellBar>
-  <TM_Ext_SubSpellBarHint>Cómo se comporta la barra de hechizos plegable. Actívala o desactívala en HUD, Icons &amp; Windows.</TM_Ext_SubSpellBarHint>
-  <TM_Ext_AllOn>Activar todo</TM_Ext_AllOn>
-  <TM_Ext_AllOff>Desactivar todo</TM_Ext_AllOff>
-  <TM_Ext_Reset>Restablecer opciones extendidas</TM_Ext_Reset>
+  <TM_Ext_SubBrandsHint>Potencia y límites de Marca cuerpo a cuerpo y Marca arcana, marcado de combate y coste de las marcas.</TM_Ext_SubBrandsHint>
+  <TM_Ext_AllOn>Activar todos los gólems</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Desactivar todos los gólems</TM_Ext_AllOff>
+  <TM_Ext_Reset>Restablecer opciones de gólems</TM_Ext_Reset>
   <TM_FeatureOffInSettings>Esto está desactivado en los ajustes del mod Rim of Magic.</TM_FeatureOffInSettings>
   <TM_Ext_SubStart>Inicio de golemante</TM_Ext_SubStart>
   <TM_Ext_SubStartHint>El escenario El golemante exiliado y la ideoligión Aristocracia arcana.</TM_Ext_SubStartHint>
-  <TM_Ext_ExiledGolemancer>Escenario El golemante exiliado (requiere reiniciar)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancer>Escenario El golemante exiliado</TM_Ext_ExiledGolemancer>
   <TM_Ext_ExiledGolemancerDesc>Desactivado: el escenario no aparece en la lista al empezar una nueva partida. Las partidas ya iniciadas con él siguen cargando.</TM_Ext_ExiledGolemancerDesc>
   <TM_Ext_AristocracyAutoPick>El golemante exiliado empieza con una ideoligión de Aristocracia arcana</TM_Ext_AristocracyAutoPick>
   <TM_Ext_AristocracyAutoPickDesc>Desactivado: el inicio El golemante exiliado conserva la ideoligión que elegiste. Requiere el DLC Ideology.</TM_Ext_AristocracyAutoPickDesc>
-  <TM_Ext_AristocracyForAI>Las ideoligiones aleatorias pueden usar Aristocracia arcana (requiere reiniciar)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAI>Las ideoligiones aleatorias pueden usar Aristocracia arcana</TM_Ext_AristocracyForAI>
   <TM_Ext_AristocracyForAIDesc>Desactivado: las ideoligiones generadas (otras facciones, ideoligiones aleatorias del jugador) nunca eligen este meme. Puedes seguir eligiéndolo tú mismo. Requiere el DLC Ideology.</TM_Ext_AristocracyForAIDesc>
+  <TM_Ext_SubGolemCombat>Combate y encantamiento de gólems</TM_Ext_SubGolemCombat>
+  <TM_Ext_SubGolemCombatHint>Parada y contraataque de los gólems y potencia del encantamiento con gemas.</TM_Ext_SubGolemCombatHint>
+  <TM_Ext_SubGolemEnergy>Energía, concentradores y carga</TM_Ext_SubGolemEnergy>
+  <TM_Ext_SubGolemEnergyHint>Barra de energía de los gólems, núcleos de energía, concentradores de maná y capacidad del cangrejo de carga.</TM_Ext_SubGolemEnergyHint>
+  <TM_Ext_ResetNote>Nota: Restablecer también restaura opciones que requieren reiniciar; reinicia el juego después.</TM_Ext_ResetNote>
+  <TM_Ext_RestartNote>Nota: reinicia el juego después de cambiar esto.</TM_Ext_RestartNote>
 </LanguageData>

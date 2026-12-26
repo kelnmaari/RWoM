@@ -21,9 +21,9 @@
   <TM_Ext_WoodGolemAxeDesc>Desativado: as tarefas de melhoria do machado de lenhador, da picareta, da pá e da multiferramenta ficam ocultas.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Concentrador de mana</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Desativado: o concentrador de mana fica oculto no menu de construção. Os já construídos continuam funcionando.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Golens de pedra e Maharal mineram, transportam e fazem trabalho básico; golens de carne transportam e fazem trabalho básico (requer reinício)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLabor>Golens de pedra e Maharal mineram, transportam e fazem trabalho básico; golens de carne transportam e fazem trabalho básico</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Desativado: esses golens não recebem os tipos de trabalho Mineração, Transporte ou Básico após o próximo reinício. Os golens aplicam a mudança na próxima vez que acordarem.</TM_Ext_GolemExtraLaborDesc>
-  <TM_Ext_FleshGolemMining>Golens de carne também mineram, com mineração 2 (requer reinício)</TM_Ext_FleshGolemMining>
+  <TM_Ext_FleshGolemMining>Golens de carne também mineram, com mineração 2</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>Ativado: após o próximo reinício os golens de carne recebem o tipo de trabalho Mineração com habilidade 2. Requer a opção de trabalho dos golens acima.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Golens de suporte começam com "descansar quando ocioso" ativado</TM_Ext_GolemRestIdleDefault>
   <TM_Ext_GolemRestIdleDefaultDesc>Desativado: novos fantasmas e esferas mantêm as configurações normais do RoM. O botão continua funcionando em cada golem.</TM_Ext_GolemRestIdleDefaultDesc>
@@ -87,24 +87,28 @@
   <TM_Ext_SpellBarRecentDesc>Quantos feitiços lançados recentemente ficam visíveis enquanto a barra está recolhida.</TM_Ext_SpellBarRecentDesc>
   <TM_Ext_SpellBarStartExpanded>A barra de feitiços começa expandida</TM_Ext_SpellBarStartExpanded>
   <TM_Ext_SpellBarStartExpandedDesc>Ativado: a barra de feitiços de cada peão começa expandida na primeira vez. O botão continua alternando.</TM_Ext_SpellBarStartExpandedDesc>
-  <TM_Ext_SubNewGolems>Golens estendidos</TM_Ext_SubNewGolems>
-  <TM_Ext_SubNewGolemsHint>Desativar um golem oculta a receita da estação e suas tarefas. Golens e estações que você já tem continuam funcionando.</TM_Ext_SubNewGolemsHint>
-  <TM_Ext_SubGolemBehavior>Golens estendidos: comportamento e balanceamento</TM_Ext_SubGolemBehavior>
-  <TM_Ext_SubGolemBehaviorHint>Trabalho dos golens, descansar quando ocioso, caravanas, aparar, energia e valores de carga.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubNewGolems>Lista de golens e estações</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Quais golens, melhorias de golem e construções de golem podem ser feitos.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Trabalho e descanso dos golens</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Tipos de trabalho dos golens, descanso quando ociosos e despertar para caravanas.</TM_Ext_SubGolemBehaviorHint>
   <TM_Ext_SubBrands>Marcas do golemante</TM_Ext_SubBrands>
-  <TM_Ext_SubBrandsHint>Força, limites e marcação de combate das Marcas Corpo a Corpo e Arcana.</TM_Ext_SubBrandsHint>
-  <TM_Ext_SubSpellBar>Barra de feitiços</TM_Ext_SubSpellBar>
-  <TM_Ext_SubSpellBarHint>Como a barra de feitiços recolhível se comporta. Ative ou desative em HUD, Ícones &amp; Janelas.</TM_Ext_SubSpellBarHint>
-  <TM_Ext_AllOn>Ativar tudo</TM_Ext_AllOn>
-  <TM_Ext_AllOff>Desativar tudo</TM_Ext_AllOff>
-  <TM_Ext_Reset>Redefinir opções estendidas</TM_Ext_Reset>
+  <TM_Ext_SubBrandsHint>Força e limites das Marcas Corpo a Corpo e Arcana, marcação de combate e custo das marcas.</TM_Ext_SubBrandsHint>
+  <TM_Ext_AllOn>Ativar todos os golens</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Desativar todos os golens</TM_Ext_AllOff>
+  <TM_Ext_Reset>Redefinir opções de golens</TM_Ext_Reset>
   <TM_FeatureOffInSettings>Isso está desativado nas configurações do mod Rim of Magic.</TM_FeatureOffInSettings>
   <TM_Ext_SubStart>Início de golemante</TM_Ext_SubStart>
   <TM_Ext_SubStartHint>O cenário Golemante Exilado e a ideologia Aristocracia Arcana.</TM_Ext_SubStartHint>
-  <TM_Ext_ExiledGolemancer>Cenário Golemante Exilado (requer reinício)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancer>Cenário Golemante Exilado</TM_Ext_ExiledGolemancer>
   <TM_Ext_ExiledGolemancerDesc>Desativado: o cenário não aparece ao iniciar um novo jogo. Os jogos iniciados com ele continuam carregando.</TM_Ext_ExiledGolemancerDesc>
   <TM_Ext_AristocracyAutoPick>O Golemante Exilado começa com uma ideologia de Aristocracia Arcana</TM_Ext_AristocracyAutoPick>
   <TM_Ext_AristocracyAutoPickDesc>Desativado: o início Golemante Exilado mantém a ideologia que você escolheu. Requer o DLC Ideology.</TM_Ext_AristocracyAutoPickDesc>
-  <TM_Ext_AristocracyForAI>Ideologias aleatórias podem usar Aristocracia Arcana (requer reinício)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAI>Ideologias aleatórias podem usar Aristocracia Arcana</TM_Ext_AristocracyForAI>
   <TM_Ext_AristocracyForAIDesc>Desativado: ideologias geradas (outras facções, ideologias aleatórias do jogador) nunca escolhem o meme. Você ainda pode escolhê-lo manualmente. Requer o DLC Ideology.</TM_Ext_AristocracyForAIDesc>
+  <TM_Ext_SubGolemCombat>Combate e encantamento dos golens</TM_Ext_SubGolemCombat>
+  <TM_Ext_SubGolemCombatHint>Aparar e contra-ataque dos golens e força do encantamento com gemas.</TM_Ext_SubGolemCombatHint>
+  <TM_Ext_SubGolemEnergy>Energia, concentradores e carga</TM_Ext_SubGolemEnergy>
+  <TM_Ext_SubGolemEnergyHint>Barra de energia dos golens, núcleos de energia, concentradores de mana e capacidade do caranguejo de carga.</TM_Ext_SubGolemEnergyHint>
+  <TM_Ext_ResetNote>Nota: Redefinir também restaura opções que exigem reinício; reinicie o jogo depois.</TM_Ext_ResetNote>
+  <TM_Ext_RestartNote>Nota: reinicie o jogo depois de alterar isto.</TM_Ext_RestartNote>
 </LanguageData>
