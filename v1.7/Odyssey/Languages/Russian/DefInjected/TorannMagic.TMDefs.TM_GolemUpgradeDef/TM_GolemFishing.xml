@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_WoodFishingTool.label>удочка и сеть</TM_Golem_WoodFishingTool.label>
+  <TM_Golem_WoodFishingTool.description>Устанавливает рунные удочку и рыболовную сеть на руку голема.\n- Открывает рыбалку.\n- Использует навык обращения с животными (как и дрессировка): 4, +2 за уровень усиления навыков.\n- Бонус материала к обращению с животными: дерево +0, сталь +2 (выберите заказ).\nИНСТРУМЕНТ: только один из топора, кирки, лопаты, мультиинструмента или удочки с сетью (Odyssey).</TM_Golem_WoodFishingTool.description>
+  <TM_Bone_FishingTool.label>удочка и сеть</TM_Bone_FishingTool.label>
+  <TM_Bone_FishingTool.description>Привязывает удочку и рыболовную сеть к руке: открывает рыбалку (навык: резной череп; удочка из кости и сеть из ткани, без бонуса). ИНСТРУМЕНТ: только один из кирки, топора, лопаты, мультиинструмента или удочки с сетью (Odyssey).</TM_Bone_FishingTool.description>
+</LanguageData>

@@ -30,7 +30,7 @@
 - Growing work enabled (sow and harvest crops).
 - Plants starts at 0; skill enhancement raises it by 1 per level (max 5).
 - Material bonus to its skill: bone +0, stone +0, steel +2 (choose the bill). Only bone, stone and steel shovels exist, so straw golems stay the better farmers.
-TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
+TOOL: only one of woodcutter's axe, pickaxe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Shovel</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>

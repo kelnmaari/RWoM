@@ -21,8 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Off: the woodcutter's axe, pickaxe, shovel and multi-tool upgrade bills are hidden.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Mana concentrator</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Off: the mana concentrator is hidden in the build menu. Built ones keep working.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Stone and Maharal golems mine, haul and do basic work; flesh golems haul and do basic work</TM_Ext_GolemExtraLabor>
-  <TM_Ext_GolemExtraLaborDesc>Off: these golems get no Mining, Hauling or BasicWorker work types after the next restart. Golems pick up the change when they next wake.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemExtraLabor>Stone and Maharal golems mine and haul; flesh golems haul</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>Off: these golems get no Mining or Hauling work types after the next restart (basic work and firefighting stay on). Golems pick up the change when they next wake.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_FleshGolemMining>Flesh golems also mine, at mining skill 2</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>On: flesh golems get the Mining work type at skill 2 after the next restart. Needs the golem labor setting above.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Support golems start with "rest when idle" on</TM_Ext_GolemRestIdleDefault>

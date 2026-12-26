@@ -44,6 +44,10 @@
 				<workTypeDef>Cleaning</workTypeDef>
 				<priority>3</priority>
 			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
 		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 	
@@ -106,6 +110,10 @@
 				<workTypeDef>Cleaning</workTypeDef>
 				<priority>3</priority>
 			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
 		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 	
@@ -149,6 +157,19 @@
 				<workTypeDef>Cleaning</workTypeDef>
 				<priority>2</priority>
 			</li>
+			<li>
+				<workTypeDef>Tailoring</workTypeDef>
+				<priority>2</priority>
+				<golemUpgradeDef>TM_Golem_SilkSkills</golemUpgradeDef>
+				<requiresUpgrade>false</requiresUpgrade>
+				<upgradedSkill>Crafting</upgradedSkill>
+				<initialSkillLevel>5</initialSkillLevel>
+				<skillBonusPerUpgrade>1</skillBonusPerUpgrade>
+			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
 		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
@@ -173,6 +194,16 @@
 		  <li>TM_Golem_StoneToBricks</li>
 		  <li>TM_Golem_StoneLifeStage</li>
 		</upgrades>			
+		<golemWorkTypes>
+			<li>
+				<workTypeDef>Firefighter</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
+		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 	
 	<TorannMagic.TMDefs.TM_GolemDef ParentName="TM_StoneGolem">
@@ -235,6 +266,16 @@
 		  <li>TM_Golem_MaharalPower</li>
 		  <li>TM_Golem_MaharalLifeStage</li>
 		</upgrades>			
+		<golemWorkTypes>
+			<li>
+				<workTypeDef>Firefighter</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
+		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_MechaGolem">
@@ -271,7 +312,21 @@
 		  <li>TM_Golem_MechaWaterShard</li>
 		  <li>TM_Golem_MechaEarthShard</li>
 		  <li>TM_Golem_MechaLightningShard</li>
-		</upgrades>			
+		</upgrades>
+		<!-- Ability work: the mining laser mines designated rock while Mining is enabled (Abilities window) -->
+		<golemWorkTypes>
+		  <li><workTypeDef>Mining</workTypeDef><priority>3</priority><golemUpgradeDef>TM_Golem_MechaMiningLaser</golemUpgradeDef><requiresUpgrade>true</requiresUpgrade><abilityWork>true</abilityWork><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>6</initialSkillLevel><skillBonusPerUpgrade>2</skillBonusPerUpgrade></li>
+			<li>
+				<workTypeDef>Firefighter</workTypeDef>
+				<priority>3</priority>
+				<golemUpgradeDef>TM_Golem_MechaExtinguisher</golemUpgradeDef>
+				<requiresUpgrade>true</requiresUpgrade>
+			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
+		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_FleshGolem">
@@ -309,7 +364,21 @@
 		  <li>TM_Golem_Flesh_ChestCage</li>
 		  <li>TM_Golem_Flesh_SpineGuard</li>
 		  <li>TM_Golem_Flesh_LegPlates</li>
-		</upgrades>			
+		</upgrades>
+		<!-- Ability work: the left cleaver harvests while Growing is enabled, the right cleaver cuts designated plants while
+		     Plant cutting is enabled (Abilities window). The golem never sows or hand-cuts. -->
+		<golemWorkTypes>
+		  <li><workTypeDef>Growing</workTypeDef><priority>3</priority><golemUpgradeDef>TM_Golem_Flesh_LeftArmCleaver</golemUpgradeDef><requiresUpgrade>true</requiresUpgrade><abilityWork>true</abilityWork><upgradedSkill>Plants</upgradedSkill><initialSkillLevel>4</initialSkillLevel><skillBonusPerUpgrade>0</skillBonusPerUpgrade></li>
+		  <li><workTypeDef>PlantCutting</workTypeDef><priority>3</priority><golemUpgradeDef>TM_Golem_Flesh_RightArmCleaver</golemUpgradeDef><requiresUpgrade>true</requiresUpgrade><abilityWork>true</abilityWork><upgradedSkill>Plants</upgradedSkill><initialSkillLevel>4</initialSkillLevel><skillBonusPerUpgrade>0</skillBonusPerUpgrade></li>
+			<li>
+				<workTypeDef>Firefighter</workTypeDef>
+				<priority>3</priority>
+			</li>
+			<li>
+				<workTypeDef>BasicWorker</workTypeDef>
+				<priority>3</priority>
+			</li>
+		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>	
 	
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_HollowGolem">
@@ -358,6 +427,12 @@
 		  <li>TM_Golem_HollowOrbOfExtinguishedFlames</li>
 		  <li>TM_Golem_HollowFlamesOfDevouringApathy</li>
 		</upgrades>			
+		<golemWorkTypes>
+			<li>
+				<workTypeDef>Firefighter</workTypeDef>
+				<priority>3</priority>
+			</li>
+		</golemWorkTypes>
 	</TorannMagic.TMDefs.TM_GolemDef>
 
 </Defs>

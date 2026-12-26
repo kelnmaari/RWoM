@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Odyssey only (LoadFolders: v1.7/Odyssey). Fishing rod and net (one tool) for wood and bone golems: unlocks Fishing (GolemWorkUnlockExtension)
+       and shares the golem's one-tool-at-a-time group (WoodTool / BoneTool). Wiring: Odyssey/Patches/TM_GolemFishing.xml -->
+
+  <!-- ================= Wood golem ================= -->
+
+  <HediffDef>
+    <defName>TM_WoodGolemFishingToolHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>fishing rod and net</label>
+    <description>A rune-bound fishing rod and net fitted to the golem's arm. The golem fishes (skill enhancement raises animals).</description>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Golem_WoodFishingTool</defName>
+    <label>fishing rod and net</label>
+    <description>Fits a rune-bound fishing rod and net to the golem's arm.
+- Fishing work enabled.
+- Uses the animals skill (same as handling): 4, plus 2 per skill enhancement level.
+- Material bonus to animals: wood +0, steel +2 (choose the bill).
+TOOL: only one of woodcutter's axe, pickaxe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
+    <maxLevel>1</maxLevel>
+    <recipe>TM_WoodGolem_FishingTool</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <hediff>TM_WoodGolemFishingToolHD</hediff>
+    <hediffSeverityPerLevel>1</hediffSeverityPerLevel>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemWorkUnlockExtension">
+        <workTypes>
+          <li>Fishing</li>
+        </workTypes>
+      </li>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
+        <group>WoodTool</group>
+        <toolSkills>
+          <li>Animals</li>
+        </toolSkills>
+      </li>
+    </modExtensions>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base">
+    <defName>TM_WoodGolem_FishingTool_Wood</defName>
+    <label>fishing rod and net (wood)</label>
+    <description>Fits a rune-bound fishing rod and net to the wood golem's arm. It can then fish; skill enhancement raises its animals skill. Not possible while another tool is fitted. Rod made of wood: no skill bonus. Pick one material per tool.</description>
+    <jobString>fitting fishing rod and net (wood)</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>Cloth</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <baseRecipe>TM_WoodGolem_FishingTool</baseRecipe>
+        <skillBonus>0</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base">
+    <defName>TM_WoodGolem_FishingTool</defName>
+    <label>fishing rod and net (steel)</label>
+    <description>Fits a rune-bound fishing rod and net to the wood golem's arm. It can then fish; skill enhancement raises its animals skill. Not possible while another tool is fitted. Rod made of steel: +2 animals. Pick one material per tool.</description>
+    <jobString>fitting fishing rod and net (steel)</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Cloth</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <skillBonus>2</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <!-- ================= Bone golem ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Bone_FishingTool</defName>
+    <label>fishing rod and net</label>
+    <description>Binds a fishing rod and net to the arm: enables fishing (skill: carved skull; bone rod and cloth net, no bonus). TOOL: only one of pickaxe, axe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
+    <maxLevel>1</maxLevel>
+    <recipe>TM_Bone_FishingTool</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemWorkUnlockExtension">
+        <workTypes>
+          <li>Fishing</li>
+        </workTypes>
+      </li>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
+        <group>BoneTool</group>
+        <toolSkills>
+          <li>Animals</li>
+        </toolSkills>
+      </li>
+    </modExtensions>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_FishingTool</defName>
+    <label>bind fishing rod and net</label>
+    <description>Binds a fishing rod and net to the bone golem's arm: it can fish. Only one tool at a time. Bone rod (one animal corpse) and cloth net: no skill bonus.</description>
+    <jobString>binding fishing rod and net</jobString>
+    <skillRequirements>
+      <Construction>4</Construction>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>CorpsesAnimal</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesAnimal</li>
+      </categories>
+      <thingDefs>
+        <li>Cloth</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemToolMaterialExtension">
+        <skillBonus>0</skillBonus>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>

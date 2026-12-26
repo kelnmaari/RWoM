@@ -49,7 +49,7 @@
 	<TorannMagic.TMDefs.TM_GolemUpgradeDef>
 		<defName>TM_Golem_MechaExtinguisher</defName>
 		<label>extinguisher</label>
-		<description>Adds the ability to quickly douse fires.</description>
+		<description>Adds the ability to quickly douse fires. Enables firefighting work.</description>
 		<recipe>TM_Mecha-Golem_Extinguisher</recipe>
 		<bodypart>Mecha_Back</bodypart>
 		<partRequiresUpgrade>false</partRequiresUpgrade>

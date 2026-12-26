@@ -13,7 +13,7 @@
   <TM_Golem_MechaEnergyRate.description>Збільшує швидкість заряду енергії на 20% за рівень. Початкова швидкість перезарядки становить 50 енерговитрат на годину при відключенні від електромережі. Підключення до джерела живлення збільшує швидкість перезарядки.</TM_Golem_MechaEnergyRate.description>
 
   <TM_Golem_MechaExtinguisher.label>вогнегасник</TM_Golem_MechaExtinguisher.label>
-  <TM_Golem_MechaExtinguisher.description>Додає можливість швидкого гасіння пожеж.</TM_Golem_MechaExtinguisher.description>
+  <TM_Golem_MechaExtinguisher.description>Додає можливість швидкого гасіння пожеж. Вмикає роботу з гасіння пожеж.</TM_Golem_MechaExtinguisher.description>
 
   <TM_Golem_MechaBallisticPlate.label>балістична пластина</TM_Golem_MechaBallisticPlate.label>
   <TM_Golem_MechaBallisticPlate.description>Збільшує броню, але зменшує рух для кожного рівня:

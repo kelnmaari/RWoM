@@ -32,6 +32,8 @@ namespace TorannMagic.TMDefs
             public int skillBonusPerUpgrade = 1;
             public bool requiresUpgrade = false;
             public bool enabled = true;
+            // Work done only through the golem's ability (WorkGiver_GolemAbility); the work type's other givers are dropped for this golem
+            public bool abilityWork = false;
         }
 
         public List<GolemWorkTypes> golemWorkTypes = new List<GolemWorkTypes>();

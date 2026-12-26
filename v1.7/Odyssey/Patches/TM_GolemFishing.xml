@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Odyssey only. Wood and bone golems: fishing rod and net (one tool) (Odyssey/Defs/TM_GolemFishing.xml) unlock Fishing (GolemWorkUnlockExtension).
+       The Fishing entry repeats the golem's Handling skill values (animals), so both give the same level. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/golemWorkTypes</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/upgrades</xpath>
+          <value>
+            <li>TM_Golem_WoodFishingTool</li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Wood"]/golemWorkTypes</xpath>
+          <value>
+            <li>
+              <workTypeDef>Fishing</workTypeDef>
+              <priority>3</priority>
+              <golemUpgradeDef>TM_Golem_WoodSkills</golemUpgradeDef>
+              <requiresUpgrade>false</requiresUpgrade>
+              <upgradedSkill>Animals</upgradedSkill>
+              <initialSkillLevel>4</initialSkillLevel>
+              <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
+            </li>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Bone"]/golemWorkTypes</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Bone"]/upgrades</xpath>
+          <value>
+            <li>TM_Bone_FishingTool</li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Bone"]/golemWorkTypes</xpath>
+          <value>
+            <li>
+              <workTypeDef>Fishing</workTypeDef>
+              <priority>2</priority>
+              <golemUpgradeDef>TM_Bone_Skull</golemUpgradeDef>
+              <requiresUpgrade>false</requiresUpgrade>
+              <upgradedSkill>Animals</upgradedSkill>
+              <initialSkillLevel>0</initialSkillLevel>
+              <skillBonusPerUpgrade>1</skillBonusPerUpgrade>
+            </li>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>
