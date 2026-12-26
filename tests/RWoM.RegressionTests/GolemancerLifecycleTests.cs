@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Xml.Linq;
 using RimWorld;
 using TorannMagic;
 using TorannMagic.ClassProgression;
@@ -17,7 +18,8 @@ internal static class GolemancerLifecycleTests
         yield return new("GolemancerLifecycle.SourcePairsRepairControlsWithoutChangingEffects", Pairs);
         yield return new("GolemancerLifecycle.MalformedPairsAndTransferredSourcesAreRemovedTogether", Invalid);
         yield return new("GolemancerLifecycle.DespawnedWallAndClassicStatePreserved", Wall);
-        yield return new("GolemancerLifecycle.NativeScribePreservesBrandsWallAndDormantGolem", Save);
+        yield return new("GolemancerLifecycle.NativeScribePreservesBrandsWallAndDormantGolem", r => Save(r, legacy: false));
+        yield return new("GolemancerLifecycle.NativeScribeDefaultsDormantAbilitiesForOldSaves", r => Save(r, legacy: true));
         yield return new("GolemancerLifecycle.ExactNativeOwnershipAndMissingMasterOwner", Owners);
         yield return new("GolemancerLifecycle.WorkstationFramesMatchAssetCase", r =>
         {
@@ -73,7 +75,9 @@ internal static class GolemancerLifecycleTests
             Brand.TryGetComp<HediffComp_BrandingBase>().BranderPawn = Caster;
             Target.health.hediffSet.hediffs.Add(Brand);
             Golem = new CompGolem { parent = GolemPawn, pawnMaster = Caster, dormantPosition = new IntVec3(11, 0, 13),
-                dormantRotation = Rot4.West, energyPctShouldRest = .27f, followsMaster = false, followsMasterDrafted = true };
+                dormantRotation = Rot4.West, energyPctShouldRest = .27f, minEnergyPctForAbilities = .38f,
+                energyPctShouldAwaken = .82f, followsMaster = true, followsMasterDrafted = true,
+                remainDormantWhenUpgrading = false, useAbilitiesWhenDormant = false };
             GolemPawn.AllComps.Add(Golem);
             Set(Golem, "golem", new TM_Golem { shardLevel = 3, upgrades = [new TM_GolemUpgrade { currentLevel = 7, enabled = false }] });
             Set(Golem, "innerContainer", new ThingOwner<Thing>(Golem));
@@ -165,7 +169,7 @@ internal static class GolemancerLifecycleTests
             Scribe_Deep.Look(ref Wall, "wall");
         }
     }
-    static void Save(RuntimeFixture r)
+    static void Save(RuntimeFixture r, bool legacy)
     {
         using var f = new Fixture(r); f.AddPair(); f.Magic.livingWall = f.Wall; f.Magic.sigilDraining = true;
         Envelope.Magic = f.Magic; Envelope.Golem = f.Golem; Envelope.Source = f.Brand.TryGetComp<HediffComp_BrandingBase>();
@@ -174,8 +178,17 @@ internal static class GolemancerLifecycleTests
         try
         {
             try { Scribe.saver.InitSaving(path, "regression"); Scribe_Deep.Look(ref envelope, "native"); Scribe.saver.FinalizeSaving(); } finally { Scribe.ForceStop(); }
+            if (legacy)
+            {
+                var document = XDocument.Load(path);
+                document.Descendants("useAbilitiesWhenDormant").Single().Remove();
+                document.Save(path);
+            }
             f.Magic.BrandPawns.Clear(); f.Magic.BrandDefs.Clear(); f.Magic.livingWall = null; f.Golem.pawnMaster = null; Envelope.Source.BranderPawn = null; envelope = null!;
             f.Energy.CurLevel = 0f;
+            f.Golem.followsMaster = false; f.Golem.followsMasterDrafted = false;
+            f.Golem.remainDormantWhenUpgrading = true; f.Golem.useAbilitiesWhenDormant = !legacy;
+            f.Golem.energyPctShouldRest = .1f; f.Golem.minEnergyPctForAbilities = .2f; f.Golem.energyPctShouldAwaken = 1f;
             try
             {
                 Scribe.loader.InitLoading(path); Scribe_Deep.Look(ref envelope, "native");
@@ -193,6 +206,14 @@ internal static class GolemancerLifecycleTests
             Check.Same(f.BrandDef, f.Magic.BrandDefs.Single(), "native paired def retained");
             Check.Same(f.Caster, Envelope.Source.BranderPawn, "native hediff source reference retained");
             Check.Same(f.Caster, f.Golem.pawnMaster, "native golem master bond retained");
+            Check.Equal(true, f.Golem.followsMaster, "follow master survives reload");
+            Check.Equal(true, f.Golem.followsMasterDrafted, "draft-only follow survives reload");
+            Check.Equal(false, f.Golem.remainDormantWhenUpgrading, "upgrade policy survives reload");
+            Check.Equal(legacy, f.Golem.useAbilitiesWhenDormant, legacy
+                ? "missing dormant ability setting keeps the original enabled default"
+                : "disabled dormant abilities survive reload");
+            Check.Equal(.38f, f.Golem.minEnergyPctForAbilities, "ability threshold survives reload");
+            Check.Equal(.82f, f.Golem.energyPctShouldAwaken, "wake threshold survives reload");
             var state = f.Golem.Golem; var container = f.Golem.GetDirectlyHeldThings();
             GolemancerLifecycle.Restore(f.Magic); GolemancerLifecycle.Restore(f.Magic);
             Check.Same(state, f.Golem.Golem, "maintenance does not reconstruct golem"); Check.Same(container, f.Golem.GetDirectlyHeldThings(), "native dormant container retained");

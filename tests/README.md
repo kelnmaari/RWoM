@@ -118,6 +118,20 @@ the union of comma-separated name substrings. A single substring keeps its exist
 meaning. Add `-Reverse` to run the selected cases in reverse registration order in
 one process. Always pass an `-ArtifactsDir` outside the repository.
 
+Use `-Filter 'GolemBehavior.,GolemancerLifecycle.NativeScribe,GolemTravel.,GolemEnergy.'`
+for golem gameplay regressions. These cover dormancy, reactivation and charge
+retention; Scribe configuration round trips and old-save defaults; caravan and
+portal selection and close behavior; Follow Master, timed standby and caravan
+late joins; and peaceful retaliation and support melee restrictions.
+
+The same filter checks carrier docking, launch timing, recharge reserves and
+rebuild payments; level-one mecha self-shield warmup, cooldown and energy cost;
+and the Vanilla Melee Modes adapter's parry offsets and text fallback. The
+fixtures run production logic and native holders, Scribe, transfer-list caching
+and caravan membership. They supply placement, graphics, rebuild resurrection
+and vendor hediff/text fixtures; they do not play through a full trip, reload a
+colony, or exercise vendor startup and live combat.
+
 ## Odyssey magical thrusters
 
 Use `-Filter 'Odyssey.MagicalThruster,Odyssey.Thruster'` for the flight-fuel and definition checks. The runner builds the optional `TorannMagic.Integrations/Source/TorannMagic.VGE` adapter into the external artifacts directory when the installed VGE assembly is available. `-VgeDir` selects that read-only dependency directory; the core assembly has no mandatory VGE reference.
