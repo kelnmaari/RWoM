@@ -5,7 +5,7 @@ using Verse;
 
 namespace TorannMagic.Golems.Extended
 {
-    // On a TM_GolemUpgradeDef: the listed work types stay off until this upgrade is installed.
+    // On a TM_GolemUpgradeDef: the listed work types stay off until this upgrade (or another upgrade unlocking them) is installed.
     // Unlike requiresUpgrade, the golemWorkTypes entry can keep another upgrade (e.g. skill enhancement) for its skill bonus.
     public class GolemWorkUnlockExtension : DefModExtension
     {
@@ -25,10 +25,22 @@ namespace TorannMagic.Golems.Extended
                     GolemWorkUnlockExtension ext = def.upgrades[i]?.GetModExtension<GolemWorkUnlockExtension>();
                     if (ext?.workTypes == null || Installed(ups, def.upgrades[i])) continue;
                     for (int j = 0; j < ext.workTypes.Count; j++)
-                        if (ext.workTypes[j] != null) golem.workSettings.SetPriority(ext.workTypes[j], 0);
+                        if (ext.workTypes[j] != null && !UnlockedByAny(def.upgrades, ups, ext.workTypes[j])) golem.workSettings.SetPriority(ext.workTypes[j], 0);
                 }
             }
             catch (Exception e) { GolemLog.ErrorOnce("work-unlock", "Golem upgrade work unlock could not be applied.", e); }
+        }
+
+        // Several upgrades may unlock the same work type (e.g. different tools): one installed is enough
+        public static bool UnlockedByAny(List<TM_GolemUpgradeDef> upgrades, List<TM_GolemUpgrade> ups, WorkTypeDef work)
+        {
+            if (upgrades == null || work == null) return false;
+            for (int i = 0; i < upgrades.Count; i++)
+            {
+                List<WorkTypeDef> unlocks = upgrades[i]?.GetModExtension<GolemWorkUnlockExtension>()?.workTypes;
+                if (unlocks != null && unlocks.Contains(work) && Installed(ups, upgrades[i])) return true;
+            }
+            return false;
         }
 
         private static bool Installed(List<TM_GolemUpgrade> ups, TM_GolemUpgradeDef ud)

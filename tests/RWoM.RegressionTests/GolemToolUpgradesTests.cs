@@ -16,6 +16,8 @@ internal static class GolemToolUpgradesTests
         yield return new("GolemToolUpgrades.XmlAndSettingsDefaults", XmlAndSettingsDefaults);
         yield return new("GolemToolUpgrades.ToolMaterialMatchingBonusAndScribe", ToolMaterialMatchingBonusAndScribe);
         yield return new("GolemToolUpgrades.UpgradeGroupAndWorkUnlock", UpgradeGroupAndWorkUnlock);
+        yield return new("GolemToolUpgrades.VanillaWorkCoverage", VanillaWorkCoverage);
+        yield return new("GolemToolUpgrades.OdysseyFishingTools", OdysseyFishingTools);
     }
 
     private static void XmlAndSettingsDefaults(RuntimeFixture f)
@@ -141,5 +143,103 @@ internal static class GolemToolUpgradesTests
         Check.Equal(true, GolemUpgradeGroup.Blocked(ups, pickRec), "Pickaxe blocked while axe is installed");
         Check.Equal(true, GolemUpgradeGroup.Blocked(ups, pickStoneRec), "Pickaxe material variant blocked while axe is installed");
         Check.Equal(false, GolemUpgradeGroup.Blocked(ups, axeRec), "Same installed upgrade is not self-blocked by group check");
+
+        // Two tools unlocking the same work type: either one keeps it on
+        var fishingWork = new WorkTypeDef { defName = "Fishing" };
+        var rodDef = new TM_GolemUpgradeDef { defName = "TM_Test_Rod", maxLevel = 1, modExtensions = [new GolemWorkUnlockExtension { workTypes = [fishingWork] }] };
+        var netDef = new TM_GolemUpgradeDef { defName = "TM_Test_Net", maxLevel = 1, modExtensions = [new GolemWorkUnlockExtension { workTypes = [fishingWork] }] };
+        var golemUpgrades = new List<TM_GolemUpgradeDef> { axeDef, pickDef, rodDef, netDef };
+        var fishUps = new List<TM_GolemUpgrade> { new(rodDef) { currentLevel = 0 }, new(netDef) { currentLevel = 1 } };
+        Check.Equal(true, GolemWorkUnlock.UnlockedByAny(golemUpgrades, fishUps, fishingWork), "Net alone unlocks fishing although the rod is not installed");
+        fishUps[1].currentLevel = 0;
+        Check.Equal(false, GolemWorkUnlock.UnlockedByAny(golemUpgrades, fishUps, fishingWork), "No fishing tool installed keeps fishing locked");
+        Check.Equal(true, GolemWorkUnlock.UnlockedByAny(golemUpgrades, ups, growingWork), "Installed axe unlocks its work type");
+        Check.Equal(false, GolemWorkUnlock.UnlockedByAny(golemUpgrades, ups, miningWork), "Uninstalled pickaxe keeps mining locked");
+    }
+
+    private static HashSet<string> WorkTypes(XDocument doc, string attr, string value) =>
+        doc.Root!.Elements("TorannMagic.TMDefs.TM_GolemDef")
+            .Single(e => attr == "defName" ? e.Element("defName")?.Value == value : e.Attribute(attr)?.Value == value)
+            .Element("golemWorkTypes")?.Elements("li").Select(li => li.Element("workTypeDef")!.Value).ToHashSet() ?? [];
+
+    private static void VanillaWorkCoverage(RuntimeFixture f)
+    {
+        var main = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/GolemDefs/TM_GolemDef.xml"));
+        var bone = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/GolemsExtended/TM_BoneGolem.xml"));
+        var crab = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/GolemsExtended/TM_CrabHauler.xml"));
+        var sphere = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/GolemsExtended/TM_MagicSphere.xml"));
+        var golems = new (string name, HashSet<string> works, bool fire, bool basic)[]
+        {
+            ("Straw", WorkTypes(main, "defName", "TM_Golem_Straw"), false, true),
+            ("Silk", WorkTypes(main, "defName", "TM_Golem_Silk"), false, true),
+            ("Wood", WorkTypes(main, "defName", "TM_Golem_Wood"), false, true),
+            ("Flesh", WorkTypes(main, "defName", "TM_Golem_Flesh"), true, true),
+            ("Stone", WorkTypes(main, "Name", "TM_StoneGolem"), true, true),
+            ("Maharal", WorkTypes(main, "defName", "TM_Golem_Maharal"), true, true),
+            ("Mecha", WorkTypes(main, "defName", "TM_Golem_Mecha"), true, true),
+            ("Hollow", WorkTypes(main, "defName", "TM_Golem_Hollow"), true, false),
+            ("Bone", WorkTypes(bone, "defName", "TM_Golem_Bone"), true, true),
+            ("Crab", WorkTypes(crab, "defName", "TM_Golem_CrabHauler"), true, true),
+            ("Sphere", WorkTypes(sphere, "defName", "TM_Golem_MagicSphere"), true, false),
+        };
+        foreach (var g in golems)
+        {
+            Check.Equal(g.fire, g.works.Contains("Firefighter"), $"{g.name} golem firefighting");
+            Check.Equal(g.basic, g.works.Contains("BasicWorker"), $"{g.name} golem basic work");
+        }
+        Check.Equal(true, golems[1].works.Contains("Tailoring"), "Silk golem tailors");
+        Check.Equal(1, golems[^1].works.Count, "Sphere golem only firefights");
+
+        var mechaFire = main.Root!.Elements("TorannMagic.TMDefs.TM_GolemDef")
+            .Single(e => e.Element("defName")?.Value == "TM_Golem_Mecha")
+            .Element("golemWorkTypes")!.Elements("li").Single(li => li.Element("workTypeDef")?.Value == "Firefighter");
+        Check.Equal("TM_Golem_MechaExtinguisher", mechaFire.Element("golemUpgradeDef")?.Value, "Mecha firefighting comes from the extinguisher");
+        Check.Equal("true", mechaFire.Element("requiresUpgrade")?.Value, "Mecha firefighting requires the extinguisher");
+
+        Check.Equal(true, SphereWork.FirefightAllowed("Ice"), "Ice sphere may firefight");
+        Check.Equal(true, SphereWork.FirefightAllowed("ice"), "Element match is case-insensitive");
+        foreach (string el in new[] { "Fire", "Lightning", "Earth", "Arcane", "Death", null, "" })
+            Check.Equal(false, SphereWork.FirefightAllowed(el), $"{el ?? "null"} sphere does not firefight");
+        bool sphereWork = sphere.Root!.Elements("ThinkTreeDef").Single(e => e.Element("defName")?.Value == "TM_SphereMain")
+            .Descendants("li").Any(li => li.Attribute("Class")?.Value == "TorannMagic.Golems.JobGiver_Work");
+        Check.Equal(true, sphereWork, "TM_SphereMain runs the golem work node");
+
+        string labor = File.ReadAllText(Path.Combine(f.Repository, "v1.7/Patches/GolemsExtended/TM_GolemLabor.xml"));
+        Check.Equal(false, labor.Contains("<workTypeDef>BasicWorker</workTypeDef>", StringComparison.Ordinal), "Basic work no longer depends on the extra labor setting");
+
+        var trees = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/GolemDefs/Golem_SubTrees.xml"));
+        foreach (string tree in new[] { "TM_Golem_MechaBehavior", "TM_Golem_HollowBehavior" })
+        {
+            bool hasWork = trees.Root!.Elements("ThinkTreeDef").Single(e => e.Element("defName")?.Value == tree)
+                .Descendants("li").Any(li => li.Attribute("Class")?.Value == "TorannMagic.Golems.JobGiver_Work");
+            Check.Equal(true, hasWork, $"{tree} runs the golem work node");
+        }
+    }
+
+    private static void OdysseyFishingTools(RuntimeFixture f)
+    {
+        var defs = XDocument.Load(Path.Combine(f.Repository, "v1.7/Odyssey/Defs/TM_GolemFishing.xml"));
+        var expected = new Dictionary<string, string>
+        {
+            ["TM_Golem_WoodFishingTool"] = "WoodTool",
+            ["TM_Bone_FishingTool"] = "BoneTool",
+        };
+        Check.Equal(expected.Count, defs.Root!.Elements("TorannMagic.TMDefs.TM_GolemUpgradeDef").Count(), "Rod and net are one fishing tool per golem");
+        foreach (var kv in expected)
+        {
+            var up = defs.Root!.Elements("TorannMagic.TMDefs.TM_GolemUpgradeDef").Single(e => e.Element("defName")?.Value == kv.Key);
+            var exts = up.Element("modExtensions")!.Elements("li").ToList();
+            Check.Equal(kv.Value, exts.Single(e => e.Attribute("Class")?.Value == "TorannMagic.Golems.Extended.GolemUpgradeGroupExtension").Element("group")?.Value,
+                $"{kv.Key} shares the one-tool-at-a-time group");
+            Check.Equal("Fishing", exts.Single(e => e.Attribute("Class")?.Value == "TorannMagic.Golems.Extended.GolemWorkUnlockExtension").Element("workTypes")?.Element("li")?.Value,
+                $"{kv.Key} unlocks fishing");
+            string recipe = up.Element("recipe")!.Value;
+            Check.Equal(true, defs.Root.Elements("RecipeDef").Any(r => r.Element("defName")?.Value == recipe), $"{kv.Key} recipe exists");
+        }
+
+        string patch = File.ReadAllText(Path.Combine(f.Repository, "v1.7/Odyssey/Patches/TM_GolemFishing.xml"));
+        foreach (string key in expected.Keys)
+            Check.Equal(true, patch.Contains($"<li>{key}</li>", StringComparison.Ordinal), $"{key} wired into its golem's upgrades");
+        Check.Equal(false, File.Exists(Path.Combine(f.Repository, "v1.7/Defs/GolemsExtended/TM_GolemFishing.xml")), "Fishing defs load only with Odyssey");
     }
 }

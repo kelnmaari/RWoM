@@ -605,6 +605,14 @@ While dormant, the crab may be modified or upgraded. It recharges energy slowly 
         <upgradedSkill>Construction</upgradedSkill>
         <initialSkillLevel>12</initialSkillLevel>
       </li>
+      <li>
+        <workTypeDef>Firefighter</workTypeDef>
+        <priority>3</priority>
+      </li>
+      <li>
+        <workTypeDef>BasicWorker</workTypeDef>
+        <priority>3</priority>
+      </li>
     </golemWorkTypes>
   </TorannMagic.TMDefs.TM_GolemDef>
 

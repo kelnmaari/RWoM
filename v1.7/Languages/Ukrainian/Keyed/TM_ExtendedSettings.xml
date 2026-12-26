@@ -21,8 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Вимк.: завдання покращень «сокира дроворуба», «кайло», «лопата» та «мультиінструмент» приховані.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Концентратор мани</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Вимк.: концентратор мани прихований у меню будівництва. Вже побудовані продовжують працювати.</TM_Ext_ManaConcentratorDesc>
-  <TM_Ext_GolemExtraLabor>Кам'яний і махарал големи копають, переносять та виконують базову роботу; плотяний голем переносить та виконує базову роботу</TM_Ext_GolemExtraLabor>
-  <TM_Ext_GolemExtraLaborDesc>Вимк.: після наступного перезапуску ці големи не отримують типи робіт «Гірництво», «Перенесення» та «Базова робота». Големи застосують зміну під час наступного пробудження.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemExtraLabor>Кам'яний і махарал големи копають і переносять; плотяний голем переносить</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>Вимк.: після наступного перезапуску ці големи не отримують типи робіт «Гірництво» та «Перенесення» (базова робота й гасіння пожеж залишаються). Големи застосують зміну під час наступного пробудження.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_FleshGolemMining>Плотяні големи теж копають, навик гірництва 2</TM_Ext_FleshGolemMining>
   <TM_Ext_FleshGolemMiningDesc>Увімк.: після наступного перезапуску плотяні големи отримують тип роботи «Гірництво» з навиком 2. Потрібне налаштування праці големів вище.</TM_Ext_FleshGolemMiningDesc>
   <TM_Ext_GolemRestIdleDefault>Големи підтримки за замовчуванням мають «Відпочивати під час простою»</TM_Ext_GolemRestIdleDefault>

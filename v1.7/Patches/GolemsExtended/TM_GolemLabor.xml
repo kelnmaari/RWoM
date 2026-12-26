@@ -1,39 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Stone and Maharal golems get Mining, Hauling and BasicWorker (priority 3); Flesh golems get Hauling and BasicWorker,
+  <!-- BasicWorker (and Firefighter for Stone and Maharal) are always on and live in TM_GolemDef.xml.
+       With the "extra golem labor" setting, Stone and Maharal golems also get Mining and Hauling (priority 3); Flesh golems get Hauling,
        plus Mining at skill 2 only with the "fleshGolemMining" setting (off by default).
        Shown as toggles in the Abilities window. Starting Mining skill: stone 8, Maharal 6, Flesh 2. Their think trees get RoM's golem work node after JobGiver_GolemJobs. -->
 
-  <!-- 1. Work types. Mod setting "extra golem labor" (needs a restart); without them the work node below finds no work. -->
+  <!-- 1. Extra work types. Mod setting "extra golem labor" (needs a restart); appended to the golemWorkTypes lists in TM_GolemDef.xml. -->
   <Operation Class="TorannMagic.ModOptions.PatchOperationExtendedSetting">
     <setting>golemExtraLabor</setting>
     <match Class="PatchOperationSequence">
       <operations>
         <li Class="PatchOperationConditional">
-          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]</xpath>
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]/golemWorkTypes</xpath>
           <match Class="PatchOperationAdd">
-            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]</xpath>
+            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]/golemWorkTypes</xpath>
             <value>
-              <golemWorkTypes>
-                <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>8</initialSkillLevel></li>
-                <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
-                <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
-              </golemWorkTypes>
+              <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>8</initialSkillLevel></li>
+              <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
             </value>
           </match>
         </li>
 
         <li Class="PatchOperationConditional">
-          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]</xpath>
+          <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]/golemWorkTypes</xpath>
           <match Class="PatchOperationAdd">
-            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]</xpath>
+            <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]/golemWorkTypes</xpath>
             <value>
-              <golemWorkTypes>
-                <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>6</initialSkillLevel></li>
-                <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
-                <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
-              </golemWorkTypes>
+              <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>6</initialSkillLevel></li>
+              <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
             </value>
           </match>
         </li>
@@ -45,7 +40,6 @@
             <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]/golemWorkTypes</xpath>
             <value>
               <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
-              <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
             </value>
           </match>
           <nomatch Class="PatchOperationConditional">
@@ -55,7 +49,6 @@
               <value>
                 <golemWorkTypes>
                   <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
-                  <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
                 </golemWorkTypes>
               </value>
             </match>

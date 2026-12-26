@@ -30,7 +30,7 @@
 - Plant cutting work enabled (chop trees, cut designated plants).
 - Plants starts at 0; skill enhancement raises it by 1 per level.
 - Material bonus to its skill: stone +0, steel +2, steel with components +3, plasteel +4, plasteel with components +5, crysteel +4 (with Aether Crystalloid), arcalleum +5 (choose the bill).
-TOOL: only one of woodcutter's axe, pickaxe, shovel or multi-tool.</description>
+TOOL: only one of woodcutter's axe, pickaxe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_WoodGolem_Axe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>

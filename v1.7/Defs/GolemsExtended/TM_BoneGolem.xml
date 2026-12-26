@@ -341,6 +341,14 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
         <workTypeDef>Hauling</workTypeDef>
         <priority>3</priority>
       </li>
+      <li>
+        <workTypeDef>Firefighter</workTypeDef>
+        <priority>3</priority>
+      </li>
+      <li>
+        <workTypeDef>BasicWorker</workTypeDef>
+        <priority>3</priority>
+      </li>
     </golemWorkTypes>
   </TorannMagic.TMDefs.TM_GolemDef>
 
@@ -369,7 +377,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Pickaxe</defName>
     <label>pickaxe</label>
-    <description>Binds a pickaxe to the arm: enables mining (skill: carved skull; bone or stone, no material bonus). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds a pickaxe to the arm: enables mining (skill: carved skull; bone or stone, no material bonus). TOOL: only one of pickaxe, axe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
     <recipe>TM_Bone_Pickaxe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -387,7 +395,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Axe</defName>
     <label>axe</label>
-    <description>Binds an axe to the arm: enables plant cutting (skill: carved skull; bone or stone, no material bonus). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds an axe to the arm: enables plant cutting (skill: carved skull; bone or stone, no material bonus). TOOL: only one of pickaxe, axe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
     <recipe>TM_Bone_Axe</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -405,7 +413,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Shovel</defName>
     <label>shovel</label>
-    <description>Binds a shovel to the arm: enables growing, sowing and harvesting (skill: carved skull; bone or stone, no material bonus). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds a shovel to the arm: enables growing, sowing and harvesting (skill: carved skull; bone or stone, no material bonus). TOOL: only one of pickaxe, axe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
     <recipe>TM_Bone_Shovel</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
@@ -423,7 +431,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_MultiTool</defName>
     <label>multi-tool</label>
-    <description>Binds a ladle, knives, chisels and a hand drill to the arm: enables crafting and art (skill: carved skull; made of bone, no bonus). TOOL: only one of pickaxe, axe, shovel or multi-tool.</description>
+    <description>Binds a ladle, knives, chisels and a hand drill to the arm: enables crafting and art (skill: carved skull; made of bone, no bonus). TOOL: only one of pickaxe, axe, shovel, multi-tool or fishing rod and net (Odyssey).</description>
     <recipe>TM_Bone_MultiTool</recipe>
     <bodypart>TM_Wood_Manipulator</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>

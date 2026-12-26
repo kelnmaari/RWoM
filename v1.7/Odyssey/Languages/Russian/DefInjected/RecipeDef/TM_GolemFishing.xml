@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_FishingTool_Wood.label>удочка и сеть (дерево)</TM_WoodGolem_FishingTool_Wood.label>
+  <TM_WoodGolem_FishingTool_Wood.description>Устанавливает рунные удочку и рыболовную сеть на руку деревянного голема. Он сможет ловить рыбу; усиление навыков повышает обращение с животными. Невозможно, пока установлен другой инструмент. Удочка из дерева: без бонуса навыка. Выберите один материал для инструмента.</TM_WoodGolem_FishingTool_Wood.description>
+  <TM_WoodGolem_FishingTool_Wood.jobString>установка удочки и сети (дерево)</TM_WoodGolem_FishingTool_Wood.jobString>
+  <TM_WoodGolem_FishingTool.label>удочка и сеть (сталь)</TM_WoodGolem_FishingTool.label>
+  <TM_WoodGolem_FishingTool.description>Устанавливает рунные удочку и рыболовную сеть на руку деревянного голема. Он сможет ловить рыбу; усиление навыков повышает обращение с животными. Невозможно, пока установлен другой инструмент. Удочка из стали: +2 к обращению с животными. Выберите один материал для инструмента.</TM_WoodGolem_FishingTool.description>
+  <TM_WoodGolem_FishingTool.jobString>установка удочки и сети (сталь)</TM_WoodGolem_FishingTool.jobString>
+  <TM_Bone_FishingTool.label>привязать удочку и сеть</TM_Bone_FishingTool.label>
+  <TM_Bone_FishingTool.description>Привязывает удочку и рыболовную сеть к руке костяного голема: он сможет ловить рыбу. Только один инструмент одновременно. Удочка из кости (один труп животного) и сеть из ткани: без бонуса навыка.</TM_Bone_FishingTool.description>
+  <TM_Bone_FishingTool.jobString>привязка удочки и сети</TM_Bone_FishingTool.jobString>
+</LanguageData>

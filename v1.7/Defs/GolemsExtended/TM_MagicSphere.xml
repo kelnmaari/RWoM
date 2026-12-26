@@ -3,7 +3,8 @@
   Magic sphere: a floating caster golem. Auto-casts elemental bolts at its golemancer's target or the nearest enemy
   (CompMagicSphere), keeps a standoff spot out of melee reach (SphereTactics) and stays near its golemancer otherwise.
   Element comes from the workstation's gem stuff (SphereGemExtension; none in RoM, so arcane) and changes with an
-  attunement bill (one spell scroll of the school). An ice sphere also puts out fires in the home area.
+  attunement bill (one spell scroll of the school). An ice sphere also puts out fires in the home area
+  and takes firefighting work (JobGiver_Work + SphereWork ice gate).
   Built at a sculpting table.
 -->
 <Defs>
@@ -126,7 +127,7 @@
   <ThingDef ParentName="TM_Golem_Base">
     <defName>TM_MagicSphereGolem</defName>
     <label>magic sphere</label>
-    <description>A floating orb of gem light bound around a magicyte core. The sphere hurls elemental bolts at its golemancer's target, or at the nearest enemy, spending its own energy. Its element comes from the gem it was made from (arcane without one) and can be changed by feeding a spell scroll to the dormant sphere. An ice sphere also puts out fires in the home area. It cannot work. It fights like a careful caster: it keeps out of melee reach at the edge of its bolt range, seeks cover from archers and gunners, dodges when hit, and hides behind its golemancer when badly hurt or out of energy.</description>
+    <description>A floating orb of gem light bound around a magicyte core. The sphere hurls elemental bolts at its golemancer's target, or at the nearest enemy, spending its own energy. Its element comes from the gem it was made from (arcane without one) and can be changed by feeding a spell scroll to the dormant sphere. An ice sphere also puts out fires in the home area and does firefighting work; it cannot do any other work. It fights like a careful caster: it keeps out of melee reach at the edge of its bolt range, seeks cover from archers and gunners, dodges when hit, and hides behind its golemancer when badly hurt or out of energy.</description>
     <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
     <statBases>
       <MarketValue>800</MarketValue>
@@ -260,7 +261,7 @@
     <label>dormant magic sphere</label>
     <description>A gem orb resting on a stone plinth, a magicyte core pulsing inside. When activated it rises as a magic sphere: a floating caster that stays beside its golemancer and hurls elemental bolts at enemies.
 
-Its element comes from the gem it was made from (arcane without one). To change it, add an attunement bill here; it uses one spell scroll of that school. An ice sphere also puts out fires in the home area.
+Its element comes from the gem it was made from (arcane without one). To change it, add an attunement bill here; it uses one spell scroll of that school. An ice sphere also puts out fires in the home area and does firefighting work.
 
 While dormant, the sphere may be modified or upgraded. It recharges energy slowly on its own. This golem takes up to 3 seconds to activate.</description>
     <castEdgeShadows>true</castEdgeShadows>
@@ -368,6 +369,13 @@ While dormant, the sphere may be modified or upgraded. It recharges energy slowl
       <li>TM_Sphere_SpellPower</li>
       <li>TM_Sphere_Speed</li>
     </upgrades>
+    <!-- Only active while the sphere is ice-attuned (SphereWork.Apply). -->
+    <golemWorkTypes>
+      <li>
+        <workTypeDef>Firefighter</workTypeDef>
+        <priority>3</priority>
+      </li>
+    </golemWorkTypes>
   </TorannMagic.TMDefs.TM_GolemDef>
 
   <!-- ================= Upgrades ================= -->
@@ -881,6 +889,7 @@ Health:		+[10/20/30]%</description>
             <!-- in combat: hold a standoff cell (kites out of melee, seeks cover, hides when hurt) -->
             <li Class="TorannMagic.Golems.Extended.JobGiver_SphereStandoff" />
             <li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy" />
+            <li Class="TorannMagic.Golems.JobGiver_Work" />
             <li Class="TorannMagic.Golems.Extended.JobGiver_SphereStayNear" />
             <li Class="ThinkNode_Tagger">
               <tagToGive>Idle</tagToGive>
