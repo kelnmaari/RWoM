@@ -142,6 +142,7 @@
       <Flammability>0</Flammability>
     </statBases>
     <race>
+      <renderTree>TM_RunicGolem</renderTree>
       <thinkTreeMain>TM_SphereMain</thinkTreeMain>
       <thinkTreeConstant>TM_SphereConstant</thinkTreeConstant>
       <makesFootprints>false</makesFootprints>
@@ -204,9 +205,10 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <texPath>Golems/MagicSphere/Aetheric/Sphere</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <color>(0.78, 0.66, 1.0)</color>
+          <shaderType>CutoutComplex</shaderType>
+          <color>(0.66, 0.42, 1.0)</color>
           <drawSize>0.85</drawSize>
           <shadowData>
             <volume>(0.3, 0.2, 0.1)</volume>
@@ -216,9 +218,10 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <texPath>Golems/MagicSphere/Aetheric/Sphere</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <color>(0.78, 0.66, 1.0)</color>
+          <shaderType>CutoutComplex</shaderType>
+          <color>(0.66, 0.42, 1.0)</color>
           <drawSize>0.9</drawSize>
           <shadowData>
             <volume>(0.3, 0.2, 0.1)</volume>
@@ -228,9 +231,10 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <texPath>Golems/MagicSphere/Aetheric/Sphere</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <color>(0.78, 0.66, 1.0)</color>
+          <shaderType>CutoutComplex</shaderType>
+          <color>(0.66, 0.42, 1.0)</color>
           <drawSize>0.95</drawSize>
           <shadowData>
             <volume>(0.3, 0.2, 0.1)</volume>
@@ -240,9 +244,10 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <texPath>Golems/MagicSphere/Aetheric/Sphere</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <color>(0.78, 0.66, 1.0)</color>
+          <shaderType>CutoutComplex</shaderType>
+          <color>(0.66, 0.42, 1.0)</color>
           <drawSize>1</drawSize>
           <shadowData>
             <volume>(0.3, 0.2, 0.1)</volume>
@@ -266,13 +271,13 @@ While dormant, the sphere may be modified or upgraded. It recharges energy slowl
     <castEdgeShadows>true</castEdgeShadows>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <graphicData>
-      <texPath>Golems/MagicSphere/Sphere_Workstation</texPath>
+      <texPath>Golems/MagicSphere/Aetheric/Sphere_Workstation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <shaderType>Cutout</shaderType>
-      <color>(0.78, 0.66, 1.0)</color>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(0.66, 0.42, 1.0)</color>
       <drawSize>(1,1)</drawSize>
     </graphicData>
-    <uiIconPath>Golems/MagicSphere/Sphere_Icon</uiIconPath>
+    <uiIconPath>Golems/MagicSphere/Aetheric/Sphere_Icon</uiIconPath>
     <fillPercent>0.4</fillPercent>
     <rotatable>true</rotatable>
     <statBases>

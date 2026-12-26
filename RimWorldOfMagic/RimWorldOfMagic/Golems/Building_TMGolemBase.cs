@@ -764,6 +764,7 @@ namespace TorannMagic.Golems
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             base.DrawAt(drawLoc, flip);
+            GolemRuneVisuals.DrawDormant(this, drawLoc, flip);
             if (Upgrades != null)
             {
                 foreach (TM_GolemUpgrade gu in Upgrades)

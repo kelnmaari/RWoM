@@ -357,6 +357,7 @@
       </li>
     </tools>
     <race>
+      <renderTree>TM_RunicGolem</renderTree>
       <thinkTreeMain>TM_GolemMain</thinkTreeMain>
       <thinkTreeConstant>TM_CrabConstant</thinkTreeConstant>
       <makesFootprints>true</makesFootprints>
@@ -415,7 +416,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -426,7 +427,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -437,7 +438,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -448,7 +449,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -473,12 +474,12 @@ While dormant, the crab may be modified or upgraded. It recharges energy slowly 
     <castEdgeShadows>true</castEdgeShadows>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <graphicData>
-      <texPath>Golems/CrabHauler/Crab_Workstation</texPath>
+      <texPath>Golems/CrabHauler/Aetheric/Crab_Workstation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>Cutout</shaderType>
       <drawSize>(2.6,2.6)</drawSize>
     </graphicData>
-    <uiIconPath>Golems/CrabHauler/Crab_Icon</uiIconPath>
+    <uiIconPath>Golems/CrabHauler/Aetheric/Crab_Icon</uiIconPath>
     <fillPercent>0.5</fillPercent>
     <rotatable>true</rotatable>
     <statBases>

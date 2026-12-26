@@ -71,7 +71,7 @@ Move:	-[.3c,.5c,.6c]%</description>
 		<partRequiresUpgrade>false</partRequiresUpgrade>
 		<hediff>TM_Mecha-Golem_BallisticPlateHD</hediff>
 		<hediffSeverityPerLevel>.8</hediffSeverityPerLevel>
-		<graphicsPath>Mecha/BallisticPlate</graphicsPath>
+		<graphicsPath>Mecha/Aetheric/BallisticPlate</graphicsPath>
 		<drawUndrafted>true</drawUndrafted>
 		<drawOnlyWhenActive>false</drawOnlyWhenActive>
 		<drawSize>3</drawSize>
@@ -219,7 +219,7 @@ Energy Cost:	4 per filth</description>
 		<partRequiresUpgrade>true</partRequiresUpgrade>
 		<hediff>TM_Mecha-Golem_FlameCoreHD</hediff>
 		<hediffSeverityPerLevel>.8</hediffSeverityPerLevel>
-		<graphicsPath>Mecha/FlameCore</graphicsPath>
+		<graphicsPath>Mecha/Aetheric/FlameCore</graphicsPath>
 		<levelIncrementsGraphics>false</levelIncrementsGraphics>
 		<ability>TM_Mecha-Golem_AbsorbFilth</ability>
 		<abilityModifiers>
@@ -258,7 +258,7 @@ Heal Amount:	8</description>
 		<partRequiresUpgrade>true</partRequiresUpgrade>
 		<hediff>TM_Mecha-Golem_WaterCoreHD</hediff>
 		<hediffSeverityPerLevel>.8</hediffSeverityPerLevel>
-		<graphicsPath>Mecha/WaterCore</graphicsPath>
+		<graphicsPath>Mecha/Aetheric/WaterCore</graphicsPath>
 		<levelIncrementsGraphics>false</levelIncrementsGraphics>
 		<ability>TM_Mecha-Golem_HealSelf</ability>
 		<abilityModifiers>
@@ -304,7 +304,7 @@ Shield Amount:	120</description>
 		<partRequiresUpgrade>true</partRequiresUpgrade>
 		<hediff>TM_Mecha-Golem_EarthCoreHD</hediff>
 		<hediffSeverityPerLevel>.8</hediffSeverityPerLevel>
-		<graphicsPath>Mecha/EarthCore</graphicsPath>
+		<graphicsPath>Mecha/Aetheric/EarthCore</graphicsPath>
 		<levelIncrementsGraphics>false</levelIncrementsGraphics>
 		<ability>TM_Mecha-Golem_ShieldSelf</ability>
 		<abilityModifiers>
@@ -338,7 +338,7 @@ Processing: 	-[5%/10%/15%]</description>
 		<partRequiresUpgrade>true</partRequiresUpgrade>
 		<hediff>TM_Mecha-Golem_LightningCoreHD</hediff>
 		<hediffSeverityPerLevel>.8</hediffSeverityPerLevel>
-		<graphicsPath>Mecha/LightningCore</graphicsPath>
+		<graphicsPath>Mecha/Aetheric/LightningCore</graphicsPath>
 		<levelIncrementsGraphics>false</levelIncrementsGraphics>
 		<abilityModifiers>
 			<cooldownModifier>-.15</cooldownModifier>

@@ -23,12 +23,100 @@ internal static class GolemancerLifecycleTests
         yield return new("GolemancerLifecycle.ExactNativeOwnershipAndMissingMasterOwner", Owners);
         yield return new("GolemancerLifecycle.WorkstationFramesMatchAssetCase", r =>
         {
-            string textures = Path.Combine(r.Repository,"Textures");
-            var files = Directory.EnumerateFiles(Path.Combine(textures,"Golems"),"*.png",SearchOption.AllDirectories)
-                .Select(f => Path.GetRelativePath(textures,f).Replace('\\','/')).ToHashSet(StringComparer.Ordinal);
+            var files = new[] { Path.Combine(r.Repository,"Textures"), Path.Combine(r.Repository,"v1.7","Textures") }
+                .SelectMany(textures => Directory.EnumerateFiles(Path.Combine(textures,"Golems"),"*.png",SearchOption.AllDirectories)
+                    .Select(f => Path.GetRelativePath(textures,f).Replace('\\','/')))
+                .ToHashSet(StringComparer.Ordinal);
             var defs = System.Xml.Linq.XDocument.Load(Path.Combine(r.Repository,"v1.7","Defs","GolemDefs","TM_GolemDef.xml"));
             foreach (var frame in defs.Descendants("golemFramePath"))
                 Check.Equal(true,files.Contains(frame.Value+".png"),"exact frame texture: "+frame.Value);
+        });
+        yield return new("GolemRuneVisuals.StrawUsesDirectionalActiveAndDormantArt", r =>
+        {
+            var defs = Path.Combine(r.Repository, "v1.7", "Defs");
+            var races = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "GolemDefs", "Golem_Race_Base.xml"));
+            var straw = races.Root!.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_StrawGolem");
+            var stone = races.Root.Elements("ThingDef").Single(e => (string?)e.Attribute("Name") == "TM_StoneGolem_Base");
+            var tree = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "PawnRenderTreeDefs", "TM_RunicGolem.xml"));
+            var treeName = tree.Root!.Element("PawnRenderTreeDef")!.Element("defName")!.Value;
+            Check.Equal(treeName, straw.Element("race")!.Element("renderTree")!.Value, "straw uses the rune-capable tree");
+            Check.Equal(treeName, stone.Element("race")!.Element("renderTree")!.Value, "stone retains the rune-capable tree");
+
+            var strawKind = races.Root.Elements("PawnKindDef").Single(e => e.Element("defName")?.Value == "TM_StrawGolemK");
+            var activePaths = strawKind.Descendants("texPath").Select(e => e.Value).Distinct().ToArray();
+            Check.Equal(1, activePaths.Length, "all straw life stages share one sprite family");
+            var buildings = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "GolemDefs", "Buildings_Golems.xml"));
+            var dormantPath = buildings.Root!.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_StrawGolem_Workstation")
+                .Element("graphicData")!.Element("texPath")!.Value;
+            // Straw keeps its legacy base sprites (root Textures); only the rune layers live under v1.7.
+            var files = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var textures in new[] { Path.Combine(r.Repository, "Textures"), Path.Combine(r.Repository, "v1.7", "Textures") })
+            {
+                var dir = Path.Combine(textures, "Golems", "Straw");
+                if (!Directory.Exists(dir))
+                    continue;
+                foreach (var path in Directory.EnumerateFiles(dir, "*.png", SearchOption.AllDirectories))
+                    files.Add(Path.GetRelativePath(textures, path).Replace('\\', '/'));
+            }
+            foreach (var path in new[] { activePaths[0], dormantPath })
+                foreach (var facing in new[] { "south", "north", "east" })
+                    foreach (var layer in new[] { "", "_Runes" })
+                        Check.Equal(true, files.Contains($"{path}{layer}_{facing}.png"), $"straw golem art {path}{layer}_{facing}");
+        });
+        yield return new("GolemRuneVisuals.MechaUsesDirectionalActiveAndDormantArt", r =>
+        {
+            var defs = Path.Combine(r.Repository, "v1.7", "Defs");
+            var races = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "GolemDefs", "Golem_Race_Base.xml"));
+            var tree = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "PawnRenderTreeDefs", "TM_RunicGolem.xml"));
+            var treeName = tree.Root!.Element("PawnRenderTreeDef")!.Element("defName")!.Value;
+            var mecha = races.Root!.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_MechaGolem");
+            Check.Equal(treeName, mecha.Element("race")!.Element("renderTree")!.Value, "mecha uses the rune-capable tree");
+            var kind = races.Root.Elements("PawnKindDef").Single(e => e.Element("defName")?.Value == "TM_MechaGolemK");
+            var activePaths = kind.Descendants("texPath").Select(e => e.Value).Distinct().ToArray();
+            Check.Equal(1, activePaths.Length, "all mecha life stages share one sprite family");
+            var buildings = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "GolemDefs", "Buildings_Golems.xml"));
+            var dormantPath = buildings.Root!.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_MechaGolem_Workstation")
+                .Element("graphicData")!.Element("texPath")!.Value;
+            var textures = Path.Combine(r.Repository, "v1.7", "Textures");
+            var files = Directory.EnumerateFiles(Path.Combine(textures, "Golems", "Mecha"), "*.png", SearchOption.AllDirectories)
+                .Select(path => Path.GetRelativePath(textures, path).Replace('\\', '/')).ToHashSet(StringComparer.Ordinal);
+            foreach (var path in new[] { activePaths[0], dormantPath })
+                foreach (var facing in new[] { "south", "north", "east", "west" })
+                    foreach (var layer in new[] { "", "_Runes" })
+                        Check.Equal(true, files.Contains($"{path}{layer}_{facing}.png"), $"mecha golem art {path}{layer}_{facing}");
+            var upgrades = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "GolemDefs", "TM_MechaGolemUpgradeDefs.xml"));
+            foreach (var part in new[] { "BallisticPlate", "FlameCore", "WaterCore", "EarthCore", "LightningCore" })
+            {
+                var graphics = upgrades.Root!.Elements("TorannMagic.TMDefs.TM_GolemUpgradeDef")
+                    .Single(e => e.Element("defName")?.Value == "TM_Golem_Mecha" + part).Element("graphicsPath")!.Value;
+                Check.Equal("Mecha/Aetheric/" + part, graphics, $"mecha {part} overlay matches the aetheric body");
+                foreach (var facing in new[] { "south", "north", "east", "west" })
+                    Check.Equal(true, files.Contains($"Golems/{graphics}_{facing}.png"), $"mecha overlay art {graphics}_{facing}");
+            }
+        });
+        yield return new("GolemRuneVisuals.MaharalUsesDirectionalActiveAndDormantArt", r =>
+        {
+            var defs = Path.Combine(r.Repository, "v1.7", "Defs");
+            var races = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "GolemDefs", "Golem_Race_Base.xml"));
+            var tree = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "PawnRenderTreeDefs", "TM_RunicGolem.xml"));
+            var treeName = tree.Root!.Element("PawnRenderTreeDef")!.Element("defName")!.Value;
+            var maharal = races.Root!.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_MaharalGolem");
+            Check.Equal(treeName, maharal.Element("race")!.Element("renderTree")!.Value, "maharal uses the rune-capable tree");
+            var kind = races.Root.Elements("PawnKindDef").Single(e => e.Element("defName")?.Value == "TM_MaharalGolemK");
+            var activePaths = kind.Descendants("texPath").Select(e => e.Value).Distinct().ToArray();
+            Check.Equal(1, activePaths.Length, "all maharal life stages share one sprite family");
+            var buildings = System.Xml.Linq.XDocument.Load(Path.Combine(defs, "GolemDefs", "Buildings_Golems.xml"));
+            var dormantPath = buildings.Root!.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_MaharalGolem_Workstation")
+                .Element("graphicData")!.Element("texPath")!.Value;
+            var textures = Path.Combine(r.Repository, "v1.7", "Textures");
+            var files = Directory.EnumerateFiles(Path.Combine(textures, "Golems", "Maharal"), "*.png", SearchOption.AllDirectories)
+                .Select(path => Path.GetRelativePath(textures, path).Replace('\\', '/')).ToHashSet(StringComparer.Ordinal);
+            foreach (var path in new[] { activePaths[0], dormantPath })
+                foreach (var facing in new[] { "south", "north", "east", "west" })
+                    foreach (var layer in new[] { "", "_Runes" })
+                        Check.Equal(true, files.Contains($"{path}{layer}_{facing}.png"), $"maharal golem art {path}{layer}_{facing}");
+            foreach (var facing in new[] { "south", "north", "east", "west" })
+                Check.Equal(true, files.Contains($"{dormantPath}_{facing}m.png"), $"maharal stuff-tint mask {facing}");
         });
     }
     sealed class Fixture : IDisposable
