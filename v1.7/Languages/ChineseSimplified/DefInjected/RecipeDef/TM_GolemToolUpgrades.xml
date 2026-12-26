@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_Axe_Stone.label>伐木斧 (石)</TM_WoodGolem_Axe_Stone.label>
+  <TM_WoodGolem_Axe_Stone.description>为木质傀儡安装符文伐木斧以砍树割除。已装其他工具时不可用。材料：石（无技能加成）。</TM_WoodGolem_Axe_Stone.description>
+  <TM_WoodGolem_Axe_Stone.jobString>正在安装伐木斧（石）</TM_WoodGolem_Axe_Stone.jobString>
+  <TM_WoodGolem_Axe.label>伐木斧 (钢)</TM_WoodGolem_Axe.label>
+  <TM_WoodGolem_Axe.description>为木质傀儡安装符文伐木斧以砍树割除。已装其他工具时不可用。材料：钢（技能+2）。</TM_WoodGolem_Axe.description>
+  <TM_WoodGolem_Axe.jobString>正在安装伐木斧（钢）</TM_WoodGolem_Axe.jobString>
+  <TM_WoodGolem_Axe_Components.label>伐木斧 (钢、零部件)</TM_WoodGolem_Axe_Components.label>
+  <TM_WoodGolem_Axe_Components.description>为木质傀儡安装符文伐木斧以砍树割除。已装其他工具时不可用。材料：钢、零部件（技能+3）。</TM_WoodGolem_Axe_Components.description>
+  <TM_WoodGolem_Axe_Components.jobString>正在安装伐木斧（钢、零部件）</TM_WoodGolem_Axe_Components.jobString>
+  <TM_WoodGolem_Axe_Plasteel.label>伐木斧 (玻璃钢)</TM_WoodGolem_Axe_Plasteel.label>
+  <TM_WoodGolem_Axe_Plasteel.description>为木质傀儡安装符文伐木斧以砍树割除。已装其他工具时不可用。材料：玻璃钢（技能+4）。</TM_WoodGolem_Axe_Plasteel.description>
+  <TM_WoodGolem_Axe_Plasteel.jobString>正在安装伐木斧（玻璃钢）</TM_WoodGolem_Axe_Plasteel.jobString>
+  <TM_WoodGolem_Axe_Plasteel_Components.label>伐木斧 (玻璃钢、零部件)</TM_WoodGolem_Axe_Plasteel_Components.label>
+  <TM_WoodGolem_Axe_Plasteel_Components.description>为木质傀儡安装符文伐木斧以砍树割除。已装其他工具时不可用。材料：玻璃钢、零部件（技能+5）。</TM_WoodGolem_Axe_Plasteel_Components.description>
+  <TM_WoodGolem_Axe_Plasteel_Components.jobString>正在安装伐木斧（玻璃钢、零部件）</TM_WoodGolem_Axe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Axe_Crysteel.label>伐木斧 (晶钢)</TM_WoodGolem_Axe_Crysteel.label>
+  <TM_WoodGolem_Axe_Crysteel.description>为木质傀儡安装符文伐木斧以砍树割除。已装其他工具时不可用。材料：晶钢（技能+4）。</TM_WoodGolem_Axe_Crysteel.description>
+  <TM_WoodGolem_Axe_Crysteel.jobString>正在安装伐木斧（晶钢）</TM_WoodGolem_Axe_Crysteel.jobString>
+  <TM_WoodGolem_Axe_Arcalleum.label>伐木斧 (奥钢)</TM_WoodGolem_Axe_Arcalleum.label>
+  <TM_WoodGolem_Axe_Arcalleum.description>为木质傀儡安装符文伐木斧以砍树割除。已装其他工具时不可用。材料：奥钢（技能+5）。</TM_WoodGolem_Axe_Arcalleum.description>
+  <TM_WoodGolem_Axe_Arcalleum.jobString>正在安装伐木斧（奥钢）</TM_WoodGolem_Axe_Arcalleum.jobString>
+  <TM_WoodGolem_Pickaxe_Stone.label>矿镐 (石)</TM_WoodGolem_Pickaxe_Stone.label>
+  <TM_WoodGolem_Pickaxe_Stone.description>为木质傀儡安装符文矿镐以采矿。已装其他工具时不可用。材料：石（无技能加成）。</TM_WoodGolem_Pickaxe_Stone.description>
+  <TM_WoodGolem_Pickaxe_Stone.jobString>正在安装矿镐（石）</TM_WoodGolem_Pickaxe_Stone.jobString>
+  <TM_WoodGolem_Pickaxe.label>矿镐 (钢)</TM_WoodGolem_Pickaxe.label>
+  <TM_WoodGolem_Pickaxe.description>为木质傀儡安装符文矿镐以采矿。已装其他工具时不可用。材料：钢（技能+2）。</TM_WoodGolem_Pickaxe.description>
+  <TM_WoodGolem_Pickaxe.jobString>正在安装矿镐（钢）</TM_WoodGolem_Pickaxe.jobString>
+  <TM_WoodGolem_Pickaxe_Components.label>矿镐 (钢、零部件)</TM_WoodGolem_Pickaxe_Components.label>
+  <TM_WoodGolem_Pickaxe_Components.description>为木质傀儡安装符文矿镐以采矿。已装其他工具时不可用。材料：钢、零部件（技能+3）。</TM_WoodGolem_Pickaxe_Components.description>
+  <TM_WoodGolem_Pickaxe_Components.jobString>正在安装矿镐（钢、零部件）</TM_WoodGolem_Pickaxe_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel.label>矿镐 (玻璃钢)</TM_WoodGolem_Pickaxe_Plasteel.label>
+  <TM_WoodGolem_Pickaxe_Plasteel.description>为木质傀儡安装符文矿镐以采矿。已装其他工具时不可用。材料：玻璃钢（技能+4）。</TM_WoodGolem_Pickaxe_Plasteel.description>
+  <TM_WoodGolem_Pickaxe_Plasteel.jobString>正在安装矿镐（玻璃钢）</TM_WoodGolem_Pickaxe_Plasteel.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.label>矿镐 (玻璃钢、零部件)</TM_WoodGolem_Pickaxe_Plasteel_Components.label>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.description>为木质傀儡安装符文矿镐以采矿。已装其他工具时不可用。材料：玻璃钢、零部件（技能+5）。</TM_WoodGolem_Pickaxe_Plasteel_Components.description>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>正在安装矿镐（玻璃钢、零部件）</TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Crysteel.label>矿镐 (晶钢)</TM_WoodGolem_Pickaxe_Crysteel.label>
+  <TM_WoodGolem_Pickaxe_Crysteel.description>为木质傀儡安装符文矿镐以采矿。已装其他工具时不可用。材料：晶钢（技能+4）。</TM_WoodGolem_Pickaxe_Crysteel.description>
+  <TM_WoodGolem_Pickaxe_Crysteel.jobString>正在安装矿镐（晶钢）</TM_WoodGolem_Pickaxe_Crysteel.jobString>
+  <TM_WoodGolem_Pickaxe_Arcalleum.label>矿镐 (奥钢)</TM_WoodGolem_Pickaxe_Arcalleum.label>
+  <TM_WoodGolem_Pickaxe_Arcalleum.description>为木质傀儡安装符文矿镐以采矿。已装其他工具时不可用。材料：奥钢（技能+5）。</TM_WoodGolem_Pickaxe_Arcalleum.description>
+  <TM_WoodGolem_Pickaxe_Arcalleum.jobString>正在安装矿镐（奥钢）</TM_WoodGolem_Pickaxe_Arcalleum.jobString>
+  <TM_WoodGolem_Shovel_Bone.label>铁锹 (骨)</TM_WoodGolem_Shovel_Bone.label>
+  <TM_WoodGolem_Shovel_Bone.description>为木质傀儡安装符文铁锹以播种收割。已装其他工具时不可用。材料：骨（无技能加成）。</TM_WoodGolem_Shovel_Bone.description>
+  <TM_WoodGolem_Shovel_Bone.jobString>正在安装铁锹（骨）</TM_WoodGolem_Shovel_Bone.jobString>
+  <TM_WoodGolem_Shovel_Stone.label>铁锹 (石)</TM_WoodGolem_Shovel_Stone.label>
+  <TM_WoodGolem_Shovel_Stone.description>为木质傀儡安装符文铁锹以播种收割。已装其他工具时不可用。材料：石（无技能加成）。</TM_WoodGolem_Shovel_Stone.description>
+  <TM_WoodGolem_Shovel_Stone.jobString>正在安装铁锹（石）</TM_WoodGolem_Shovel_Stone.jobString>
+  <TM_WoodGolem_Shovel.label>铁锹 (钢)</TM_WoodGolem_Shovel.label>
+  <TM_WoodGolem_Shovel.description>为木质傀儡安装符文铁锹以播种收割。已装其他工具时不可用。材料：钢（技能+2）。</TM_WoodGolem_Shovel.description>
+  <TM_WoodGolem_Shovel.jobString>正在安装铁锹（钢）</TM_WoodGolem_Shovel.jobString>
+  <TM_WoodGolem_MultiTool.label>多功能工具 (钢)</TM_WoodGolem_MultiTool.label>
+  <TM_WoodGolem_MultiTool.description>为木质傀儡安装符文多功能工具以进行制作与艺术。已装其他工具时不可用。材料：钢（技能+2）。</TM_WoodGolem_MultiTool.description>
+  <TM_WoodGolem_MultiTool.jobString>正在安装多功能工具（钢）</TM_WoodGolem_MultiTool.jobString>
+  <TM_WoodGolem_MultiTool_Components.label>多功能工具 (钢、零部件)</TM_WoodGolem_MultiTool_Components.label>
+  <TM_WoodGolem_MultiTool_Components.description>为木质傀儡安装符文多功能工具以进行制作与艺术。已装其他工具时不可用。材料：钢、零部件（技能+3）。</TM_WoodGolem_MultiTool_Components.description>
+  <TM_WoodGolem_MultiTool_Components.jobString>正在安装多功能工具（钢、零部件）</TM_WoodGolem_MultiTool_Components.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel.label>多功能工具 (玻璃钢)</TM_WoodGolem_MultiTool_Plasteel.label>
+  <TM_WoodGolem_MultiTool_Plasteel.description>为木质傀儡安装符文多功能工具以进行制作与艺术。已装其他工具时不可用。材料：玻璃钢（技能+4）。</TM_WoodGolem_MultiTool_Plasteel.description>
+  <TM_WoodGolem_MultiTool_Plasteel.jobString>正在安装多功能工具（玻璃钢）</TM_WoodGolem_MultiTool_Plasteel.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.label>多功能工具 (玻璃钢、零部件)</TM_WoodGolem_MultiTool_Plasteel_Components.label>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.description>为木质傀儡安装符文多功能工具以进行制作与艺术。已装其他工具时不可用。材料：玻璃钢、零部件（技能+5）。</TM_WoodGolem_MultiTool_Plasteel_Components.description>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.jobString>正在安装多功能工具（玻璃钢、零部件）</TM_WoodGolem_MultiTool_Plasteel_Components.jobString>
+  <TM_WoodGolem_MultiTool_Crysteel.label>多功能工具 (晶钢)</TM_WoodGolem_MultiTool_Crysteel.label>
+  <TM_WoodGolem_MultiTool_Crysteel.description>为木质傀儡安装符文多功能工具以进行制作与艺术。已装其他工具时不可用。材料：晶钢（技能+4）。</TM_WoodGolem_MultiTool_Crysteel.description>
+  <TM_WoodGolem_MultiTool_Crysteel.jobString>正在安装多功能工具（晶钢）</TM_WoodGolem_MultiTool_Crysteel.jobString>
+  <TM_WoodGolem_MultiTool_Arcalleum.label>多功能工具 (奥钢)</TM_WoodGolem_MultiTool_Arcalleum.label>
+  <TM_WoodGolem_MultiTool_Arcalleum.description>为木质傀儡安装符文多功能工具以进行制作与艺术。已装其他工具时不可用。材料：奥钢（技能+5）。</TM_WoodGolem_MultiTool_Arcalleum.description>
+  <TM_WoodGolem_MultiTool_Arcalleum.jobString>正在安装多功能工具（奥钢）</TM_WoodGolem_MultiTool_Arcalleum.jobString>
+  <TM_Bone_Pickaxe.label>绑定矿镐（骨）</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>为白骨傀儡绑定矿镐以采矿。同时仅能安装一种工具。材料：骨（无技能加成）。</TM_Bone_Pickaxe.description>
+  <TM_Bone_Pickaxe.jobString>正在绑定矿镐（骨）</TM_Bone_Pickaxe.jobString>
+  <TM_Bone_Pickaxe_Stone.label>绑定矿镐（石）</TM_Bone_Pickaxe_Stone.label>
+  <TM_Bone_Pickaxe_Stone.description>为白骨傀儡绑定矿镐以采矿。同时仅能安装一种工具。材料：石（无技能加成）。</TM_Bone_Pickaxe_Stone.description>
+  <TM_Bone_Pickaxe_Stone.jobString>正在绑定矿镐（石）</TM_Bone_Pickaxe_Stone.jobString>
+  <TM_Bone_Axe.label>绑定伐木斧（骨）</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>为白骨傀儡绑定斧头以割除。同时仅能安装一种工具。材料：骨（无技能加成）。</TM_Bone_Axe.description>
+  <TM_Bone_Axe.jobString>正在绑定伐木斧（骨）</TM_Bone_Axe.jobString>
+  <TM_Bone_Axe_Stone.label>绑定伐木斧（石）</TM_Bone_Axe_Stone.label>
+  <TM_Bone_Axe_Stone.description>为白骨傀儡绑定斧头以割除。同时仅能安装一种工具。材料：石（无技能加成）。</TM_Bone_Axe_Stone.description>
+  <TM_Bone_Axe_Stone.jobString>正在绑定伐木斧（石）</TM_Bone_Axe_Stone.jobString>
+  <TM_Bone_Shovel.label>绑定铁锹（骨）</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>为白骨傀儡绑定铁锹以播种收割。同时仅能安装一种工具。材料：骨（无技能加成）。</TM_Bone_Shovel.description>
+  <TM_Bone_Shovel.jobString>正在绑定铁锹（骨）</TM_Bone_Shovel.jobString>
+  <TM_Bone_Shovel_Stone.label>绑定铁锹（石）</TM_Bone_Shovel_Stone.label>
+  <TM_Bone_Shovel_Stone.description>为白骨傀儡绑定铁锹以播种收割。同时仅能安装一种工具。材料：石（无技能加成）。</TM_Bone_Shovel_Stone.description>
+  <TM_Bone_Shovel_Stone.jobString>正在绑定铁锹（石）</TM_Bone_Shovel_Stone.jobString>
+  <TM_Bone_MultiTool.label>绑定多功能工具（骨）</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>为白骨傀儡绑定多功能工具以进行制作与艺术。同时仅能安装一种工具。材料：骨（无技能加成）。</TM_Bone_MultiTool.description>
+  <TM_Bone_MultiTool.jobString>正在绑定多功能工具（骨）</TM_Bone_MultiTool.jobString>
+</LanguageData>

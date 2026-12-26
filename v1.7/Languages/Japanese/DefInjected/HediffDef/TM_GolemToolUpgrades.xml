@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>木こりの斧</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>ゴーレムの腕に取り付けたルーン斧。木を切り植物を刈る（スキル強化で栽培が上昇）。</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>つるはし</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>ゴーレムの腕に取り付けたルーンつるはし。指定された岩や鉱石を採掘する（スキル強化で採掘が上昇）。</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>シャベル</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>ゴーレムの腕に取り付けたルーンシャベル。作物の種まきと収穫を行う（スキル強化で栽培が上昇）。</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>マルチツール</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>お玉、泡立て器、ナイフ、ノミ、手回しドリルを詰め込んだルーン腕。工芸と芸術を行える（スキル強化で各スキルが上昇）。</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_Axe_Stone.label>топор дровосека (камень)</TM_WoodGolem_Axe_Stone.label>
+  <TM_WoodGolem_Axe_Stone.description>Устанавливает рунный топор на руку деревянного голема для рубки деревьев и растений. Нельзя при наличии кирки, лопаты или мультиинструмента. Материал: камень (без бонуса навыка).</TM_WoodGolem_Axe_Stone.description>
+  <TM_WoodGolem_Axe_Stone.jobString>установка: топор дровосека (камень)</TM_WoodGolem_Axe_Stone.jobString>
+  <TM_WoodGolem_Axe.label>топор дровосека (сталь)</TM_WoodGolem_Axe.label>
+  <TM_WoodGolem_Axe.description>Устанавливает рунный топор на руку деревянного голема для рубки деревьев и растений. Нельзя при наличии кирки, лопаты или мультиинструмента. Материал: сталь (+2 к навыку).</TM_WoodGolem_Axe.description>
+  <TM_WoodGolem_Axe.jobString>установка: топор дровосека (сталь)</TM_WoodGolem_Axe.jobString>
+  <TM_WoodGolem_Axe_Components.label>топор дровосека (сталь, компоненты)</TM_WoodGolem_Axe_Components.label>
+  <TM_WoodGolem_Axe_Components.description>Устанавливает рунный топор на руку деревянного голема для рубки деревьев и растений. Нельзя при наличии кирки, лопаты или мультиинструмента. Материал: сталь, компоненты (+3 к навыку).</TM_WoodGolem_Axe_Components.description>
+  <TM_WoodGolem_Axe_Components.jobString>установка: топор дровосека (сталь, компоненты)</TM_WoodGolem_Axe_Components.jobString>
+  <TM_WoodGolem_Axe_Plasteel.label>топор дровосека (пласталь)</TM_WoodGolem_Axe_Plasteel.label>
+  <TM_WoodGolem_Axe_Plasteel.description>Устанавливает рунный топор на руку деревянного голема для рубки деревьев и растений. Нельзя при наличии кирки, лопаты или мультиинструмента. Материал: пласталь (+4 к навыку).</TM_WoodGolem_Axe_Plasteel.description>
+  <TM_WoodGolem_Axe_Plasteel.jobString>установка: топор дровосека (пласталь)</TM_WoodGolem_Axe_Plasteel.jobString>
+  <TM_WoodGolem_Axe_Plasteel_Components.label>топор дровосека (пласталь, компоненты)</TM_WoodGolem_Axe_Plasteel_Components.label>
+  <TM_WoodGolem_Axe_Plasteel_Components.description>Устанавливает рунный топор на руку деревянного голема для рубки деревьев и растений. Нельзя при наличии кирки, лопаты или мультиинструмента. Материал: пласталь, компоненты (+5 к навыку).</TM_WoodGolem_Axe_Plasteel_Components.description>
+  <TM_WoodGolem_Axe_Plasteel_Components.jobString>установка: топор дровосека (пласталь, компоненты)</TM_WoodGolem_Axe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Axe_Crysteel.label>топор дровосека (кристил)</TM_WoodGolem_Axe_Crysteel.label>
+  <TM_WoodGolem_Axe_Crysteel.description>Устанавливает рунный топор на руку деревянного голема для рубки деревьев и растений. Нельзя при наличии кирки, лопаты или мультиинструмента. Материал: кристил (+4 к навыку).</TM_WoodGolem_Axe_Crysteel.description>
+  <TM_WoodGolem_Axe_Crysteel.jobString>установка: топор дровосека (кристил)</TM_WoodGolem_Axe_Crysteel.jobString>
+  <TM_WoodGolem_Axe_Arcalleum.label>топор дровосека (аркаллеум)</TM_WoodGolem_Axe_Arcalleum.label>
+  <TM_WoodGolem_Axe_Arcalleum.description>Устанавливает рунный топор на руку деревянного голема для рубки деревьев и растений. Нельзя при наличии кирки, лопаты или мультиинструмента. Материал: аркаллеум (+5 к навыку).</TM_WoodGolem_Axe_Arcalleum.description>
+  <TM_WoodGolem_Axe_Arcalleum.jobString>установка: топор дровосека (аркаллеум)</TM_WoodGolem_Axe_Arcalleum.jobString>
+  <TM_WoodGolem_Pickaxe_Stone.label>кирка (камень)</TM_WoodGolem_Pickaxe_Stone.label>
+  <TM_WoodGolem_Pickaxe_Stone.description>Устанавливает рунную кирку на руку деревянного голема для добычи руды и породы. Нельзя при наличии топора, лопаты или мультиинструмента. Материал: камень (без бонуса навыка).</TM_WoodGolem_Pickaxe_Stone.description>
+  <TM_WoodGolem_Pickaxe_Stone.jobString>установка: кирка (камень)</TM_WoodGolem_Pickaxe_Stone.jobString>
+  <TM_WoodGolem_Pickaxe.label>кирка (сталь)</TM_WoodGolem_Pickaxe.label>
+  <TM_WoodGolem_Pickaxe.description>Устанавливает рунную кирку на руку деревянного голема для добычи руды и породы. Нельзя при наличии топора, лопаты или мультиинструмента. Материал: сталь (+2 к навыку).</TM_WoodGolem_Pickaxe.description>
+  <TM_WoodGolem_Pickaxe.jobString>установка: кирка (сталь)</TM_WoodGolem_Pickaxe.jobString>
+  <TM_WoodGolem_Pickaxe_Components.label>кирка (сталь, компоненты)</TM_WoodGolem_Pickaxe_Components.label>
+  <TM_WoodGolem_Pickaxe_Components.description>Устанавливает рунную кирку на руку деревянного голема для добычи руды и породы. Нельзя при наличии топора, лопаты или мультиинструмента. Материал: сталь, компоненты (+3 к навыку).</TM_WoodGolem_Pickaxe_Components.description>
+  <TM_WoodGolem_Pickaxe_Components.jobString>установка: кирка (сталь, компоненты)</TM_WoodGolem_Pickaxe_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel.label>кирка (пласталь)</TM_WoodGolem_Pickaxe_Plasteel.label>
+  <TM_WoodGolem_Pickaxe_Plasteel.description>Устанавливает рунную кирку на руку деревянного голема для добычи руды и породы. Нельзя при наличии топора, лопаты или мультиинструмента. Материал: пласталь (+4 к навыку).</TM_WoodGolem_Pickaxe_Plasteel.description>
+  <TM_WoodGolem_Pickaxe_Plasteel.jobString>установка: кирка (пласталь)</TM_WoodGolem_Pickaxe_Plasteel.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.label>кирка (пласталь, компоненты)</TM_WoodGolem_Pickaxe_Plasteel_Components.label>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.description>Устанавливает рунную кирку на руку деревянного голема для добычи руды и породы. Нельзя при наличии топора, лопаты или мультиинструмента. Материал: пласталь, компоненты (+5 к навыку).</TM_WoodGolem_Pickaxe_Plasteel_Components.description>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>установка: кирка (пласталь, компоненты)</TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Crysteel.label>кирка (кристил)</TM_WoodGolem_Pickaxe_Crysteel.label>
+  <TM_WoodGolem_Pickaxe_Crysteel.description>Устанавливает рунную кирку на руку деревянного голема для добычи руды и породы. Нельзя при наличии топора, лопаты или мультиинструмента. Материал: кристил (+4 к навыку).</TM_WoodGolem_Pickaxe_Crysteel.description>
+  <TM_WoodGolem_Pickaxe_Crysteel.jobString>установка: кирка (кристил)</TM_WoodGolem_Pickaxe_Crysteel.jobString>
+  <TM_WoodGolem_Pickaxe_Arcalleum.label>кирка (аркаллеум)</TM_WoodGolem_Pickaxe_Arcalleum.label>
+  <TM_WoodGolem_Pickaxe_Arcalleum.description>Устанавливает рунную кирку на руку деревянного голема для добычи руды и породы. Нельзя при наличии топора, лопаты или мультиинструмента. Материал: аркаллеум (+5 к навыку).</TM_WoodGolem_Pickaxe_Arcalleum.description>
+  <TM_WoodGolem_Pickaxe_Arcalleum.jobString>установка: кирка (аркаллеум)</TM_WoodGolem_Pickaxe_Arcalleum.jobString>
+  <TM_WoodGolem_Shovel_Bone.label>лопата (кость)</TM_WoodGolem_Shovel_Bone.label>
+  <TM_WoodGolem_Shovel_Bone.description>Устанавливает рунную лопату на руку деревянного голема для посева и сбора урожая. Нельзя при наличии топора, кирки или мультиинструмента. Материал: кость (без бонуса навыка).</TM_WoodGolem_Shovel_Bone.description>
+  <TM_WoodGolem_Shovel_Bone.jobString>установка: лопата (кость)</TM_WoodGolem_Shovel_Bone.jobString>
+  <TM_WoodGolem_Shovel_Stone.label>лопата (камень)</TM_WoodGolem_Shovel_Stone.label>
+  <TM_WoodGolem_Shovel_Stone.description>Устанавливает рунную лопату на руку деревянного голема для посева и сбора урожая. Нельзя при наличии топора, кирки или мультиинструмента. Материал: камень (без бонуса навыка).</TM_WoodGolem_Shovel_Stone.description>
+  <TM_WoodGolem_Shovel_Stone.jobString>установка: лопата (камень)</TM_WoodGolem_Shovel_Stone.jobString>
+  <TM_WoodGolem_Shovel.label>лопата (сталь)</TM_WoodGolem_Shovel.label>
+  <TM_WoodGolem_Shovel.description>Устанавливает рунную лопату на руку деревянного голема для посева и сбора урожая. Нельзя при наличии топора, кирки или мультиинструмента. Материал: сталь (+2 к навыку).</TM_WoodGolem_Shovel.description>
+  <TM_WoodGolem_Shovel.jobString>установка: лопата (сталь)</TM_WoodGolem_Shovel.jobString>
+  <TM_WoodGolem_MultiTool.label>мультиинструмент (сталь)</TM_WoodGolem_MultiTool.label>
+  <TM_WoodGolem_MultiTool.description>Устанавливает рунный мультиинструмент на руку деревянного голема для ремесла и искусства. Нельзя при наличии топора, кирки или лопаты. Материал: сталь (+2 к навыку).</TM_WoodGolem_MultiTool.description>
+  <TM_WoodGolem_MultiTool.jobString>установка: мультиинструмент (сталь)</TM_WoodGolem_MultiTool.jobString>
+  <TM_WoodGolem_MultiTool_Components.label>мультиинструмент (сталь, компоненты)</TM_WoodGolem_MultiTool_Components.label>
+  <TM_WoodGolem_MultiTool_Components.description>Устанавливает рунный мультиинструмент на руку деревянного голема для ремесла и искусства. Нельзя при наличии топора, кирки или лопаты. Материал: сталь, компоненты (+3 к навыку).</TM_WoodGolem_MultiTool_Components.description>
+  <TM_WoodGolem_MultiTool_Components.jobString>установка: мультиинструмент (сталь, компоненты)</TM_WoodGolem_MultiTool_Components.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel.label>мультиинструмент (пласталь)</TM_WoodGolem_MultiTool_Plasteel.label>
+  <TM_WoodGolem_MultiTool_Plasteel.description>Устанавливает рунный мультиинструмент на руку деревянного голема для ремесла и искусства. Нельзя при наличии топора, кирки или лопаты. Материал: пласталь (+4 к навыку).</TM_WoodGolem_MultiTool_Plasteel.description>
+  <TM_WoodGolem_MultiTool_Plasteel.jobString>установка: мультиинструмент (пласталь)</TM_WoodGolem_MultiTool_Plasteel.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.label>мультиинструмент (пласталь, компоненты)</TM_WoodGolem_MultiTool_Plasteel_Components.label>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.description>Устанавливает рунный мультиинструмент на руку деревянного голема для ремесла и искусства. Нельзя при наличии топора, кирки или лопаты. Материал: пласталь, компоненты (+5 к навыку).</TM_WoodGolem_MultiTool_Plasteel_Components.description>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.jobString>установка: мультиинструмент (пласталь, компоненты)</TM_WoodGolem_MultiTool_Plasteel_Components.jobString>
+  <TM_WoodGolem_MultiTool_Crysteel.label>мультиинструмент (кристил)</TM_WoodGolem_MultiTool_Crysteel.label>
+  <TM_WoodGolem_MultiTool_Crysteel.description>Устанавливает рунный мультиинструмент на руку деревянного голема для ремесла и искусства. Нельзя при наличии топора, кирки или лопаты. Материал: кристил (+4 к навыку).</TM_WoodGolem_MultiTool_Crysteel.description>
+  <TM_WoodGolem_MultiTool_Crysteel.jobString>установка: мультиинструмент (кристил)</TM_WoodGolem_MultiTool_Crysteel.jobString>
+  <TM_WoodGolem_MultiTool_Arcalleum.label>мультиинструмент (аркаллеум)</TM_WoodGolem_MultiTool_Arcalleum.label>
+  <TM_WoodGolem_MultiTool_Arcalleum.description>Устанавливает рунный мультиинструмент на руку деревянного голема для ремесла и искусства. Нельзя при наличии топора, кирки или лопаты. Материал: аркаллеум (+5 к навыку).</TM_WoodGolem_MultiTool_Arcalleum.description>
+  <TM_WoodGolem_MultiTool_Arcalleum.jobString>установка: мультиинструмент (аркаллеум)</TM_WoodGolem_MultiTool_Arcalleum.jobString>
+  <TM_Bone_Pickaxe.label>прикрепить: кирка (кость)</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Прикрепляет кирку к руке костяного голема для горного дела. Только один инструмент за раз. Материал: кость (без бонуса навыка).</TM_Bone_Pickaxe.description>
+  <TM_Bone_Pickaxe.jobString>крепление: кирка (кость)</TM_Bone_Pickaxe.jobString>
+  <TM_Bone_Pickaxe_Stone.label>прикрепить: кирка (камень)</TM_Bone_Pickaxe_Stone.label>
+  <TM_Bone_Pickaxe_Stone.description>Прикрепляет кирку к руке костяного голема для горного дела. Только один инструмент за раз. Материал: камень (без бонуса навыка).</TM_Bone_Pickaxe_Stone.description>
+  <TM_Bone_Pickaxe_Stone.jobString>крепление: кирка (камень)</TM_Bone_Pickaxe_Stone.jobString>
+  <TM_Bone_Axe.label>прикрепить: топор дровосека (кость)</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Прикрепляет топор к руке костяного голема для рубки растений. Только один инструмент за раз. Материал: кость (без бонуса навыка).</TM_Bone_Axe.description>
+  <TM_Bone_Axe.jobString>крепление: топор дровосека (кость)</TM_Bone_Axe.jobString>
+  <TM_Bone_Axe_Stone.label>прикрепить: топор дровосека (камень)</TM_Bone_Axe_Stone.label>
+  <TM_Bone_Axe_Stone.description>Прикрепляет топор к руке костяного голема для рубки растений. Только один инструмент за раз. Материал: камень (без бонуса навыка).</TM_Bone_Axe_Stone.description>
+  <TM_Bone_Axe_Stone.jobString>крепление: топор дровосека (камень)</TM_Bone_Axe_Stone.jobString>
+  <TM_Bone_Shovel.label>прикрепить: лопата (кость)</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Прикрепляет лопату к руке костяного голема для посева и сбора урожая. Только один инструмент за раз. Материал: кость (без бонуса навыка).</TM_Bone_Shovel.description>
+  <TM_Bone_Shovel.jobString>крепление: лопата (кость)</TM_Bone_Shovel.jobString>
+  <TM_Bone_Shovel_Stone.label>прикрепить: лопата (камень)</TM_Bone_Shovel_Stone.label>
+  <TM_Bone_Shovel_Stone.description>Прикрепляет лопату к руке костяного голема для посева и сбора урожая. Только один инструмент за раз. Материал: камень (без бонуса навыка).</TM_Bone_Shovel_Stone.description>
+  <TM_Bone_Shovel_Stone.jobString>крепление: лопата (камень)</TM_Bone_Shovel_Stone.jobString>
+  <TM_Bone_MultiTool.label>прикрепить: мультиинструмент (кость)</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Прикрепляет мультиинструмент к руке костяного голема для ремесла и искусства. Только один инструмент за раз. Материал: кость (без бонуса навыка).</TM_Bone_MultiTool.description>
+  <TM_Bone_MultiTool.jobString>крепление: мультиинструмент (кость)</TM_Bone_MultiTool.jobString>
+</LanguageData>

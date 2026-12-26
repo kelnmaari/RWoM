@@ -324,6 +324,7 @@ namespace TorannMagic.Golems
                                         if (guz.currentLevel > 0 && !GolemPawn.health.hediffSet.PartIsMissing(GolemPawn.RaceProps.body.AllParts.FirstOrDefault((BodyPartRecord bpr) => bpr.def == guz.golemUpgradeDef.bodypart)))
                                         {
                                             guz.currentLevel = 0;
+                                            guz.materialRecipe = null;
                                             TM_Action.RemoveBodypart(GolemPawn, GolemPawn.RaceProps.body.AllParts.FirstOrDefault((BodyPartRecord x) => x.def == guz.golemUpgradeDef.bodypart));
                                             Messages.Message("TM_GolemPartReplaced".Translate(gu.golemUpgradeDef.label, guz.golemUpgradeDef.label, gu.golemUpgradeDef.OccupiedPart.label), MessageTypeDefOf.NeutralEvent);
                                         }
@@ -339,6 +340,7 @@ namespace TorannMagic.Golems
                                 {
                                     Messages.Message("TM_GolemPartReplaced".Translate(gu.golemUpgradeDef.label, guz.golemUpgradeDef.label, gu.golemUpgradeDef.OccupiedPart.label), MessageTypeDefOf.NeutralEvent);
                                     guz.currentLevel = 0;
+                                    guz.materialRecipe = null;
                                 }
                             }
                         }

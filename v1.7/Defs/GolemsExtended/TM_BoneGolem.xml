@@ -359,7 +359,7 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Bone_Skull</defName>
     <label>carved skull</label>
-    <description>Carves binding runes into the skull. Each level raises every work skill (cooking, plants, animals, mining, crafting, artistic) by 1, from 0 up to 3. The fitted tool's material adds to its own skills on top.</description>
+    <description>Carves binding runes into the skull. Each level raises every work skill (cooking, plants, animals, mining, crafting, artistic) by 1, from 0 up to 3. Bone golem tools are made of bone or stone and add no material bonus.</description>
     <recipe>TM_Bone_Skull</recipe>
     <bodypart>TM_Wood_Focus</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>

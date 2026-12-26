@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>伐木斧</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>安装在傀儡手臂上的符文斧头。可砍伐树木与割除植物（技能强化提升种植技能）。</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>矿镐</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>安装在傀儡手臂上的符文矿镐。可开采标记的岩石和矿脉（技能强化提升采矿技能）。</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>铁锹</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>安装在傀儡手臂上的符文铲刃。可播种与收割作物（技能强化提升种植技能）。</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>多功能工具</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>装有勺子、搅拌器、刀具、凿子与手钻的符文手臂。可进行制作与艺术（技能强化提升对应技能）。</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

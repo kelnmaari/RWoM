@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_Axe_Stone.label>сокира дроворуба (камінь)</TM_WoodGolem_Axe_Stone.label>
+  <TM_WoodGolem_Axe_Stone.description>Встановлює рунну сокиру на руку дерев'яного голема для рубання дерев і рослин. Неможливо зі встановленим кайлом, лопатою чи мультиінструментом. Матеріал: камінь (без бонусу навички).</TM_WoodGolem_Axe_Stone.description>
+  <TM_WoodGolem_Axe_Stone.jobString>встановлення: сокира дроворуба (камінь)</TM_WoodGolem_Axe_Stone.jobString>
+  <TM_WoodGolem_Axe.label>сокира дроворуба (сталь)</TM_WoodGolem_Axe.label>
+  <TM_WoodGolem_Axe.description>Встановлює рунну сокиру на руку дерев'яного голема для рубання дерев і рослин. Неможливо зі встановленим кайлом, лопатою чи мультиінструментом. Матеріал: сталь (+2 до навички).</TM_WoodGolem_Axe.description>
+  <TM_WoodGolem_Axe.jobString>встановлення: сокира дроворуба (сталь)</TM_WoodGolem_Axe.jobString>
+  <TM_WoodGolem_Axe_Components.label>сокира дроворуба (сталь, компоненти)</TM_WoodGolem_Axe_Components.label>
+  <TM_WoodGolem_Axe_Components.description>Встановлює рунну сокиру на руку дерев'яного голема для рубання дерев і рослин. Неможливо зі встановленим кайлом, лопатою чи мультиінструментом. Матеріал: сталь, компоненти (+3 до навички).</TM_WoodGolem_Axe_Components.description>
+  <TM_WoodGolem_Axe_Components.jobString>встановлення: сокира дроворуба (сталь, компоненти)</TM_WoodGolem_Axe_Components.jobString>
+  <TM_WoodGolem_Axe_Plasteel.label>сокира дроворуба (пласталь)</TM_WoodGolem_Axe_Plasteel.label>
+  <TM_WoodGolem_Axe_Plasteel.description>Встановлює рунну сокиру на руку дерев'яного голема для рубання дерев і рослин. Неможливо зі встановленим кайлом, лопатою чи мультиінструментом. Матеріал: пласталь (+4 до навички).</TM_WoodGolem_Axe_Plasteel.description>
+  <TM_WoodGolem_Axe_Plasteel.jobString>встановлення: сокира дроворуба (пласталь)</TM_WoodGolem_Axe_Plasteel.jobString>
+  <TM_WoodGolem_Axe_Plasteel_Components.label>сокира дроворуба (пласталь, компоненти)</TM_WoodGolem_Axe_Plasteel_Components.label>
+  <TM_WoodGolem_Axe_Plasteel_Components.description>Встановлює рунну сокиру на руку дерев'яного голема для рубання дерев і рослин. Неможливо зі встановленим кайлом, лопатою чи мультиінструментом. Матеріал: пласталь, компоненти (+5 до навички).</TM_WoodGolem_Axe_Plasteel_Components.description>
+  <TM_WoodGolem_Axe_Plasteel_Components.jobString>встановлення: сокира дроворуба (пласталь, компоненти)</TM_WoodGolem_Axe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Axe_Crysteel.label>сокира дроворуба (кристіл)</TM_WoodGolem_Axe_Crysteel.label>
+  <TM_WoodGolem_Axe_Crysteel.description>Встановлює рунну сокиру на руку дерев'яного голема для рубання дерев і рослин. Неможливо зі встановленим кайлом, лопатою чи мультиінструментом. Матеріал: кристіл (+4 до навички).</TM_WoodGolem_Axe_Crysteel.description>
+  <TM_WoodGolem_Axe_Crysteel.jobString>встановлення: сокира дроворуба (кристіл)</TM_WoodGolem_Axe_Crysteel.jobString>
+  <TM_WoodGolem_Axe_Arcalleum.label>сокира дроворуба (аркаллеум)</TM_WoodGolem_Axe_Arcalleum.label>
+  <TM_WoodGolem_Axe_Arcalleum.description>Встановлює рунну сокиру на руку дерев'яного голема для рубання дерев і рослин. Неможливо зі встановленим кайлом, лопатою чи мультиінструментом. Матеріал: аркаллеум (+5 до навички).</TM_WoodGolem_Axe_Arcalleum.description>
+  <TM_WoodGolem_Axe_Arcalleum.jobString>встановлення: сокира дроворуба (аркаллеум)</TM_WoodGolem_Axe_Arcalleum.jobString>
+  <TM_WoodGolem_Pickaxe_Stone.label>кайло (камінь)</TM_WoodGolem_Pickaxe_Stone.label>
+  <TM_WoodGolem_Pickaxe_Stone.description>Встановлює рунне кайло на руку дерев'яного голема для видобутку руди й породи. Неможливо зі встановленою сокирою, лопатою чи мультиінструментом. Матеріал: камінь (без бонусу навички).</TM_WoodGolem_Pickaxe_Stone.description>
+  <TM_WoodGolem_Pickaxe_Stone.jobString>встановлення: кайло (камінь)</TM_WoodGolem_Pickaxe_Stone.jobString>
+  <TM_WoodGolem_Pickaxe.label>кайло (сталь)</TM_WoodGolem_Pickaxe.label>
+  <TM_WoodGolem_Pickaxe.description>Встановлює рунне кайло на руку дерев'яного голема для видобутку руди й породи. Неможливо зі встановленою сокирою, лопатою чи мультиінструментом. Матеріал: сталь (+2 до навички).</TM_WoodGolem_Pickaxe.description>
+  <TM_WoodGolem_Pickaxe.jobString>встановлення: кайло (сталь)</TM_WoodGolem_Pickaxe.jobString>
+  <TM_WoodGolem_Pickaxe_Components.label>кайло (сталь, компоненти)</TM_WoodGolem_Pickaxe_Components.label>
+  <TM_WoodGolem_Pickaxe_Components.description>Встановлює рунне кайло на руку дерев'яного голема для видобутку руди й породи. Неможливо зі встановленою сокирою, лопатою чи мультиінструментом. Матеріал: сталь, компоненти (+3 до навички).</TM_WoodGolem_Pickaxe_Components.description>
+  <TM_WoodGolem_Pickaxe_Components.jobString>встановлення: кайло (сталь, компоненти)</TM_WoodGolem_Pickaxe_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel.label>кайло (пласталь)</TM_WoodGolem_Pickaxe_Plasteel.label>
+  <TM_WoodGolem_Pickaxe_Plasteel.description>Встановлює рунне кайло на руку дерев'яного голема для видобутку руди й породи. Неможливо зі встановленою сокирою, лопатою чи мультиінструментом. Матеріал: пласталь (+4 до навички).</TM_WoodGolem_Pickaxe_Plasteel.description>
+  <TM_WoodGolem_Pickaxe_Plasteel.jobString>встановлення: кайло (пласталь)</TM_WoodGolem_Pickaxe_Plasteel.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.label>кайло (пласталь, компоненти)</TM_WoodGolem_Pickaxe_Plasteel_Components.label>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.description>Встановлює рунне кайло на руку дерев'яного голема для видобутку руди й породи. Неможливо зі встановленою сокирою, лопатою чи мультиінструментом. Матеріал: пласталь, компоненти (+5 до навички).</TM_WoodGolem_Pickaxe_Plasteel_Components.description>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>встановлення: кайло (пласталь, компоненти)</TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Crysteel.label>кайло (кристіл)</TM_WoodGolem_Pickaxe_Crysteel.label>
+  <TM_WoodGolem_Pickaxe_Crysteel.description>Встановлює рунне кайло на руку дерев'яного голема для видобутку руди й породи. Неможливо зі встановленою сокирою, лопатою чи мультиінструментом. Матеріал: кристіл (+4 до навички).</TM_WoodGolem_Pickaxe_Crysteel.description>
+  <TM_WoodGolem_Pickaxe_Crysteel.jobString>встановлення: кайло (кристіл)</TM_WoodGolem_Pickaxe_Crysteel.jobString>
+  <TM_WoodGolem_Pickaxe_Arcalleum.label>кайло (аркаллеум)</TM_WoodGolem_Pickaxe_Arcalleum.label>
+  <TM_WoodGolem_Pickaxe_Arcalleum.description>Встановлює рунне кайло на руку дерев'яного голема для видобутку руди й породи. Неможливо зі встановленою сокирою, лопатою чи мультиінструментом. Матеріал: аркаллеум (+5 до навички).</TM_WoodGolem_Pickaxe_Arcalleum.description>
+  <TM_WoodGolem_Pickaxe_Arcalleum.jobString>встановлення: кайло (аркаллеум)</TM_WoodGolem_Pickaxe_Arcalleum.jobString>
+  <TM_WoodGolem_Shovel_Bone.label>лопата (кістка)</TM_WoodGolem_Shovel_Bone.label>
+  <TM_WoodGolem_Shovel_Bone.description>Встановлює рунну лопату на руку дерев'яного голема для посіву й збирання врожаю. Неможливо зі встановленою сокирою, кайлом чи мультиінструментом. Матеріал: кістка (без бонусу навички).</TM_WoodGolem_Shovel_Bone.description>
+  <TM_WoodGolem_Shovel_Bone.jobString>встановлення: лопата (кістка)</TM_WoodGolem_Shovel_Bone.jobString>
+  <TM_WoodGolem_Shovel_Stone.label>лопата (камінь)</TM_WoodGolem_Shovel_Stone.label>
+  <TM_WoodGolem_Shovel_Stone.description>Встановлює рунну лопату на руку дерев'яного голема для посіву й збирання врожаю. Неможливо зі встановленою сокирою, кайлом чи мультиінструментом. Матеріал: камінь (без бонусу навички).</TM_WoodGolem_Shovel_Stone.description>
+  <TM_WoodGolem_Shovel_Stone.jobString>встановлення: лопата (камінь)</TM_WoodGolem_Shovel_Stone.jobString>
+  <TM_WoodGolem_Shovel.label>лопата (сталь)</TM_WoodGolem_Shovel.label>
+  <TM_WoodGolem_Shovel.description>Встановлює рунну лопату на руку дерев'яного голема для посіву й збирання врожаю. Неможливо зі встановленою сокирою, кайлом чи мультиінструментом. Матеріал: сталь (+2 до навички).</TM_WoodGolem_Shovel.description>
+  <TM_WoodGolem_Shovel.jobString>встановлення: лопата (сталь)</TM_WoodGolem_Shovel.jobString>
+  <TM_WoodGolem_MultiTool.label>мультиінструмент (сталь)</TM_WoodGolem_MultiTool.label>
+  <TM_WoodGolem_MultiTool.description>Встановлює рунний мультиінструмент на руку дерев'яного голема для ремесла й мистецтва. Неможливо зі встановленою сокирою, кайлом чи лопатою. Матеріал: сталь (+2 до навички).</TM_WoodGolem_MultiTool.description>
+  <TM_WoodGolem_MultiTool.jobString>встановлення: мультиінструмент (сталь)</TM_WoodGolem_MultiTool.jobString>
+  <TM_WoodGolem_MultiTool_Components.label>мультиінструмент (сталь, компоненти)</TM_WoodGolem_MultiTool_Components.label>
+  <TM_WoodGolem_MultiTool_Components.description>Встановлює рунний мультиінструмент на руку дерев'яного голема для ремесла й мистецтва. Неможливо зі встановленою сокирою, кайлом чи лопатою. Матеріал: сталь, компоненти (+3 до навички).</TM_WoodGolem_MultiTool_Components.description>
+  <TM_WoodGolem_MultiTool_Components.jobString>встановлення: мультиінструмент (сталь, компоненти)</TM_WoodGolem_MultiTool_Components.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel.label>мультиінструмент (пласталь)</TM_WoodGolem_MultiTool_Plasteel.label>
+  <TM_WoodGolem_MultiTool_Plasteel.description>Встановлює рунний мультиінструмент на руку дерев'яного голема для ремесла й мистецтва. Неможливо зі встановленою сокирою, кайлом чи лопатою. Матеріал: пласталь (+4 до навички).</TM_WoodGolem_MultiTool_Plasteel.description>
+  <TM_WoodGolem_MultiTool_Plasteel.jobString>встановлення: мультиінструмент (пласталь)</TM_WoodGolem_MultiTool_Plasteel.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.label>мультиінструмент (пласталь, компоненти)</TM_WoodGolem_MultiTool_Plasteel_Components.label>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.description>Встановлює рунний мультиінструмент на руку дерев'яного голема для ремесла й мистецтва. Неможливо зі встановленою сокирою, кайлом чи лопатою. Матеріал: пласталь, компоненти (+5 до навички).</TM_WoodGolem_MultiTool_Plasteel_Components.description>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.jobString>встановлення: мультиінструмент (пласталь, компоненти)</TM_WoodGolem_MultiTool_Plasteel_Components.jobString>
+  <TM_WoodGolem_MultiTool_Crysteel.label>мультиінструмент (кристіл)</TM_WoodGolem_MultiTool_Crysteel.label>
+  <TM_WoodGolem_MultiTool_Crysteel.description>Встановлює рунний мультиінструмент на руку дерев'яного голема для ремесла й мистецтва. Неможливо зі встановленою сокирою, кайлом чи лопатою. Матеріал: кристіл (+4 до навички).</TM_WoodGolem_MultiTool_Crysteel.description>
+  <TM_WoodGolem_MultiTool_Crysteel.jobString>встановлення: мультиінструмент (кристіл)</TM_WoodGolem_MultiTool_Crysteel.jobString>
+  <TM_WoodGolem_MultiTool_Arcalleum.label>мультиінструмент (аркаллеум)</TM_WoodGolem_MultiTool_Arcalleum.label>
+  <TM_WoodGolem_MultiTool_Arcalleum.description>Встановлює рунний мультиінструмент на руку дерев'яного голема для ремесла й мистецтва. Неможливо зі встановленою сокирою, кайлом чи лопатою. Матеріал: аркаллеум (+5 до навички).</TM_WoodGolem_MultiTool_Arcalleum.description>
+  <TM_WoodGolem_MultiTool_Arcalleum.jobString>встановлення: мультиінструмент (аркаллеум)</TM_WoodGolem_MultiTool_Arcalleum.jobString>
+  <TM_Bone_Pickaxe.label>прикріпити: кайло (кістка)</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Прикріплює кайло до руки кістяного голема для гірництва. Лише один інструмент за раз. Матеріал: кістка (без бонусу навички).</TM_Bone_Pickaxe.description>
+  <TM_Bone_Pickaxe.jobString>кріплення: кайло (кістка)</TM_Bone_Pickaxe.jobString>
+  <TM_Bone_Pickaxe_Stone.label>прикріпити: кайло (камінь)</TM_Bone_Pickaxe_Stone.label>
+  <TM_Bone_Pickaxe_Stone.description>Прикріплює кайло до руки кістяного голема для гірництва. Лише один інструмент за раз. Матеріал: камінь (без бонусу навички).</TM_Bone_Pickaxe_Stone.description>
+  <TM_Bone_Pickaxe_Stone.jobString>кріплення: кайло (камінь)</TM_Bone_Pickaxe_Stone.jobString>
+  <TM_Bone_Axe.label>прикріпити: сокира дроворуба (кістка)</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Прикріплює сокиру до руки кістяного голема для рубання рослин. Лише один інструмент за раз. Матеріал: кістка (без бонусу навички).</TM_Bone_Axe.description>
+  <TM_Bone_Axe.jobString>кріплення: сокира дроворуба (кістка)</TM_Bone_Axe.jobString>
+  <TM_Bone_Axe_Stone.label>прикріпити: сокира дроворуба (камінь)</TM_Bone_Axe_Stone.label>
+  <TM_Bone_Axe_Stone.description>Прикріплює сокиру до руки кістяного голема для рубання рослин. Лише один інструмент за раз. Матеріал: камінь (без бонусу навички).</TM_Bone_Axe_Stone.description>
+  <TM_Bone_Axe_Stone.jobString>кріплення: сокира дроворуба (камінь)</TM_Bone_Axe_Stone.jobString>
+  <TM_Bone_Shovel.label>прикріпити: лопата (кістка)</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Прикріплює лопату до руки кістяного голема для посіву й збирання врожаю. Лише один інструмент за раз. Матеріал: кістка (без бонусу навички).</TM_Bone_Shovel.description>
+  <TM_Bone_Shovel.jobString>кріплення: лопата (кістка)</TM_Bone_Shovel.jobString>
+  <TM_Bone_Shovel_Stone.label>прикріпити: лопата (камінь)</TM_Bone_Shovel_Stone.label>
+  <TM_Bone_Shovel_Stone.description>Прикріплює лопату до руки кістяного голема для посіву й збирання врожаю. Лише один інструмент за раз. Матеріал: камінь (без бонусу навички).</TM_Bone_Shovel_Stone.description>
+  <TM_Bone_Shovel_Stone.jobString>кріплення: лопата (камінь)</TM_Bone_Shovel_Stone.jobString>
+  <TM_Bone_MultiTool.label>прикріпити: мультиінструмент (кістка)</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Прикріплює мультиінструмент до руки кістяного голема для ремесла й мистецтва. Лише один інструмент за раз. Матеріал: кістка (без бонусу навички).</TM_Bone_MultiTool.description>
+  <TM_Bone_MultiTool.jobString>кріплення: мультиінструмент (кістка)</TM_Bone_MultiTool.jobString>
+</LanguageData>

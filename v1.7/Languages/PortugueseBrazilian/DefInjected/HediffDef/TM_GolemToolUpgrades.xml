@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>machado de lenhador</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>Lâmina de machado rúnica instalada no braço do golem. Corta árvores e plantas (o aprimoramento de habilidades aumenta Plantas).</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>picareta</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>Picareta rúnica instalada no braço do golem. Minera rochas e minérios designados (o aprimoramento de habilidades aumenta Mineração).</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>pá</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>Pá rúnica instalada no braço do golem. Semeia e colhe plantações (o aprimoramento de habilidades aumenta Plantas).</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>multiferramenta</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>Braço rúnico com concha, batedor, facas, formões e furadeira manual. Permite artesanato e arte (o aprimoramento de habilidades aumenta ambas).</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

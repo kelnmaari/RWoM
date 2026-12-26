@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>oduncu baltası</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>Golemin koluna takılı rünlü balta başı. Ağaç keser ve bitki biçer (beceri geliştirme Bitkiler becerisini artırır).</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>kazma</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>Golemin koluna takılı rünlü kazma başı. İşaretli kaya ve cevherleri kazar (beceri geliştirme Madencilik becerisini artırır).</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>kürek</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>Golemin koluna takılı rünlü kürek ağzı. Ekin eker ve hasat eder (beceri geliştirme Bitkiler becerisini artırır).</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>çoklu alet</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>Kepçe, çırpıcı, bıçak, keski ve el matkabı taşıyan rünlü kol. Üretim ve sanat yapabilir (beceri geliştirme ilgili becerileri artırır).</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_Axe_Stone.label>machado de lenhador (pedra)</TM_WoodGolem_Axe_Stone.label>
+  <TM_WoodGolem_Axe_Stone.description>Instala um machado rúnico no golem de madeira para cortar árvores e plantas. Indisponível com outra ferramenta instalada. Material: pedra (sem bónus).</TM_WoodGolem_Axe_Stone.description>
+  <TM_WoodGolem_Axe_Stone.jobString>a instalar machado de lenhador (pedra)</TM_WoodGolem_Axe_Stone.jobString>
+  <TM_WoodGolem_Axe.label>machado de lenhador (aço)</TM_WoodGolem_Axe.label>
+  <TM_WoodGolem_Axe.description>Instala um machado rúnico no golem de madeira para cortar árvores e plantas. Indisponível com outra ferramenta instalada. Material: aço (+2 perícia).</TM_WoodGolem_Axe.description>
+  <TM_WoodGolem_Axe.jobString>a instalar machado de lenhador (aço)</TM_WoodGolem_Axe.jobString>
+  <TM_WoodGolem_Axe_Components.label>machado de lenhador (aço, componentes)</TM_WoodGolem_Axe_Components.label>
+  <TM_WoodGolem_Axe_Components.description>Instala um machado rúnico no golem de madeira para cortar árvores e plantas. Indisponível com outra ferramenta instalada. Material: aço, componentes (+3 perícia).</TM_WoodGolem_Axe_Components.description>
+  <TM_WoodGolem_Axe_Components.jobString>a instalar machado de lenhador (aço, componentes)</TM_WoodGolem_Axe_Components.jobString>
+  <TM_WoodGolem_Axe_Plasteel.label>machado de lenhador (plastiaço)</TM_WoodGolem_Axe_Plasteel.label>
+  <TM_WoodGolem_Axe_Plasteel.description>Instala um machado rúnico no golem de madeira para cortar árvores e plantas. Indisponível com outra ferramenta instalada. Material: plastiaço (+4 perícia).</TM_WoodGolem_Axe_Plasteel.description>
+  <TM_WoodGolem_Axe_Plasteel.jobString>a instalar machado de lenhador (plastiaço)</TM_WoodGolem_Axe_Plasteel.jobString>
+  <TM_WoodGolem_Axe_Plasteel_Components.label>machado de lenhador (plastiaço, componentes)</TM_WoodGolem_Axe_Plasteel_Components.label>
+  <TM_WoodGolem_Axe_Plasteel_Components.description>Instala um machado rúnico no golem de madeira para cortar árvores e plantas. Indisponível com outra ferramenta instalada. Material: plastiaço, componentes (+5 perícia).</TM_WoodGolem_Axe_Plasteel_Components.description>
+  <TM_WoodGolem_Axe_Plasteel_Components.jobString>a instalar machado de lenhador (plastiaço, componentes)</TM_WoodGolem_Axe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Axe_Crysteel.label>machado de lenhador (cristaço)</TM_WoodGolem_Axe_Crysteel.label>
+  <TM_WoodGolem_Axe_Crysteel.description>Instala um machado rúnico no golem de madeira para cortar árvores e plantas. Indisponível com outra ferramenta instalada. Material: cristaço (+4 perícia).</TM_WoodGolem_Axe_Crysteel.description>
+  <TM_WoodGolem_Axe_Crysteel.jobString>a instalar machado de lenhador (cristaço)</TM_WoodGolem_Axe_Crysteel.jobString>
+  <TM_WoodGolem_Axe_Arcalleum.label>machado de lenhador (arcaleum)</TM_WoodGolem_Axe_Arcalleum.label>
+  <TM_WoodGolem_Axe_Arcalleum.description>Instala um machado rúnico no golem de madeira para cortar árvores e plantas. Indisponível com outra ferramenta instalada. Material: arcaleum (+5 perícia).</TM_WoodGolem_Axe_Arcalleum.description>
+  <TM_WoodGolem_Axe_Arcalleum.jobString>a instalar machado de lenhador (arcaleum)</TM_WoodGolem_Axe_Arcalleum.jobString>
+  <TM_WoodGolem_Pickaxe_Stone.label>picareta (pedra)</TM_WoodGolem_Pickaxe_Stone.label>
+  <TM_WoodGolem_Pickaxe_Stone.description>Instala uma picareta rúnica no golem de madeira para minerar. Indisponível com outra ferramenta instalada. Material: pedra (sem bónus).</TM_WoodGolem_Pickaxe_Stone.description>
+  <TM_WoodGolem_Pickaxe_Stone.jobString>a instalar picareta (pedra)</TM_WoodGolem_Pickaxe_Stone.jobString>
+  <TM_WoodGolem_Pickaxe.label>picareta (aço)</TM_WoodGolem_Pickaxe.label>
+  <TM_WoodGolem_Pickaxe.description>Instala uma picareta rúnica no golem de madeira para minerar. Indisponível com outra ferramenta instalada. Material: aço (+2 perícia).</TM_WoodGolem_Pickaxe.description>
+  <TM_WoodGolem_Pickaxe.jobString>a instalar picareta (aço)</TM_WoodGolem_Pickaxe.jobString>
+  <TM_WoodGolem_Pickaxe_Components.label>picareta (aço, componentes)</TM_WoodGolem_Pickaxe_Components.label>
+  <TM_WoodGolem_Pickaxe_Components.description>Instala uma picareta rúnica no golem de madeira para minerar. Indisponível com outra ferramenta instalada. Material: aço, componentes (+3 perícia).</TM_WoodGolem_Pickaxe_Components.description>
+  <TM_WoodGolem_Pickaxe_Components.jobString>a instalar picareta (aço, componentes)</TM_WoodGolem_Pickaxe_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel.label>picareta (plastiaço)</TM_WoodGolem_Pickaxe_Plasteel.label>
+  <TM_WoodGolem_Pickaxe_Plasteel.description>Instala uma picareta rúnica no golem de madeira para minerar. Indisponível com outra ferramenta instalada. Material: plastiaço (+4 perícia).</TM_WoodGolem_Pickaxe_Plasteel.description>
+  <TM_WoodGolem_Pickaxe_Plasteel.jobString>a instalar picareta (plastiaço)</TM_WoodGolem_Pickaxe_Plasteel.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.label>picareta (plastiaço, componentes)</TM_WoodGolem_Pickaxe_Plasteel_Components.label>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.description>Instala uma picareta rúnica no golem de madeira para minerar. Indisponível com outra ferramenta instalada. Material: plastiaço, componentes (+5 perícia).</TM_WoodGolem_Pickaxe_Plasteel_Components.description>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>a instalar picareta (plastiaço, componentes)</TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Crysteel.label>picareta (cristaço)</TM_WoodGolem_Pickaxe_Crysteel.label>
+  <TM_WoodGolem_Pickaxe_Crysteel.description>Instala uma picareta rúnica no golem de madeira para minerar. Indisponível com outra ferramenta instalada. Material: cristaço (+4 perícia).</TM_WoodGolem_Pickaxe_Crysteel.description>
+  <TM_WoodGolem_Pickaxe_Crysteel.jobString>a instalar picareta (cristaço)</TM_WoodGolem_Pickaxe_Crysteel.jobString>
+  <TM_WoodGolem_Pickaxe_Arcalleum.label>picareta (arcaleum)</TM_WoodGolem_Pickaxe_Arcalleum.label>
+  <TM_WoodGolem_Pickaxe_Arcalleum.description>Instala uma picareta rúnica no golem de madeira para minerar. Indisponível com outra ferramenta instalada. Material: arcaleum (+5 perícia).</TM_WoodGolem_Pickaxe_Arcalleum.description>
+  <TM_WoodGolem_Pickaxe_Arcalleum.jobString>a instalar picareta (arcaleum)</TM_WoodGolem_Pickaxe_Arcalleum.jobString>
+  <TM_WoodGolem_Shovel_Bone.label>pá (osso)</TM_WoodGolem_Shovel_Bone.label>
+  <TM_WoodGolem_Shovel_Bone.description>Instala uma pá rúnica no golem de madeira para semear e colher. Indisponível com outra ferramenta instalada. Material: osso (sem bónus).</TM_WoodGolem_Shovel_Bone.description>
+  <TM_WoodGolem_Shovel_Bone.jobString>a instalar pá (osso)</TM_WoodGolem_Shovel_Bone.jobString>
+  <TM_WoodGolem_Shovel_Stone.label>pá (pedra)</TM_WoodGolem_Shovel_Stone.label>
+  <TM_WoodGolem_Shovel_Stone.description>Instala uma pá rúnica no golem de madeira para semear e colher. Indisponível com outra ferramenta instalada. Material: pedra (sem bónus).</TM_WoodGolem_Shovel_Stone.description>
+  <TM_WoodGolem_Shovel_Stone.jobString>a instalar pá (pedra)</TM_WoodGolem_Shovel_Stone.jobString>
+  <TM_WoodGolem_Shovel.label>pá (aço)</TM_WoodGolem_Shovel.label>
+  <TM_WoodGolem_Shovel.description>Instala uma pá rúnica no golem de madeira para semear e colher. Indisponível com outra ferramenta instalada. Material: aço (+2 perícia).</TM_WoodGolem_Shovel.description>
+  <TM_WoodGolem_Shovel.jobString>a instalar pá (aço)</TM_WoodGolem_Shovel.jobString>
+  <TM_WoodGolem_MultiTool.label>multiferramenta (aço)</TM_WoodGolem_MultiTool.label>
+  <TM_WoodGolem_MultiTool.description>Instala uma multiferramenta rúnica no golem de madeira para fabrico e arte. Indisponível com outra ferramenta instalada. Material: aço (+2 perícia).</TM_WoodGolem_MultiTool.description>
+  <TM_WoodGolem_MultiTool.jobString>a instalar multiferramenta (aço)</TM_WoodGolem_MultiTool.jobString>
+  <TM_WoodGolem_MultiTool_Components.label>multiferramenta (aço, componentes)</TM_WoodGolem_MultiTool_Components.label>
+  <TM_WoodGolem_MultiTool_Components.description>Instala uma multiferramenta rúnica no golem de madeira para fabrico e arte. Indisponível com outra ferramenta instalada. Material: aço, componentes (+3 perícia).</TM_WoodGolem_MultiTool_Components.description>
+  <TM_WoodGolem_MultiTool_Components.jobString>a instalar multiferramenta (aço, componentes)</TM_WoodGolem_MultiTool_Components.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel.label>multiferramenta (plastiaço)</TM_WoodGolem_MultiTool_Plasteel.label>
+  <TM_WoodGolem_MultiTool_Plasteel.description>Instala uma multiferramenta rúnica no golem de madeira para fabrico e arte. Indisponível com outra ferramenta instalada. Material: plastiaço (+4 perícia).</TM_WoodGolem_MultiTool_Plasteel.description>
+  <TM_WoodGolem_MultiTool_Plasteel.jobString>a instalar multiferramenta (plastiaço)</TM_WoodGolem_MultiTool_Plasteel.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.label>multiferramenta (plastiaço, componentes)</TM_WoodGolem_MultiTool_Plasteel_Components.label>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.description>Instala uma multiferramenta rúnica no golem de madeira para fabrico e arte. Indisponível com outra ferramenta instalada. Material: plastiaço, componentes (+5 perícia).</TM_WoodGolem_MultiTool_Plasteel_Components.description>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.jobString>a instalar multiferramenta (plastiaço, componentes)</TM_WoodGolem_MultiTool_Plasteel_Components.jobString>
+  <TM_WoodGolem_MultiTool_Crysteel.label>multiferramenta (cristaço)</TM_WoodGolem_MultiTool_Crysteel.label>
+  <TM_WoodGolem_MultiTool_Crysteel.description>Instala uma multiferramenta rúnica no golem de madeira para fabrico e arte. Indisponível com outra ferramenta instalada. Material: cristaço (+4 perícia).</TM_WoodGolem_MultiTool_Crysteel.description>
+  <TM_WoodGolem_MultiTool_Crysteel.jobString>a instalar multiferramenta (cristaço)</TM_WoodGolem_MultiTool_Crysteel.jobString>
+  <TM_WoodGolem_MultiTool_Arcalleum.label>multiferramenta (arcaleum)</TM_WoodGolem_MultiTool_Arcalleum.label>
+  <TM_WoodGolem_MultiTool_Arcalleum.description>Instala uma multiferramenta rúnica no golem de madeira para fabrico e arte. Indisponível com outra ferramenta instalada. Material: arcaleum (+5 perícia).</TM_WoodGolem_MultiTool_Arcalleum.description>
+  <TM_WoodGolem_MultiTool_Arcalleum.jobString>a instalar multiferramenta (arcaleum)</TM_WoodGolem_MultiTool_Arcalleum.jobString>
+  <TM_Bone_Pickaxe.label>fixar picareta (osso)</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Fixa uma picareta ao golem de osso para minerar. Apenas uma ferramenta de cada vez. Material: osso (sem bónus).</TM_Bone_Pickaxe.description>
+  <TM_Bone_Pickaxe.jobString>a fixar picareta (osso)</TM_Bone_Pickaxe.jobString>
+  <TM_Bone_Pickaxe_Stone.label>fixar picareta (pedra)</TM_Bone_Pickaxe_Stone.label>
+  <TM_Bone_Pickaxe_Stone.description>Fixa uma picareta ao golem de osso para minerar. Apenas uma ferramenta de cada vez. Material: pedra (sem bónus).</TM_Bone_Pickaxe_Stone.description>
+  <TM_Bone_Pickaxe_Stone.jobString>a fixar picareta (pedra)</TM_Bone_Pickaxe_Stone.jobString>
+  <TM_Bone_Axe.label>fixar machado de lenhador (osso)</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Fixa um machado ao golem de osso para cortar plantas. Apenas uma ferramenta de cada vez. Material: osso (sem bónus).</TM_Bone_Axe.description>
+  <TM_Bone_Axe.jobString>a fixar machado de lenhador (osso)</TM_Bone_Axe.jobString>
+  <TM_Bone_Axe_Stone.label>fixar machado de lenhador (pedra)</TM_Bone_Axe_Stone.label>
+  <TM_Bone_Axe_Stone.description>Fixa um machado ao golem de osso para cortar plantas. Apenas uma ferramenta de cada vez. Material: pedra (sem bónus).</TM_Bone_Axe_Stone.description>
+  <TM_Bone_Axe_Stone.jobString>a fixar machado de lenhador (pedra)</TM_Bone_Axe_Stone.jobString>
+  <TM_Bone_Shovel.label>fixar pá (osso)</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Fixa uma pá ao golem de osso para semear e colher. Apenas uma ferramenta de cada vez. Material: osso (sem bónus).</TM_Bone_Shovel.description>
+  <TM_Bone_Shovel.jobString>a fixar pá (osso)</TM_Bone_Shovel.jobString>
+  <TM_Bone_Shovel_Stone.label>fixar pá (pedra)</TM_Bone_Shovel_Stone.label>
+  <TM_Bone_Shovel_Stone.description>Fixa uma pá ao golem de osso para semear e colher. Apenas uma ferramenta de cada vez. Material: pedra (sem bónus).</TM_Bone_Shovel_Stone.description>
+  <TM_Bone_Shovel_Stone.jobString>a fixar pá (pedra)</TM_Bone_Shovel_Stone.jobString>
+  <TM_Bone_MultiTool.label>fixar multiferramenta (osso)</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Fixa uma multiferramenta ao golem de osso para fabrico e arte. Apenas uma ferramenta de cada vez. Material: osso (sem bónus).</TM_Bone_MultiTool.description>
+  <TM_Bone_MultiTool.jobString>a fixar multiferramenta (osso)</TM_Bone_MultiTool.jobString>
+</LanguageData>

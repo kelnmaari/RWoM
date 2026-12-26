@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_WoodAxe.label>木こりの斧</TM_Golem_WoodAxe.label>
+  <TM_Golem_WoodAxe.description>ゴーレムの腕にルーン斧を取り付ける。\n- 刈り取り作業を有効化（伐採・指定植物の刈り取り）。\n- 栽培は0から始まり、スキル強化ごとに+1。\n- 素材ボーナス：石+0、スチール+2、スチール+コンポ+3、プラスチール+4、プラスチール+コンポ+5、クリスティール+4（Aether Crystalloid）、アルカレウム+5。\n道具：斧・つるはし・シャベル・マルチツールから1つのみ。</TM_Golem_WoodAxe.description>
+  <TM_Golem_WoodPickaxe.label>つるはし</TM_Golem_WoodPickaxe.label>
+  <TM_Golem_WoodPickaxe.description>ゴーレムの腕にルーンつるはしを取り付ける。\n- 採掘作業を有効化。\n- 採掘は0から始まり、スキル強化ごとに+2。\n- 素材ボーナス：石+0、スチール+2、スチール+コンポ+3、プラスチール+4、プラスチール+コンポ+5、クリスティール+4（Aether Crystalloid）、アルカレウム+5。\n道具：斧・つるはし・シャベル・マルチツールから1つのみ。</TM_Golem_WoodPickaxe.description>
+  <TM_Golem_WoodShovel.label>シャベル</TM_Golem_WoodShovel.label>
+  <TM_Golem_WoodShovel.description>ゴーレムの腕にルーンシャベルを取り付ける。\n- 栽培作業（種まき・収穫）を有効化。\n- 栽培は0から始まり、スキル強化ごとに+1（最大5）。\n- 素材ボーナス：骨+0、石+0、スチール+2（藁ゴーレムが農作業で優位に立つよう限定）。\n道具：斧・つるはし・シャベル・マルチツールから1つのみ。</TM_Golem_WoodShovel.description>
+  <TM_Golem_WoodMultiTool.label>マルチツール</TM_Golem_WoodMultiTool.label>
+  <TM_Golem_WoodMultiTool.description>ゴーレムの腕にルーンマルチツールを取り付ける。\n- 工芸と芸術を有効化。\n- 工芸・芸術は0から始まり、スキル強化ごとに+2。\n- 素材ボーナス：スチール+2、スチール+コンポ+3、プラスチール+4、プラスチール+コンポ+5、クリスティール+4（Aether Crystalloid）、アルカレウム+5。\n道具：斧・つるはし・シャベル・マルチツールから1つのみ。</TM_Golem_WoodMultiTool.description>
+  <TM_Bone_Skull.label>彫刻された頭蓋骨</TM_Bone_Skull.label>
+  <TM_Bone_Skull.description>頭蓋骨に束縛ルーンを刻む。レベルごとに全作業スキル（料理・栽培・調教・採掘・工芸・芸術）が1ずつ上昇し、0から最大3になる。骨ゴーレムの道具は骨または石製で素材ボーナスはない。</TM_Bone_Skull.description>
+  <TM_Bone_Pickaxe.label>つるはし</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>腕につるはしを結合：採掘を有効化（スキルは頭蓋骨由来、骨/石で素材ボーナスなし）。道具：つるはし・斧・シャベル・マルチツールから1つのみ。</TM_Bone_Pickaxe.description>
+  <TM_Bone_Axe.label>木こりの斧</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>腕に斧を結合：刈り取りを有効化（スキルは頭蓋骨由来、骨/石で素材ボーナスなし）。道具：つるはし・斧・シャベル・マルチツールから1つのみ。</TM_Bone_Axe.description>
+  <TM_Bone_Shovel.label>シャベル</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>腕にシャベルを結合：栽培・種まき・収穫を有効化（スキルは頭蓋骨由来、骨/石で素材ボーナスなし）。道具：つるはし・斧・シャベル・マルチツールから1つのみ。</TM_Bone_Shovel.description>
+  <TM_Bone_MultiTool.label>マルチツール</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>お玉・ナイフ・ノミ・ドリルを腕に結合：工芸と芸術を有効化（スキルは頭蓋骨由来、骨のみ・ボーナスなし）。道具：つるはし・斧・シャベル・マルチツールから1つのみ。</TM_Bone_MultiTool.description>
+</LanguageData>

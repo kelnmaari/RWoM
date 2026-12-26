@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_WoodAxe.label>伐木斧</TM_Golem_WoodAxe.label>
+  <TM_Golem_WoodAxe.description>将符文斧头安装在傀儡手臂上。\n- 启用割除工作（砍树、割除标记植物）。\n- 种植初始为0；技能强化每级+1。\n- 材料加成：石+0、钢+2、钢+零部件+3、玻璃钢+4、玻璃钢+零部件+5、晶钢+4（需 Aether Crystalloid）、奥钢+5。\n工具：斧、矿镐、铁锹、多功能工具仅限其一。</TM_Golem_WoodAxe.description>
+  <TM_Golem_WoodPickaxe.label>矿镐</TM_Golem_WoodPickaxe.label>
+  <TM_Golem_WoodPickaxe.description>将符文矿镐安装在傀儡手臂上。\n- 启用采矿工作（开采岩石和矿脉）。\n- 采矿初始为0；技能强化每级+2。\n- 材料加成：石+0、钢+2、钢+零部件+3、玻璃钢+4、玻璃钢+零部件+5、晶钢+4（需 Aether Crystalloid）、奥钢+5。\n工具：斧、矿镐、铁锹、多功能工具仅限其一。</TM_Golem_WoodPickaxe.description>
+  <TM_Golem_WoodShovel.label>铁锹</TM_Golem_WoodShovel.label>
+  <TM_Golem_WoodShovel.description>将符文铁锹安装在傀儡手臂上。\n- 启用种植工作（播种与收割作物）。\n- 种植初始为0；技能强化每级+1（最高5）。\n- 材料加成：骨+0、石+0、钢+2（仅此三种，使稻草傀儡保持更强农夫定位）。\n工具：斧、矿镐、铁锹、多功能工具仅限其一。</TM_Golem_WoodShovel.description>
+  <TM_Golem_WoodMultiTool.label>多功能工具</TM_Golem_WoodMultiTool.label>
+  <TM_Golem_WoodMultiTool.description>将符文多功能工具安装在傀儡手臂上（勺、搅拌器、刀、凿与手钻）。\n- 启用制作与艺术工作。\n- 制作与艺术初始为0；技能强化每级+2。\n- 材料加成：钢+2、钢+零部件+3、玻璃钢+4、玻璃钢+零部件+5、晶钢+4（需 Aether Crystalloid）、奥钢+5。\n工具：斧、矿镐、铁锹、多功能工具仅限其一。</TM_Golem_WoodMultiTool.description>
+  <TM_Bone_Skull.label>雕纹颅骨</TM_Bone_Skull.label>
+  <TM_Bone_Skull.description>在颅骨上雕刻约束符文。每级将所有工作技能（烹饪、种植、驯兽、采矿、制作、艺术）提高1级，从0升至3级。白骨傀儡工具仅由骨或石制成，不提供材料加成。</TM_Bone_Skull.description>
+  <TM_Bone_Pickaxe.label>矿镐</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>将矿镐绑定至手臂：启用采矿（技能来自雕纹颅骨；骨或石制，无材料加成）。工具：矿镐、斧、锹、多功能工具仅限其一。</TM_Bone_Pickaxe.description>
+  <TM_Bone_Axe.label>伐木斧</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>将斧头绑定至手臂：启用割除（技能来自雕纹颅骨；骨或石制，无材料加成）。工具：矿镐、斧、锹、多功能工具仅限其一。</TM_Bone_Axe.description>
+  <TM_Bone_Shovel.label>铁锹</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>将铁锹绑定至手臂：启用种植、播种与收割（技能来自雕纹颅骨；骨或石制，无材料加成）。工具：矿镐、斧、锹、多功能工具仅限其一。</TM_Bone_Shovel.description>
+  <TM_Bone_MultiTool.label>多功能工具</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>将勺子、刀具、凿子与手钻绑定至手臂：启用制作与艺术（技能来自雕纹颅骨；仅骨制，无加成）。工具：矿镐、斧、锹、多功能工具仅限其一。</TM_Bone_MultiTool.description>
+</LanguageData>

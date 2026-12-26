@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_WoodAxe.label>oduncu baltası</TM_Golem_WoodAxe.label>
+  <TM_Golem_WoodAxe.description>Golemin koluna rünlü balta takar.\n- Bitki kesme ve ağaç devirmeyi açar.\n- Bitkiler 0'dan başlar; beceri geliştirme seviye başına +1 verir.\n- Malzeme bonusu: taş +0, çelik +2, çelik+bileşen +3, plasteel +4, plasteel+bileşen +5, kristel +4 (Aether Crystalloid ile), arkaleum +5.\nALET: balta, kazma, kürek veya çoklu aletten yalnızca biri.</TM_Golem_WoodAxe.description>
+  <TM_Golem_WoodPickaxe.label>kazma</TM_Golem_WoodPickaxe.label>
+  <TM_Golem_WoodPickaxe.description>Golemin koluna rünlü kazma takar.\n- Madenciliği açar.\n- Madencilik 0'dan başlar; beceri geliştirme seviye başına +2 verir.\n- Malzeme bonusu: taş +0, çelik +2, çelik+bileşen +3, plasteel +4, plasteel+bileşen +5, kristel +4 (Aether Crystalloid ile), arkaleum +5.\nALET: balta, kazma, kürek veya çoklu aletten yalnızca biri.</TM_Golem_WoodPickaxe.description>
+  <TM_Golem_WoodShovel.label>kürek</TM_Golem_WoodShovel.label>
+  <TM_Golem_WoodShovel.description>Golemin koluna rünlü kürek takar.\n- Tarımı (ekim ve hasat) açar.\n- Bitkiler 0'dan başlar; beceri geliştirme seviye başına +1 verir (en fazla 5).\n- Malzeme bonusu: kemik +0, taş +0, çelik +2 (saman golemler daha iyi çiftçi kalsın diye).\nALET: balta, kazma, kürek veya çoklu aletten yalnızca biri.</TM_Golem_WoodShovel.description>
+  <TM_Golem_WoodMultiTool.label>çoklu alet</TM_Golem_WoodMultiTool.label>
+  <TM_Golem_WoodMultiTool.description>Golemin koluna rünlü çoklu alet takar.\n- Üretim ve sanatı açar.\n- Üretim ve sanat 0'dan başlar; beceri geliştirme seviye başına +2 verir.\n- Malzeme bonusu: çelik +2, çelik+bileşen +3, plasteel +4, plasteel+bileşen +5, kristel +4 (Aether Crystalloid ile), arkaleum +5.\nALET: balta, kazma, kürek veya çoklu aletten yalnızca biri.</TM_Golem_WoodMultiTool.description>
+  <TM_Bone_Skull.label>oyulmuş kafatası</TM_Bone_Skull.label>
+  <TM_Bone_Skull.description>Kafatasına bağlayıcı rünler oyar. Her seviye tüm iş becerilerini (aşçılık, bitkiler, hayvanlar, madencilik, üretim, sanat) 1 artırır, 0'dan en fazla 3'e çıkar. Kemik golem aletleri kemik veya taştan yapılır ve malzeme bonusu vermez.</TM_Bone_Skull.description>
+  <TM_Bone_Pickaxe.label>kazma</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Kola kazma bağlar: madenciliği açar (beceri: oyulmuş kafatası; kemik veya taş, bonus yok). ALET: kazma, balta, kürek veya çoklu aletten yalnızca biri.</TM_Bone_Pickaxe.description>
+  <TM_Bone_Axe.label>oduncu baltası</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Kola balta bağlar: bitki kesmeyi açar (beceri: oyulmuş kafatası; kemik veya taş, bonus yok). ALET: kazma, balta, kürek veya çoklu aletten yalnızca biri.</TM_Bone_Axe.description>
+  <TM_Bone_Shovel.label>kürek</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Kola kürek bağlar: ekim ve hasadı açar (beceri: oyulmuş kafatası; kemik veya taş, bonus yok). ALET: kazma, balta, kürek veya çoklu aletten yalnızca biri.</TM_Bone_Shovel.description>
+  <TM_Bone_MultiTool.label>çoklu alet</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Kola kepçe, bıçak, keski ve el matkabı bağlar: üretim ve sanatı açar (beceri: oyulmuş kafatası; yalnızca kemik, bonus yok). ALET: kazma, balta, kürek veya çoklu aletten yalnızca biri.</TM_Bone_MultiTool.description>
+</LanguageData>

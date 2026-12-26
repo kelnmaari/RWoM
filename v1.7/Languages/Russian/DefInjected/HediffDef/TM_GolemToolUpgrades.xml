@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>топор дровосека</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>На руку голема установлено рунное лезвие топора. Голем рубит деревья и расчищает растения (усиление навыков повышает растениеводство).</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>кирка</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>На руку голема установлена рунная кирка. Голем добывает отмеченную породу и руду (усиление навыков повышает горное дело).</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>лопата</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>На руку голема установлена рунная лопата. Голем сажает и собирает урожай (усиление навыков повышает растениеводство).</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>мультиинструмент</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>Рунная рука, оснащённая половником, венчиком, ножами, резцами и ручной дрелью. Голем может ремесленничать и творить (усиление навыков повышает ремесло и искусство).</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

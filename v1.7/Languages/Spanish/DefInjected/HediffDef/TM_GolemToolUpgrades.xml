@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>hacha de leñador</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>Hoja de hacha rúnica acoplada al brazo del gólem. Tala árboles y corta plantas (la mejora de habilidad aumenta Plantas).</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>pico</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>Pico rúnico acoplado al brazo del gólem. Pica roca y minerales designados (la mejora de habilidad aumenta Minería).</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>pala</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>Pala rúnica acoplada al brazo del gólem. Siembra y cosecha cultivos (la mejora de habilidad aumenta Plantas).</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>multiherramienta</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>Brazo rúnico con cucharón, batidor, cuchillos, cinceles y taladro manual. Permite fabricar y crear arte (la mejora de habilidad aumenta Artesanía y Arte).</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

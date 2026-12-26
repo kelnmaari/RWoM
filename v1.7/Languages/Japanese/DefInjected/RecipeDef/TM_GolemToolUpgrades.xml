@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_Axe_Stone.label>木こりの斧 (石)</TM_WoodGolem_Axe_Stone.label>
+  <TM_WoodGolem_Axe_Stone.description>木ゴーレムにルーン斧を装着し伐採を可能にする。他の道具装着中は不可。素材：石（スキルボーナスなし）。</TM_WoodGolem_Axe_Stone.description>
+  <TM_WoodGolem_Axe_Stone.jobString>木こりの斧（石）を装着中</TM_WoodGolem_Axe_Stone.jobString>
+  <TM_WoodGolem_Axe.label>木こりの斧 (スチール)</TM_WoodGolem_Axe.label>
+  <TM_WoodGolem_Axe.description>木ゴーレムにルーン斧を装着し伐採を可能にする。他の道具装着中は不可。素材：スチール（スキル+2）。</TM_WoodGolem_Axe.description>
+  <TM_WoodGolem_Axe.jobString>木こりの斧（スチール）を装着中</TM_WoodGolem_Axe.jobString>
+  <TM_WoodGolem_Axe_Components.label>木こりの斧 (スチール、コンポーネント)</TM_WoodGolem_Axe_Components.label>
+  <TM_WoodGolem_Axe_Components.description>木ゴーレムにルーン斧を装着し伐採を可能にする。他の道具装着中は不可。素材：スチール、コンポーネント（スキル+3）。</TM_WoodGolem_Axe_Components.description>
+  <TM_WoodGolem_Axe_Components.jobString>木こりの斧（スチール、コンポーネント）を装着中</TM_WoodGolem_Axe_Components.jobString>
+  <TM_WoodGolem_Axe_Plasteel.label>木こりの斧 (プラスチール)</TM_WoodGolem_Axe_Plasteel.label>
+  <TM_WoodGolem_Axe_Plasteel.description>木ゴーレムにルーン斧を装着し伐採を可能にする。他の道具装着中は不可。素材：プラスチール（スキル+4）。</TM_WoodGolem_Axe_Plasteel.description>
+  <TM_WoodGolem_Axe_Plasteel.jobString>木こりの斧（プラスチール）を装着中</TM_WoodGolem_Axe_Plasteel.jobString>
+  <TM_WoodGolem_Axe_Plasteel_Components.label>木こりの斧 (プラスチール、コンポーネント)</TM_WoodGolem_Axe_Plasteel_Components.label>
+  <TM_WoodGolem_Axe_Plasteel_Components.description>木ゴーレムにルーン斧を装着し伐採を可能にする。他の道具装着中は不可。素材：プラスチール、コンポーネント（スキル+5）。</TM_WoodGolem_Axe_Plasteel_Components.description>
+  <TM_WoodGolem_Axe_Plasteel_Components.jobString>木こりの斧（プラスチール、コンポーネント）を装着中</TM_WoodGolem_Axe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Axe_Crysteel.label>木こりの斧 (クリスティール)</TM_WoodGolem_Axe_Crysteel.label>
+  <TM_WoodGolem_Axe_Crysteel.description>木ゴーレムにルーン斧を装着し伐採を可能にする。他の道具装着中は不可。素材：クリスティール（スキル+4）。</TM_WoodGolem_Axe_Crysteel.description>
+  <TM_WoodGolem_Axe_Crysteel.jobString>木こりの斧（クリスティール）を装着中</TM_WoodGolem_Axe_Crysteel.jobString>
+  <TM_WoodGolem_Axe_Arcalleum.label>木こりの斧 (アルカレウム)</TM_WoodGolem_Axe_Arcalleum.label>
+  <TM_WoodGolem_Axe_Arcalleum.description>木ゴーレムにルーン斧を装着し伐採を可能にする。他の道具装着中は不可。素材：アルカレウム（スキル+5）。</TM_WoodGolem_Axe_Arcalleum.description>
+  <TM_WoodGolem_Axe_Arcalleum.jobString>木こりの斧（アルカレウム）を装着中</TM_WoodGolem_Axe_Arcalleum.jobString>
+  <TM_WoodGolem_Pickaxe_Stone.label>つるはし (石)</TM_WoodGolem_Pickaxe_Stone.label>
+  <TM_WoodGolem_Pickaxe_Stone.description>木ゴーレムにルーンつるはしを装着し採掘を可能にする。他の道具装着中は不可。素材：石（スキルボーナスなし）。</TM_WoodGolem_Pickaxe_Stone.description>
+  <TM_WoodGolem_Pickaxe_Stone.jobString>つるはし（石）を装着中</TM_WoodGolem_Pickaxe_Stone.jobString>
+  <TM_WoodGolem_Pickaxe.label>つるはし (スチール)</TM_WoodGolem_Pickaxe.label>
+  <TM_WoodGolem_Pickaxe.description>木ゴーレムにルーンつるはしを装着し採掘を可能にする。他の道具装着中は不可。素材：スチール（スキル+2）。</TM_WoodGolem_Pickaxe.description>
+  <TM_WoodGolem_Pickaxe.jobString>つるはし（スチール）を装着中</TM_WoodGolem_Pickaxe.jobString>
+  <TM_WoodGolem_Pickaxe_Components.label>つるはし (スチール、コンポーネント)</TM_WoodGolem_Pickaxe_Components.label>
+  <TM_WoodGolem_Pickaxe_Components.description>木ゴーレムにルーンつるはしを装着し採掘を可能にする。他の道具装着中は不可。素材：スチール、コンポーネント（スキル+3）。</TM_WoodGolem_Pickaxe_Components.description>
+  <TM_WoodGolem_Pickaxe_Components.jobString>つるはし（スチール、コンポーネント）を装着中</TM_WoodGolem_Pickaxe_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel.label>つるはし (プラスチール)</TM_WoodGolem_Pickaxe_Plasteel.label>
+  <TM_WoodGolem_Pickaxe_Plasteel.description>木ゴーレムにルーンつるはしを装着し採掘を可能にする。他の道具装着中は不可。素材：プラスチール（スキル+4）。</TM_WoodGolem_Pickaxe_Plasteel.description>
+  <TM_WoodGolem_Pickaxe_Plasteel.jobString>つるはし（プラスチール）を装着中</TM_WoodGolem_Pickaxe_Plasteel.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.label>つるはし (プラスチール、コンポーネント)</TM_WoodGolem_Pickaxe_Plasteel_Components.label>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.description>木ゴーレムにルーンつるはしを装着し採掘を可能にする。他の道具装着中は不可。素材：プラスチール、コンポーネント（スキル+5）。</TM_WoodGolem_Pickaxe_Plasteel_Components.description>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>つるはし（プラスチール、コンポーネント）を装着中</TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Crysteel.label>つるはし (クリスティール)</TM_WoodGolem_Pickaxe_Crysteel.label>
+  <TM_WoodGolem_Pickaxe_Crysteel.description>木ゴーレムにルーンつるはしを装着し採掘を可能にする。他の道具装着中は不可。素材：クリスティール（スキル+4）。</TM_WoodGolem_Pickaxe_Crysteel.description>
+  <TM_WoodGolem_Pickaxe_Crysteel.jobString>つるはし（クリスティール）を装着中</TM_WoodGolem_Pickaxe_Crysteel.jobString>
+  <TM_WoodGolem_Pickaxe_Arcalleum.label>つるはし (アルカレウム)</TM_WoodGolem_Pickaxe_Arcalleum.label>
+  <TM_WoodGolem_Pickaxe_Arcalleum.description>木ゴーレムにルーンつるはしを装着し採掘を可能にする。他の道具装着中は不可。素材：アルカレウム（スキル+5）。</TM_WoodGolem_Pickaxe_Arcalleum.description>
+  <TM_WoodGolem_Pickaxe_Arcalleum.jobString>つるはし（アルカレウム）を装着中</TM_WoodGolem_Pickaxe_Arcalleum.jobString>
+  <TM_WoodGolem_Shovel_Bone.label>シャベル (骨)</TM_WoodGolem_Shovel_Bone.label>
+  <TM_WoodGolem_Shovel_Bone.description>木ゴーレムにルーンシャベルを装着し栽培を可能にする。他の道具装着中は不可。素材：骨（スキルボーナスなし）。</TM_WoodGolem_Shovel_Bone.description>
+  <TM_WoodGolem_Shovel_Bone.jobString>シャベル（骨）を装着中</TM_WoodGolem_Shovel_Bone.jobString>
+  <TM_WoodGolem_Shovel_Stone.label>シャベル (石)</TM_WoodGolem_Shovel_Stone.label>
+  <TM_WoodGolem_Shovel_Stone.description>木ゴーレムにルーンシャベルを装着し栽培を可能にする。他の道具装着中は不可。素材：石（スキルボーナスなし）。</TM_WoodGolem_Shovel_Stone.description>
+  <TM_WoodGolem_Shovel_Stone.jobString>シャベル（石）を装着中</TM_WoodGolem_Shovel_Stone.jobString>
+  <TM_WoodGolem_Shovel.label>シャベル (スチール)</TM_WoodGolem_Shovel.label>
+  <TM_WoodGolem_Shovel.description>木ゴーレムにルーンシャベルを装着し栽培を可能にする。他の道具装着中は不可。素材：スチール（スキル+2）。</TM_WoodGolem_Shovel.description>
+  <TM_WoodGolem_Shovel.jobString>シャベル（スチール）を装着中</TM_WoodGolem_Shovel.jobString>
+  <TM_WoodGolem_MultiTool.label>マルチツール (スチール)</TM_WoodGolem_MultiTool.label>
+  <TM_WoodGolem_MultiTool.description>木ゴーレムにルーンマルチツールを装着し工芸・芸術を可能にする。他の道具装着中は不可。素材：スチール（スキル+2）。</TM_WoodGolem_MultiTool.description>
+  <TM_WoodGolem_MultiTool.jobString>マルチツール（スチール）を装着中</TM_WoodGolem_MultiTool.jobString>
+  <TM_WoodGolem_MultiTool_Components.label>マルチツール (スチール、コンポーネント)</TM_WoodGolem_MultiTool_Components.label>
+  <TM_WoodGolem_MultiTool_Components.description>木ゴーレムにルーンマルチツールを装着し工芸・芸術を可能にする。他の道具装着中は不可。素材：スチール、コンポーネント（スキル+3）。</TM_WoodGolem_MultiTool_Components.description>
+  <TM_WoodGolem_MultiTool_Components.jobString>マルチツール（スチール、コンポーネント）を装着中</TM_WoodGolem_MultiTool_Components.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel.label>マルチツール (プラスチール)</TM_WoodGolem_MultiTool_Plasteel.label>
+  <TM_WoodGolem_MultiTool_Plasteel.description>木ゴーレムにルーンマルチツールを装着し工芸・芸術を可能にする。他の道具装着中は不可。素材：プラスチール（スキル+4）。</TM_WoodGolem_MultiTool_Plasteel.description>
+  <TM_WoodGolem_MultiTool_Plasteel.jobString>マルチツール（プラスチール）を装着中</TM_WoodGolem_MultiTool_Plasteel.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.label>マルチツール (プラスチール、コンポーネント)</TM_WoodGolem_MultiTool_Plasteel_Components.label>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.description>木ゴーレムにルーンマルチツールを装着し工芸・芸術を可能にする。他の道具装着中は不可。素材：プラスチール、コンポーネント（スキル+5）。</TM_WoodGolem_MultiTool_Plasteel_Components.description>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.jobString>マルチツール（プラスチール、コンポーネント）を装着中</TM_WoodGolem_MultiTool_Plasteel_Components.jobString>
+  <TM_WoodGolem_MultiTool_Crysteel.label>マルチツール (クリスティール)</TM_WoodGolem_MultiTool_Crysteel.label>
+  <TM_WoodGolem_MultiTool_Crysteel.description>木ゴーレムにルーンマルチツールを装着し工芸・芸術を可能にする。他の道具装着中は不可。素材：クリスティール（スキル+4）。</TM_WoodGolem_MultiTool_Crysteel.description>
+  <TM_WoodGolem_MultiTool_Crysteel.jobString>マルチツール（クリスティール）を装着中</TM_WoodGolem_MultiTool_Crysteel.jobString>
+  <TM_WoodGolem_MultiTool_Arcalleum.label>マルチツール (アルカレウム)</TM_WoodGolem_MultiTool_Arcalleum.label>
+  <TM_WoodGolem_MultiTool_Arcalleum.description>木ゴーレムにルーンマルチツールを装着し工芸・芸術を可能にする。他の道具装着中は不可。素材：アルカレウム（スキル+5）。</TM_WoodGolem_MultiTool_Arcalleum.description>
+  <TM_WoodGolem_MultiTool_Arcalleum.jobString>マルチツール（アルカレウム）を装着中</TM_WoodGolem_MultiTool_Arcalleum.jobString>
+  <TM_Bone_Pickaxe.label>つるはしを装着（骨）</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>骨ゴーレムにつるはしを結合し採掘を可能にする。道具は1つのみ。素材：骨（スキルボーナスなし）。</TM_Bone_Pickaxe.description>
+  <TM_Bone_Pickaxe.jobString>つるはし（骨）を結合中</TM_Bone_Pickaxe.jobString>
+  <TM_Bone_Pickaxe_Stone.label>つるはしを装着（石）</TM_Bone_Pickaxe_Stone.label>
+  <TM_Bone_Pickaxe_Stone.description>骨ゴーレムにつるはしを結合し採掘を可能にする。道具は1つのみ。素材：石（スキルボーナスなし）。</TM_Bone_Pickaxe_Stone.description>
+  <TM_Bone_Pickaxe_Stone.jobString>つるはし（石）を結合中</TM_Bone_Pickaxe_Stone.jobString>
+  <TM_Bone_Axe.label>木こりの斧を装着（骨）</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>骨ゴーレムに斧を結合し刈り取りを可能にする。道具は1つのみ。素材：骨（スキルボーナスなし）。</TM_Bone_Axe.description>
+  <TM_Bone_Axe.jobString>木こりの斧（骨）を結合中</TM_Bone_Axe.jobString>
+  <TM_Bone_Axe_Stone.label>木こりの斧を装着（石）</TM_Bone_Axe_Stone.label>
+  <TM_Bone_Axe_Stone.description>骨ゴーレムに斧を結合し刈り取りを可能にする。道具は1つのみ。素材：石（スキルボーナスなし）。</TM_Bone_Axe_Stone.description>
+  <TM_Bone_Axe_Stone.jobString>木こりの斧（石）を結合中</TM_Bone_Axe_Stone.jobString>
+  <TM_Bone_Shovel.label>シャベルを装着（骨）</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>骨ゴーレムにシャベルを結合し栽培を可能にする。道具は1つのみ。素材：骨（スキルボーナスなし）。</TM_Bone_Shovel.description>
+  <TM_Bone_Shovel.jobString>シャベル（骨）を結合中</TM_Bone_Shovel.jobString>
+  <TM_Bone_Shovel_Stone.label>シャベルを装着（石）</TM_Bone_Shovel_Stone.label>
+  <TM_Bone_Shovel_Stone.description>骨ゴーレムにシャベルを結合し栽培を可能にする。道具は1つのみ。素材：石（スキルボーナスなし）。</TM_Bone_Shovel_Stone.description>
+  <TM_Bone_Shovel_Stone.jobString>シャベル（石）を結合中</TM_Bone_Shovel_Stone.jobString>
+  <TM_Bone_MultiTool.label>マルチツールを装着（骨）</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>骨ゴーレムにマルチツールを結合し工芸・芸術を可能にする。道具は1つのみ。素材：骨（スキルボーナスなし）。</TM_Bone_MultiTool.description>
+  <TM_Bone_MultiTool.jobString>マルチツール（骨）を結合中</TM_Bone_MultiTool.jobString>
+</LanguageData>

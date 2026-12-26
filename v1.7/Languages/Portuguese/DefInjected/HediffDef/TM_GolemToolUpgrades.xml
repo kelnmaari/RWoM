@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>machado de lenhador</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>Lâmina de machado rúnica montada no braço do golem. Abate árvores e corta plantas (a melhoria de perícia aumenta Plantas).</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>picareta</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>Picareta rúnica montada no braço do golem. Extrai rocha e minério designados (a melhoria de perícia aumenta Mineração).</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>pá</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>Pá rúnica montada no braço do golem. Semeia e colhe culturas (a melhoria de perícia aumenta Plantas).</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>multiferramenta</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>Braço rúnico com concha, vara de arames, facas, cinzéis e berbequim manual. Permite fabrico e arte (a melhoria de perícia aumenta essas perícias).</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolemAxeHD.label>сокира дроворуба</TM_WoodGolemAxeHD.label>
+  <TM_WoodGolemAxeHD.description>На руці голема встановлено рунне лезо сокири. Голем рубає дерева й розчищає рослини (посилення навичок підвищує рослинництво).</TM_WoodGolemAxeHD.description>
+  <TM_WoodGolemPickaxeHD.label>кайло</TM_WoodGolemPickaxeHD.label>
+  <TM_WoodGolemPickaxeHD.description>На руці голема встановлено рунне кайло. Голем видобуває позначену породу й руду (посилення навичок підвищує гірництво).</TM_WoodGolemPickaxeHD.description>
+  <TM_WoodGolemShovelHD.label>лопата</TM_WoodGolemShovelHD.label>
+  <TM_WoodGolemShovelHD.description>На руці голема встановлено рунну лопату. Голем сіє та збирає врожай (посилення навичок підвищує рослинництво).</TM_WoodGolemShovelHD.description>
+  <TM_WoodGolemMultiToolHD.label>мультиінструмент</TM_WoodGolemMultiToolHD.label>
+  <TM_WoodGolemMultiToolHD.description>Рунна рука з ополоником, вінчиком, ножами, різцями та ручним дрилем. Голем може займатися ремеслом і мистецтвом (посилення навичок підвищує їх).</TM_WoodGolemMultiToolHD.description>
+</LanguageData>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_Axe_Stone.label>oduncu baltası (taş)</TM_WoodGolem_Axe_Stone.label>
+  <TM_WoodGolem_Axe_Stone.description>Tahta goleme ağaç ve bitki kesmek için rünlü balta takar. Başka bir alet takılıyken kullanılamaz. Malzeme: taş (bonus yok).</TM_WoodGolem_Axe_Stone.description>
+  <TM_WoodGolem_Axe_Stone.jobString>oduncu baltası (taş) takılıyor</TM_WoodGolem_Axe_Stone.jobString>
+  <TM_WoodGolem_Axe.label>oduncu baltası (çelik)</TM_WoodGolem_Axe.label>
+  <TM_WoodGolem_Axe.description>Tahta goleme ağaç ve bitki kesmek için rünlü balta takar. Başka bir alet takılıyken kullanılamaz. Malzeme: çelik (+2 beceri).</TM_WoodGolem_Axe.description>
+  <TM_WoodGolem_Axe.jobString>oduncu baltası (çelik) takılıyor</TM_WoodGolem_Axe.jobString>
+  <TM_WoodGolem_Axe_Components.label>oduncu baltası (çelik, bileşenler)</TM_WoodGolem_Axe_Components.label>
+  <TM_WoodGolem_Axe_Components.description>Tahta goleme ağaç ve bitki kesmek için rünlü balta takar. Başka bir alet takılıyken kullanılamaz. Malzeme: çelik, bileşenler (+3 beceri).</TM_WoodGolem_Axe_Components.description>
+  <TM_WoodGolem_Axe_Components.jobString>oduncu baltası (çelik, bileşenler) takılıyor</TM_WoodGolem_Axe_Components.jobString>
+  <TM_WoodGolem_Axe_Plasteel.label>oduncu baltası (plasteel)</TM_WoodGolem_Axe_Plasteel.label>
+  <TM_WoodGolem_Axe_Plasteel.description>Tahta goleme ağaç ve bitki kesmek için rünlü balta takar. Başka bir alet takılıyken kullanılamaz. Malzeme: plasteel (+4 beceri).</TM_WoodGolem_Axe_Plasteel.description>
+  <TM_WoodGolem_Axe_Plasteel.jobString>oduncu baltası (plasteel) takılıyor</TM_WoodGolem_Axe_Plasteel.jobString>
+  <TM_WoodGolem_Axe_Plasteel_Components.label>oduncu baltası (plasteel, bileşenler)</TM_WoodGolem_Axe_Plasteel_Components.label>
+  <TM_WoodGolem_Axe_Plasteel_Components.description>Tahta goleme ağaç ve bitki kesmek için rünlü balta takar. Başka bir alet takılıyken kullanılamaz. Malzeme: plasteel, bileşenler (+5 beceri).</TM_WoodGolem_Axe_Plasteel_Components.description>
+  <TM_WoodGolem_Axe_Plasteel_Components.jobString>oduncu baltası (plasteel, bileşenler) takılıyor</TM_WoodGolem_Axe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Axe_Crysteel.label>oduncu baltası (kristel)</TM_WoodGolem_Axe_Crysteel.label>
+  <TM_WoodGolem_Axe_Crysteel.description>Tahta goleme ağaç ve bitki kesmek için rünlü balta takar. Başka bir alet takılıyken kullanılamaz. Malzeme: kristel (+4 beceri).</TM_WoodGolem_Axe_Crysteel.description>
+  <TM_WoodGolem_Axe_Crysteel.jobString>oduncu baltası (kristel) takılıyor</TM_WoodGolem_Axe_Crysteel.jobString>
+  <TM_WoodGolem_Axe_Arcalleum.label>oduncu baltası (arkaleum)</TM_WoodGolem_Axe_Arcalleum.label>
+  <TM_WoodGolem_Axe_Arcalleum.description>Tahta goleme ağaç ve bitki kesmek için rünlü balta takar. Başka bir alet takılıyken kullanılamaz. Malzeme: arkaleum (+5 beceri).</TM_WoodGolem_Axe_Arcalleum.description>
+  <TM_WoodGolem_Axe_Arcalleum.jobString>oduncu baltası (arkaleum) takılıyor</TM_WoodGolem_Axe_Arcalleum.jobString>
+  <TM_WoodGolem_Pickaxe_Stone.label>kazma (taş)</TM_WoodGolem_Pickaxe_Stone.label>
+  <TM_WoodGolem_Pickaxe_Stone.description>Tahta goleme madencilik için rünlü kazma takar. Başka bir alet takılıyken kullanılamaz. Malzeme: taş (bonus yok).</TM_WoodGolem_Pickaxe_Stone.description>
+  <TM_WoodGolem_Pickaxe_Stone.jobString>kazma (taş) takılıyor</TM_WoodGolem_Pickaxe_Stone.jobString>
+  <TM_WoodGolem_Pickaxe.label>kazma (çelik)</TM_WoodGolem_Pickaxe.label>
+  <TM_WoodGolem_Pickaxe.description>Tahta goleme madencilik için rünlü kazma takar. Başka bir alet takılıyken kullanılamaz. Malzeme: çelik (+2 beceri).</TM_WoodGolem_Pickaxe.description>
+  <TM_WoodGolem_Pickaxe.jobString>kazma (çelik) takılıyor</TM_WoodGolem_Pickaxe.jobString>
+  <TM_WoodGolem_Pickaxe_Components.label>kazma (çelik, bileşenler)</TM_WoodGolem_Pickaxe_Components.label>
+  <TM_WoodGolem_Pickaxe_Components.description>Tahta goleme madencilik için rünlü kazma takar. Başka bir alet takılıyken kullanılamaz. Malzeme: çelik, bileşenler (+3 beceri).</TM_WoodGolem_Pickaxe_Components.description>
+  <TM_WoodGolem_Pickaxe_Components.jobString>kazma (çelik, bileşenler) takılıyor</TM_WoodGolem_Pickaxe_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel.label>kazma (plasteel)</TM_WoodGolem_Pickaxe_Plasteel.label>
+  <TM_WoodGolem_Pickaxe_Plasteel.description>Tahta goleme madencilik için rünlü kazma takar. Başka bir alet takılıyken kullanılamaz. Malzeme: plasteel (+4 beceri).</TM_WoodGolem_Pickaxe_Plasteel.description>
+  <TM_WoodGolem_Pickaxe_Plasteel.jobString>kazma (plasteel) takılıyor</TM_WoodGolem_Pickaxe_Plasteel.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.label>kazma (plasteel, bileşenler)</TM_WoodGolem_Pickaxe_Plasteel_Components.label>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.description>Tahta goleme madencilik için rünlü kazma takar. Başka bir alet takılıyken kullanılamaz. Malzeme: plasteel, bileşenler (+5 beceri).</TM_WoodGolem_Pickaxe_Plasteel_Components.description>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>kazma (plasteel, bileşenler) takılıyor</TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Crysteel.label>kazma (kristel)</TM_WoodGolem_Pickaxe_Crysteel.label>
+  <TM_WoodGolem_Pickaxe_Crysteel.description>Tahta goleme madencilik için rünlü kazma takar. Başka bir alet takılıyken kullanılamaz. Malzeme: kristel (+4 beceri).</TM_WoodGolem_Pickaxe_Crysteel.description>
+  <TM_WoodGolem_Pickaxe_Crysteel.jobString>kazma (kristel) takılıyor</TM_WoodGolem_Pickaxe_Crysteel.jobString>
+  <TM_WoodGolem_Pickaxe_Arcalleum.label>kazma (arkaleum)</TM_WoodGolem_Pickaxe_Arcalleum.label>
+  <TM_WoodGolem_Pickaxe_Arcalleum.description>Tahta goleme madencilik için rünlü kazma takar. Başka bir alet takılıyken kullanılamaz. Malzeme: arkaleum (+5 beceri).</TM_WoodGolem_Pickaxe_Arcalleum.description>
+  <TM_WoodGolem_Pickaxe_Arcalleum.jobString>kazma (arkaleum) takılıyor</TM_WoodGolem_Pickaxe_Arcalleum.jobString>
+  <TM_WoodGolem_Shovel_Bone.label>kürek (kemik)</TM_WoodGolem_Shovel_Bone.label>
+  <TM_WoodGolem_Shovel_Bone.description>Tahta goleme ekim ve hasat için rünlü kürek takar. Başka bir alet takılıyken kullanılamaz. Malzeme: kemik (bonus yok).</TM_WoodGolem_Shovel_Bone.description>
+  <TM_WoodGolem_Shovel_Bone.jobString>kürek (kemik) takılıyor</TM_WoodGolem_Shovel_Bone.jobString>
+  <TM_WoodGolem_Shovel_Stone.label>kürek (taş)</TM_WoodGolem_Shovel_Stone.label>
+  <TM_WoodGolem_Shovel_Stone.description>Tahta goleme ekim ve hasat için rünlü kürek takar. Başka bir alet takılıyken kullanılamaz. Malzeme: taş (bonus yok).</TM_WoodGolem_Shovel_Stone.description>
+  <TM_WoodGolem_Shovel_Stone.jobString>kürek (taş) takılıyor</TM_WoodGolem_Shovel_Stone.jobString>
+  <TM_WoodGolem_Shovel.label>kürek (çelik)</TM_WoodGolem_Shovel.label>
+  <TM_WoodGolem_Shovel.description>Tahta goleme ekim ve hasat için rünlü kürek takar. Başka bir alet takılıyken kullanılamaz. Malzeme: çelik (+2 beceri).</TM_WoodGolem_Shovel.description>
+  <TM_WoodGolem_Shovel.jobString>kürek (çelik) takılıyor</TM_WoodGolem_Shovel.jobString>
+  <TM_WoodGolem_MultiTool.label>çoklu alet (çelik)</TM_WoodGolem_MultiTool.label>
+  <TM_WoodGolem_MultiTool.description>Tahta goleme üretim ve sanat için rünlü çoklu alet takar. Başka bir alet takılıyken kullanılamaz. Malzeme: çelik (+2 beceri).</TM_WoodGolem_MultiTool.description>
+  <TM_WoodGolem_MultiTool.jobString>çoklu alet (çelik) takılıyor</TM_WoodGolem_MultiTool.jobString>
+  <TM_WoodGolem_MultiTool_Components.label>çoklu alet (çelik, bileşenler)</TM_WoodGolem_MultiTool_Components.label>
+  <TM_WoodGolem_MultiTool_Components.description>Tahta goleme üretim ve sanat için rünlü çoklu alet takar. Başka bir alet takılıyken kullanılamaz. Malzeme: çelik, bileşenler (+3 beceri).</TM_WoodGolem_MultiTool_Components.description>
+  <TM_WoodGolem_MultiTool_Components.jobString>çoklu alet (çelik, bileşenler) takılıyor</TM_WoodGolem_MultiTool_Components.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel.label>çoklu alet (plasteel)</TM_WoodGolem_MultiTool_Plasteel.label>
+  <TM_WoodGolem_MultiTool_Plasteel.description>Tahta goleme üretim ve sanat için rünlü çoklu alet takar. Başka bir alet takılıyken kullanılamaz. Malzeme: plasteel (+4 beceri).</TM_WoodGolem_MultiTool_Plasteel.description>
+  <TM_WoodGolem_MultiTool_Plasteel.jobString>çoklu alet (plasteel) takılıyor</TM_WoodGolem_MultiTool_Plasteel.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.label>çoklu alet (plasteel, bileşenler)</TM_WoodGolem_MultiTool_Plasteel_Components.label>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.description>Tahta goleme üretim ve sanat için rünlü çoklu alet takar. Başka bir alet takılıyken kullanılamaz. Malzeme: plasteel, bileşenler (+5 beceri).</TM_WoodGolem_MultiTool_Plasteel_Components.description>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.jobString>çoklu alet (plasteel, bileşenler) takılıyor</TM_WoodGolem_MultiTool_Plasteel_Components.jobString>
+  <TM_WoodGolem_MultiTool_Crysteel.label>çoklu alet (kristel)</TM_WoodGolem_MultiTool_Crysteel.label>
+  <TM_WoodGolem_MultiTool_Crysteel.description>Tahta goleme üretim ve sanat için rünlü çoklu alet takar. Başka bir alet takılıyken kullanılamaz. Malzeme: kristel (+4 beceri).</TM_WoodGolem_MultiTool_Crysteel.description>
+  <TM_WoodGolem_MultiTool_Crysteel.jobString>çoklu alet (kristel) takılıyor</TM_WoodGolem_MultiTool_Crysteel.jobString>
+  <TM_WoodGolem_MultiTool_Arcalleum.label>çoklu alet (arkaleum)</TM_WoodGolem_MultiTool_Arcalleum.label>
+  <TM_WoodGolem_MultiTool_Arcalleum.description>Tahta goleme üretim ve sanat için rünlü çoklu alet takar. Başka bir alet takılıyken kullanılamaz. Malzeme: arkaleum (+5 beceri).</TM_WoodGolem_MultiTool_Arcalleum.description>
+  <TM_WoodGolem_MultiTool_Arcalleum.jobString>çoklu alet (arkaleum) takılıyor</TM_WoodGolem_MultiTool_Arcalleum.jobString>
+  <TM_Bone_Pickaxe.label>kazma bağla (kemik)</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Kemik goleme madencilik için kazma bağlar. Aynı anda yalnızca bir alet. Malzeme: kemik (bonus yok).</TM_Bone_Pickaxe.description>
+  <TM_Bone_Pickaxe.jobString>kazma (kemik) bağlanıyor</TM_Bone_Pickaxe.jobString>
+  <TM_Bone_Pickaxe_Stone.label>kazma bağla (taş)</TM_Bone_Pickaxe_Stone.label>
+  <TM_Bone_Pickaxe_Stone.description>Kemik goleme madencilik için kazma bağlar. Aynı anda yalnızca bir alet. Malzeme: taş (bonus yok).</TM_Bone_Pickaxe_Stone.description>
+  <TM_Bone_Pickaxe_Stone.jobString>kazma (taş) bağlanıyor</TM_Bone_Pickaxe_Stone.jobString>
+  <TM_Bone_Axe.label>oduncu baltası bağla (kemik)</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Kemik goleme bitki kesmek için balta bağlar. Aynı anda yalnızca bir alet. Malzeme: kemik (bonus yok).</TM_Bone_Axe.description>
+  <TM_Bone_Axe.jobString>oduncu baltası (kemik) bağlanıyor</TM_Bone_Axe.jobString>
+  <TM_Bone_Axe_Stone.label>oduncu baltası bağla (taş)</TM_Bone_Axe_Stone.label>
+  <TM_Bone_Axe_Stone.description>Kemik goleme bitki kesmek için balta bağlar. Aynı anda yalnızca bir alet. Malzeme: taş (bonus yok).</TM_Bone_Axe_Stone.description>
+  <TM_Bone_Axe_Stone.jobString>oduncu baltası (taş) bağlanıyor</TM_Bone_Axe_Stone.jobString>
+  <TM_Bone_Shovel.label>kürek bağla (kemik)</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Kemik goleme ekim ve hasat için kürek bağlar. Aynı anda yalnızca bir alet. Malzeme: kemik (bonus yok).</TM_Bone_Shovel.description>
+  <TM_Bone_Shovel.jobString>kürek (kemik) bağlanıyor</TM_Bone_Shovel.jobString>
+  <TM_Bone_Shovel_Stone.label>kürek bağla (taş)</TM_Bone_Shovel_Stone.label>
+  <TM_Bone_Shovel_Stone.description>Kemik goleme ekim ve hasat için kürek bağlar. Aynı anda yalnızca bir alet. Malzeme: taş (bonus yok).</TM_Bone_Shovel_Stone.description>
+  <TM_Bone_Shovel_Stone.jobString>kürek (taş) bağlanıyor</TM_Bone_Shovel_Stone.jobString>
+  <TM_Bone_MultiTool.label>çoklu alet bağla (kemik)</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Kemik goleme üretim ve sanat için çoklu alet bağlar. Aynı anda yalnızca bir alet. Malzeme: kemik (bonus yok).</TM_Bone_MultiTool.description>
+  <TM_Bone_MultiTool.jobString>çoklu alet (kemik) bağlanıyor</TM_Bone_MultiTool.jobString>
+</LanguageData>

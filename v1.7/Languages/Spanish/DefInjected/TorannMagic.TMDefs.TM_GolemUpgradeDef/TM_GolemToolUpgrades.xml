@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_WoodAxe.label>hacha de leñador</TM_Golem_WoodAxe.label>
+  <TM_Golem_WoodAxe.description>Acopla un hacha rúnica al brazo del gólem.\n- Activa cortar plantas y talar árboles.\n- Plantas empieza en 0; mejora de habilidad +1 por nivel.\n- Bonificación de material: piedra +0, acero +2, acero con comp. +3, plastiacero +4, plastiacero con comp. +5, cristalacero +4 (con Aether Crystalloid), arcaleum +5.\nHERRAMIENTA: solo una entre hacha, pico, pala o multiherramienta.</TM_Golem_WoodAxe.description>
+  <TM_Golem_WoodPickaxe.label>pico</TM_Golem_WoodPickaxe.label>
+  <TM_Golem_WoodPickaxe.description>Acopla un pico rúnico al brazo del gólem.\n- Activa minería.\n- Minería empieza en 0; mejora de habilidad +2 por nivel.\n- Bonificación de material: piedra +0, acero +2, acero con comp. +3, plastiacero +4, plastiacero con comp. +5, cristalacero +4 (con Aether Crystalloid), arcaleum +5.\nHERRAMIENTA: solo una entre hacha, pico, pala o multiherramienta.</TM_Golem_WoodPickaxe.description>
+  <TM_Golem_WoodShovel.label>pala</TM_Golem_WoodShovel.label>
+  <TM_Golem_WoodShovel.description>Acopla una pala rúnica al brazo del gólem.\n- Activa cultivo (siembra y cosecha).\n- Plantas empieza en 0; mejora de habilidad +1 por nivel (máx. 5).\n- Bonificación de material: hueso +0, piedra +0, acero +2 (solo estos materiales para que los gólems de paja sigan siendo mejores granjeros).\nHERRAMIENTA: solo una entre hacha, pico, pala o multiherramienta.</TM_Golem_WoodShovel.description>
+  <TM_Golem_WoodMultiTool.label>multiherramienta</TM_Golem_WoodMultiTool.label>
+  <TM_Golem_WoodMultiTool.description>Acopla una multiherramienta rúnica al brazo del gólem.\n- Activa artesanía y arte.\n- Artesanía y arte empiezan en 0; mejora de habilidad +2 por nivel.\n- Bonificación de material: acero +2, acero con comp. +3, plastiacero +4, plastiacero con comp. +5, cristalacero +4 (con Aether Crystalloid), arcaleum +5.\nHERRAMIENTA: solo una entre hacha, pico, pala o multiherramienta.</TM_Golem_WoodMultiTool.description>
+  <TM_Bone_Skull.label>cráneo tallado</TM_Bone_Skull.label>
+  <TM_Bone_Skull.description>Talla runas de unión en el cráneo. Cada nivel sube todas las habilidades de trabajo (cocina, plantas, animales, minería, artesanía, arte) en 1, de 0 a 3. Las herramientas del gólem de hueso son de hueso o piedra y no añaden bonificación de material.</TM_Bone_Skull.description>
+  <TM_Bone_Pickaxe.label>pico</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Acopla un pico al brazo: activa minería (habilidad: cráneo tallado; hueso o piedra, sin bonificación). HERRAMIENTA: solo pico, hacha, pala o multiherramienta.</TM_Bone_Pickaxe.description>
+  <TM_Bone_Axe.label>hacha de leñador</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Acopla un hacha al brazo: activa tala/corte (habilidad: cráneo tallado; hueso o piedra, sin bonificación). HERRAMIENTA: solo pico, hacha, pala o multiherramienta.</TM_Bone_Axe.description>
+  <TM_Bone_Shovel.label>pala</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Acopla una pala al brazo: activa cultivo, siembra y cosecha (habilidad: cráneo tallado; hueso o piedra, sin bonificación). HERRAMIENTA: solo pico, hacha, pala o multiherramienta.</TM_Bone_Shovel.description>
+  <TM_Bone_MultiTool.label>multiherramienta</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Acopla cucharón, cuchillos, cinceles y taladro al brazo: activa artesanía y arte (habilidad: cráneo tallado; solo hueso, sin bonificación). HERRAMIENTA: solo pico, hacha, pala o multiherramienta.</TM_Bone_MultiTool.description>
+</LanguageData>

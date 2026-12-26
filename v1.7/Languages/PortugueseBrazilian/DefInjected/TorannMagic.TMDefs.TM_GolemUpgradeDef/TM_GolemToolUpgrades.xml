@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_WoodAxe.label>machado de lenhador</TM_Golem_WoodAxe.label>
+  <TM_Golem_WoodAxe.description>Instala um machado rúnico no braço do golem.\n- Libera corte de plantas e árvores.\n- Plantas começa em 0; aprimoramento de habilidades +1 por nível.\n- Bônus de material: pedra +0, aço +2, aço c/ comp. +3, plastiaço +4, plastiaço c/ comp. +5, cristaço +4 (com Aether Crystalloid), arcaleum +5.\nFERRAMENTA: apenas uma entre machado, picareta, pá ou multiferramenta.</TM_Golem_WoodAxe.description>
+  <TM_Golem_WoodPickaxe.label>picareta</TM_Golem_WoodPickaxe.label>
+  <TM_Golem_WoodPickaxe.description>Instala uma picareta rúnica no braço do golem.\n- Libera mineração.\n- Mineração começa em 0; aprimoramento de habilidades +2 por nível.\n- Bônus de material: pedra +0, aço +2, aço c/ comp. +3, plastiaço +4, plastiaço c/ comp. +5, cristaço +4 (com Aether Crystalloid), arcaleum +5.\nFERRAMENTA: apenas uma entre machado, picareta, pá ou multiferramenta.</TM_Golem_WoodPickaxe.description>
+  <TM_Golem_WoodShovel.label>pá</TM_Golem_WoodShovel.label>
+  <TM_Golem_WoodShovel.description>Instala uma pá rúnica no braço do golem.\n- Libera cultivo (plantio e colheita).\n- Plantas começa em 0; aprimoramento de habilidades +1 por nível (máx. 5).\n- Bônus de material: osso +0, pedra +0, aço +2 (para os golems de palha continuarem melhores fazendeiros).\nFERRAMENTA: apenas uma entre machado, picareta, pá ou multiferramenta.</TM_Golem_WoodShovel.description>
+  <TM_Golem_WoodMultiTool.label>multiferramenta</TM_Golem_WoodMultiTool.label>
+  <TM_Golem_WoodMultiTool.description>Instala uma multiferramenta rúnica no braço do golem.\n- Libera artesanato e arte.\n- Artesanato e arte começam em 0; aprimoramento de habilidades +2 por nível.\n- Bônus de material: aço +2, aço c/ comp. +3, plastiaço +4, plastiaço c/ comp. +5, cristaço +4 (com Aether Crystalloid), arcaleum +5.\nFERRAMENTA: apenas uma entre machado, picareta, pá ou multiferramenta.</TM_Golem_WoodMultiTool.description>
+  <TM_Bone_Skull.label>crânio esculpido</TM_Bone_Skull.label>
+  <TM_Bone_Skull.description>Entalha runas de ligação no crânio. Cada nível aumenta todas as habilidades de trabalho (culinária, plantas, animais, mineração, artesanato, arte) em 1, de 0 até 3. As ferramentas do golem de osso são de osso ou pedra e não dão bônus de material.</TM_Bone_Skull.description>
+  <TM_Bone_Pickaxe.label>picareta</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Prende uma picareta ao braço: libera mineração (habilidade: crânio esculpido; osso ou pedra, sem bônus). FERRAMENTA: apenas uma entre picareta, machado, pá ou multiferramenta.</TM_Bone_Pickaxe.description>
+  <TM_Bone_Axe.label>machado de lenhador</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Prende um machado ao braço: libera corte de plantas (habilidade: crânio esculpido; osso ou pedra, sem bônus). FERRAMENTA: apenas uma entre picareta, machado, pá ou multiferramenta.</TM_Bone_Axe.description>
+  <TM_Bone_Shovel.label>pá</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Prende uma pá ao braço: libera cultivo, plantio e colheita (habilidade: crânio esculpido; osso ou pedra, sem bônus). FERRAMENTA: apenas uma entre picareta, machado, pá ou multiferramenta.</TM_Bone_Shovel.description>
+  <TM_Bone_MultiTool.label>multiferramenta</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Prende concha, facas, formões e furadeira ao braço: libera artesanato e arte (habilidade: crânio esculpido; só osso, sem bônus). FERRAMENTA: apenas uma entre picareta, machado, pá ou multiferramenta.</TM_Bone_MultiTool.description>
+</LanguageData>

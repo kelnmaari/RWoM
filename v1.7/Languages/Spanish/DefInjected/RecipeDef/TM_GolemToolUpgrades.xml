@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WoodGolem_Axe_Stone.label>hacha de leñador (piedra)</TM_WoodGolem_Axe_Stone.label>
+  <TM_WoodGolem_Axe_Stone.description>Acopla un hacha rúnica al gólem de madera para talar y cortar plantas. No disponible con otra herramienta equipada. Material: piedra (sin bonificación).</TM_WoodGolem_Axe_Stone.description>
+  <TM_WoodGolem_Axe_Stone.jobString>instalando hacha de leñador (piedra)</TM_WoodGolem_Axe_Stone.jobString>
+  <TM_WoodGolem_Axe.label>hacha de leñador (acero)</TM_WoodGolem_Axe.label>
+  <TM_WoodGolem_Axe.description>Acopla un hacha rúnica al gólem de madera para talar y cortar plantas. No disponible con otra herramienta equipada. Material: acero (+2 habilidad).</TM_WoodGolem_Axe.description>
+  <TM_WoodGolem_Axe.jobString>instalando hacha de leñador (acero)</TM_WoodGolem_Axe.jobString>
+  <TM_WoodGolem_Axe_Components.label>hacha de leñador (acero, componentes)</TM_WoodGolem_Axe_Components.label>
+  <TM_WoodGolem_Axe_Components.description>Acopla un hacha rúnica al gólem de madera para talar y cortar plantas. No disponible con otra herramienta equipada. Material: acero, componentes (+3 habilidad).</TM_WoodGolem_Axe_Components.description>
+  <TM_WoodGolem_Axe_Components.jobString>instalando hacha de leñador (acero, componentes)</TM_WoodGolem_Axe_Components.jobString>
+  <TM_WoodGolem_Axe_Plasteel.label>hacha de leñador (plastiacero)</TM_WoodGolem_Axe_Plasteel.label>
+  <TM_WoodGolem_Axe_Plasteel.description>Acopla un hacha rúnica al gólem de madera para talar y cortar plantas. No disponible con otra herramienta equipada. Material: plastiacero (+4 habilidad).</TM_WoodGolem_Axe_Plasteel.description>
+  <TM_WoodGolem_Axe_Plasteel.jobString>instalando hacha de leñador (plastiacero)</TM_WoodGolem_Axe_Plasteel.jobString>
+  <TM_WoodGolem_Axe_Plasteel_Components.label>hacha de leñador (plastiacero, componentes)</TM_WoodGolem_Axe_Plasteel_Components.label>
+  <TM_WoodGolem_Axe_Plasteel_Components.description>Acopla un hacha rúnica al gólem de madera para talar y cortar plantas. No disponible con otra herramienta equipada. Material: plastiacero, componentes (+5 habilidad).</TM_WoodGolem_Axe_Plasteel_Components.description>
+  <TM_WoodGolem_Axe_Plasteel_Components.jobString>instalando hacha de leñador (plastiacero, componentes)</TM_WoodGolem_Axe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Axe_Crysteel.label>hacha de leñador (cristalacero)</TM_WoodGolem_Axe_Crysteel.label>
+  <TM_WoodGolem_Axe_Crysteel.description>Acopla un hacha rúnica al gólem de madera para talar y cortar plantas. No disponible con otra herramienta equipada. Material: cristalacero (+4 habilidad).</TM_WoodGolem_Axe_Crysteel.description>
+  <TM_WoodGolem_Axe_Crysteel.jobString>instalando hacha de leñador (cristalacero)</TM_WoodGolem_Axe_Crysteel.jobString>
+  <TM_WoodGolem_Axe_Arcalleum.label>hacha de leñador (arcaleum)</TM_WoodGolem_Axe_Arcalleum.label>
+  <TM_WoodGolem_Axe_Arcalleum.description>Acopla un hacha rúnica al gólem de madera para talar y cortar plantas. No disponible con otra herramienta equipada. Material: arcaleum (+5 habilidad).</TM_WoodGolem_Axe_Arcalleum.description>
+  <TM_WoodGolem_Axe_Arcalleum.jobString>instalando hacha de leñador (arcaleum)</TM_WoodGolem_Axe_Arcalleum.jobString>
+  <TM_WoodGolem_Pickaxe_Stone.label>pico (piedra)</TM_WoodGolem_Pickaxe_Stone.label>
+  <TM_WoodGolem_Pickaxe_Stone.description>Acopla un pico rúnico al gólem de madera para minar. No disponible con otra herramienta equipada. Material: piedra (sin bonificación).</TM_WoodGolem_Pickaxe_Stone.description>
+  <TM_WoodGolem_Pickaxe_Stone.jobString>instalando pico (piedra)</TM_WoodGolem_Pickaxe_Stone.jobString>
+  <TM_WoodGolem_Pickaxe.label>pico (acero)</TM_WoodGolem_Pickaxe.label>
+  <TM_WoodGolem_Pickaxe.description>Acopla un pico rúnico al gólem de madera para minar. No disponible con otra herramienta equipada. Material: acero (+2 habilidad).</TM_WoodGolem_Pickaxe.description>
+  <TM_WoodGolem_Pickaxe.jobString>instalando pico (acero)</TM_WoodGolem_Pickaxe.jobString>
+  <TM_WoodGolem_Pickaxe_Components.label>pico (acero, componentes)</TM_WoodGolem_Pickaxe_Components.label>
+  <TM_WoodGolem_Pickaxe_Components.description>Acopla un pico rúnico al gólem de madera para minar. No disponible con otra herramienta equipada. Material: acero, componentes (+3 habilidad).</TM_WoodGolem_Pickaxe_Components.description>
+  <TM_WoodGolem_Pickaxe_Components.jobString>instalando pico (acero, componentes)</TM_WoodGolem_Pickaxe_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel.label>pico (plastiacero)</TM_WoodGolem_Pickaxe_Plasteel.label>
+  <TM_WoodGolem_Pickaxe_Plasteel.description>Acopla un pico rúnico al gólem de madera para minar. No disponible con otra herramienta equipada. Material: plastiacero (+4 habilidad).</TM_WoodGolem_Pickaxe_Plasteel.description>
+  <TM_WoodGolem_Pickaxe_Plasteel.jobString>instalando pico (plastiacero)</TM_WoodGolem_Pickaxe_Plasteel.jobString>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.label>pico (plastiacero, componentes)</TM_WoodGolem_Pickaxe_Plasteel_Components.label>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.description>Acopla un pico rúnico al gólem de madera para minar. No disponible con otra herramienta equipada. Material: plastiacero, componentes (+5 habilidad).</TM_WoodGolem_Pickaxe_Plasteel_Components.description>
+  <TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>instalando pico (plastiacero, componentes)</TM_WoodGolem_Pickaxe_Plasteel_Components.jobString>
+  <TM_WoodGolem_Pickaxe_Crysteel.label>pico (cristalacero)</TM_WoodGolem_Pickaxe_Crysteel.label>
+  <TM_WoodGolem_Pickaxe_Crysteel.description>Acopla un pico rúnico al gólem de madera para minar. No disponible con otra herramienta equipada. Material: cristalacero (+4 habilidad).</TM_WoodGolem_Pickaxe_Crysteel.description>
+  <TM_WoodGolem_Pickaxe_Crysteel.jobString>instalando pico (cristalacero)</TM_WoodGolem_Pickaxe_Crysteel.jobString>
+  <TM_WoodGolem_Pickaxe_Arcalleum.label>pico (arcaleum)</TM_WoodGolem_Pickaxe_Arcalleum.label>
+  <TM_WoodGolem_Pickaxe_Arcalleum.description>Acopla un pico rúnico al gólem de madera para minar. No disponible con otra herramienta equipada. Material: arcaleum (+5 habilidad).</TM_WoodGolem_Pickaxe_Arcalleum.description>
+  <TM_WoodGolem_Pickaxe_Arcalleum.jobString>instalando pico (arcaleum)</TM_WoodGolem_Pickaxe_Arcalleum.jobString>
+  <TM_WoodGolem_Shovel_Bone.label>pala (hueso)</TM_WoodGolem_Shovel_Bone.label>
+  <TM_WoodGolem_Shovel_Bone.description>Acopla una pala rúnica al gólem de madera para sembrar y cosechar. No disponible con otra herramienta equipada. Material: hueso (sin bonificación).</TM_WoodGolem_Shovel_Bone.description>
+  <TM_WoodGolem_Shovel_Bone.jobString>instalando pala (hueso)</TM_WoodGolem_Shovel_Bone.jobString>
+  <TM_WoodGolem_Shovel_Stone.label>pala (piedra)</TM_WoodGolem_Shovel_Stone.label>
+  <TM_WoodGolem_Shovel_Stone.description>Acopla una pala rúnica al gólem de madera para sembrar y cosechar. No disponible con otra herramienta equipada. Material: piedra (sin bonificación).</TM_WoodGolem_Shovel_Stone.description>
+  <TM_WoodGolem_Shovel_Stone.jobString>instalando pala (piedra)</TM_WoodGolem_Shovel_Stone.jobString>
+  <TM_WoodGolem_Shovel.label>pala (acero)</TM_WoodGolem_Shovel.label>
+  <TM_WoodGolem_Shovel.description>Acopla una pala rúnica al gólem de madera para sembrar y cosechar. No disponible con otra herramienta equipada. Material: acero (+2 habilidad).</TM_WoodGolem_Shovel.description>
+  <TM_WoodGolem_Shovel.jobString>instalando pala (acero)</TM_WoodGolem_Shovel.jobString>
+  <TM_WoodGolem_MultiTool.label>multiherramienta (acero)</TM_WoodGolem_MultiTool.label>
+  <TM_WoodGolem_MultiTool.description>Acopla una multiherramienta rúnica al gólem de madera para artesanía y arte. No disponible con otra herramienta equipada. Material: acero (+2 habilidad).</TM_WoodGolem_MultiTool.description>
+  <TM_WoodGolem_MultiTool.jobString>instalando multiherramienta (acero)</TM_WoodGolem_MultiTool.jobString>
+  <TM_WoodGolem_MultiTool_Components.label>multiherramienta (acero, componentes)</TM_WoodGolem_MultiTool_Components.label>
+  <TM_WoodGolem_MultiTool_Components.description>Acopla una multiherramienta rúnica al gólem de madera para artesanía y arte. No disponible con otra herramienta equipada. Material: acero, componentes (+3 habilidad).</TM_WoodGolem_MultiTool_Components.description>
+  <TM_WoodGolem_MultiTool_Components.jobString>instalando multiherramienta (acero, componentes)</TM_WoodGolem_MultiTool_Components.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel.label>multiherramienta (plastiacero)</TM_WoodGolem_MultiTool_Plasteel.label>
+  <TM_WoodGolem_MultiTool_Plasteel.description>Acopla una multiherramienta rúnica al gólem de madera para artesanía y arte. No disponible con otra herramienta equipada. Material: plastiacero (+4 habilidad).</TM_WoodGolem_MultiTool_Plasteel.description>
+  <TM_WoodGolem_MultiTool_Plasteel.jobString>instalando multiherramienta (plastiacero)</TM_WoodGolem_MultiTool_Plasteel.jobString>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.label>multiherramienta (plastiacero, componentes)</TM_WoodGolem_MultiTool_Plasteel_Components.label>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.description>Acopla una multiherramienta rúnica al gólem de madera para artesanía y arte. No disponible con otra herramienta equipada. Material: plastiacero, componentes (+5 habilidad).</TM_WoodGolem_MultiTool_Plasteel_Components.description>
+  <TM_WoodGolem_MultiTool_Plasteel_Components.jobString>instalando multiherramienta (plastiacero, componentes)</TM_WoodGolem_MultiTool_Plasteel_Components.jobString>
+  <TM_WoodGolem_MultiTool_Crysteel.label>multiherramienta (cristalacero)</TM_WoodGolem_MultiTool_Crysteel.label>
+  <TM_WoodGolem_MultiTool_Crysteel.description>Acopla una multiherramienta rúnica al gólem de madera para artesanía y arte. No disponible con otra herramienta equipada. Material: cristalacero (+4 habilidad).</TM_WoodGolem_MultiTool_Crysteel.description>
+  <TM_WoodGolem_MultiTool_Crysteel.jobString>instalando multiherramienta (cristalacero)</TM_WoodGolem_MultiTool_Crysteel.jobString>
+  <TM_WoodGolem_MultiTool_Arcalleum.label>multiherramienta (arcaleum)</TM_WoodGolem_MultiTool_Arcalleum.label>
+  <TM_WoodGolem_MultiTool_Arcalleum.description>Acopla una multiherramienta rúnica al gólem de madera para artesanía y arte. No disponible con otra herramienta equipada. Material: arcaleum (+5 habilidad).</TM_WoodGolem_MultiTool_Arcalleum.description>
+  <TM_WoodGolem_MultiTool_Arcalleum.jobString>instalando multiherramienta (arcaleum)</TM_WoodGolem_MultiTool_Arcalleum.jobString>
+  <TM_Bone_Pickaxe.label>acoplar pico (hueso)</TM_Bone_Pickaxe.label>
+  <TM_Bone_Pickaxe.description>Acopla un pico al gólem de hueso para minar. Solo una herramienta a la vez. Material: hueso (sin bonificación).</TM_Bone_Pickaxe.description>
+  <TM_Bone_Pickaxe.jobString>acoplando pico (hueso)</TM_Bone_Pickaxe.jobString>
+  <TM_Bone_Pickaxe_Stone.label>acoplar pico (piedra)</TM_Bone_Pickaxe_Stone.label>
+  <TM_Bone_Pickaxe_Stone.description>Acopla un pico al gólem de hueso para minar. Solo una herramienta a la vez. Material: piedra (sin bonificación).</TM_Bone_Pickaxe_Stone.description>
+  <TM_Bone_Pickaxe_Stone.jobString>acoplando pico (piedra)</TM_Bone_Pickaxe_Stone.jobString>
+  <TM_Bone_Axe.label>acoplar hacha de leñador (hueso)</TM_Bone_Axe.label>
+  <TM_Bone_Axe.description>Acopla un hacha al gólem de hueso para cortar plantas. Solo una herramienta a la vez. Material: hueso (sin bonificación).</TM_Bone_Axe.description>
+  <TM_Bone_Axe.jobString>acoplando hacha de leñador (hueso)</TM_Bone_Axe.jobString>
+  <TM_Bone_Axe_Stone.label>acoplar hacha de leñador (piedra)</TM_Bone_Axe_Stone.label>
+  <TM_Bone_Axe_Stone.description>Acopla un hacha al gólem de hueso para cortar plantas. Solo una herramienta a la vez. Material: piedra (sin bonificación).</TM_Bone_Axe_Stone.description>
+  <TM_Bone_Axe_Stone.jobString>acoplando hacha de leñador (piedra)</TM_Bone_Axe_Stone.jobString>
+  <TM_Bone_Shovel.label>acoplar pala (hueso)</TM_Bone_Shovel.label>
+  <TM_Bone_Shovel.description>Acopla una pala al gólem de hueso para sembrar y cosechar. Solo una herramienta a la vez. Material: hueso (sin bonificación).</TM_Bone_Shovel.description>
+  <TM_Bone_Shovel.jobString>acoplando pala (hueso)</TM_Bone_Shovel.jobString>
+  <TM_Bone_Shovel_Stone.label>acoplar pala (piedra)</TM_Bone_Shovel_Stone.label>
+  <TM_Bone_Shovel_Stone.description>Acopla una pala al gólem de hueso para sembrar y cosechar. Solo una herramienta a la vez. Material: piedra (sin bonificación).</TM_Bone_Shovel_Stone.description>
+  <TM_Bone_Shovel_Stone.jobString>acoplando pala (piedra)</TM_Bone_Shovel_Stone.jobString>
+  <TM_Bone_MultiTool.label>acoplar multiherramienta (hueso)</TM_Bone_MultiTool.label>
+  <TM_Bone_MultiTool.description>Acopla una multiherramienta al gólem de hueso para artesanía y arte. Solo una herramienta a la vez. Material: hueso (sin bonificación).</TM_Bone_MultiTool.description>
+  <TM_Bone_MultiTool.jobString>acoplando multiherramienta (hueso)</TM_Bone_MultiTool.jobString>
+</LanguageData>
