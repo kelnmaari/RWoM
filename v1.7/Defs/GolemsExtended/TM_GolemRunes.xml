@@ -254,7 +254,7 @@ Runes are lost if the part they are carved on is destroyed. One rune per part; a
 
   <RecipeDef Abstract="True" Name="TM_GolemRuneStationBase" ParentName="TM_GolemRuneBase">
     <workerClass>TorannMagic.Golems.Extended.Recipe_GolemRuneStation</workerClass>
-    <recipeUsers><li>TM_StoneGolem_Workstation</li><li>TM_MechaGolem_Workstation</li><li>TM_FleshGolem_Workstation</li><li>TM_HollowGolem_Workstation</li><li>TM_MaharalGolem_Workstation</li><li>TM_StrawGolem_Workstation</li><li>TM_WoodGolem_Workstation</li><li>TM_SilkGolem_Workstation</li></recipeUsers>
+    <recipeUsers><li>TM_StoneGolem_Workstation</li><li>TM_MechaGolem_Workstation</li><li>TM_FleshGolem_Workstation</li><li>TM_HollowGolem_Workstation</li><li>TM_MaharalGolem_Workstation</li><li>TM_StrawGolem_Workstation</li><li>TM_WoodGolem_Workstation</li><li>TM_SilkGolem_Workstation</li><li>TM_GhostGolem_Workstation</li><li>TM_MagicSphere_Workstation</li><li>TM_WardSphere_Workstation</li><li>TM_ManaSphere_Workstation</li></recipeUsers>
   </RecipeDef>
 
   <RecipeDef Abstract="True" Name="TM_GolemRuneScourStationBase">
@@ -263,7 +263,7 @@ Runes are lost if the part they are carved on is destroyed. One rune per part; a
     <workSkill>Crafting</workSkill>
     <effectWorking>Smith</effectWorking>
     <workAmount>1500</workAmount>
-    <recipeUsers><li>TM_StoneGolem_Workstation</li><li>TM_MechaGolem_Workstation</li><li>TM_FleshGolem_Workstation</li><li>TM_HollowGolem_Workstation</li><li>TM_MaharalGolem_Workstation</li><li>TM_StrawGolem_Workstation</li><li>TM_WoodGolem_Workstation</li><li>TM_SilkGolem_Workstation</li></recipeUsers>
+    <recipeUsers><li>TM_StoneGolem_Workstation</li><li>TM_MechaGolem_Workstation</li><li>TM_FleshGolem_Workstation</li><li>TM_HollowGolem_Workstation</li><li>TM_MaharalGolem_Workstation</li><li>TM_StrawGolem_Workstation</li><li>TM_WoodGolem_Workstation</li><li>TM_SilkGolem_Workstation</li><li>TM_GhostGolem_Workstation</li><li>TM_MagicSphere_Workstation</li><li>TM_WardSphere_Workstation</li><li>TM_ManaSphere_Workstation</li></recipeUsers>
   </RecipeDef>
 
   <RecipeDef ParentName="TM_GolemRuneStationBase">

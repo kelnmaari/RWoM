@@ -16,7 +16,30 @@ namespace TorannMagic.Golems
 {
     public class Building_TMGolemStone : Building_TMGolemBase
     {
+        private Graphic materialGraphic;
+
         public ThingDef madeFromChunk = null;
+
+        public override Graphic Graphic
+        {
+            get
+            {
+                if (materialGraphic != null)
+                    return materialGraphic;
+
+                string material = Stuff?.defName switch
+                {
+                    "BlocksSandstone" => "Sandstone",
+                    "BlocksLimestone" => "Limestone",
+                    "BlocksGranite" => "Granite",
+                    "BlocksSlate" => "Slate",
+                    "BlocksMarble" => "Marble",
+                    _ => null
+                };
+                return material == null ? base.Graphic : materialGraphic = GraphicDatabase.Get<Graphic_Multi>(
+                    def.graphicData.texPath + "_" + material, ShaderDatabase.Cutout, def.graphicData.drawSize, Color.white);
+            }
+        }
 
         public override void ExposeData()
         {

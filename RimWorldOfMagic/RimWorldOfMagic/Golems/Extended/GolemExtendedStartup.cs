@@ -63,6 +63,7 @@ namespace TorannMagic.Golems.Extended
                 postfix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PortalPostClose_Postfix)));
 
             // Golem runes
+            Run("golem rune visuals", GolemRuneVisuals.InstallRenderWorker);
             TryPatch(harmony, "golem rune bills need a rune carver",
                 AccessTools.Method(typeof(Bill), "PawnAllowedToStartAnew", new[] { typeof(Pawn) }),
                 postfix: M(typeof(GolemRunePatches), nameof(GolemRunePatches.PawnAllowed_Postfix)));

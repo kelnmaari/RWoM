@@ -190,6 +190,7 @@
       <Flammability>0</Flammability>
     </statBases>
     <race>
+      <renderTree>TM_RunicGolem</renderTree>
       <thinkTreeMain>TM_GhostMain</thinkTreeMain>
       <thinkTreeConstant>TM_GhostConstant</thinkTreeConstant>
       <makesFootprints>false</makesFootprints>
@@ -256,7 +257,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/Ghost/Ghost</texPath>
+          <texPath>Golems/Ghost/Aetheric/Ghost</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.85</drawSize>
           <shadowData>
@@ -267,7 +268,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/Ghost/Ghost</texPath>
+          <texPath>Golems/Ghost/Aetheric/Ghost</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.9</drawSize>
           <shadowData>
@@ -278,7 +279,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/Ghost/Ghost</texPath>
+          <texPath>Golems/Ghost/Aetheric/Ghost</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.95</drawSize>
           <shadowData>
@@ -289,7 +290,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/Ghost/Ghost</texPath>
+          <texPath>Golems/Ghost/Aetheric/Ghost</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1</drawSize>
           <shadowData>
@@ -354,12 +355,12 @@ While dormant, the ghost may be modified or upgraded. It recharges energy slowly
     <castEdgeShadows>true</castEdgeShadows>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <graphicData>
-      <texPath>Golems/Ghost/Ghost_Workstation</texPath>
+      <texPath>Golems/Ghost/Aetheric/Ghost_Workstation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>CutoutComplex</shaderType>
       <drawSize>(1,1)</drawSize>
     </graphicData>
-    <uiIconPath>Golems/Ghost/Ghost_Icon</uiIconPath>
+    <uiIconPath>Golems/Ghost/Aetheric/Ghost_Icon</uiIconPath>
     <fillPercent>0.4</fillPercent>
     <rotatable>true</rotatable>
     <statBases>

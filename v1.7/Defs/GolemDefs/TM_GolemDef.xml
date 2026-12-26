@@ -154,7 +154,7 @@
 
 	<TorannMagic.TMDefs.TM_GolemDef Name="TM_StoneGolem" Abstract="True">
 		<golemWorkstationDef>TM_StoneGolem_Workstation</golemWorkstationDef>
-		<golemFramePath>Golems/Stone/Stone_Workstation_frame</golemFramePath>
+		<golemFramePath>Golems/Stone/Aetheric/Stone_Workstation_frame</golemFramePath>
 		<activationTicks>450</activationTicks>
 		<processorEvaluationTicks>400</processorEvaluationTicks>
 		<needs>
@@ -216,7 +216,7 @@
 		<golemDef>TM_MaharalGolem</golemDef>
 		<golemKindDef>TM_MaharalGolemK</golemKindDef>
 		<golemWorkstationDef>TM_MaharalGolem_Workstation</golemWorkstationDef>
-		<golemFramePath>Golems/Maharal/Maharal_Workstation_Frame</golemFramePath>
+		<golemFramePath>Golems/Maharal/Aetheric/Maharal_Workstation_Frame</golemFramePath>
 		<activationTicks>180</activationTicks>
 		<processorEvaluationTicks>600</processorEvaluationTicks>
 		<needs>
@@ -242,7 +242,7 @@
 		<golemDef>TM_MechaGolem</golemDef>
 		<golemKindDef>TM_MechaGolemK</golemKindDef>
 		<golemWorkstationDef>TM_MechaGolem_Workstation</golemWorkstationDef>
-		<golemFramePath>Golems/Mecha/Mecha-Golem_Workstation_Frame</golemFramePath>
+		<golemFramePath>Golems/Mecha/Aetheric/Mecha_Workstation_Frame</golemFramePath>
 		<activationTicks>150</activationTicks>
 		<processorEvaluationTicks>120</processorEvaluationTicks>
 		<needs>
