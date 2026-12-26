@@ -341,4 +341,8 @@
   <TM_ParacyteAccelerator_InspectOffline>未激活：已关闭</TM_ParacyteAccelerator_InspectOffline>
   <TM_ParacyteAccelerator_InspectBroken>未激活：已损坏</TM_ParacyteAccelerator_InspectBroken>
   <TM_ParacyteAccelerator_PlantBoosted>寄生魔草加速器：生长速度 x{0}</TM_ParacyteAccelerator_PlantBoosted>
+  <TM_AetherWorld_Layer_Surface>地表</TM_AetherWorld_Layer_Surface>
+  <TM_AetherWorld_Layer_Orbit>轨道</TM_AetherWorld_Layer_Orbit>
+  <TM_AetherWorld_Layer_Both>全部</TM_AetherWorld_Layer_Both>
+  <TM_AetherWorld_LayerTip>在地表、轨道或双层之间切换全球以太流覆盖层。</TM_AetherWorld_LayerTip>
 </LanguageData>

@@ -339,4 +339,8 @@ Clique para trocar ou carregar outro cristal (Puro = escudo de 110 PV que permit
   <TM_ParacyteAccelerator_InspectOffline>Inativo: desligado</TM_ParacyteAccelerator_InspectOffline>
   <TM_ParacyteAccelerator_InspectBroken>Inativo: avariado</TM_ParacyteAccelerator_InspectBroken>
   <TM_ParacyteAccelerator_PlantBoosted>Acelerador de Paracyte: crescimento x{0}</TM_ParacyteAccelerator_PlantBoosted>
+  <TM_AetherWorld_Layer_Surface>Superfície</TM_AetherWorld_Layer_Surface>
+  <TM_AetherWorld_Layer_Orbit>Órbita</TM_AetherWorld_Layer_Orbit>
+  <TM_AetherWorld_Layer_Both>Ambos</TM_AetherWorld_Layer_Both>
+  <TM_AetherWorld_LayerTip>Alterna a camada planetária de fluxo de Éter entre Superfície, Órbita ou Ambas.</TM_AetherWorld_LayerTip>
 </LanguageData>

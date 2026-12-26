@@ -341,4 +341,8 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_ParacyteAccelerator_InspectOffline>Inactive: switched off</TM_ParacyteAccelerator_InspectOffline>
   <TM_ParacyteAccelerator_InspectBroken>Inactive: broken down</TM_ParacyteAccelerator_InspectBroken>
   <TM_ParacyteAccelerator_PlantBoosted>Paracyte accelerator: x{0} growth speed</TM_ParacyteAccelerator_PlantBoosted>
+  <TM_AetherWorld_Layer_Surface>Surface</TM_AetherWorld_Layer_Surface>
+  <TM_AetherWorld_Layer_Orbit>Orbit</TM_AetherWorld_Layer_Orbit>
+  <TM_AetherWorld_Layer_Both>Both</TM_AetherWorld_Layer_Both>
+  <TM_AetherWorld_LayerTip>Switch planetary Aether flow overlay between Surface, Orbit, or Both layers.</TM_AetherWorld_LayerTip>
 </LanguageData>

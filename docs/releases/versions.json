@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.125"
+      "version": "1.7.2.126"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.45"
+      "version": "1.7.2.46"
     }
   ],
   "history": [
@@ -1440,6 +1440,22 @@
         "integrations"
       ],
       "note": "Add BenchDiagnosticsIntegration (IBenchHookReporter) reporting external Harmony patch owners on ForbidUtility.IsForbidden, BillStack.AnyShouldDoNow, Building_WorkTable.UsableForBillsAfterFueling, Bill.PawnAllowedToStartAnew, WorkGiver_DoMagicBill.JobOnThing, and FloatMenuOptionProvider_WorkGivers.GetWorkGiverOption inside the Check workers dialog."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.126",
+      "components": [
+        "content"
+      ],
+      "note": "Add Teleport space validation and cooldown reset on failure; add FloatMenu book picker for multiclass tome/script writing; fix Wanderer-Wayfarer multiclass tome reading; add Odyssey world Aether layer filter (Surface/Orbit/Both, 9 languages); fix Building_PoisonTrap missing DeadfallSpring SoundDef (-> TrapSpring); include merged PR #45-#47 (Settings Hub cards, dormant golem ability save fix, golem behavior tests)."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.46",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add [FSF] Complex Jobs compatibility (ComplexJobsCompat): grant Silk Golems FSFNurse (no tending/surgery) so they feed incapacitated prisoners and patients."
     }
   ]
 }

@@ -14,6 +14,13 @@ namespace TorannMagic.AetherFlow
         PermeabilityAndDucts = 2
     }
 
+    public enum WorldAetherLayerFilter : byte
+    {
+        Surface = 0,
+        Orbit = 1,
+        Both = 2
+    }
+
     /// <summary>
     /// Optional DefModExtension allowing mods and compatibility patches to declare how a building
     /// interacts with local Aether Flow currents without hardcoding defNames in C#.
@@ -45,6 +52,7 @@ namespace TorannMagic.AetherFlow
         // Global UI overlay toggle (shared across maps like vanilla ShowBeauty / ShowTemperatureOverlay)
         public static bool ShowManaFlowOverlay;
         public static bool ShowWorldManaOverlay;
+        public static WorldAetherLayerFilter WorldLayerFilter = WorldAetherLayerFilter.Surface;
         public static AetherOverlaySubMode OverlaySubMode = AetherOverlaySubMode.FlowAndDensity;
 
         /// <summary>

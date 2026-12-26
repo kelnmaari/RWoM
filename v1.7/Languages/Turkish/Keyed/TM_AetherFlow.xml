@@ -341,4 +341,8 @@ Yalnızca yeteneksiz savaşçılar tarafından kullanılabilir (büyü/kudret s�
   <TM_ParacyteAccelerator_InspectOffline>Pasif: kapalı</TM_ParacyteAccelerator_InspectOffline>
   <TM_ParacyteAccelerator_InspectBroken>Pasif: bozuk</TM_ParacyteAccelerator_InspectBroken>
   <TM_ParacyteAccelerator_PlantBoosted>Paracyte hızlandırıcı: büyüme hızı x{0}</TM_ParacyteAccelerator_PlantBoosted>
+  <TM_AetherWorld_Layer_Surface>Yüzey</TM_AetherWorld_Layer_Surface>
+  <TM_AetherWorld_Layer_Orbit>Yörünge</TM_AetherWorld_Layer_Orbit>
+  <TM_AetherWorld_Layer_Both>İkisi</TM_AetherWorld_Layer_Both>
+  <TM_AetherWorld_LayerTip>Gezegen eter akışı katmanını Yüzey, Yörünge veya İkisi arasında değiştirir.</TM_AetherWorld_LayerTip>
 </LanguageData>

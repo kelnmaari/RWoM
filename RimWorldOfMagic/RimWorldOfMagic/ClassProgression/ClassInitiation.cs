@@ -389,7 +389,15 @@ namespace TorannMagic.ClassProgression
         public static bool CompleteBook(Pawn pawn, Thing book, string selectedProfileId)
         {
             if (pawn == null || !inFlight.Add(pawn)) return false;
-            try { if (selectedProfileId == null && WandererLessons.Path(pawn) != null) return WandererLessons.Read(pawn, book); return CompleteBookOnce(pawn, book, selectedProfileId); }
+            try
+            {
+                if (selectedProfileId == null
+                    && !CanUseAdept(pawn, book, out _)
+                    && !CanUseMaster(pawn, book, out _)
+                    && WandererLessons.Accepts(pawn, book))
+                    return WandererLessons.Read(pawn, book);
+                return CompleteBookOnce(pawn, book, selectedProfileId);
+            }
             finally { inFlight.Remove(pawn); }
         }
 

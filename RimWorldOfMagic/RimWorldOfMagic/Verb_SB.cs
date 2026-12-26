@@ -20,6 +20,15 @@ namespace TorannMagic
                     return false;
                 }
             }
+            else if (verbProps?.defaultProjectile?.thingClass == typeof(Projectile_Teleport))
+            {
+                if (!target.IsValid || !Projectile_Teleport.HasSpace(CasterPawn?.Map, target.Cell))
+                {
+                    if (showMessages)
+                        Compatibility.AbilityTargeting.RejectKey("InvalidPortal", CasterPawn);
+                    return false;
+                }
+            }
             else if (verbProps?.defaultProjectile?.thingClass == typeof(Projectile_Sentinel))
             {
                 string rejectKey = null;
@@ -48,6 +57,9 @@ namespace TorannMagic
 
             if (Compatibility.AbilityTargeting.TryGetSpawnedStructureDef(verbProps, Ability?.Def, out ThingDef structureDef) &&
                 !Compatibility.AbilityTargeting.CanDeployStructure(CasterPawn.Map, targ.Cell, structureDef))
+                return false;
+            if (verbProps?.defaultProjectile?.thingClass == typeof(Projectile_Teleport) &&
+                !Projectile_Teleport.HasSpace(CasterPawn.Map, targ.Cell))
                 return false;
             if (verbProps?.defaultProjectile?.thingClass == typeof(Projectile_Sentinel) &&
                 !Compatibility.AbilityTargeting.CanTargetSentinelCell(CasterPawn, CasterPawn.Map, targ.Cell, out _))

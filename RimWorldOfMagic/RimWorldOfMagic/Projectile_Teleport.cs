@@ -128,6 +128,15 @@ namespace TorannMagic
                 refundableMana = 0f;
                 magic.Mana.CurLevel += amount;
             }
+            if (magic?.AbilityData?.Powers != null && TorannMagicDefOf.TM_Teleport != null)
+            {
+                for (int i = 0; i < magic.AbilityData.Powers.Count; i++)
+                {
+                    var ab = magic.AbilityData.Powers[i];
+                    if (ab?.Def == TorannMagicDefOf.TM_Teleport && ab.CooldownTicksLeft > 0)
+                        ab.CooldownTicksLeft = 0;
+                }
+            }
             Messages.Message("InvalidPortal".Translate(), MessageTypeDefOf.RejectInput);
             base.Destroy();
         }

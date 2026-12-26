@@ -9,54 +9,54 @@ namespace TorannMagic.SihvRMagicScrollScribe
             => ClassProgression.ClassProgressionFeature.Enabled
                 && ClassProgression.ClassIdentity.StoredComponent(pawn)?.DebugKeepClassic != true;
 
-        private static ThingDef DirectBetaAdeptTomeFor(Pawn subject)
+        public static System.Collections.Generic.List<ThingDef> BetaAdeptTomesFor(Pawn pawn)
+        {
+            var results = new System.Collections.Generic.List<ThingDef>();
+            if (pawn == null || pawn.Dead || pawn.Downed
+                || (pawn.IsSlave && ModOptions.Settings.Instance?.SlavesCanScribe != true))
+                return results;
+
+            CollectBetaAdeptTomes(pawn, results);
+            if (TorannMagic.SpiritHostActivities.Soul(pawn) is Pawn soul && !TorannMagic.ManaAllergy.HasManaAllergy(soul))
+                CollectBetaAdeptTomes(soul, results);
+            return results;
+        }
+
+        private static void CollectBetaAdeptTomes(Pawn subject, System.Collections.Generic.List<ThingDef> results)
         {
             if (subject == null || subject.Dead || !ClassProgression.ClassIdentity.TryGetState(subject, out var state)
                 || (state.Vocation & ClassProgression.Vocation.Mage) == 0)
-                return null;
+                return;
 
             foreach (var path in state.Disciplines)
             {
                 if (path == null || path.Stage < ClassProgression.InitiationStage.Adept)
                     continue;
 
+                ThingDef found = null;
                 if (ClassProgression.CustomClassProgression.IsCustomProfileId(path.ClassId))
                 {
                     var cls = ClassProgression.CustomClassProgression.FindClassByProfileId(path.ClassId);
-                    if (cls == null || !cls.isMage) continue;
-                    var customScript = cls.fullScript ?? cls.tornScript;
-                    if (customScript != null) return customScript;
-                    continue;
+                    if (cls != null && cls.isMage)
+                        found = cls.fullScript ?? cls.tornScript;
                 }
-
-                if (path.Domain != ClassProgression.DisciplineDomain.Magic)
-                    continue;
-
-                if (path.ClassId == "rwom.shadow")
+                else if (path.Domain == ClassProgression.DisciplineDomain.Magic)
                 {
-                    var shadowBook = TorannMagicDefOf.BookOfShadow ?? DefDatabase<ThingDef>.GetNamedSilentFail("BookOfShadow");
-                    if (shadowBook != null) return shadowBook;
-                    continue;
+                    if (path.ClassId == "rwom.shadow")
+                        found = TorannMagicDefOf.BookOfShadow ?? DefDatabase<ThingDef>.GetNamedSilentFail("BookOfShadow");
+                    else
+                        found = ClassProgression.ClassIdentity.Profile(path.ClassId)?.adeptBook;
                 }
 
-                var profile = ClassProgression.ClassIdentity.Profile(path.ClassId);
-                if (profile?.adeptBook != null)
-                    return profile.adeptBook;
+                if (found != null && !results.Contains(found))
+                    results.Add(found);
             }
-
-            return null;
         }
 
         public static ThingDef BetaAdeptTomeFor(Pawn pawn)
         {
-            if (pawn == null || pawn.Dead || pawn.Downed
-                || (pawn.IsSlave && ModOptions.Settings.Instance?.SlavesCanScribe != true))
-                return null;
-
-            return DirectBetaAdeptTomeFor(pawn)
-                ?? (TorannMagic.SpiritHostActivities.Soul(pawn) is Pawn soul && !TorannMagic.ManaAllergy.HasManaAllergy(soul)
-                    ? DirectBetaAdeptTomeFor(soul)
-                    : null);
+            var list = BetaAdeptTomesFor(pawn);
+            return list.Count > 0 ? list[0] : null;
         }
 
         private static string SafeTr(string key, params NamedArgument[] args)
@@ -97,8 +97,8 @@ namespace TorannMagic.SihvRMagicScrollScribe
                     return;
                 }
 
-                tempPod = BetaAdeptTomeFor(user);
-                if (tempPod == null)
+                var options = BetaAdeptTomesFor(user);
+                if (options.Count == 0)
                 {
                     Messages.Message("TM_AdeptScribingRequiresAdept".Translate(), MessageTypeDefOf.RejectInput);
                     return;
@@ -107,6 +107,28 @@ namespace TorannMagic.SihvRMagicScrollScribe
                 if (parent.Destroyed || map == null)
                     return;
 
+                if (options.Count > 1 && Find.WindowStack != null)
+                {
+                    var menu = new System.Collections.Generic.List<FloatMenuOption>();
+                    var capturedParent = this.parent;
+                    foreach (var def in options)
+                    {
+                        var chosen = def;
+                        menu.Add(new FloatMenuOption(chosen.LabelCap, () =>
+                        {
+                            if (capturedParent == null || capturedParent.Destroyed || capturedParent.Map == null || capturedParent.stackCount < 1)
+                                return;
+                            IntVec3 pos = capturedParent.PositionHeld;
+                            Map m = capturedParent.Map;
+                            capturedParent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                            SihvSpawnThings.SpawnThingDefOfCountAt(chosen, 1, new TargetInfo(pos, m));
+                        }));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(menu));
+                    return;
+                }
+
+                tempPod = options[0];
                 this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                 SihvSpawnThings.SpawnThingDefOfCountAt(tempPod, 1, new TargetInfo(currentPos, map));
                 return;

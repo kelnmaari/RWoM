@@ -30,9 +30,29 @@ namespace TorannMagic.SihvRMagicScrollScribe
                 tempPod = TorannMagicDefOf.BookOfShadow;
                 this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
             }
-            else if (parent.def != null && TryResolveBetaMartialBook(user, out var betaMartialBook))
+            else if (parent.def != null && TryResolveBetaMartialBooks(user, out var betaMartialBooks))
             {
-                tempPod = betaMartialBook;
+                if (betaMartialBooks.Count > 1 && Find.WindowStack != null)
+                {
+                    var menu = new List<FloatMenuOption>();
+                    var capturedParent = this.parent;
+                    foreach (var def in betaMartialBooks)
+                    {
+                        var chosen = def;
+                        menu.Add(new FloatMenuOption(chosen.LabelCap, () =>
+                        {
+                            if (capturedParent == null || capturedParent.Destroyed || capturedParent.Map == null || capturedParent.stackCount < 1)
+                                return;
+                            IntVec3 pos = capturedParent.PositionHeld;
+                            Map m = capturedParent.Map;
+                            capturedParent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                            SihvSpawnThings.SpawnThingDefOfCountAt(chosen, 1, new TargetInfo(pos, m));
+                        }));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(menu));
+                    return;
+                }
+                tempPod = betaMartialBooks[0];
                 this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
             }
             else if(parent.def != null && comp != null && comp.customClass != null)
@@ -235,6 +255,15 @@ namespace TorannMagic.SihvRMagicScrollScribe
         internal static bool TryResolveBetaMartialBook(Pawn user, out ThingDef book)
         {
             book = null;
+            if (!TryResolveBetaMartialBooks(user, out var books))
+                return false;
+            book = books[0];
+            return true;
+        }
+
+        internal static bool TryResolveBetaMartialBooks(Pawn user, out List<ThingDef> books)
+        {
+            books = new List<ThingDef>();
             if (!ClassProgression.ClassProgressionFeature.Enabled || user == null ||
                 !ClassProgression.ClassIdentity.TryGetState(user, out var state))
             {
@@ -263,22 +292,23 @@ namespace TorannMagic.SihvRMagicScrollScribe
                     _ => null
                 };
 
+                ThingDef resolved = null;
                 if (defName != null)
                 {
-                    book = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                    resolved = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
                 }
                 else if (ClassProgression.CustomClassProgression.IsCustomProfileId(discipline.ClassId))
                 {
-                    book = ClassProgression.CustomClassProgression.FindClassByProfileId(discipline.ClassId)?.fullScript;
+                    resolved = ClassProgression.CustomClassProgression.FindClassByProfileId(discipline.ClassId)?.fullScript;
                 }
 
-                if (book != null)
+                if (resolved != null && !books.Contains(resolved))
                 {
-                    return true;
+                    books.Add(resolved);
                 }
             }
 
-            return false;
+            return books.Count > 0;
         }
 
         internal static bool IsBetaRandomMartialScribe(Pawn user) =>

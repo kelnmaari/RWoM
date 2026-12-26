@@ -12,7 +12,7 @@ namespace TorannMagic
 {
     public class Building_PoisonTrap : Building_ExplosiveProximityTrap
     {
-        private static SoundDef cachedDeadfallSpringSound;
+        private static SoundDef cachedTrapSpringSound;
         private static SoundDef cachedTinyBellSound;
 
         int age = -1;
@@ -264,7 +264,7 @@ namespace TorannMagic
 
         public override void Spring(Pawn p)
         {
-            (cachedDeadfallSpringSound ??= DefDatabase<SoundDef>.GetNamed("DeadfallSpring")).PlayOneShot(new TargetInfo(base.Position, base.Map, false));
+            (cachedTrapSpringSound ??= DefDatabase<SoundDef>.GetNamedSilentFail("TrapSpring"))?.PlayOneShot(new TargetInfo(base.Position, base.Map, false));
             fog = TorannMagicDefOf.Fog_Poison;
             fog.gas.expireSeconds.min = this.duration / 60;
             fog.gas.expireSeconds.max = this.duration / 60;

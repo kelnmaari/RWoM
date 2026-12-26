@@ -73,7 +73,16 @@ namespace TorannMagic.AetherFlow
             && MapComponent_AetherFlow.ShowWorldManaOverlay
             && !WorldRendererUtility.WorldBackgroundNow
             && WorldRendererUtility.CurrentWorldRenderMode == WorldRenderMode.Planet
-            && (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow);
+            && (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow)
+            && MatchesWorldLayerFilter(planetLayer);
+
+        private static bool MatchesWorldLayerFilter(PlanetLayer layer)
+        {
+            var filter = MapComponent_AetherFlow.WorldLayerFilter;
+            if (filter == WorldAetherLayerFilter.Both) return true;
+            bool isOrbit = WorldComponent_AetherCurrents.IsOrbitLayer(layer);
+            return filter == WorldAetherLayerFilter.Orbit ? isOrbit : !isOrbit;
+        }
 
         public override IEnumerable Regenerate()
         {
@@ -1278,6 +1287,50 @@ namespace TorannMagic.AetherFlow
             Text.Anchor = prevAnchor;
         }
 
+        private static bool HasOrbitPlanetLayer()
+        {
+            var layers = Find.WorldGrid?.PlanetLayers;
+            if (layers == null) return false;
+            for (int i = 0; i < layers.Count; i++)
+            {
+                if (WorldComponent_AetherCurrents.IsOrbitLayer(layers[i]))
+                    return true;
+            }
+            return false;
+        }
+
+        private static void MarkAllWorldAetherLayersDirty()
+        {
+            var renderer = Find.World?.renderer;
+            var layers = Find.WorldGrid?.PlanetLayers;
+            if (renderer == null) return;
+            if (layers != null)
+            {
+                for (int i = 0; i < layers.Count; i++)
+                {
+                    if (layers[i] != null)
+                        renderer.SetDirty<WorldLayer_AetherCurrents>(layers[i]);
+                }
+            }
+            else if (PlanetLayer.Selected != null)
+            {
+                renderer.SetDirty<WorldLayer_AetherCurrents>(PlanetLayer.Selected);
+            }
+        }
+
+        private static string WorldLayerFilterLabel(WorldAetherLayerFilter filter)
+        {
+            string key = filter switch
+            {
+                WorldAetherLayerFilter.Orbit => "TM_AetherWorld_Layer_Orbit",
+                WorldAetherLayerFilter.Both => "TM_AetherWorld_Layer_Both",
+                _ => "TM_AetherWorld_Layer_Surface"
+            };
+            return LanguageDatabase.activeLanguage != null && key.CanTranslate()
+                ? key.TranslateSimple()
+                : filter.ToString();
+        }
+
         public static void DrawWorldGlobeOverlayHUD()
         {
             if (!MapComponent_AetherFlow.ShowWorldManaOverlay
@@ -1290,9 +1343,10 @@ namespace TorannMagic.AetherFlow
             if (!hasForecast)
                 WorldComponent_AetherCurrents.ForecastLeadHours = 0;
 
+            bool hasOrbit = HasOrbitPlanetLayer();
             int leadTicks = WorldComponent_AetherCurrents.ForecastLeadHours * 2500;
             float cardW = 392f;
-            float cardH = hasForecast ? 190f : 150f;
+            float cardH = (hasForecast ? 190f : 150f) + (hasOrbit ? 28f : 0f);
             Rect card = new Rect(UI.screenWidth - cardW - 14f, 24f, cardW, cardH);
 
             // Draw crisp geometric front markers on the 3D globe behind the HUD card!
@@ -1408,6 +1462,33 @@ namespace TorannMagic.AetherFlow
             Widgets.Label(new Rect(inner.x + inner.width * 0.5f - 60f, legendY + 10f, 120f, 18f), "TM_AetherLegend_Normal".TranslateSimple());
             Text.Anchor = TextAnchor.UpperRight;
             Widgets.Label(new Rect(inner.xMax - 115f, legendY + 10f, 115f, 18f), "TM_AetherLegend_Surge".TranslateSimple());
+
+            if (hasOrbit)
+            {
+                float btnY = legendY + 30f;
+                float gap = 4f;
+                float btnW = (inner.width - gap * 2f) / 3f;
+                WorldAetherLayerFilter[] modes = { WorldAetherLayerFilter.Surface, WorldAetherLayerFilter.Orbit, WorldAetherLayerFilter.Both };
+                Text.Anchor = TextAnchor.MiddleCenter;
+                for (int i = 0; i < modes.Length; i++)
+                {
+                    Rect r = new Rect(inner.x + i * (btnW + gap), btnY, btnW, 20f);
+                    bool selected = MapComponent_AetherFlow.WorldLayerFilter == modes[i];
+                    Widgets.DrawBoxSolid(r, selected ? new Color(0.18f, 0.44f, 0.56f, 0.92f) : new Color(0.12f, 0.16f, 0.20f, 0.78f));
+                    GUI.color = selected ? new Color(0.85f, 0.96f, 1.0f) : new Color(0.75f, 0.82f, 0.88f);
+                    Widgets.DrawBox(r);
+                    if (Widgets.ButtonInvisible(r))
+                    {
+                        MapComponent_AetherFlow.WorldLayerFilter = modes[i];
+                        MarkAllWorldAetherLayersDirty();
+                    }
+                    Widgets.Label(r, WorldLayerFilterLabel(modes[i]));
+                }
+                string tip = LanguageDatabase.activeLanguage != null && "TM_AetherWorld_LayerTip".CanTranslate()
+                    ? "TM_AetherWorld_LayerTip".TranslateSimple()
+                    : "Filter world Aether flow overlay between Surface, Orbit, or Both layers.";
+                TooltipHandler.TipRegion(new Rect(inner.x, btnY, inner.width, 20f), tip);
+            }
 
             GUI.color = Color.white;
             Text.Font = prevFont;

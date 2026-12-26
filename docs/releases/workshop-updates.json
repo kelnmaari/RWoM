@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.125",
+      "version": "1.7.2.126",
       "updatedDate": "2026-12-26",
       "changelog": [
+        {
+          "version": "1.7.2.126",
+          "date": "2026-12-26",
+          "note": "Add Teleport space validation and cooldown reset on failure; add FloatMenu book picker for multiclass tome/script writing; fix Wanderer-Wayfarer multiclass tome reading; add Odyssey world Aether layer filter (Surface/Orbit/Both, 9 languages); fix Building_PoisonTrap missing DeadfallSpring SoundDef (-> TrapSpring); include merged PR #45-#47 (Settings Hub cards, dormant golem ability save fix, golem behavior tests)."
+        },
         {
           "version": "1.7.2.125",
           "date": "2026-12-26",
@@ -64,11 +69,6 @@
           "version": "1.7.2.115",
           "date": "2026-12-23",
           "note": "Demon Assault rework (TM_DemonFaction, Infernal Rift objective, rain/Light/Frost weaknesses, rebalanced lesser/greater demons, telegraphed strikes, AI cooldown/taunt fixes); unified Arcane Resistance & defense pipeline (patchable TM_ArcaneResistance stat for pawns/creatures/apparel and TM_StuffPower_ArcaneResistance for leathers/materials, fixed physical TM_* damage filter, deterministic Layer 0-3 priority, optional Aether Flow modifiers, visible Harmony/Arcane stats on Demons/Elementals/Skeletal/Sentinels/Spirit Animals/Hollow Golem, DamageDef & StuffPower_Armor_Harmony cleanup); Grimoire Class Aura selector (Auto/Hidden/owned class, saved per pawn, fixes Arcanist Auto priority); fix material (stuff) picker skipped inside RWoM Designator_Dropdown (Aether walls & doors). All new UI strings localized across 9 languages."
-        },
-        {
-          "version": "1.7.2.114",
-          "date": "2026-12-23",
-          "note": "1.7: Fix CompAbilityUserMight.InitializeSkill() PostLoadInit NRE for non-Might custom-class pawns; add enableCollapsibleSpellBar option (Display Options, 9 languages); wake sleeping golems for Dialog_EnterPortal and fix TransferableOneWayWidget.CacheTransferables lazy IEnumerable hiding golems in caravan/portal UI; add Aether Appliances & Aether Realms tables/loot rates to Grimoire Wiki (9 languages); soft-edge fade in TM_PlumeEruption shader. 1.6: Fix fatal ReadingPolicyDatabase.GenerateStartingPolicies() thingClass=null crash by removing incompatible GolemsExtended defs/patches and two missing ITab refs from v1.6/ to match the v1.6 assembly."
         }
       ]
     },
@@ -112,9 +112,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.45",
+      "version": "1.7.2.46",
       "updatedDate": "2026-12-26",
       "changelog": [
+        {
+          "version": "1.7.2.46",
+          "date": "2026-12-26",
+          "note": "Add [FSF] Complex Jobs compatibility (ComplexJobsCompat): grant Silk Golems FSFNurse (no tending/surgery) so they feed incapacitated prisoners and patients."
+        },
         {
           "version": "1.7.2.45",
           "date": "2026-12-26",
@@ -169,11 +174,6 @@
           "version": "1.7.2.35",
           "date": "2026-12-21",
           "note": "Golem mod integrations by GrigorievNick (PR #3-#7): Rules of Engagement master stance & pace, Vanilla Melee Modes stone golem parry adapter, Medieval Overhaul wild golem energy core drops & silk/mecha benches, and Magic Sphere gem support for Medieval Overhaul & House Doyle"
-        },
-        {
-          "version": "1.7.2.34",
-          "date": "2026-12-20",
-          "note": "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar & map label class icon compat (CM Color Coded Mood Bar & Colony Groups), and full Turkish localization"
         }
       ]
     },
