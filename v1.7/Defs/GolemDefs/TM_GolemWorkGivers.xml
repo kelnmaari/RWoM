@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Golem-only work givers. The upgrade's ability is the "how" (its job driver); the work type is the "when and whether":
+       the golem uses the ability only while its matching golem work type is enabled in the golem's Abilities window.
+       Skipped by everyone else (ShouldSkip is true for any pawn without the installed ability). -->
+
+  <WorkGiverDef>
+    <defName>TM_GolemMineWithLaser</defName>
+    <label>mine with a golem mining laser</label>
+    <giverClass>TorannMagic.Golems.WorkGiver_GolemAbility</giverClass>
+    <workType>Mining</workType>
+    <priorityInType>120</priorityInType>
+    <verb>laser-mine</verb>
+    <gerund>laser mining</gerund>
+    <nonColonistsCanDo>true</nonColonistsCanDo>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.GolemAbilityWorkExtension">
+        <jobDef>JobDriver_MechaMine</jobDef>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>TM_GolemHarvestWithCleaver</defName>
+    <label>harvest with a golem cleaver</label>
+    <giverClass>TorannMagic.Golems.WorkGiver_GolemAbility</giverClass>
+    <workType>Growing</workType>
+    <priorityInType>120</priorityInType>
+    <verb>cleave-harvest</verb>
+    <gerund>cleave-harvesting</gerund>
+    <nonColonistsCanDo>true</nonColonistsCanDo>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.GolemAbilityWorkExtension">
+        <jobDef>JobDriver_FleshHarvest</jobDef>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>TM_GolemCutWithCleaver</defName>
+    <label>cut plants with a golem cleaver</label>
+    <giverClass>TorannMagic.Golems.WorkGiver_GolemAbility</giverClass>
+    <workType>PlantCutting</workType>
+    <priorityInType>120</priorityInType>
+    <verb>cleave</verb>
+    <gerund>cleaving plants</gerund>
+    <nonColonistsCanDo>true</nonColonistsCanDo>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.GolemAbilityWorkExtension">
+        <jobDef>JobDriver_FleshChop</jobDef>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <!-- Every golem with Basic work rescues downed colonists to bed (the vanilla rescue, skipped by anyone who is not a golem).
+       Feeding and visiting patients stay with Doctor / Complex Jobs nursing. -->
+  <WorkGiverDef>
+    <defName>TM_GolemRescueDowned</defName>
+    <label>rescue downed allies to bed (golems)</label>
+    <giverClass>TorannMagic.Golems.Extended.WorkGiver_GolemRescueDowned</giverClass>
+    <workType>BasicWorker</workType>
+    <priorityInType>200</priorityInType>
+    <emergency>true</emergency>
+    <verb>rescue</verb>
+    <gerund>rescuing</gerund>
+    <directOrderable>false</directOrderable>
+    <nonColonistsCanDo>true</nonColonistsCanDo>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

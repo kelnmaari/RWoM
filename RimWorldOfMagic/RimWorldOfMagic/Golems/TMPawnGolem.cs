@@ -198,7 +198,14 @@ namespace TorannMagic.Golems
             Scribe_References.Look(ref activeVerb, "activeVerb");
             Scribe_Values.Look(ref rangedToggle, "rangedToggle");
             Scribe_Values.Look(ref showDormantPosition, "showDormantPosition", false);
+            Scribe_Values.Look(ref abilityWorkSettingsVersion, "abilityWorkSettingsVersion", 0);
         }
+
+        // 1 once the golem's work settings include its def's ability work types; older saves start at 0
+        private int abilityWorkSettingsVersion = 0;
+
+        // Not saved: after a load, work priorities are rebuilt once so def changes (new work types, Complex Jobs on/off) reach active golems
+        private bool workRulesSynced = false;
 
         public TMPawnGolem()
         {
@@ -243,9 +250,33 @@ namespace TorannMagic.Golems
                 this.workSettings = new Pawn_WorkSettings(this);
                 this.workSettings.EnableAndInitialize();
             }
+            if (abilityWorkSettingsVersion < 1)
+            {
+                try
+                {
+                    if (GolemAbilityWork.EnableListedAbilityWork(this)) abilityWorkSettingsVersion = 1;
+                }
+                catch (Exception e)
+                {
+                    abilityWorkSettingsVersion = 1;
+                    Extended.GolemLog.ErrorOnce("ability-work-migrate", "Could not turn on golem ability work types for a golem from an older save.", e);
+                }
+            }
             if(this.skills == null)
             {
                 this.skills = new Pawn_SkillTracker(this);
+            }
+            if (!workRulesSynced && this.Spawned)
+            {
+                workRulesSynced = true;
+                try
+                {
+                    if (GolemDef != null && Golem?.Upgrades != null) SetGolemWorkPrioritiesAndSkills();
+                }
+                catch (Exception e)
+                {
+                    Extended.GolemLog.ErrorOnce("work-rules-sync", "Could not refresh golem work priorities after load.", e);
+                }
             }
             if (this.Spawned && this.Map != null)
             {
@@ -666,6 +697,10 @@ namespace TorannMagic.Golems
             }
             Extended.GolemWorkUnlock.Apply(this, this.GolemDef, this.Golem?.Upgrades);
             Extended.BoneGolem.ApplySkills(this);
+            Extended.SphereWork.Apply(this);
+            Extended.GolemWorkRules.RestrictPylonCrab(this);
+            abilityWorkSettingsVersion = 1;
+            workRulesSynced = true;
         }
 
         private List<WorkGiver> workGiversCache = null;

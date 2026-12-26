@@ -295,10 +295,11 @@
       <subNodes>
         <li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy"/>
         <li Class="TorannMagic.Golems.Extended.JobGiver_CrabSalvage"/>
+        <!-- Work runs for every crab; a pylon or mana well crab only keeps basic work and cleaning (GolemWorkRules.RestrictPylonCrab) -->
+        <li Class="TorannMagic.Golems.JobGiver_Work" />
         <li Class="TorannMagic.Golems.Extended.ThinkNode_ConditionalCrabPylon">
           <invert>true</invert>
           <subNodes>
-            <li Class="TorannMagic.Golems.JobGiver_Work" />
             <li Class="JobGiver_Haul" />
           </subNodes>
         </li>
@@ -605,7 +606,28 @@ While dormant, the crab may be modified or upgraded. It recharges energy slowly 
         <upgradedSkill>Construction</upgradedSkill>
         <initialSkillLevel>12</initialSkillLevel>
       </li>
+      <li>
+        <workTypeDef>Firefighter</workTypeDef>
+        <priority>3</priority>
+      </li>
+      <li>
+        <workTypeDef>BasicWorker</workTypeDef>
+        <priority>3</priority>
+      </li>
+      <li>
+        <workTypeDef>Cleaning</workTypeDef>
+        <priority>3</priority>
+      </li>
     </golemWorkTypes>
+    <!-- With Complex Jobs the crab only hauls and delivers materials (Complex Jobs moves delivery out of Construction);
+         it does not build, repair or deconstruct -->
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemWorkRulesExtension">
+        <complexJobsRemoved>
+          <li>Construction</li>
+        </complexJobsRemoved>
+      </li>
+    </modExtensions>
   </TorannMagic.TMDefs.TM_GolemDef>
 
   <!-- ================= Upgrades: energy + movement only ================= -->

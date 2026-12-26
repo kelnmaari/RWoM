@@ -16,7 +16,7 @@ namespace TorannMagic.Golems.Extended
         public CompProperties_BoneGolem() { compClass = typeof(CompBoneGolem); }
     }
 
-    // Bone golem: every work skill is skull level x skillPerLevel plus the fitted tool's material bonus (no learning), it is ugly where it stands, and it never tames
+    // Bone golem: every work skill is skull level x skillPerLevel plus the fitted tool's material bonus (no learning), and it is ugly where it stands
     public class CompBoneGolem : ThingComp
     {
         public CompProperties_BoneGolem Props => (CompProperties_BoneGolem)props;
@@ -96,12 +96,6 @@ namespace TorannMagic.Golems.Extended
                         __result += p.TryGetComp<CompBoneGolem>()?.Props.cellBeauty ?? 0f;
             }
             catch (Exception e) { GolemLog.ErrorOnce("bone-beauty", "Bone golem beauty penalty failed; it is skipped.", e); }
-        }
-
-        // Postfix on WorkGiver_Tame.ShouldSkip: bone golems handle animals but never tame
-        public static void TameSkip_Postfix(Pawn __0, ref bool __result)
-        {
-            if (!__result && Is(__0)) __result = true;
         }
     }
 }

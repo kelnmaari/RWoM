@@ -151,6 +151,7 @@
       <subNodes>
 		<li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy"/>
 		<li Class="TorannMagic.Golems.JobGiver_GolemJobs"/>
+		<li Class="TorannMagic.Golems.JobGiver_Work"/>
 		<li Class="JobGiver_Haul" />
 		<li Class="TorannMagic.JobGiver_AIClean" />
       </subNodes>
@@ -181,6 +182,7 @@
       <tagToGive>Misc</tagToGive> <!-- note that JobGiver_Work will assign its own tag -->
       <subNodes>
 		<li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy"/>
+		<li Class="TorannMagic.Golems.JobGiver_Work"/>
 		<li Class="JobGiver_Haul" />
 		<li Class="TorannMagic.JobGiver_AIClean" />
       </subNodes>

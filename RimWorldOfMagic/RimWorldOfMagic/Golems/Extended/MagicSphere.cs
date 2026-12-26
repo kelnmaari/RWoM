@@ -7,6 +7,22 @@ using Verse.AI;
 
 namespace TorannMagic.Golems.Extended
 {
+    // Sphere work is element-gated: only an ice-attuned sphere keeps its Firefighter priority.
+    public static class SphereWork
+    {
+        public static bool FirefightAllowed(string element) =>
+            string.Equals(SphereElements.Normalize(element), "Ice", StringComparison.Ordinal);
+
+        public static void Apply(TMPawnGolem pg)
+        {
+            if (pg?.workSettings == null) return;
+            CompMagicSphere comp = pg.TryGetComp<CompMagicSphere>();
+            if (comp == null) return;
+            if (!FirefightAllowed(SphereElements.Of(pg, comp)))
+                pg.workSettings.SetPriority(WorkTypeDefOf.Firefighter, 0);
+        }
+    }
+
     // Magic sphere elements: gem stuff -> element -> bolt def (TM_SphereBolt_<element>)
     public static class SphereElements
     {
