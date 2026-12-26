@@ -107,9 +107,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.43",
+      "version": "1.7.2.44",
       "updatedDate": "2026-12-26",
       "changelog": [
+        {
+          "version": "1.7.2.44",
+          "date": "2026-12-26",
+          "note": "Add optional Micro Designations (avilmask.MicroDesignations) compatibility: mark TM_CreateSkeletonMR as ignored (prevents dead DesignationDefs/corpse comp pollution and DoBillsArcaneForge RecipeJobDef log spam), register ArcaneForge_ChunkToMagicyte by defName for DoBill, and enforce spirit, mana (>= 50), and skill checks in MicroDesignationsAdapter."
+        },
         {
           "version": "1.7.2.43",
           "date": "2026-12-26",
@@ -164,11 +169,6 @@
           "version": "1.7.2.33",
           "date": "2026-12-19",
           "note": "Renamed to Aetheric and updated workshop preview artwork"
-        },
-        {
-          "version": "1.7.2.32",
-          "date": "2026-12-18",
-          "note": "Discord invite banner in About description"
         }
       ]
     },

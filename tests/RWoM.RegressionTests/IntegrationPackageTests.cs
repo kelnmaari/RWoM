@@ -46,6 +46,7 @@ internal static class IntegrationPackageTests
         yield return new("IntegrationPackage.NativeContentEnumeration", Enumeration);
         yield return new("IntegrationPackage.IsekaiSingleOwnership", IsekaiOwnership);
         yield return new("IntegrationPackage.IsekaiLevelingCompat", IsekaiLevelingCompat);
+        yield return new("IntegrationPackage.MicroDesignationsCompat", MicroDesignationsCompat);
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RWOM_STAGED_RELEASE")))
             yield return new("IntegrationPackage.StagedNativeRoots", StagedRoots);
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RWOM_VGE_ADAPTER")))
@@ -163,6 +164,52 @@ internal static class IntegrationPackageTests
         Check.Equal(1, defs.SelectNodes("//bonuses/li[bonusType='RoM_MaxMana']")!.Count, "second run does not duplicate RoM_MaxMana");
         Check.Equal(1, defs.SelectNodes("//bonuses/li[bonusType='RoM_ManaRegen']")!.Count, "second run does not duplicate RoM_ManaRegen");
     }
+    static void MicroDesignationsCompat(RuntimeFixture f)
+    {
+        var xml = new XmlDocument();
+        xml.Load(Path.Combine(Root(f), "LoadFolders.xml"));
+        var folders = new ModLoadFolders();
+        folders.LoadDataFromXmlCustom(xml.DocumentElement!);
+        var root = folders.FoldersForVersion("1.7").Single(x => x.folderName == Path.Combine("v1.7", "MicroDesignationsCompat"));
+        Check.Equal("avilmask.MicroDesignations", root.requiredAnyOfPackageIds.Single(), "gated strictly on avilmask.MicroDesignations");
+
+        string patchPath = Path.Combine(Root(f), root.folderName, "Patches", "MicroDesignations_Compat.xml");
+        Check.Equal(true, File.Exists(patchPath), "MicroDesignationsCompat patch file exists");
+        var source = new XmlDocument();
+        source.Load(patchPath);
+        var ops = source.SelectNodes("/Patch/Operation")!;
+        Check.Equal(2, ops.Count, "two MicroDesignations patch operations");
+
+        var defs = new XmlDocument();
+        defs.LoadXml("<Defs><TorannMagic.MagicRecipeDef><defName>TM_CreateSkeletonMR</defName></TorannMagic.MagicRecipeDef><RecipeDef><defName>ArcaneForge_ChunkToMagicyte</defName></RecipeDef></Defs>");
+        foreach (XmlNode op in ops)
+            Check.Equal(true, DirectXmlToObject.ObjectFromXml<PatchOperation>(op, false).Apply(defs), "MicroDesignations patch applies cleanly");
+        Check.Equal(1, defs.SelectNodes("/Defs/TorannMagic.MagicRecipeDef[defName='TM_CreateSkeletonMR']/modExtensions/li[@Class='MicroDesignations.DefExtention' and Ignore='True']")!.Count, "TM_CreateSkeletonMR marked Ignore=True");
+        Check.Equal(1, defs.SelectNodes("/Defs/MicroDesignations.RecipeJobDef[defName='ArcaneForge_ChunkToMagicyte' and jobName='DoBill']")!.Count, "ArcaneForge_ChunkToMagicyte mapped to DoBill");
+        Check.Equal(0, defs.SelectNodes("/Defs/MicroDesignations.RecipeJobDef/workerClass")!.Count, "RecipeJobDef does not match generic RecipeWorker");
+
+        // Re-applying must be idempotent (Wait: PatchOperationAdd on modExtensions adds once if checked via existing node).
+        var secondDefs = new XmlDocument();
+        secondDefs.LoadXml("<Defs><TorannMagic.MagicRecipeDef><defName>TM_CreateSkeletonMR</defName><modExtensions><li Class='ExistingExt'/></modExtensions></TorannMagic.MagicRecipeDef><RecipeDef><defName>ArcaneForge_ChunkToMagicyte</defName></RecipeDef><MicroDesignations.RecipeJobDef><defName>ArcaneForge_ChunkToMagicyte</defName><jobName>DoBill</jobName></MicroDesignations.RecipeJobDef></Defs>");
+        foreach (XmlNode op in ops)
+            Check.Equal(true, DirectXmlToObject.ObjectFromXml<PatchOperation>(op, false).Apply(secondDefs), "MicroDesignations patch preserves existing modExtensions and RecipeJobDef");
+        Check.Equal(1, secondDefs.SelectNodes("//li[@Class='ExistingExt']")!.Count, "existing modExtension preserved");
+        Check.Equal(1, secondDefs.SelectNodes("//li[@Class='MicroDesignations.DefExtention']")!.Count, "Ignore extension added once alongside existing");
+        Check.Equal(1, secondDefs.SelectNodes("/Defs/MicroDesignations.RecipeJobDef[defName='ArcaneForge_ChunkToMagicyte']")!.Count, "existing RecipeJobDef not duplicated");
+
+        // C# adapter contracts
+        var asm = Assembly.LoadFrom(Environment.GetEnvironmentVariable("RWOM_INTEGRATIONS_ASSEMBLY")!);
+        var adapter = asm.GetType("TorannMagic.Integrations.MicroDesignationsAdapter", true)!;
+        var canRun = adapter.GetMethod("CanPawnRunMagicMicroWorkGiver", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var unrelatedWg = new RimWorld.WorkGiverDef { defName = "DoBillsStonecut", giverClass = typeof(RimWorld.WorkGiver_DoBill) };
+        var magicWg = new RimWorld.WorkGiverDef { defName = "DoBillsArcaneForge", giverClass = typeof(TorannMagic.WorkGiver_DoMagicBill) };
+        var normalRecipe = new RecipeDef { defName = "ArcaneForge_ChunkToMagicyte" };
+        var magicRecipe = new TorannMagic.MagicRecipeDef { defName = "TM_CreateSkeletonMR" };
+
+        Check.Equal(true, (bool)canRun.Invoke(null, [unrelatedWg, magicRecipe, null!, false])!, "unrelated WorkGiver untouched");
+        Check.Equal(false, (bool)canRun.Invoke(null, [magicWg, magicRecipe, null!, false])!, "MagicRecipeDef always blocked from MicroRecipe");
+        Check.Equal(false, (bool)canRun.Invoke(null, [magicWg, normalRecipe, null!, false])!, "null pawn blocked for magic WorkGiver");
+    }
     static void VgeStartup(RuntimeFixture f)
     {
         const string workshop = "C:/Program Files (x86)/Steam/steamapps/workshop/content/294100";
@@ -232,7 +279,7 @@ internal static class IntegrationPackageTests
         var ownFiles = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(Root(f))).Values.ToArray();
         Check.Equal(true, parentFiles.Length > 0, "native loader actually reads main patch content");
         var withoutRoyalty = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(Root(f), includeRoyalty: false));
-        Check.Equal(29, withoutRoyalty.Count, "existing integrations without Royalty");
+        Check.Equal(30, withoutRoyalty.Count, "existing integrations without Royalty");
         var titlePatch = ownFiles.Single(file => file.Name == "FactionTitles.xml");
         Check.Equal("RoyaltyCompat", titlePatch.Directory?.Parent?.Name, "faction titles belong to the optional DLC root");
         Check.Equal(true, withoutRoyalty.Values.All(file => file.Name != titlePatch.Name), "faction title patch absent without its DLC root");
@@ -260,7 +307,7 @@ internal static class IntegrationPackageTests
         Check.Equal("1.7", string.Join(",", about.Element("supportedVersions")!.Elements().Select(x => x.Value)), "no accidental v1.6 migration");
         Check.Equal("huginn.rwom.core,Torann.ARimworldOfMagic", string.Join(",", about.Element("modDependencies")!.Elements().Select(x => x.Element("packageId")!.Value)), "Core contract and Content required; vendor mods stay optional");
         var folders = XDocument.Load(Path.Combine(Root(f), "LoadFolders.xml"));
-        Check.Equal("v1.7,v1.7/RoyaltyCompat,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/IsekaiLevelingCompat,v1.7/AbilityAICompat,v1.7/CECompat,v1.7/ModernCCCompat,v1.7/CombatExtendedCompat,v1.7/KindredCompat,v1.7/DiscordPresenceCompat,v1.7/NeedBarsCompat,v1.7/NeedBarsAnimatedCompat,v1.7/JewelryCompat,v1.7/AchievementsCompat,v1.7/UIRethemedCoreCompat,v1.7/UIRethemedResearchCompat,v1.7/UIRethemedColonistCardCompat,v1.7/RimHUDCompat,v1.7/RoECompat,v1.7/VanillaMeleeModesCompat,v1.7/MedievalOverhaulCompat,v1.7/RimFantasyHouseDoyleCompat,v1.7/EpochsGolemsCompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
+        Check.Equal("v1.7,v1.7/RoyaltyCompat,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/IsekaiLevelingCompat,v1.7/AbilityAICompat,v1.7/CECompat,v1.7/ModernCCCompat,v1.7/CombatExtendedCompat,v1.7/KindredCompat,v1.7/DiscordPresenceCompat,v1.7/NeedBarsCompat,v1.7/NeedBarsAnimatedCompat,v1.7/JewelryCompat,v1.7/AchievementsCompat,v1.7/UIRethemedCoreCompat,v1.7/UIRethemedResearchCompat,v1.7/UIRethemedColonistCardCompat,v1.7/RimHUDCompat,v1.7/RoECompat,v1.7/VanillaMeleeModesCompat,v1.7/MedievalOverhaulCompat,v1.7/RimFantasyHouseDoyleCompat,v1.7/EpochsGolemsCompat,v1.7/MicroDesignationsCompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
         var royalty = folders.Root.Element("v1.7")!.Elements().Single(x => x.Value == "v1.7/RoyaltyCompat");
         Check.Equal("ludeon.rimworld.royalty", royalty.Attribute("IfModActive")?.Value, "faction titles and contracts require Royalty");
         var combatExtended = folders.Root!.Element("v1.7")!.Elements().Single(x => x.Value == "v1.7/CombatExtendedCompat");

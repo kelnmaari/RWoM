@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.43"
+      "version": "1.7.2.44"
     }
   ],
   "history": [
@@ -1408,6 +1408,14 @@
         "integrations"
       ],
       "note": "Keep pure opposite-domain custom class traits when assigning under multiclass in ModernCC (TorannMagic.ModernCC.dll); add full 9-language parity for RoECompat."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.7.2.44",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add optional Micro Designations (avilmask.MicroDesignations) compatibility: mark TM_CreateSkeletonMR as ignored (prevents dead DesignationDefs/corpse comp pollution and DoBillsArcaneForge RecipeJobDef log spam), register ArcaneForge_ChunkToMagicyte by defName for DoBill, and enforce spirit, mana (>= 50), and skill checks in MicroDesignationsAdapter."
     }
   ]
 }
