@@ -50,6 +50,7 @@
       </li>
     </tools>
     <race>
+      <renderTree>TM_RunicGolem</renderTree>
       <thinkTreeMain>TM_GolemMain</thinkTreeMain>
       <thinkTreeConstant>TM_GolemConstant</thinkTreeConstant>
       <makesFootprints>true</makesFootprints>

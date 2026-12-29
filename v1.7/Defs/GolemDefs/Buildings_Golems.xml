@@ -102,7 +102,7 @@
 While dormant, the golem may be modified or upgraded. The mecha-golem recharges energy slowly on its own but access to power sources will increase the recharge speed. The golem may also provide energy to an electrical grid when there is an electrical deficit.</description>
     <castEdgeShadows>true</castEdgeShadows>
     <graphicData>
-      <texPath>Golems/Mecha/Mecha-Golem_Workstation</texPath>
+      <texPath>Golems/Mecha/Aetheric/Mecha_Workstation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
 	  <shaderType>CutoutComplex</shaderType>
       <drawSize>(1.5,1.5)</drawSize>
@@ -366,7 +366,7 @@ While dormant, the golem may be modified or upgraded. The stone golem recharges 
     <castEdgeShadows>true</castEdgeShadows>
 	<interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <graphicData>
-      <texPath>Golems/Stone/Stone_Workstation</texPath>
+      <texPath>Golems/Stone/Aetheric/Stone_Workstation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
 	  <shaderType>CutoutComplex</shaderType>
       <drawSize>(2,2)</drawSize>
@@ -466,7 +466,7 @@ While dormant, the golem may be modified or upgraded. The maharal golem recharge
     <castEdgeShadows>true</castEdgeShadows>
 	<interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <graphicData>
-      <texPath>Golems/Maharal/Maharal_Workstation</texPath>
+      <texPath>Golems/Maharal/Aetheric/Maharal_Workstation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
 	  <shaderType>CutoutComplex</shaderType>
       <drawSize>(1.5,1.5)</drawSize>
