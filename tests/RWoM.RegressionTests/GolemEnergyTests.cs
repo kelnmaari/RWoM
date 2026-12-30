@@ -3,6 +3,8 @@ using System.Runtime.CompilerServices;
 using RimWorld;
 using TorannMagic;
 using TorannMagic.Golems;
+using TorannMagic.Golems.Extended;
+using TorannMagic.TMDefs;
 using Verse;
 using Verse.AI;
 
@@ -23,6 +25,101 @@ internal static class GolemEnergyTests
         yield return new("GolemEnergy.EmergencyCollapseAvoidsCrushingFurniture", CollapseCell);
         yield return new("GolemEnergy.ArrivalAtRestSpotStillDespawns", Arrival);
         foreach (TestCase test in GolemRechargeWakeTests.Cases()) yield return test;
+        yield return new("GolemRuneVisuals.OnlyGlowsWhileARuneRemains", CarvedRuneGlow);
+        yield return new("GolemRuneVisuals.CarvedBoneSkullGlows", CarvedBoneSkullGlow);
+        yield return new("GolemRuneVisuals.CrabGlowsWithEitherRuneUpgrade", CrabRuneGlow);
+    }
+
+    private static void CarvedBoneSkullGlow(RuntimeFixture _)
+    {
+        var hasRunes = typeof(TMPawnGolem).Assembly.GetType("TorannMagic.Golems.GolemRuneVisuals")!
+            .GetMethod("HasCarvedRunes", BindingFlags.Static | BindingFlags.NonPublic)!
+            .CreateDelegate<Func<Pawn, bool>>();
+        var boneDefs = (HashSet<ThingDef>)typeof(BoneGolem)
+            .GetField("Defs", BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
+        var golem = (TMPawnGolem)RuntimeHelpers.GetUninitializedObject(typeof(TMPawnGolem));
+        golem.def = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        golem.def.race = new RaceProperties();
+        golem.health = new Pawn_HealthTracker(golem);
+        var skull = new TM_GolemUpgrade(new TM_GolemUpgradeDef { defName = "TM_Bone_Skull" });
+        var data = (TM_Golem)RuntimeHelpers.GetUninitializedObject(typeof(TM_Golem));
+        data.upgrades = new List<TM_GolemUpgrade> { skull };
+        var comp = new CompGolem { parent = golem };
+        FleshStatTests.Set(comp, "golem", data);
+        var bone = new CompBoneGolem { parent = golem, props = new CompProperties_BoneGolem() };
+        FleshStatTests.Set(golem, "comps", new List<ThingComp> { comp, bone });
+        boneDefs.Add(golem.def);
+        try
+        {
+            Check.Equal(false, hasRunes(golem), "an uncarved skull does not glow");
+            skull.currentLevel = 1;
+            Check.Equal(true, hasRunes(golem), "carving the skull turns on the glow");
+            boneDefs.Remove(golem.def);
+            Check.Equal(false, hasRunes(golem), "other golems ignore a skull-named upgrade");
+        }
+        finally
+        {
+            boneDefs.Remove(golem.def);
+        }
+    }
+
+    private static void CarvedRuneGlow(RuntimeFixture _)
+    {
+        var hasRunes = typeof(TMPawnGolem).Assembly.GetType("TorannMagic.Golems.GolemRuneVisuals")!
+            .GetMethod("HasCarvedRunes", BindingFlags.Static | BindingFlags.NonPublic)!
+            .CreateDelegate<Func<Pawn, bool>>();
+        var golem = (TMPawnGolem)RuntimeHelpers.GetUninitializedObject(typeof(TMPawnGolem));
+        golem.def = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        golem.def.race = new RaceProperties();
+        golem.health = new Pawn_HealthTracker(golem);
+        var hediffs = golem.health.hediffSet.hediffs;
+        var defs = GolemRuneUtil.RuneDefs;
+        var first = new HediffWithComps { def = new HediffDef { defName = "TM_TestFirstCarvedRune" } };
+        var second = new HediffWithComps { def = new HediffDef { defName = "TM_TestSecondCarvedRune" } };
+        defs.Add(first.def);
+        defs.Add(second.def);
+        try
+        {
+            hediffs.Add(new HediffWithComps { def = new HediffDef { defName = "TM_TestNonRuneUpgrade" } });
+            Check.Equal(false, hasRunes(golem), "an unrelated upgrade does not glow");
+            hediffs.Add(first);
+            Check.Equal(true, hasRunes(golem), "a carved rune turns on the glow");
+            hediffs.Add(second);
+            hediffs.Remove(first);
+            Check.Equal(true, hasRunes(golem), "the second carved rune keeps the glow on");
+            hediffs.Remove(second);
+            Check.Equal(false, hasRunes(golem), "removing the last rune turns off the glow");
+        }
+        finally
+        {
+            defs.Remove(first.def);
+            defs.Remove(second.def);
+        }
+    }
+
+    private static void CrabRuneGlow(RuntimeFixture _)
+    {
+        var hasRunes = typeof(TMPawnGolem).Assembly.GetType("TorannMagic.Golems.GolemRuneVisuals")!
+            .GetMethod("HasCarvedRunes", BindingFlags.Static | BindingFlags.NonPublic)!
+            .CreateDelegate<Func<Pawn, bool>>();
+        var crab = (TMPawnGolem)RuntimeHelpers.GetUninitializedObject(typeof(TMPawnGolem));
+        crab.def = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        crab.def.race = new RaceProperties { body = new BodyDef { defName = "TM_CrabBody" } };
+        crab.health = new Pawn_HealthTracker(crab);
+        var comp = new CompGolem { parent = crab, Golem = new TM_Golem() };
+        FleshStatTests.Set(crab, "comps", new List<ThingComp> { comp });
+        var joint = new TM_GolemUpgrade(new TM_GolemUpgradeDef { defName = "TM_Crab_JointRunes" });
+        var wing = new TM_GolemUpgrade(new TM_GolemUpgradeDef { defName = "TM_Crab_WingRunes" });
+        comp.Upgrades.AddRange([joint, wing]);
+
+        Check.Equal(false, hasRunes(crab), "uninstalled crab runes are not visible");
+        joint.currentLevel = 1;
+        Check.Equal(true, hasRunes(crab), "joint runes alone switch on the overlay");
+        joint.currentLevel = 0;
+        wing.currentLevel = 1;
+        Check.Equal(true, hasRunes(crab), "wing runes alone switch on the overlay without a hediff");
+        wing.currentLevel = 0;
+        Check.Equal(false, hasRunes(crab), "the overlay turns off when neither upgrade remains");
     }
 
     // --- workshop #44: an out-of-energy golem must walk home, never collapse on

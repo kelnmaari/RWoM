@@ -358,6 +358,7 @@
       </li>
     </tools>
     <race>
+      <renderTree>TM_RunicGolem</renderTree>
       <thinkTreeMain>TM_GolemMain</thinkTreeMain>
       <thinkTreeConstant>TM_CrabConstant</thinkTreeConstant>
       <makesFootprints>true</makesFootprints>
@@ -416,7 +417,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -427,7 +428,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -438,7 +439,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -449,7 +450,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Golems/CrabHauler/Crab</texPath>
+          <texPath>Golems/CrabHauler/Aetheric/Crab</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3.2</drawSize>
           <shadowData>
@@ -474,12 +475,12 @@ While dormant, the crab may be modified or upgraded. It recharges energy slowly 
     <castEdgeShadows>true</castEdgeShadows>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <graphicData>
-      <texPath>Golems/CrabHauler/Crab_Workstation</texPath>
+      <texPath>Golems/CrabHauler/Aetheric/Crab_Workstation</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>Cutout</shaderType>
       <drawSize>(2.6,2.6)</drawSize>
     </graphicData>
-    <uiIconPath>Golems/CrabHauler/Crab_Icon</uiIconPath>
+    <uiIconPath>Golems/CrabHauler/Aetheric/Crab_Icon</uiIconPath>
     <fillPercent>0.5</fillPercent>
     <rotatable>true</rotatable>
     <statBases>
@@ -749,6 +750,14 @@ Uses the carapace: replaces the pylon carapace or mana well.</description>
     <recipe>TM_Crab_Carrier</recipe>
     <bodypart>TM_Crab_Carapace</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
+    <graphicsPath>CrabHauler/Aetheric/Carrier</graphicsPath>
+    <drawSize>1.6</drawSize>
+    <drawOffsetSouth>(0, 0.1, 0.45)</drawOffsetSouth>
+    <drawOffsetNorth>(0, 0.1, 0.45)</drawOffsetNorth>
+    <drawOffsetEast>(-0.1, 0.1, 0.5)</drawOffsetEast>
+    <drawOffsetWest>(0.1, 0.1, 0.5)</drawOffsetWest>
+    <drawUndrafted>true</drawUndrafted>
+    <drawOnlyWhenActive>false</drawOnlyWhenActive>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
 
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
@@ -776,6 +785,14 @@ Uses the carapace: replaces the pylon carapace or carrier carapace.</description
     <recipe>TM_Crab_ManaWell</recipe>
     <bodypart>TM_Crab_Carapace</bodypart>
     <partRequiresUpgrade>false</partRequiresUpgrade>
+    <graphicsPath>CrabHauler/Aetheric/ManaWell</graphicsPath>
+    <drawSize>1.6</drawSize>
+    <drawOffsetSouth>(0, 0.1, 0.45)</drawOffsetSouth>
+    <drawOffsetNorth>(0, 0.1, 0.45)</drawOffsetNorth>
+    <drawOffsetEast>(-0.1, 0.1, 0.5)</drawOffsetEast>
+    <drawOffsetWest>(0.1, 0.1, 0.5)</drawOffsetWest>
+    <drawUndrafted>true</drawUndrafted>
+    <drawOnlyWhenActive>false</drawOnlyWhenActive>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
 
   <!-- ================= Bills on the dormant crab ================= -->
